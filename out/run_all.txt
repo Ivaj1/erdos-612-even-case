@@ -1,0 +1,24 @@
+CONVERGED r=2 t=1 d=8 bound mean>=7/2 minpot -10 cap ok: true its 13 0s
+r=2 t=1 d=8 m=9 transitions 1234 violations 0 min -10 (4-2p=-10) cap true => VERIFIED
+CONVERGED r=3 t=1 d=22 bound mean>=17/2 minpot -30 cap ok: true its 21 0s
+r=3 t=1 d=22 m=24 transitions 73331 violations 0 min -30 (4-2p=-30) cap true => VERIFIED
+CONVERGED r=3 t=2 d=44 bound mean>=34/2 minpot -64 cap ok: true its 43 0s
+r=3 t=2 d=44 m=49 transitions 795490 violations 0 min -64 (4-2p=-64) cap true => VERIFIED
+CONVERGED r=4 t=1 d=42 bound mean>=31/2 minpot -58 cap ok: true its 42 0s
+r=4 t=1 d=42 m=45 transitions 1063098 violations 0 min -58 (4-2p=-58) cap true => VERIFIED
+CONVERGED r=4 t=2 d=84 bound mean>=62/2 minpot -120 cap ok: true its 88 0s
+r=4 t=2 d=84 m=91 transitions 10399824 violations 0 min -120 (4-2p=-120) cap true => VERIFIED
+CONVERGED r=5 t=1 d=68 bound mean>=49/2 minpot -94 cap ok: true its 45 0s
+r=5 t=1 d=68 m=72 transitions 7565773 violations 0 min -94 (4-2p=-94) cap true => VERIFIED
+CONVERGED r=5 t=2 d=136 bound mean>=98/2 minpot -192 cap ok: true its 70 1s
+r=5 t=2 d=136 m=145 transitions 71713802 violations 0 min -192 (4-2p=-192) cap true => VERIFIED
+CONVERGED r=6 t=1 d=100 bound mean>=71/2 minpot -138 cap ok: true its 66 0s
+r=6 t=1 d=100 m=105 transitions 37158815 violations 0 min -138 (4-2p=-138) cap true => VERIFIED
+CONVERGED r=7 t=1 d=138 bound mean>=97/2 minpot -190 cap ok: true its 75 2s
+r=7 t=1 d=138 m=144 transitions 137031477 violations 0 min -190 (4-2p=-190) cap true => VERIFIED
+CONVERGED r=8 t=1 d=182 bound mean>=127/2 minpot -250 cap ok: true its 87 11s
+r=8 t=1 d=182 m=189 transitions 428329063 violations 0 min -250 (4-2p=-250) cap true => VERIFIED
+CONVERGED r=9 t=1 d=232 bound mean>=161/2 minpot -318 cap ok: true its 127 26s
+r=9 t=1 d=232 m=240 transitions 1140657162 violations 0 min -318 (4-2p=-318) cap true => VERIFIED
+CONVERGED r=10 t=1 d=288 bound mean>=199/2 minpot -394 cap ok: true its 225 92s
+r=10 t=1 d=288 m=297 transitions 2781764634 violations 0 min -394 (4-2p=-394) cap true => VERIFIED

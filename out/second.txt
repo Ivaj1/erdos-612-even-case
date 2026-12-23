@@ -1,0 +1,12 @@
+r=2 t=1 d=8 p=7 m=9: converged after 7 sweeps, exact min segment weight -10 (4-2p=-10), cap ok true => BOUND D<=2n/p+1 HOLDS ; 0.0s
+r=3 t=1 d=22 p=17 m=24: converged after 11 sweeps, exact min segment weight -30 (4-2p=-30), cap ok true => BOUND D<=2n/p+1 HOLDS ; 0.0s
+r=3 t=2 d=44 p=34 m=49: converged after 28 sweeps, exact min segment weight -64 (4-2p=-64), cap ok true => BOUND D<=2n/p+1 HOLDS ; 0.2s
+r=4 t=1 d=42 p=31 m=45: converged after 26 sweeps, exact min segment weight -58 (4-2p=-58), cap ok true => BOUND D<=2n/p+1 HOLDS ; 0.3s
+r=4 t=2 d=84 p=62 m=91: converged after 48 sweeps, exact min segment weight -120 (4-2p=-120), cap ok true => BOUND D<=2n/p+1 HOLDS ; 3.7s
+r=5 t=1 d=68 p=49 m=72: converged after 26 sweeps, exact min segment weight -94 (4-2p=-94), cap ok true => BOUND D<=2n/p+1 HOLDS ; 1.4s
+r=5 t=2 d=136 p=98 m=145: converged after 57 sweeps, exact min segment weight -192 (4-2p=-192), cap ok true => BOUND D<=2n/p+1 HOLDS ; 28.4s
+r=6 t=1 d=100 p=71 m=105: converged after 37 sweeps, exact min segment weight -138 (4-2p=-138), cap ok true => BOUND D<=2n/p+1 HOLDS ; 9.2s
+r=7 t=1 d=138 p=97 m=144: converged after 42 sweeps, exact min segment weight -190 (4-2p=-190), cap ok true => BOUND D<=2n/p+1 HOLDS ; 44.5s
+r=8 t=1 d=182 p=127 m=189: converged after 50 sweeps, exact min segment weight -250 (4-2p=-250), cap ok true => BOUND D<=2n/p+1 HOLDS ; 87.0s
+r=9 t=1 d=232 p=161 m=240: converged after 68 sweeps, exact min segment weight -318 (4-2p=-318), cap ok true => BOUND D<=2n/p+1 HOLDS ; 256.3s
+r=10 t=1 d=288 p=199 m=297: converged after 117 sweeps, exact min segment weight -394 (4-2p=-394), cap ok true => BOUND D<=2n/p+1 HOLDS ; 1909.4s
