@@ -1,5 +1,5 @@
 name = "erdos612full"
-defaultTargets = ["E612full", "Classification"]
+defaultTargets = ["E612full", "Classification", "OddClassification", "OddAsymptotic"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,12 @@ name = "Layer"
 
 [[lean_lib]]
 name = "Classification"
+
+[[lean_lib]]
+name = "Odd"
+
+[[lean_lib]]
+name = "OddClassification"
+
+[[lean_lib]]
+name = "OddAsymptotic"

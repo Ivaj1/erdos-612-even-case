@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Erdős 612 · Apartado (ii)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#182c34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 24px 60px}
+header{border-top:4px solid #163948;padding-top:12px}
+small,.eyebrow{font-size:.8rem;color:#4b6069}
+.eyebrow{font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.15;margin:.4em 0}
+h1{font-size:clamp(2rem,5vw,3.25rem)}
+h2{font-size:1.6rem}
+p{margin:.5em 0}
+.math{font:1.23rem/1.5 Georgia,serif;margin:12px 0 20px}
+section{border-top:1px solid #c8d2cd;margin-top:24px;padding-top:12px}
+form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+label{font-size:.86rem;font-weight:650}
+input,button{font:inherit;color:inherit}
+input{padding:.62rem;background:white;border:1px solid #a8b9b6;width:100%;display:block;border-radius:5px;margin-top:4px;font-size:1.04rem}
+form label{flex:1;min-width:120px}
+button{border:none;cursor:pointer;border-radius:5px;background:#163948;color:white;padding:.65rem 1.3rem;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #337ec9;outline-offset:2px}
+article{margin:18px 0;padding:18px;border-left:5px solid;border-radius:3px;overflow-wrap:anywhere}
+article h2{margin-top:0}
+.true{background:#ceede0;color:#075b48}
+.false{background:#f9dbcc;color:#8a3014}
+.pending{background:#e2e5ef;color:#344164}
+.table{overflow:auto;padding:3px}
+table{border-spacing:3px;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:.82rem;min-width:23px;color:#4b6069}
+td{padding:0}
+td button{border-radius:3px;min-width:25px;width:100%;padding:4px 0;height:29px}
+td button:hover,td button[aria-pressed=true]{outline:2px solid #142f38;outline-offset:-2px}
+.chip{padding:2px 6px;font-weight:650;font-size:.9rem;border-radius:4px;display:inline-block;margin:1px}
+code{overflow-wrap:anywhere;color:inherit}
+#ranges{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#cmd{background:#e5ebe8;display:block;padding:.7em 1em;border-radius:4px;margin:10px 0}
+footer{margin-top:28px;border-top:1px solid #c8d2cd;padding-top:14px;font-size:.9rem;color:#465c66}
+@media(max-width:550px){main{padding:16px 12px 36px}form button{width:100%}}
+</style>
+<main>
+<header><div class="eyebrow">Erdős · 612 · Apartado (ii)</div>
+<h1>¿Cuándo se cumple la cota del diámetro?</h1>
+<p>Grafos finitos conexos sin una clique de tamaño 2r + 1 y con grado mínimo exacto d = t(3r − 1).</p>
+<div class="math">D ≤ n / (rt) + O(1)</div></header>
+<form id="form">
+<label>Rango r ≥ 2<input id="rank" type="text" value="10" inputmode="numeric" pattern="[0-9]+" required></label>
+<label>Multiplicador t ≥ 1<input id="mult" type="text" value="10" inputmode="numeric" pattern="[0-9]+" required></label>
+<button>Consultar</button>
+</form>
+<article id="out" aria-live="polite">
+<h2 id="result"></h2><p id="pair"></p><div id="why"></div></article>
+<section><h2>Transiciones para r de 2 a 12</h2>
+<p><span class="chip true">V · Verdadera</span> <span class="chip false">F · Falsa</span> Elige una celda para ver el caso.</p>
+<div class="table"><table id="grid" aria-label="Resultados por rango y multiplicador"></table></div>
+<p>Para t ≥ 22 solo r = 2 conserva la cota entre estas filas. En r = 10 y 11, el cambio de F a V al pasar de t = 10 a 11 impide describir cada fila mediante un único umbral.</p>
+</section>
+<section><h2 id="heading">Multiplicadores pendientes</h2><div id="ranges"></div>
+<p>Para todo r ≥ 3 la cota falla si t ≥ 419. Si r ≥ 17.010, basta t ≥ 153. Son valores suficientes. Se desconoce si son óptimos. Los casos t = 1 y 2 son verdaderos para todo r ≥ 2.</p>
+</section>
+<section><h2>Reproducir esta consulta</h2><p>Desde la carpeta <code>lean/</code> del proyecto se puede inspeccionar el período de un contraejemplo o consultar el inventario.</p>
+<code id="cmd"></code>
+<small>El código de esta página reproduce los criterios rápidos mediante enteros exactos. Funciona sin conexión. Las pruebas están en Lean, en particular en <code>OddClassification.lean</code>. La página no ejecuta el kernel ni la enumeración general de estados.</small>
+</section>
+<footer>Investigación local sin revisión externa. La cota para K₅ se debe a Kenta Kitamura. Kitamura ya dio un contraejemplo para K₇, y Hangdi Chen y Yaojun Chen construyeron familias para r ≥ 4 y grados grandes. Véase <code>PART-II.md</code> para las referencias y el alcance de cada resultado.</footer>
+</main>
+<script id="logic">
+"use strict";
+function verdict(r,t){
+  if(r<2n || t<1n) throw new RangeError("Introduce r ≥ 2 y t ≥ 1.");
+  if(r===2n || t<=2n) return "true";
+  if(r<=12n){
+    const limit=[0n,0n,0n,21n,16n,14n,14n,13n,11n,11n,11n,11n,11n][Number(r)];
+    return t<=limit && !(t===10n && (r===10n || r===11n)) ? "true":"false";
+  }
+  const k=2n*r,d=t*(3n*r-1n),u=k-1n;
+  if(t>=419n || t>=12n*u || (r>=39n && t>=3n*u) || (r>=110n && 2n*t>=5n*u)
+    || (r>=17010n && t>=153n)) return "false";
+  const ceil=(x,y)=>(x+y-1n)/y;
+  const b=d/u,a=ceil(d,u),s=t+u;
+  if(s<=b){
+    const g=ceil(a,b+1n-s);
+    if(g+2n<=k && d-s<=(k-g)*(a+b-s)) return "false";
+  }
+  function fits(n,c,h,m){
+    const z=6n*c*n;
+    return n>0n && c>0n && h>0n && m>0n && 6n*n<=k
+      && d+2n*c<=z+(k-3n*n)*8n*c && 2n*z+h<d && h+1n<=z
+      && d<=(k-2n)*(h+1n) && z+m*h<d && d<=2n*z+m*h
+      && n*8n*c+m*(h+1n)+1n<(n+m)*t+r*t;
+  }
+  function std(n,c){
+    const h=d/(k-2n);
+    return fits(n,c,h,ceil(d-12n*c*n,h));
+  }
+  const c=ceil(t,5n),q=r/9n;
+  if(std((k*8n*c-d-2n*c)/(18n*c),c) || std(r/18n,c) || std(q,ceil(3n*t,14n))) return "false";
+  for(const [n,j] of [[q+1n,1n],[q+1n,0n],[q,1n],[q+2n,0n],[q-3n,0n],[q-1n,0n]]){
+    const v=16n*r-18n*n-2n;
+    if(n<=0n || v<=0n) continue;
+    const h=(d-1n)/(k-2n),lo=ceil(d,v),m=ceil(d-12n*lo*n,h)-j;
+    if(m<=0n) continue;
+    const hi=ceil(d-m*h,12n*n);
+    if(fits(n,lo>hi?lo:hi,h,m))return "false";
+  }
+  return "pending";
+}
+function intervals(r){
+  const pieces=[];
+  let first=null;
+  for(let t=3n;t<=419n;t++){
+    if(verdict(r,t)==="pending"){
+      if(first===null)first=t;
+    }else if(first!==null){
+      pieces.push(first===t-1n?String(first):first+"–"+(t-1n));
+      first=null;
+    }
+  }
+  return pieces.join(", ");
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const grid=el("grid");
+const labels={"true":"Verdadera","false":"Falsa","pending":"Pendiente de evaluación explícita"};
+function show(){
+  try{
+    const r=BigInt(el("rank").value),t=BigInt(el("mult").value),key=verdict(r,t);
+    el("out").className=key;
+    el("result").textContent=labels[key];
+    el("pair").textContent="r = "+r+" · t = "+t+" · d = "+t*(3n*r-1n)+" · sin K de orden "+(2n*r+1n);
+    el("why").textContent=key==="true"?"Se demuestra la desigualdad más fuerte "+(r*t)+"(D + 1) ≤ n.":
+      key==="false"?"Una familia de grafos hace que D − n / "+(r*t)+" crezca sin límite.":
+      "Existe un criterio finito exacto. La enumeración de estados es demasiado grande para resolver este par aquí.";
+    const left=intervals(r);
+    el("heading").textContent="Multiplicadores pendientes para r = "+r;
+    el("ranges").textContent=left?"Valores de t que requieren el criterio general · "+left:"Todos los multiplicadores están clasificados explícitamente.";
+    el("cmd").textContent="python3 tools/odd/witness.py "+r+" "+t+" --summary\npython3 tools/odd/witness.py "+r+" --inventory";
+    for(const btn of grid.querySelectorAll("button"))btn.setAttribute("aria-pressed",String(btn.id==="b"+r+"t"+t));
+  }catch(e){el("out").className="pending";el("result").textContent=e.message;for(const id of ["pair","why","heading","ranges","cmd"])el(id).textContent="";}
+}
+const topRow=grid.insertRow();
+for(let i=0;i<=22;i++)topRow.appendChild(document.createElement("th")).textContent=i||"r / t";
+for(let r=2;r<=12;r++){
+  const row=grid.insertRow();
+  row.appendChild(document.createElement("th")).textContent=r;
+  for(let t=1;t<=22;t++){
+    const key=verdict(BigInt(r),BigInt(t));
+    const btn=row.insertCell().appendChild(document.createElement("button"));
+    btn.id="b"+r+"t"+t;btn.className=key;btn.textContent=key==="true"?"V":"F";
+    btn.setAttribute("aria-label","r "+r+", t "+t+", "+labels[key]);
+    btn.onclick=()=>{el("rank").value=r;el("mult").value=t;show();};
+  }
+}
+el("cmd").style.whiteSpace="pre-wrap";
+el("form").onsubmit=e=>{e.preventDefault();show();};
+show();
+</script>
+</html>

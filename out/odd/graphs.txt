@@ -1,0 +1,12 @@
+$ python3 tools/odd/expand.py 3 22 1
+{"r": 3, "t": 22, "copies": 1, "vertices": 2617, "edges": 235605, "connected": true, "proper_coloring_bound": 6, "minimum_degree": 176, "diameter_lower_bound_from_BFS": 30, "gain_per_period": 1}
+$ python3 tools/odd/expand.py 3 22 3
+{"r": 3, "t": 22, "copies": 3, "vertices": 6443, "edges": 572407, "connected": true, "proper_coloring_bound": 6, "minimum_degree": 176, "diameter_lower_bound_from_BFS": 88, "gain_per_period": 1}
+$ python3 tools/odd/expand.py 10 10 1
+{"r": 10, "t": 10, "copies": 1, "vertices": 11259, "edges": 1665563, "connected": true, "proper_coloring_bound": 20, "minimum_degree": 290, "diameter_lower_bound_from_BFS": 102, "gain_per_period": 1}
+$ python3 tools/odd/expand.py 11 10 1
+{"r": 11, "t": 10, "copies": 1, "vertices": 25149, "edges": 4069355, "connected": true, "proper_coloring_bound": 22, "minimum_degree": 320, "diameter_lower_bound_from_BFS": 218, "gain_per_period": 1}
+$ python3 tools/odd/expand.py 12 12 1
+{"r": 12, "t": 12, "copies": 1, "vertices": 36812, "edges": 7789960, "connected": true, "proper_coloring_bound": 24, "minimum_degree": 420, "diameter_lower_bound_from_BFS": 245, "gain_per_period": 4}
+$ python3 tools/odd/expand.py 13 114 1
+{"r": 13, "t": 114, "copies": 1, "vertices": 125511, "edges": 273428262, "connected": true, "proper_coloring_bound": 26, "minimum_degree": 4332, "diameter_lower_bound_from_BFS": 74, "gain_per_period": 1}

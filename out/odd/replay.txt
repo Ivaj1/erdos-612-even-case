@@ -1,0 +1,119 @@
+All new library modules. Independent replay commands collected by module group.
+$ export LEAN_NUM_THREADS=1
+$ lake env leanchecker --verbose Odd.Check Odd.Load Odd.Sound
+replaying Odd.Sound
+replaying Odd.Load
+replaying Odd.Check
+Exit status 0
+$ lake env leanchecker --verbose Odd.Kitamura Odd.States
+replaying Odd.States
+replaying Odd.Kitamura
+Exit status 0
+$ lake env leanchecker --verbose Odd.Realize Odd.Caps
+replaying Odd.Caps
+replaying Odd.Realize
+Exit status 0
+$ lake env leanchecker --verbose Odd.Necessity Odd.Sufficiency
+replaying Odd.Sufficiency
+replaying Odd.Necessity
+Exit status 0
+$ lake env leanchecker --verbose Odd.Core Odd.Exact
+replaying Odd.Exact
+replaying Odd.Core
+Exit status 0
+$ lake env leanchecker --verbose Odd.Bound Odd.Small
+replaying Odd.Small
+replaying Odd.Bound
+Exit status 0
+$ lake env leanchecker --verbose Odd.Blocks Odd.Arc
+replaying Odd.Arc
+replaying Odd.Blocks
+Exit status 0
+$ lake env leanchecker --verbose Odd.Large Odd.Triples
+replaying Odd.Triples
+replaying Odd.Large
+Exit status 0
+$ lake env leanchecker --verbose Odd.Uniform Odd.Tail
+replaying Odd.Tail
+replaying Odd.Uniform
+Exit status 0
+$ lake env leanchecker --verbose Odd.Threshold Odd.Trial
+replaying Odd.Trial
+replaying Odd.Threshold
+Exit status 0
+$ lake env leanchecker --verbose Odd.K7Negative Odd.K9Negative
+replaying Odd.K9Negative
+replaying Odd.K7Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.K11Negative Odd.K13Negative
+replaying Odd.K13Negative
+replaying Odd.K11Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.K15Negative
+replaying Odd.K15Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data3
+replaying Odd.Data3
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data4
+replaying Odd.Data4
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data5
+replaying Odd.Data5
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data6
+replaying Odd.Data6
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data7
+replaying Odd.Data7
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data8
+replaying Odd.Data8
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data9
+replaying Odd.Data9
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data10
+replaying Odd.Data10
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data11
+replaying Odd.Data11
+Exit status 0
+$ lake env leanchecker --verbose Odd.Data12
+replaying Odd.Data12
+Exit status 0
+$ lake env leanchecker --verbose Odd.K17Negative
+replaying Odd.K17Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.Optimized Odd.Window
+replaying Odd.Window
+replaying Odd.Optimized
+Exit status 0
+$ lake env leanchecker --verbose Odd.Iteration
+replaying Odd.Iteration
+Exit status 0
+$ lake env leanchecker --verbose Odd.Quick
+replaying Odd.Quick
+Exit status 0
+$ lake env leanchecker --verbose Odd.K21Gap
+replaying Odd.K21Gap
+Exit status 0
+$ lake env leanchecker --verbose Odd.K23Gap
+replaying Odd.K23Gap
+Exit status 0
+$ lake env leanchecker --verbose Odd.K19Negative
+replaying Odd.K19Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.K21Negative
+replaying Odd.K21Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.K23Negative
+replaying Odd.K23Negative
+Exit status 0
+$ lake env leanchecker --verbose Odd.K25Negative
+replaying Odd.K25Negative
+Exit status 0
+$ lake env leanchecker --verbose OddClassification
+replaying OddClassification
+Exit status 0
+48 modules replayed, each exactly once.

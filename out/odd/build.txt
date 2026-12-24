@@ -1,0 +1,100 @@
+$ lake build
+Excerpt from the final incremental build with all default targets.
+Repeated warnings and routine jobs omitted. The build includes Mathlib import and linter warnings.
+⚠ [18446/18500] Replayed E612full
+info: E612full.lean:5890:0: 'E612.erdos612_even_false_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5891:0: 'E612.erdos612_even_false_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5892:0: 'E612.even_of_pot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5893:0: 'E612.even_two_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18463/18500] Replayed Classification
+info: Classification.lean:144:0: 'E612.sharp_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:145:0: 'E612.sharp_3_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:146:0: 'E612.sharp_3_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:147:0: 'E612.sharp_4_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:148:0: 'E612.sharp_4_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:149:0: 'E612.sharp_5_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:150:0: 'E612.sharp_5_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:151:0: 'E612.sharp_6_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:152:0: 'E612.sharp_7_138' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:153:0: 'E612.sharp_8_182' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:154:0: 'E612.sharp_9_232' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:155:0: 'E612.sharp_10_288' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:156:0: 'E612.erdos612_even_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:157:0: 'E612.erdos612_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:158:0: 'E612.erdos612_even_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:159:0: 'E612.erdos612_eppt_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18468/18500] Replayed Odd.States
+⚠ [18470/18500] Replayed Odd.Kitamura
+⚠ [18472/18500] Replayed Odd.Sufficiency
+⚠ [18474/18500] Replayed Odd.Realize
+⚠ [18476/18500] Replayed Odd.Caps
+⚠ [18478/18500] Replayed Odd.Necessity
+⚠ [18480/18500] Replayed Odd.Core
+⚠ [18482/18500] Replayed Odd.Iteration
+⚠ [18490/18500] Replayed Odd.Blocks
+⚠ [18492/18500] Replayed Odd.K19Negative
+⚠ [18496/18500] Replayed Odd.K21Negative
+⚠ [18500/18542] Replayed Odd.Quick
+⚠ [18502/18542] Replayed Odd.K23Negative
+⚠ [18506/18542] Replayed Odd.K25Negative
+⚠ [18508/18542] Replayed Odd.K21Gap
+⚠ [18510/18542] Replayed Odd.K23Gap
+⚠ [18512/18542] Replayed Odd.Exact
+⚠ [18516/18542] Replayed Odd.Bound
+⚠ [18518/18542] Replayed Odd.Small
+⚠ [18520/18542] Replayed Odd.Arc
+⚠ [18522/18542] Replayed Odd.Large
+⚠ [18524/18542] Replayed Odd.Triples
+⚠ [18526/18542] Replayed Odd.Uniform
+⚠ [18528/18542] Replayed Odd.Tail
+⚠ [18530/18542] Replayed Odd.K7Negative
+⚠ [18532/18542] Replayed Odd.K9Negative
+⚠ [18534/18550] Replayed Odd.Threshold
+⚠ [18536/18550] Replayed Odd.Trial
+⚠ [18538/18550] Replayed Odd.Optimized
+⚠ [18540/18550] Replayed Odd.Window
+⚠ [18542/18550] Replayed Odd.K11Negative
+⚠ [18556/18564] Replayed Odd.K13Negative
+⚠ [18558/18564] Replayed Odd.K15Negative
+⚠ [18560/18564] Replayed Odd.K17Negative
+⚠ [18563/18565] Built OddClassification (7.8s)
+info: OddClassification.lean:485:0: 'E612.Odd.Relax.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:486:0: 'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:487:0: 'E612.Odd.mem_inventory' depends on axioms: [propext, Quot.sound]
+info: OddClassification.lean:488:0: 'E612.Odd.inventory_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:489:0: 'E612.Odd.rank_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:490:0: 'E612.Odd.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:491:0: 'E612.Odd.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:492:0: 'E612.Odd.uniform_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:493:0: 'E612.Odd.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:494:0: 'E612.Odd.Uniform.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:495:0: 'E612.Odd.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:496:0: 'E612.Odd.Uniform.large_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:497:0: 'E612.Odd.high_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:498:0: 'E612.Odd.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:499:0: 'E612.Odd.kitamura' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:500:0: 'E612.Odd.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:501:0: 'E612.Odd.Arc.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:502:0: 'E612.Odd.Arc.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:503:0: 'E612.Odd.K7.false_from_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:504:0: 'E612.Odd.K9.false_from_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:505:0: 'E612.Odd.K11.false_from_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:506:0: 'E612.Odd.K13.false_from_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:507:0: 'E612.Odd.K15.false_from_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:508:0: 'E612.Odd.K17.false_from_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:509:0: 'E612.Odd.k7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:510:0: 'E612.Odd.k9_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:511:0: 'E612.Odd.k11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:512:0: 'E612.Odd.k13_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:513:0: 'E612.Odd.k15_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:514:0: 'E612.Odd.k17_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:515:0: 'E612.Odd.k19_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:516:0: 'E612.Odd.k21_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:517:0: 'E612.Odd.k23_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:518:0: 'E612.Odd.k25_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:519:0: 'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:520:0: 'E612.Odd.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:521:0: 'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:522:0: 'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:523:0: 'E612.Odd.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18565 jobs).
