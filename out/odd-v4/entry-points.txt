@@ -1,0 +1,25 @@
+$ lake env lean --run ExportReduced.lean 13 14
+r=13 t=14 d=532 false
+$ lake env lean --run ExportReduced.lean 51 10
+r=51 t=10 d=1520 false
+$ lake env lean --run ExportReduced.lean 52 10
+r=52 t=10 d=1550 unevaluated
+$ lake env lean --run ExportReduced.lean 53 10
+r=53 t=10 d=1580 false
+$ lake env lean --run ExportReduced.lean 1799402 8
+r=1799402 t=8 d=43185640 true
+$ lake env lean --run ExportReduced.lean 37475204 9
+r=37475204 t=9 d=1011830499 unevaluated
+$ lake env lean --run ExportReduced.lean 37475205 9
+r=37475205 t=9 d=1011830526 true
+$ lake env lean --run ExportReduced.lean 13
+[13,[10, 11, 12, 13]]
+
+$ python3 tools/odd/reduced.py --show 13 14
+d 532 length 61 order per period 11101 gap 1
+$ python3 tools/odd/reduced.py --show 51 10
+d 1520 length 253 order per period 129029 gap 1
+$ python3 tools/odd/reduced.py --show 1023 13
+d 39884 length 4963 order per period 66002783 gap 154
+$ python3 tools/odd/reduced.py --show 1023 10
+d 30680 length 5377 order per period 55006708 gap 2

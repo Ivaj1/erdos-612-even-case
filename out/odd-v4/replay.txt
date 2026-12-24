@@ -1,0 +1,544 @@
+$ lake env leanchecker --verbose Odd.PulseCore Odd.PulseTest Odd.PulseTile Odd.PulseTree Odd.PulseFees Odd.PulseGlobal Odd.PulseCross Odd.PulseShift Odd.PulseStep Odd.PulseAverage Odd.PulseBound Odd.PulseBridge
+replaying Odd.PulseBridge
+replaying Odd.PulseBound
+replaying Odd.PulseAverage
+replaying Odd.PulseStep
+replaying Odd.PulseShift
+replaying Odd.PulseCross
+replaying Odd.PulseGlobal
+replaying Odd.PulseFees
+replaying Odd.PulseTree
+replaying Odd.PulseTile
+replaying Odd.PulseTest
+replaying Odd.PulseCore
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.PulseT8Vertices Odd.PulseT8Table Odd.PulseT9Vertices Odd.PulseT9Table Odd.PulseEight Odd.PulseNine Odd.Ramp Odd.Route Odd.RouteTail Odd.RampSound
+replaying Odd.RampSound
+replaying Odd.RouteTail
+replaying Odd.Route
+replaying Odd.Ramp
+replaying Odd.PulseNine
+replaying Odd.PulseEight
+replaying Odd.PulseT9Table
+replaying Odd.PulseT9Vertices
+replaying Odd.PulseT8Table
+replaying Odd.PulseT8Vertices
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.RampMasks Odd.RampTable Odd.PathCode Odd.PathCodeMasks Odd.PathCodeTable Odd.PathRun Odd.PathSound Odd.Short
+replaying Odd.Short
+replaying Odd.PathSound
+replaying Odd.PathRun
+replaying Odd.PathCodeTable
+replaying Odd.PathCodeMasks
+replaying Odd.PathCode
+replaying Odd.RampTable
+replaying Odd.RampMasks
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.Bottleneck
+replaying Odd.Bottleneck
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.RampPart20 Odd.RampPart21 Odd.RampPart22 Odd.RampPart23 Odd.RampPart24 Odd.RampPart25 Odd.RampPart26 Odd.RampPart27 Odd.RampPart28 Odd.RampPart29 Odd.RampTable
+replaying Odd.RampTable
+replaying Odd.RampPart29
+replaying Odd.RampPart28
+replaying Odd.RampPart27
+replaying Odd.RampPart26
+replaying Odd.RampPart25
+replaying Odd.RampPart24
+replaying Odd.RampPart23
+replaying Odd.RampPart22
+replaying Odd.RampPart21
+replaying Odd.RampPart20
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.Strip Odd.Short
+replaying Odd.Short
+replaying Odd.Strip
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.Bands OddReduced
+replaying OddReduced
+replaying Odd.Bands
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part0
+replaying Odd.PulseT8Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part1
+replaying Odd.PulseT8Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part2
+replaying Odd.PulseT8Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part3
+replaying Odd.PulseT8Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part4
+replaying Odd.PulseT8Part4
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part5
+replaying Odd.PulseT8Part5
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part6
+replaying Odd.PulseT8Part6
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part7
+replaying Odd.PulseT8Part7
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part8
+replaying Odd.PulseT8Part8
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part9
+replaying Odd.PulseT8Part9
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part10
+replaying Odd.PulseT8Part10
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part11
+replaying Odd.PulseT8Part11
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part12
+replaying Odd.PulseT8Part12
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part13
+replaying Odd.PulseT8Part13
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part14
+replaying Odd.PulseT8Part14
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part15
+replaying Odd.PulseT8Part15
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part16
+replaying Odd.PulseT8Part16
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part17
+replaying Odd.PulseT8Part17
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part18
+replaying Odd.PulseT8Part18
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT8Part19
+replaying Odd.PulseT8Part19
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part0
+replaying Odd.PulseT9Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part1
+replaying Odd.PulseT9Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part2
+replaying Odd.PulseT9Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part3
+replaying Odd.PulseT9Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part4
+replaying Odd.PulseT9Part4
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part5
+replaying Odd.PulseT9Part5
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part6
+replaying Odd.PulseT9Part6
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part7
+replaying Odd.PulseT9Part7
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part8
+replaying Odd.PulseT9Part8
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part9
+replaying Odd.PulseT9Part9
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part10
+replaying Odd.PulseT9Part10
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part11
+replaying Odd.PulseT9Part11
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part12
+replaying Odd.PulseT9Part12
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part13
+replaying Odd.PulseT9Part13
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part14
+replaying Odd.PulseT9Part14
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part15
+replaying Odd.PulseT9Part15
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part16
+replaying Odd.PulseT9Part16
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part17
+replaying Odd.PulseT9Part17
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part18
+replaying Odd.PulseT9Part18
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part19
+replaying Odd.PulseT9Part19
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part20
+replaying Odd.PulseT9Part20
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part21
+replaying Odd.PulseT9Part21
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part22
+replaying Odd.PulseT9Part22
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part23
+replaying Odd.PulseT9Part23
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part24
+replaying Odd.PulseT9Part24
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part25
+replaying Odd.PulseT9Part25
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part26
+replaying Odd.PulseT9Part26
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part27
+replaying Odd.PulseT9Part27
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part28
+replaying Odd.PulseT9Part28
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part29
+replaying Odd.PulseT9Part29
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part30
+replaying Odd.PulseT9Part30
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part31
+replaying Odd.PulseT9Part31
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part32
+replaying Odd.PulseT9Part32
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part33
+replaying Odd.PulseT9Part33
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part34
+replaying Odd.PulseT9Part34
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part35
+replaying Odd.PulseT9Part35
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part36
+replaying Odd.PulseT9Part36
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part37
+replaying Odd.PulseT9Part37
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part38
+replaying Odd.PulseT9Part38
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part39
+replaying Odd.PulseT9Part39
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part40
+replaying Odd.PulseT9Part40
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part41
+replaying Odd.PulseT9Part41
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part42
+replaying Odd.PulseT9Part42
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part43
+replaying Odd.PulseT9Part43
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part44
+replaying Odd.PulseT9Part44
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part45
+replaying Odd.PulseT9Part45
+Exit status 0
+
+$ leanchecker --verbose Odd.PulseT9Part46
+replaying Odd.PulseT9Part46
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart0
+replaying Odd.RampPart0
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart1
+replaying Odd.RampPart1
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart2
+replaying Odd.RampPart2
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart3
+replaying Odd.RampPart3
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart4
+replaying Odd.RampPart4
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart5
+replaying Odd.RampPart5
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart6
+replaying Odd.RampPart6
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart7
+replaying Odd.RampPart7
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart8
+replaying Odd.RampPart8
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart9
+replaying Odd.RampPart9
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart10
+replaying Odd.RampPart10
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart11
+replaying Odd.RampPart11
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart12
+replaying Odd.RampPart12
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart13
+replaying Odd.RampPart13
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart14
+replaying Odd.RampPart14
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart15
+replaying Odd.RampPart15
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart16
+replaying Odd.RampPart16
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart17
+replaying Odd.RampPart17
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart18
+replaying Odd.RampPart18
+Exit status 0
+
+$ leanchecker --verbose Odd.RampPart19
+replaying Odd.RampPart19
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart0
+replaying Odd.PathCodePart0
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart1
+replaying Odd.PathCodePart1
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart2
+replaying Odd.PathCodePart2
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart3
+replaying Odd.PathCodePart3
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart4
+replaying Odd.PathCodePart4
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart5
+replaying Odd.PathCodePart5
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart6
+replaying Odd.PathCodePart6
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart7
+replaying Odd.PathCodePart7
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart8
+replaying Odd.PathCodePart8
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart9
+replaying Odd.PathCodePart9
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart10
+replaying Odd.PathCodePart10
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart11
+replaying Odd.PathCodePart11
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart12
+replaying Odd.PathCodePart12
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart13
+replaying Odd.PathCodePart13
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart14
+replaying Odd.PathCodePart14
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart15
+replaying Odd.PathCodePart15
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart16
+replaying Odd.PathCodePart16
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart17
+replaying Odd.PathCodePart17
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart18
+replaying Odd.PathCodePart18
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart19
+replaying Odd.PathCodePart19
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart20
+replaying Odd.PathCodePart20
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart21
+replaying Odd.PathCodePart21
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart22
+replaying Odd.PathCodePart22
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart23
+replaying Odd.PathCodePart23
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart24
+replaying Odd.PathCodePart24
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart25
+replaying Odd.PathCodePart25
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart26
+replaying Odd.PathCodePart26
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart27
+replaying Odd.PathCodePart27
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart28
+replaying Odd.PathCodePart28
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart29
+replaying Odd.PathCodePart29
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart30
+replaying Odd.PathCodePart30
+Exit status 0
+
+$ leanchecker --verbose Odd.PathCodePart31
+replaying Odd.PathCodePart31
+Exit status 0
+
+163 distinct new theorem modules replayed successfully.

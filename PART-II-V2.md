@@ -1,6 +1,6 @@
 # Erdős #612(ii) at fixed minimum degree
 
-This [second-stage report](PART-II-V2.md) extends the [first report](PART-II.md). Its inventory is historical. Use the [third report](PART-II-V3.md) for the current results.
+This [second-stage report](PART-II-V2.md) extends the [first report](PART-II.md). Its inventory is historical. Use the [fourth report](PART-II-V4.md) for the current results.
 
 ## Result and scope
 

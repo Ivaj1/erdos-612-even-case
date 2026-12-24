@@ -3,7 +3,7 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V3.md)** has an exact decision procedure for every admissible pair. For every $r \ge 553\,313\,207\,425\,537$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V4.md)** has an exact decision procedure for every admissible pair. For every $r \ge 37\,475\,205$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
@@ -11,16 +11,16 @@ For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The ques
 
 ### Classification for sufficiently large ranks
 
-[OddInfinite.lean](lean/OddInfinite.lean) proves the result in the original degree notation. For each fixed $r \ge 553\,313\,207\,425\,537$ and $d>1$ divisible by $3r-1$, the conjectured bound holds as $n$ grows if and only if $d\le 9(3r-1)$. See `E612.Odd.Ranges.large_asymptotic`. The order threshold and additive constant may depend on $r,d$. The rank threshold is sufficient and may be far from optimal.
+[OddReduced.lean](lean/OddReduced.lean) proves the result in the original degree notation. For each fixed $r \ge 37\,475\,205$ and $d>1$ divisible by $3r-1$, the conjectured bound holds as $n$ grows if and only if $d\le 9(3r-1)$. See `E612.Odd.Reduced.large_asymptotic`. The order threshold and additive constant may depend on $r,d$. The rank threshold is sufficient and may be far from optimal.
 
 | Multiplier | Sufficient rank for a positive answer | Lean theorem |
 |---|---:|---|
 | 6 | 380 | `sixth` |
 | 7 | 3,262 | `seventh` |
-| 8 | 22,746,249,319,417 | `eighth` |
-| 9 | 553,313,207,425,537 | `ninth` |
+| 8 | 1,799,402 | `Pulse.eight` |
+| 9 | 37,475,205 | `Pulse.nine` |
 
-Each row proves $rt(D+1)\le n$ throughout its range. The preceding rank in each row is pending. [OddFurther.lean](lean/OddFurther.lean) supplies the negative direction for every $t\ge10$ when $r\ge1024$, as well as the positive results for smaller multipliers used here.
+Each row proves $rt(D+1)\le n$ throughout its range. The preceding rank in each row is pending. [Bands.lean](lean/Odd/Bands.lean) proves failure for all $r\ge13,t\ge14$ and for all $r\ge53,t\ge10$. For example, at $t=10$ the answers for ranks 51, 52 and 53 are false, pending and false.
 
 ### Explicit classification through rank 12
 
@@ -38,13 +38,13 @@ For both $r=10$ and $r=11$, the answers at $t=9,10,11,12$ are true, false, true,
 
 ### What remains to be evaluated
 
-The [first report](PART-II.md) proves termination for every pair. With $S$ layer states and potential bound $B$, the relaxation uses at most $SB+1$ rounds. The state space can make evaluation impractical. The [second report](PART-II-V2.md) extends the explicit ranges. The [current report](PART-II-V3.md) reduces the remaining inputs to a finite set.
+The [first report](PART-II.md) proves termination for every pair. With $S$ layer states and potential bound $B$, the relaxation uses at most $SB+1$ rounds. The state space can make evaluation impractical. The [second report](PART-II-V2.md) extends the explicit ranges. The [third report](PART-II-V3.md) reduces the remaining inputs to a finite set. The [fourth report](PART-II-V4.md) improves both large-rank thresholds and supplies periodic counterexamples for 45,020 additional pairs.
 
-The [current inventory](lean/tools/odd/pending.csv) has **576,059,456,794,168 pending pairs** in 227 rows, including the final empty range. The counts come from interval arithmetic. Lean proves finiteness and the range characterizations. For example, at $r=13$ the pending multipliers now run from 10 through 113. The [Spanish calculator](lean/tools/odd/explorar-v3.html) runs offline after download. The Lean command below prints `unevaluated` when the explicit tests leave a pair pending. The full procedure `Ranges.resolve` still decides every admissible pair in principle.
+The [current inventory](lean/tools/odd/reduced.csv) has **39,278,801 pending pairs** in 18 rows including the final empty range. Lean proves the count in `E612.Odd.Reduced.pending_count`. For $r\ge13$ outside this inventory the bound holds exactly when $t\le9$. At $r=13$ the pending multipliers are 10 through 13. The [Spanish calculator](lean/tools/odd/explorar-v4.html) runs offline after download. The Lean command below prints `unevaluated` when the explicit tests leave a pair pending. The full procedure `Reduced.resolve` decides every admissible pair in principle.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
 
-Astra Max generated the part (ii) results and reports a successful build and kernel replay for the 127 new v3 modules. Astra Medium reviewed the original release and contributed the [asymptotic bridge](lean/OddAsymptotic.lean). See the [verification record](REVIEW-V3.md). These are AI checks. Independent human review and priority remain unconfirmed.
+Astra Max generated the part (ii) results and reports an incremental Lean build, kernel replay of 163 new v4 modules, 44 axiom reports and 48 examples. Astra Medium reviewed the original release, contributed the [asymptotic bridge](lean/OddAsymptotic.lean) and checked the v4 archive against its patch, the inventory and the offline viewer. See the separate records for [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks). These are AI checks. Independent human review and priority remain unconfirmed.
 
 ## Part (i) · Even forbidden clique
 
@@ -77,14 +77,17 @@ the [1989 statement, page 78](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6
 ```sh
 cd lean
 lake exe cache get
-LEAN_NUM_THREADS=1 bash tools/odd/build-v3.sh
+bash tools/odd/build-v4.sh
 lake env lean Tests.lean
 lake env lean OddTests.lean
-lake env lean --run ExportInfinite.lean 553313207425537 9
-lake env lean --run ExportInfinite.lean 553313207425537 10
+lake env lean OddFurtherTests.lean
+lake env lean OddInfiniteTests.lean
+lake env lean OddReducedTests.lean
+lake env lean --run ExportReduced.lean 37475205 9
+lake env lean --run ExportReduced.lean 37475205 10
 ```
 
-The staged script ends with `lake build` and both new test suites. The example commands return `true` and `false`, respectively. Allow several hours for a cold build and replay. See [reproduction instructions](PART-II-V3.md#reproduction) for certificate regeneration and kernel checks.
+The staged script ends with `lake build`. The example commands return `true` and `false`, respectively. Allow several hours for a cold build and replay. See [reproduction instructions](PART-II-V4.md#reproduction) for certificate regeneration and kernel checks.
 
 See [verification notes](lean/VERIFICATION.md) for the reduction, the
 table format, kernel replay, and optional regeneration. All proof inputs

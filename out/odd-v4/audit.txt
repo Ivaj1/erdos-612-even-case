@@ -1,0 +1,192 @@
+Expanded integer check, t = 8, N = 2848, D = 65536, U = 36, L = 33423, Q = 5000, E = 16
+34064 sorted leaves in increasing resolutions 3660 3102 10613 16689 0
+203629 oriented leaves cover 8111104 unit triangles exactly once
+4059825 vertices satisfy rotation and reflection, no edge conflicts
+197707068 local inequalities, slopes 34244 through 126684, largest correction 767535 of 935844, passes 3
+5370 roots and 39254 checked leaves.
+Checked PulseT8Vertices
+Checked PulseT8Part0
+Checked PulseT8Part1
+Checked PulseT8Part2
+Checked PulseT8Part3
+Checked PulseT8Part4
+Checked PulseT8Part5
+Checked PulseT8Part6
+Checked PulseT8Part7
+Checked PulseT8Part8
+Checked PulseT8Part9
+Checked PulseT8Part10
+Checked PulseT8Part11
+Checked PulseT8Part12
+Checked PulseT8Part13
+Checked PulseT8Part14
+Checked PulseT8Part15
+Checked PulseT8Part16
+Checked PulseT8Part17
+Checked PulseT8Part18
+Checked PulseT8Part19
+Checked PulseT8Table
+Expanded integer check, t = 9, N = 2848, D = 65536, U = 36, L = 33423, Q = 46000, E = 7
+91157 sorted leaves in increasing resolutions 3781 2467 7422 16667 60820
+546070 oriented leaves cover 8111104 unit triangles exactly once
+4059825 vertices satisfy rotation and reflection, no edge conflicts
+505661178 local inequalities, slopes 33570 through 123644, largest correction 861503 of 902421, passes 3
+5370 roots and 96269 checked leaves.
+Checked PulseT9Vertices
+Checked PulseT9Part0
+Checked PulseT9Part1
+Checked PulseT9Part2
+Checked PulseT9Part3
+Checked PulseT9Part4
+Checked PulseT9Part5
+Checked PulseT9Part6
+Checked PulseT9Part7
+Checked PulseT9Part8
+Checked PulseT9Part9
+Checked PulseT9Part10
+Checked PulseT9Part11
+Checked PulseT9Part12
+Checked PulseT9Part13
+Checked PulseT9Part14
+Checked PulseT9Part15
+Checked PulseT9Part16
+Checked PulseT9Part17
+Checked PulseT9Part18
+Checked PulseT9Part19
+Checked PulseT9Part20
+Checked PulseT9Part21
+Checked PulseT9Part22
+Checked PulseT9Part23
+Checked PulseT9Part24
+Checked PulseT9Part25
+Checked PulseT9Part26
+Checked PulseT9Part27
+Checked PulseT9Part28
+Checked PulseT9Part29
+Checked PulseT9Part30
+Checked PulseT9Part31
+Checked PulseT9Part32
+Checked PulseT9Part33
+Checked PulseT9Part34
+Checked PulseT9Part35
+Checked PulseT9Part36
+Checked PulseT9Part37
+Checked PulseT9Part38
+Checked PulseT9Part39
+Checked PulseT9Part40
+Checked PulseT9Part41
+Checked PulseT9Part42
+Checked PulseT9Part43
+Checked PulseT9Part44
+Checked PulseT9Part45
+Checked PulseT9Part46
+Checked PulseT9Table
+41508 periods, 29658519 layers, 30 proof blocks
+3415 periods, 5782186 layers, 32 proof blocks
+97 periods, 16018 layers
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Reduced.low : ℕ → ℕ → Prop :=
+fun r t =>
+  16 ≤ r ∧
+    (t = 4 ∧ r < 64 ∨ t = 5 ∧ r < 507 ∨ t = 6 ∧ r < 380 ∨ t = 7 ∧ r < 3262 ∨ t = 8 ∧ r < 1799402 ∨ t = 9 ∧ r < 37475205)
+def E612.Odd.Strip.hole : ℕ → ℕ → Prop :=
+fun r t =>
+  t = 10 ∧ (r ≤ 50 ∨ r = 52) ∨ t = 11 ∧ (r ≤ 31 ∨ 35 ≤ r ∧ r ≤ 38) ∨ t = 12 ∧ (r ≤ 21 ∨ r = 23) ∨ t = 13 ∧ r ≤ 17
+def E612.Odd.Reduced.waiting : ℕ → ℕ → Prop :=
+fun r t => low r t ∨ 13 ≤ r ∧ Strip.hole r t
+@classified : ∀ {r t : ℕ}, 13 ≤ r → 0 < t → ¬waiting r t → (Claim r (t * (3 * r - 1)) ↔ t ≤ 9)
+@large_iff : ∀ {r t : ℕ}, 37475205 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ t ≤ 9)
+@large_degree : ∀ {r d : ℕ}, 37475205 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Claim r d ↔ d ≤ 9 * (3 * r - 1))
+@large_asymptotic : ∀ {r d : ℕ},
+  37475205 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C N,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              N ≤ Fintype.card V →
+                G.Connected →
+                  G.CliqueFree (2 * r + 1) →
+                    G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          d ≤ 9 * (3 * r - 1))
+@resolve_original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          resolve r (d / (3 * r - 1)) = true)
+@resolve_sharp : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      (resolve r t = true ↔
+        ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V)
+pending_count : {p | p.2 ∈ Reduced.pending p.1}.ncard = 39278801
+'E612.Odd.Bottleneck.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Bottleneck.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.constant_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ramp.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ramp.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PathCode.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PathCode.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Short.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.allColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.marked_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.rank_false_from_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.high_false_from_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.first_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.first_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_except_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.finite_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.waiting_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.uses_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.entries_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+44 transitive axiom reports checked.
+48 kernel examples checked.
+Offline viewer checked on 432180 queries and three large inputs.
+Matched all 1018 rows exported by Lean.
+Exactly 45020 new negative pairs relative to the v3 inventory.
+Counts by multiplier {4: 48, 5: 491, 6: 364, 7: 3246, 8: 1799386, 9: 37475189, 10: 39, 11: 23, 12: 10, 13: 5}
+18 intervals, 39278801 unevaluated pairs.
+Exit status 0

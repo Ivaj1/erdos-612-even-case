@@ -1,6 +1,6 @@
 # Erdős #612, original part (ii)
 
-**Historical report.** See [part (ii), third report](PART-II-V3.md) for current explicit results and the reduced inventory.
+**Historical report.** See [part (ii), fourth report](PART-II-V4.md) for current explicit results and the reduced inventory.
 
 The part (ii) snapshot builds on [4bbbb908](https://github.com/Ivaj1/erdos-612-even-case/commit/4bbbb908d1b61ce1180dd8d576d0e0df20a69b62). Nothing in the mathematics of part (i) is changed. Astra Max generated the results and Astra Medium independently verified the snapshot in a separate environment. Human review and confirmation of priority remain outstanding. The archived logs cover the snapshot before the additional [asymptotic bridge](lean/OddAsymptotic.lean).
 
