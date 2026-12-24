@@ -1,0 +1,15 @@
+$ lake env leanchecker --verbose Odd.MeshCheck Odd.MeshSound Odd.MeshTransfer Odd.MeshStep Odd.MeshMotion Odd.MeshBound Odd.MeshPack Odd.MeshFast Odd.MeshMasks Odd.MeshCompare Odd.MeshParallel Odd.WindowT6Data Odd.WindowT6Table
+replaying Odd.WindowT6Table
+replaying Odd.WindowT6Data
+replaying Odd.MeshParallel
+replaying Odd.MeshCompare
+replaying Odd.MeshMasks
+replaying Odd.MeshFast
+replaying Odd.MeshPack
+replaying Odd.MeshBound
+replaying Odd.MeshMotion
+replaying Odd.MeshStep
+replaying Odd.MeshTransfer
+replaying Odd.MeshSound
+replaying Odd.MeshCheck
+Exit status 0

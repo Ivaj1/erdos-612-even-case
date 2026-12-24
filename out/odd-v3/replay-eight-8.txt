@@ -1,0 +1,4 @@
+$ lake env leanchecker --verbose Odd.StillT8Part8 Odd.StillT8Part9
+replaying Odd.StillT8Part9
+replaying Odd.StillT8Part8
+Exit status 0

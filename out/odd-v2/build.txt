@@ -1,0 +1,4 @@
+$ lake build
+⚠ [18641/18643] Built OddFurther (15s)
+Build completed successfully (18643 jobs).
+Exit status 0

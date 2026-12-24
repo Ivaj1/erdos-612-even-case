@@ -1,0 +1,88 @@
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+@improved_original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          improved r (d / (3 * r - 1)) = true)
+@improved_eventual : ∀ {r d : ℕ}, 2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Eventual r d ↔ improved r (d / (3 * r - 1)) = true)
+@improved_sharp : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      (improved r t = true ↔
+        ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V)
+@large_true_range : ∀ {r t : ℕ},
+  1024 ≤ r → 0 < t → (t ≤ 5 → Claim r (t * (3 * r - 1))) ∧ (Claim r (t * (3 * r - 1)) → t ≤ 9)
+@mem_residual : ∀ {r t : ℕ},
+  t ∈ residual r ↔
+    13 ≤ r ∧
+      4 ≤ t ∧ ((r < 64 ∨ 5 ≤ t) ∧ (r < 507 ∨ 6 ≤ t)) ∧ ¬high r t ∧ test r t = false ∧ (t < 10 ∨ r < Stroke.threshold t)
+@large_residual : ∀ {r t : ℕ}, 1024 ≤ r → (t ∈ residual r ↔ 6 ≤ t ∧ t ≤ 9)
+@Replace.equivalent : ∀ {r t : ℕ}, 2 ≤ r → 0 < t → Replace.evaluate r t = relax r t
+'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grouped.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grouped.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Profile.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grid.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grid.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Four.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Four.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Five.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Five.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.verified_book' does not depend on any axioms
+'E612.Odd.Stroke.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.frontier_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.threshold_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.medium_table' depends on axioms: [propext, Classical.choice]
+'E612.Odd.medium_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.extra_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.medium_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_true_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.mem_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.small_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eventual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.report_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.report_some' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+$ lake env leanchecker --verbose Odd.MeshWindow Odd.PackedT7Data Odd.PackedT7Table
+replaying Odd.PackedT7Table
+replaying Odd.PackedT7Data
+replaying Odd.MeshWindow
+Exit status 0

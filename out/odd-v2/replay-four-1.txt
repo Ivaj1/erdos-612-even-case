@@ -1,0 +1,3 @@
+$ lake env leanchecker --verbose Odd.FourPart1
+replaying Odd.FourPart1
+Exit status 0

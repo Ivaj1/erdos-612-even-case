@@ -1,0 +1,53 @@
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+@eppt_ii : ∀ {r d : ℕ}, 2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Claim r d ↔ answer r (d / (3 * r - 1)) = true)
+@sharp_iff : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      (answer r t = true ↔
+        ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V)
+@cycle_iff : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      have d := t * (3 * r - 1);
+      have p := r * t;
+      ¬Claim r d ↔ ∃ s l n, s.card = d ∧ Path (2 * r) (hub s d) (hub s d) l n ∧ n < p * l
+@original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          answer r (d / (3 * r - 1)) = true)
+'E612.Odd.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Relax.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.uniform_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Uniform.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k9_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k13_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k15_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k17_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k19_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k21_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k23_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.k25_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]

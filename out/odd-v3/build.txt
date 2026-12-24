@@ -1,0 +1,386 @@
+Selected Lake build records. Lean 4.37.1, pinned dependencies.
+Cloud environment with 4 CPU quota and 16 GiB RAM. Cached dependencies and separate batches.
+Repeated import warnings and general progress lines omitted. Grouped by target.
+
+$ lake build Odd.MeshSmall13 Odd.MeshSmall14 Odd.MeshSmall15
+⚠ [18473/18478] Built Odd.MeshSmall15 (277s)
+⚠ [18474/18478] Built Odd.MeshSmall14 (201s)
+⚠ [18475/18478] Built Odd.MeshSmall13 (203s)
+Build completed successfully (18478 jobs).
+
+$ lake build Odd.WindowT6Data
+⚠ [18479/18480] Built Odd.WindowT6Data (77s)
+Build completed successfully (18480 jobs).
+
+$ lake build Odd.WindowT6Part0
+⚠ [18505/18506] Built Odd.WindowT6Part0 (105s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part1
+⚠ [18505/18506] Built Odd.WindowT6Part1 (167s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part2
+⚠ [18505/18506] Built Odd.WindowT6Part2 (177s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part3
+⚠ [18505/18506] Built Odd.WindowT6Part3 (99s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part4
+⚠ [18505/18506] Built Odd.WindowT6Part4 (76s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part5
+⚠ [18505/18506] Built Odd.WindowT6Part5 (82s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part6
+⚠ [18505/18506] Built Odd.WindowT6Part6 (148s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Part7
+⚠ [18505/18506] Built Odd.WindowT6Part7 (166s)
+Build completed successfully (18506 jobs).
+
+$ lake build Odd.WindowT6Table
+⚠ [18521/18522] Built Odd.WindowT6Table (24s)
+Build completed successfully (18522 jobs).
+
+$ lake build Odd.PackedT7Data
+⚠ [18479/18480] Built Odd.PackedT7Data (107s)
+Build completed successfully (18480 jobs).
+
+$ lake build Odd.PackedT7Part0 Odd.PackedT7Part1
+⚠ [18481/18484] Built Odd.PackedT7Part0 (171s)
+⚠ [18483/18484] Built Odd.PackedT7Part1 (182s)
+Build completed successfully (18484 jobs).
+
+$ lake build Odd.PackedT7Part2 Odd.PackedT7Part3
+⚠ [18505/18508] Built Odd.PackedT7Part3 (104s)
+⚠ [18507/18508] Built Odd.PackedT7Part2 (107s)
+Build completed successfully (18508 jobs).
+
+$ lake build Odd.PackedT7Part4 Odd.PackedT7Part5
+⚠ [18505/18508] Built Odd.PackedT7Part5 (96s)
+⚠ [18507/18508] Built Odd.PackedT7Part4 (104s)
+Build completed successfully (18508 jobs).
+
+$ lake build Odd.PackedT7Part6 Odd.PackedT7Part7
+⚠ [18505/18508] Built Odd.PackedT7Part6 (93s)
+⚠ [18507/18508] Built Odd.PackedT7Part7 (108s)
+Build completed successfully (18508 jobs).
+
+$ lake build Odd.PackedT7Part8 Odd.PackedT7Part9
+⚠ [18505/18508] Built Odd.PackedT7Part8 (115s)
+⚠ [18507/18508] Built Odd.PackedT7Part9 (161s)
+Build completed successfully (18508 jobs).
+
+$ lake build Odd.PackedT7Part10 Odd.PackedT7Part11
+⚠ [18505/18508] Built Odd.PackedT7Part11 (320s)
+⚠ [18507/18508] Built Odd.PackedT7Part10 (322s)
+Build completed successfully (18508 jobs).
+
+$ lake build Odd.PackedT7Table
+⚠ [18529/18530] Built Odd.PackedT7Table (8.5s)
+Build completed successfully (18530 jobs).
+
+$ lake build Odd.StillT8Data
+⚠ [18481/18482] Built Odd.StillT8Data (432s)
+Build completed successfully (18482 jobs).
+
+$ lake build Odd.StillBound
+⚠ [18503/18514] Built Odd.StillSound (27s)
+⚠ [18504/18514] Built Odd.StillCross (44s)
+⚠ [18507/18514] Built Odd.StillShift (40s)
+⚠ [18509/18514] Built Odd.StillStep (26s)
+⚠ [18511/18514] Built Odd.StillAverage (14s)
+⚠ [18513/18514] Built Odd.StillBound (20s)
+Build completed successfully (18514 jobs).
+
+$ lake build Odd.StillSlots
+⚠ [18481/18482] Built Odd.StillSlots (15s)
+Build completed successfully (18482 jobs).
+
+$ lake build Odd.StillT8Part0
+⚠ [18483/18484] Built Odd.StillT8Part0 (186s)
+Build completed successfully (18484 jobs).
+
+$ lake build Odd.StillT8Part1
+⚠ [18485/18486] Built Odd.StillT8Part1 (106s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part2
+⚠ [18485/18486] Built Odd.StillT8Part2 (90s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part3
+⚠ [18485/18486] Built Odd.StillT8Part3 (91s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part4
+⚠ [18485/18486] Built Odd.StillT8Part4 (86s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part5
+⚠ [18485/18486] Built Odd.StillT8Part5 (116s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part6
+⚠ [18485/18486] Built Odd.StillT8Part6 (202s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part7
+⚠ [18485/18486] Built Odd.StillT8Part7 (177s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part8
+⚠ [18485/18486] Built Odd.StillT8Part8 (125s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part9
+⚠ [18485/18486] Built Odd.StillT8Part9 (151s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part10
+⚠ [18485/18486] Built Odd.StillT8Part10 (126s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part11
+⚠ [18485/18486] Built Odd.StillT8Part11 (123s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part12
+⚠ [18485/18486] Built Odd.StillT8Part12 (90s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part13
+⚠ [18485/18486] Built Odd.StillT8Part13 (99s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part14
+⚠ [18485/18486] Built Odd.StillT8Part14 (103s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part15
+⚠ [18485/18486] Built Odd.StillT8Part15 (135s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part16
+⚠ [18485/18486] Built Odd.StillT8Part16 (111s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part17
+⚠ [18485/18486] Built Odd.StillT8Part17 (160s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part18
+⚠ [18485/18486] Built Odd.StillT8Part18 (159s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Part19
+⚠ [18485/18486] Built Odd.StillT8Part19 (188s)
+Build completed successfully (18486 jobs).
+
+$ lake build Odd.StillT8Table
+⚠ [18559/18560] Built Odd.StillT8Table (16s)
+Build completed successfully (18560 jobs).
+
+$ lake build Odd.AdaptiveCore
+✔ [6/7] Built Odd.AdaptiveCore (2.9s)
+Build completed successfully (7 jobs).
+
+$ lake build Odd.AdaptiveCollect
+✔ [8/9] Built Odd.AdaptiveCollect (2.3s)
+Build completed successfully (9 jobs).
+
+$ lake build Odd.AdaptiveVertices
+✔ [10/11] Built Odd.AdaptiveVertices (137s)
+Build completed successfully (11 jobs).
+
+$ lake build Odd.AdaptiveT9Part0
+✔ [12/13] Built Odd.AdaptiveT9Part0 (37s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part1
+✔ [12/13] Built Odd.AdaptiveT9Part1 (22s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part2
+✔ [12/13] Built Odd.AdaptiveT9Part2 (23s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part3
+✔ [12/13] Built Odd.AdaptiveT9Part3 (21s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part4
+✔ [12/13] Built Odd.AdaptiveT9Part4 (31s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part5
+✔ [12/13] Built Odd.AdaptiveT9Part5 (32s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part6
+✔ [12/13] Built Odd.AdaptiveT9Part6 (31s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part7
+✔ [12/13] Built Odd.AdaptiveT9Part7 (30s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part8
+✔ [12/13] Built Odd.AdaptiveT9Part8 (23s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part9
+✔ [12/13] Built Odd.AdaptiveT9Part9 (28s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part10
+✔ [12/13] Built Odd.AdaptiveT9Part10 (35s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part11
+✔ [12/13] Built Odd.AdaptiveT9Part11 (25s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part12
+✔ [12/13] Built Odd.AdaptiveT9Part12 (20s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part13
+✔ [12/13] Built Odd.AdaptiveT9Part13 (22s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part14
+✔ [12/13] Built Odd.AdaptiveT9Part14 (28s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part15
+✔ [12/13] Built Odd.AdaptiveT9Part15 (27s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part16
+✔ [12/13] Built Odd.AdaptiveT9Part16 (25s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part17
+✔ [12/13] Built Odd.AdaptiveT9Part17 (18s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part18
+✔ [12/13] Built Odd.AdaptiveT9Part18 (31s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part19
+✔ [12/13] Built Odd.AdaptiveT9Part19 (37s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part20
+✔ [12/13] Built Odd.AdaptiveT9Part20 (37s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part21
+✔ [12/13] Built Odd.AdaptiveT9Part21 (53s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part22
+✔ [12/13] Built Odd.AdaptiveT9Part22 (24s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part23
+✔ [12/13] Built Odd.AdaptiveT9Part23 (51s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part24
+✔ [12/13] Built Odd.AdaptiveT9Part24 (24s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part25
+✔ [12/13] Built Odd.AdaptiveT9Part25 (45s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part26
+✔ [12/13] Built Odd.AdaptiveT9Part26 (27s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part27
+✔ [12/13] Built Odd.AdaptiveT9Part27 (32s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part28
+✔ [12/13] Built Odd.AdaptiveT9Part28 (38s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part29
+✔ [12/13] Built Odd.AdaptiveT9Part29 (21s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part30
+✔ [12/13] Built Odd.AdaptiveT9Part30 (28s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part31
+✔ [12/13] Built Odd.AdaptiveT9Part31 (26s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part32
+✔ [12/13] Built Odd.AdaptiveT9Part32 (26s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part33
+✔ [12/13] Built Odd.AdaptiveT9Part33 (42s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part34
+✔ [12/13] Built Odd.AdaptiveT9Part34 (34s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part35
+✔ [12/13] Built Odd.AdaptiveT9Part35 (27s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part36
+✔ [12/13] Built Odd.AdaptiveT9Part36 (30s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part37
+✔ [12/13] Built Odd.AdaptiveT9Part37 (38s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part38
+✔ [12/13] Built Odd.AdaptiveT9Part38 (57s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part39
+✔ [12/13] Built Odd.AdaptiveT9Part39 (54s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveT9Part40
+✔ [12/13] Built Odd.AdaptiveT9Part40 (39s)
+Build completed successfully (13 jobs).
+
+$ lake build Odd.AdaptiveTable
+✔ [94/95] Built Odd.AdaptiveTable (1.2s)
+Build completed successfully (95 jobs).
+
+$ lake build Odd.AdaptiveTree
+⚠ [227/230] Built Odd.AdaptiveSurface (11s)
+⚠ [18493/18500] Built Odd.AdaptivePack (9.4s)
+⚠ [18495/18500] Built Odd.AdaptiveTest (9.0s)
+⚠ [18497/18500] Built Odd.AdaptiveTile (10s)
+⚠ [18499/18500] Built Odd.AdaptiveTree (13s)
+Build completed successfully (18500 jobs).
+
+$ lake build Odd.AdaptiveBridge
+⚠ [18529/18534] Built Odd.AdaptiveGlobal (12s)
+⚠ [18530/18534] Built Odd.AdaptiveFees (7.9s)
+⚠ [18533/18534] Built Odd.AdaptiveBridge (13s)
+Build completed successfully (18534 jobs).
+
+$ lake build
+⚠ [18897/18899] Built OddInfinite (66s)
+Build completed successfully (18899 jobs).

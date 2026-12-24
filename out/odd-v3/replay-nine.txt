@@ -1,0 +1,6 @@
+$ lake env leanchecker --verbose Odd.AdaptiveCore Odd.AdaptiveCollect Odd.AdaptiveVertices Odd.AdaptiveTable
+replaying Odd.AdaptiveTable
+replaying Odd.AdaptiveVertices
+replaying Odd.AdaptiveCollect
+replaying Odd.AdaptiveCore
+Exit status 0

@@ -1,0 +1,157 @@
+$ python3 tools/odd/mesh_small.py --check
+r=13 t=4 U=14 M=22 peak=18 iterations=13
+r=13 t=5 U=18 M=28 peak=24 iterations=17
+r=13 t=6 U=21 M=32 peak=32 iterations=32
+r=13 t=7 U=24 M=36 peak=36 iterations=28
+r=13 t=8 U=29 M=44 peak=44 iterations=44
+r=13 t=9 U=34 M=52 peak=52 iterations=56
+r=14 t=4 U=14 M=22 peak=20 iterations=15
+r=14 t=5 U=18 M=28 peak=26 iterations=19
+r=14 t=6 U=22 M=34 peak=34 iterations=31
+r=14 t=7 U=26 M=40 peak=40 iterations=31
+r=14 t=8 U=31 M=48 peak=48 iterations=44
+r=14 t=9 U=34 M=52 peak=52 iterations=61
+r=15 t=4 U=14 M=22 peak=20 iterations=16
+r=15 t=5 U=18 M=28 peak=28 iterations=21
+r=15 t=6 U=23 M=36 peak=36 iterations=31
+r=15 t=7 U=27 M=42 peak=42 iterations=34
+r=15 t=8 U=31 M=48 peak=48 iterations=58
+r=15 t=9 U=35 M=54 peak=54 iterations=57
+Checked MeshSmall13.lean
+Checked MeshSmall14.lean
+Checked MeshSmall15.lean
+$ python3 tools/odd/mesh_data.py 6 8 --fast --slide 0 --check
+r=380 t=6 fixed point after 77 passes, peak 19267
+Checked WindowT6Data
+Checked WindowT6Part0
+Checked WindowT6Part1
+Checked WindowT6Part2
+Checked WindowT6Part3
+Checked WindowT6Part4
+Checked WindowT6Part5
+Checked WindowT6Part6
+Checked WindowT6Part7
+Checked WindowT6Table
+$ python3 tools/odd/mesh_data.py 7 12 --fast --slide 2 --check
+r=3262 t=7 fixed point after 74 passes, peak 22502
+Checked PackedT7Data
+Checked PackedT7Part0
+Checked PackedT7Part1
+Checked PackedT7Part2
+Checked PackedT7Part3
+Checked PackedT7Part4
+Checked PackedT7Part5
+Checked PackedT7Part6
+Checked PackedT7Part7
+Checked PackedT7Part8
+Checked PackedT7Part9
+Checked PackedT7Part10
+Checked PackedT7Part11
+Checked PackedT7Table
+$ python3 tools/odd/mesh_data.py 8 20 --still --check
+r=22746249319417 t=8 fixed point after 6 passes, peak 23699
+Checked StillT8Data
+Checked StillT8Part0
+Checked StillT8Part1
+Checked StillT8Part2
+Checked StillT8Part3
+Checked StillT8Part4
+Checked StillT8Part5
+Checked StillT8Part6
+Checked StillT8Part7
+Checked StillT8Part8
+Checked StillT8Part9
+Checked StillT8Part10
+Checked StillT8Part11
+Checked StillT8Part12
+Checked StillT8Part13
+Checked StillT8Part14
+Checked StillT8Part15
+Checked StillT8Part16
+Checked StillT8Part17
+Checked StillT8Part18
+Checked StillT8Part19
+Checked StillT8Table
+$ python3 tools/odd/adaptive_data.py --check
+Adaptive integer check, t = 9, N = 2848, D = 65536, U = 36, L = 33423
+79867 sorted leaves in increasing resolutions 3781 2595 7169 19030 47292
+478381 oriented leaves cover 8111104 unit triangles exactly once
+4059825 vertices satisfy rotation and reflection, no edge conflicts
+442732282 local inequalities, slopes 34088 through 123706, largest correction 865867 of 902421, passes 3
+5370 roots and 85013 checked leaves.
+Checked AdaptiveVertices
+Checked AdaptiveT9Part0
+Checked AdaptiveT9Part1
+Checked AdaptiveT9Part2
+Checked AdaptiveT9Part3
+Checked AdaptiveT9Part4
+Checked AdaptiveT9Part5
+Checked AdaptiveT9Part6
+Checked AdaptiveT9Part7
+Checked AdaptiveT9Part8
+Checked AdaptiveT9Part9
+Checked AdaptiveT9Part10
+Checked AdaptiveT9Part11
+Checked AdaptiveT9Part12
+Checked AdaptiveT9Part13
+Checked AdaptiveT9Part14
+Checked AdaptiveT9Part15
+Checked AdaptiveT9Part16
+Checked AdaptiveT9Part17
+Checked AdaptiveT9Part18
+Checked AdaptiveT9Part19
+Checked AdaptiveT9Part20
+Checked AdaptiveT9Part21
+Checked AdaptiveT9Part22
+Checked AdaptiveT9Part23
+Checked AdaptiveT9Part24
+Checked AdaptiveT9Part25
+Checked AdaptiveT9Part26
+Checked AdaptiveT9Part27
+Checked AdaptiveT9Part28
+Checked AdaptiveT9Part29
+Checked AdaptiveT9Part30
+Checked AdaptiveT9Part31
+Checked AdaptiveT9Part32
+Checked AdaptiveT9Part33
+Checked AdaptiveT9Part34
+Checked AdaptiveT9Part35
+Checked AdaptiveT9Part36
+Checked AdaptiveT9Part37
+Checked AdaptiveT9Part38
+Checked AdaptiveT9Part39
+Checked AdaptiveT9Part40
+Checked AdaptiveTable
+$ lake env lean --run ExportInfinite.lean > pending.ndjson
+$ python3 tools/odd/infinite.py --lean pending.ndjson
+Matched 1018 lists exported by Lean.
+227 rank intervals. Final interval begins at 553313207425537
+No unbounded columns.
+Pending entries 576059456794168 including [48, 491, 364, 3246, 22746249319401, 553313207425521] for t = 4, 5, 6, 7, 8, 9 respectively and 45097 for t >= 10.
+$ lake env lean --run ExportInfinite.lean 13 9
+r=13 t=9 d=342 true
+$ lake env lean --run ExportInfinite.lean 379 6
+r=379 t=6 d=6816 unevaluated
+$ lake env lean --run ExportInfinite.lean 380 6
+r=380 t=6 d=6834 true
+$ lake env lean --run ExportInfinite.lean 3261 7
+r=3261 t=7 d=68474 unevaluated
+$ lake env lean --run ExportInfinite.lean 3262 7
+r=3262 t=7 d=68495 true
+$ lake env lean --run ExportInfinite.lean 22746249319416 8
+r=22746249319416 t=8 d=545909983665976 unevaluated
+$ lake env lean --run ExportInfinite.lean 22746249319417 8
+r=22746249319417 t=8 d=545909983666000 true
+$ lake env lean --run ExportInfinite.lean 22746249319417 9
+r=22746249319417 t=9 d=614148731624250 unevaluated
+$ lake env lean --run ExportInfinite.lean 22746249319417 10
+r=22746249319417 t=10 d=682387479582500 false
+$ lake env lean --run ExportInfinite.lean 553313207425536 9
+r=553313207425536 t=9 d=14939456600489463 unevaluated
+$ lake env lean --run ExportInfinite.lean 553313207425537 9
+r=553313207425537 t=9 d=14939456600489490 true
+$ lake env lean --run ExportInfinite.lean 553313207425537 10
+r=553313207425537 t=10 d=16599396222766100 false
+$ python3 tools/odd/check_v3.py
+Offline calculator and Python agree on 440536 pairs.
+DOM stub checks passed for cell selection, form, inventory and invalid input.

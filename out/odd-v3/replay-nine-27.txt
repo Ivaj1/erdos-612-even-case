@@ -1,0 +1,5 @@
+$ lake env leanchecker --verbose Odd.AdaptiveT9Part27 Odd.AdaptiveT9Part28 Odd.AdaptiveT9Part29
+replaying Odd.AdaptiveT9Part29
+replaying Odd.AdaptiveT9Part28
+replaying Odd.AdaptiveT9Part27
+Exit status 0

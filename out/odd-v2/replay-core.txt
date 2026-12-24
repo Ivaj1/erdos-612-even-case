@@ -1,0 +1,7 @@
+$ lake env leanchecker --verbose Odd.Stroke Odd.Runs Odd.Plans Odd.Grouped Odd.Profiles
+replaying Odd.Profiles
+replaying Odd.Grouped
+replaying Odd.Plans
+replaying Odd.Runs
+replaying Odd.Stroke
+Exit status 0

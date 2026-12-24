@@ -1,0 +1,61 @@
+$ python3 tools/odd/grid.py --check
+r=13 t=3 U=8 M=12 peak=12 iterations=9
+r=14 t=3 U=8 M=12 peak=12 iterations=10
+r=15 t=3 U=8 M=12 peak=12 iterations=9
+Checked GridData.lean
+Checked GridSmall.lean
+$ python3 tools/odd/grid4.py --check
+Checked FourData.lean
+Checked FourPart0.lean
+Checked FourPart1.lean
+Checked FourPart2.lean
+Checked FourTable.lean
+$ python3 tools/odd/grid5.py --check
+Checked FiveData.lean
+Checked FivePart0.lean
+Checked FivePart1.lean
+Checked FivePart2.lean
+Checked FiveTable.lean
+$ python3 tools/odd/strokes.py --check
+Verified 192 scaled periods at improved rank cutoffs.
+Verified Lean source and expanded 2617 periods at interval endpoints and after one step.
+$ lake env lean --run ExportResidual.lean > residual.ndjson
+$ python3 tools/odd/inventory.py --check --lean residual.ndjson
+Matched all 1012 rows from Lean (r = 13 through 1024).
+No residual input has a proper divisor with a known negative verdict.
+Verified residual.csv
+Finite remainder at t >= 10: 45097 pairs.
+At t = 4: 51 pairs. At t = 5: 494 pairs. At each t in 6..9: every r >= 13.
+Total finite remainder off the four infinite families: 45642 pairs.
+Verified coverage.csv
+$ python3 tools/odd/strokes.py 10 10
+{"result": "false", "r": 10, "t": 10, "d": 290, "period": 101, "vertices_per_period": 10099, "gap_per_period": 1, "cap_upper_bound": 1160, "type": "colored"}
+$ python3 tools/odd/strokes.py 10 11
+{"r": 10, "t": 11, "result": "true"}
+$ python3 tools/odd/strokes.py 13 3
+{"r": 13, "t": 3, "result": "true"}
+$ python3 tools/odd/strokes.py 13 4
+{"r": 13, "t": 4, "result": "unevaluated", "criterion": "E612.Odd.Replace.evaluate"}
+$ python3 tools/odd/strokes.py 64 4
+{"r": 64, "t": 4, "result": "true"}
+$ python3 tools/odd/strokes.py 330 108
+{"r": 330, "t": 108, "result": "false", "type": "multipartite", "construction": "Stroke x 2", "period": 1777, "vertices_per_period": 63332128, "gap_per_period": 152, "d": 106812, "cap_upper_bound": 427248, "source_multiplier": 54}
+$ python3 tools/odd/strokes.py 1024 10
+{"r": 1024, "t": 10, "result": "false", "type": "multipartite", "construction": "Stroke", "period": 5155, "vertices_per_period": 52787199, "gap_per_period": 1, "d": 30710, "cap_upper_bound": 122840}
+$ python3 tools/odd/strokes.py 1024 --inventory
+[6, 7, 8, 9]
+$ python3 tools/odd/strokes.py 1000000000000 10
+{"r": 1000000000000, "t": 10, "result": "false", "type": "multipartite", "construction": "Stroke", "period": 5111111111011, "vertices_per_period": 51111111110109999999999989, "gap_per_period": 11, "d": 29999999999990, "cap_upper_bound": 119999999999960}
+$ python3 tools/odd/strokes.py 1000000000000 418
+{"r": 1000000000000, "t": 418, "result": "false", "type": "multipartite", "construction": "Stroke", "period": 5727272727160, "vertices_per_period": 2393999999952877999999997252, "gap_per_period": 2000000002748, "d": 1253999999999582, "cap_upper_bound": 5015999999998328}
+$ lake env lean --run ExportResidual.lean 1024 10
+r=1024 t=10 d=30710 false
+$ lake env lean --run ExportResidual.lean 1024 9
+r=1024 t=9 d=27639 unevaluated
+$ lake env lean --run ExportResidual.lean 64 4
+r=64 t=4 d=764 true
+$ lake env lean --run ExportResidual.lean 507 5
+r=507 t=5 d=7600 true
+$ python3 tools/odd/check_v2.py
+Offline calculator and Python agree on 436720 pairs.
+DOM stub checks passed for cell selection, form, inventory and invalid input.

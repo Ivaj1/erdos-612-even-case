@@ -1,0 +1,7 @@
+$ lake env leanchecker --verbose Odd.Grid Odd.GridCheck Odd.GridData Odd.Thirty Odd.GridSmall
+replaying Odd.GridSmall
+replaying Odd.Thirty
+replaying Odd.GridData
+replaying Odd.GridCheck
+replaying Odd.Grid
+Exit status 0

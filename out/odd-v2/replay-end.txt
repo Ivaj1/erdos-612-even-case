@@ -1,0 +1,14 @@
+$ lake env leanchecker --verbose Odd.GridSound Odd.GridStep Odd.GridBound Odd.Remaining Odd.FourCheck Odd.FourData Odd.FourTable Odd.FourSound Odd.FourStep Odd.FourBound Odd.Replace Odd.Eventual
+replaying Odd.Eventual
+replaying Odd.Replace
+replaying Odd.FourBound
+replaying Odd.FourStep
+replaying Odd.FourSound
+replaying Odd.FourTable
+replaying Odd.FourData
+replaying Odd.FourCheck
+replaying Odd.Remaining
+replaying Odd.GridBound
+replaying Odd.GridStep
+replaying Odd.GridSound
+Exit status 0

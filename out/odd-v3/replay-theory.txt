@@ -1,0 +1,11 @@
+$ lake env leanchecker --verbose Odd.AdaptivePack Odd.AdaptiveTest Odd.AdaptiveSurface Odd.AdaptiveTile Odd.AdaptiveTree Odd.WideShift Odd.WideStep Odd.WideAverage Odd.WideBound
+replaying Odd.WideBound
+replaying Odd.WideAverage
+replaying Odd.WideStep
+replaying Odd.WideShift
+replaying Odd.AdaptiveTree
+replaying Odd.AdaptiveTile
+replaying Odd.AdaptiveSurface
+replaying Odd.AdaptiveTest
+replaying Odd.AdaptivePack
+Exit status 0

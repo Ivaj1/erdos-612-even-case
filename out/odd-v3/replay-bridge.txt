@@ -1,0 +1,5 @@
+$ lake env leanchecker --verbose Odd.AdaptiveFees Odd.AdaptiveGlobal Odd.AdaptiveBridge
+replaying Odd.AdaptiveBridge
+replaying Odd.AdaptiveGlobal
+replaying Odd.AdaptiveFees
+Exit status 0

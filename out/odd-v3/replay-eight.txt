@@ -1,0 +1,12 @@
+$ lake env leanchecker --verbose Odd.StillCheck Odd.StillSlots Odd.StillSound Odd.StillCross Odd.StillShift Odd.StillStep Odd.StillAverage Odd.StillBound Odd.StillT8Data Odd.StillT8Table
+replaying Odd.StillT8Table
+replaying Odd.StillT8Data
+replaying Odd.StillBound
+replaying Odd.StillAverage
+replaying Odd.StillStep
+replaying Odd.StillShift
+replaying Odd.StillCross
+replaying Odd.StillSound
+replaying Odd.StillSlots
+replaying Odd.StillCheck
+Exit status 0

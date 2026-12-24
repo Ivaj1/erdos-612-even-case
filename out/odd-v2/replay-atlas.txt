@@ -1,0 +1,3 @@
+$ lake env leanchecker --verbose Odd.Atlas
+replaying Odd.Atlas
+Exit status 0

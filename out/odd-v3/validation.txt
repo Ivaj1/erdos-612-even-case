@@ -1,0 +1,16 @@
+Third-stage verification
+The only existing file modified is lean/lakefile.toml for the new default target.
+Checked 129 new Lean sources for prohibited proof shortcuts and axiom declarations.
+The default lake build succeeded with cached dependencies and prebuilt modules.
+OddInfiniteTests.lean has 76 axiom reports, all within propext, Classical.choice and Quot.sound.
+OddFurtherTests.lean has 49 axiom reports, all within propext, Classical.choice and Quot.sound.
+227 contiguous ranges. Every rank from 553313207425537 has zero pending values.
+Pending pairs for multipliers four through nine 48 491 364 3246 22746249319401 553313207425521
+Total remaining explicit evaluations 576059456794168
+Both CSV files agree on all 45,097 pending pairs with t >= 10.
+WindowT6 8 data blocks using kernel reduction
+PackedT7 12 data blocks using kernel reduction
+StillT8 20 data blocks using kernel reduction
+AdaptiveT9 41 data blocks using kernel reduction
+127 new library modules replayed successfully against their imports using leanchecker.
+The two standalone scripts were run through Lean separately.

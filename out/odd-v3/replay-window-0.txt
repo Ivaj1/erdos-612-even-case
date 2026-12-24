@@ -1,0 +1,4 @@
+$ lake env leanchecker --verbose Odd.WindowT6Part0 Odd.WindowT6Part1
+replaying Odd.WindowT6Part1
+replaying Odd.WindowT6Part0
+Exit status 0

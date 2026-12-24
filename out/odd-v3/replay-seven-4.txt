@@ -1,0 +1,4 @@
+$ lake env leanchecker --verbose Odd.PackedT7Part4 Odd.PackedT7Part5
+replaying Odd.PackedT7Part5
+replaying Odd.PackedT7Part4
+Exit status 0

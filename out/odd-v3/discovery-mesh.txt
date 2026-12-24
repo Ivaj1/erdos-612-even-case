@@ -1,0 +1,21 @@
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 tools/odd/search_mesh.py 6 172 28 384 2048 candidate.txt
+Matrix shape (1471963, 165268) nonzeros 6732421
+Step 19, margin 0.00184349, violation 0, complementarity 8.45e-08, 109.4s
+$ ./relax --lower < candidate.txt > expanded.txt
+r=380 t=6 fixed point after 77 passes, peak 19267
+Parameters ['6', '172', '28', '380', '2048', '1118'] vertex differences 0
+Matched all parameters and 29584 vertices from tools/odd/packed6.txt
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 tools/odd/search_mesh.py 7 193 36 4096 2048 candidate.txt
+Matrix shape (2176830, 238104) nonzeros 10001433
+Step 24, margin 0.00186062, violation 0, complementarity 4.68e-08, 239.6s
+$ ./relax --lower < candidate.txt > expanded.txt
+r=3262 t=7 fixed point after 74 passes, peak 22502
+Parameters ['7', '193', '36', '3262', '2048', '1228'] vertex differences 0
+Matched all parameters and 37249 vertices from tools/odd/packed7.txt
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 tools/odd/search_mesh.py 8 301 42 10000000 2048 candidate.txt --still
+Matrix shape (1577268, 646487) nonzeros 5642000
+Step 26, margin 0.00204029, violation 0, complementarity 9.24e-08, 116.2s
+$ ./relax --still < candidate.txt > expanded.txt
+r=22746249319417 t=8 fixed point after 6 passes, peak 23699
+Parameters ['8', '301', '42', '22746249319417', '2048', '1116'] vertex differences 0
+Matched all parameters and 90601 vertices from tools/odd/still8.txt

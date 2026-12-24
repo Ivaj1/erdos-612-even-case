@@ -1,0 +1,142 @@
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+@sixth : ∀ {r : ℕ}, 380 ≤ r → Claim r (6 * (3 * r - 1))
+@seventh : ∀ {r : ℕ}, 3262 ≤ r → Claim r (7 * (3 * r - 1))
+@eighth : ∀ {r : ℕ}, 22746249319417 ≤ r → Claim r (8 * (3 * r - 1))
+@ninth : ∀ {r : ℕ}, 553313207425537 ≤ r → Claim r (9 * (3 * r - 1))
+@large_degree : ∀ {r d : ℕ}, 553313207425537 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Claim r d ↔ d ≤ 9 * (3 * r - 1))
+@large_asymptotic : ∀ {r d : ℕ},
+  553313207425537 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C N,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              N ≤ Fintype.card V →
+                G.Connected →
+                  G.CliqueFree (2 * r + 1) →
+                    G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          d ≤ 9 * (3 * r - 1))
+finite_pending : {p | p.2 ∈ Ranges.pending p.1}.Finite
+@large_iff : ∀ {r t : ℕ}, 553313207425537 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ t ≤ 9)
+@through_fifteen : ∀ {r t : ℕ}, 13 ≤ r → r ≤ 15 → 0 < t → t ≤ 9 → Claim r (t * (3 * r - 1))
+@large_range : ∀ {r t : ℕ},
+  22746249319417 ≤ r → 0 < t → (t ≤ 8 → Claim r (t * (3 * r - 1))) ∧ (Claim r (t * (3 * r - 1)) → t ≤ 9)
+@low_pending : ∀ {r t : ℕ},
+  t ≤ 9 →
+    (t ∈ Ranges.pending r ↔
+      16 ≤ r ∧
+        (t = 4 ∧ r < 64 ∨
+          t = 5 ∧ r < 507 ∨
+            t = 6 ∧ r < 380 ∨ t = 7 ∧ r < 3262 ∨ t = 8 ∧ r < 22746249319417 ∨ t = 9 ∧ r < 553313207425537))
+@high_pending : ∀ {r t : ℕ}, 10 ≤ t → (t ∈ Ranges.pending r ↔ t ∈ residual r)
+@medium_pending : ∀ {r t : ℕ},
+  384 ≤ r →
+    (t ∈ Ranges.pending r ↔
+      t = 5 ∧ r < 507 ∨
+        t = 7 ∧ r < 3262 ∨
+          t = 8 ∧ r < 22746249319417 ∨ t = 9 ∧ r < 553313207425537 ∨ (t = 10 ∨ t = 11 ∨ t = 13) ∧ r < 1024)
+@large_pending : ∀ {r t : ℕ}, 22746249319417 ≤ r → (t ∈ Ranges.pending r ↔ t = 9 ∧ r < 553313207425537)
+@verdict_some : ∀ {r t : ℕ} {b : Bool}, 2 ≤ r → 0 < t → verdict r t = some b → (Claim r (t * (3 * r - 1)) ↔ b = true)
+@verdict_none : ∀ {r t : ℕ}, verdict r t = none ↔ t ∈ Ranges.pending r
+@resolve_original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          resolve r (d / (3 * r - 1)) = true)
+@resolve_eventual : ∀ {r d : ℕ}, 2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Eventual r d ↔ resolve r (d / (3 * r - 1)) = true)
+@explicit_sharp : ∀ {r t : ℕ},
+  Ranges.extra r t →
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected → G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V
+'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Data.Checked.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.from_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.take_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.WindowT6.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.WindowT6.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PackedT7.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PackedT7.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.Slide.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.total_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.feasible_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.reserve_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.block_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.StillT8.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.StillT8.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.Slots.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Wide.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.test_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.flat_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.Rule.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.leaf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.node_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.G_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.all_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.chart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.dimension' does not depend on any axioms
+'E612.Odd.Adaptive.verified_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.anchored' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Adaptive.allRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_except_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.pending_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.finite_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.through_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.extra_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.mem_pending' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Ranges.low_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.high_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.medium_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.uses_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+$ lake env leanchecker --verbose Odd.Middle Odd.FiveCheck Odd.FiveData Odd.FiveTable Odd.FiveSound Odd.FiveStep Odd.FiveBound
+replaying Odd.FiveBound
+replaying Odd.FiveStep
+replaying Odd.FiveSound
+replaying Odd.FiveTable
+replaying Odd.FiveData
+replaying Odd.FiveCheck
+replaying Odd.Middle
+Exit status 0

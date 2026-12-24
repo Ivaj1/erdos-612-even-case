@@ -1,0 +1,4 @@
+$ lake env leanchecker --verbose Odd.Multiples OddFurther
+replaying OddFurther
+replaying Odd.Multiples
+Exit status 0
