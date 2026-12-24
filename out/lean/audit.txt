@@ -1,0 +1,52 @@
+'E612.Table.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.eppt_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.erdos612_even_false_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.erdos612_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.erdos612_even_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.erdos612_eppt_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+def E612.EvenConjAt : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r) →
+          H.minDegree = d → ↑H.diam ≤ 2 * (↑r - 1) * (3 * ↑r + 2) / (2 * ↑r ^ 2 - 1) * (↑(Fintype.card V) / ↑d) + C
+def E612.EPPTAt : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected →
+        G.CliqueFree (2 * r) →
+          G.minDegree = d →
+            N ≤ Fintype.card V → ↑G.diam ≤ 2 * (↑r - 1) * (3 * ↑r + 2) / ((2 * ↑r ^ 2 - 1) * ↑d) * ↑(Fintype.card V) + C
+def E612.SharpAt : ℕ → ℕ → Prop :=
+fun r d =>
+  ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+    H.Connected →
+      H.CliqueFree (2 * r) →
+        H.minDegree = d → ↑H.diam ≤ 2 * (↑r - 1) * (3 * ↑r + 2) / (2 * ↑r ^ 2 - 1) * (↑(Fintype.card V) / ↑d) + 1
+E612.erdos612_even_true (r t : ℕ) (hr : 2 ≤ r) (h : t = 1 ∧ r ≤ 10 ∨ t = 2 ∧ 3 ≤ r ∧ r ≤ 5) :
+  SharpAt r (t * ((r - 1) * (3 * r + 2)))
+E612.erdos612_even_iff (r t : ℕ) (hr : 2 ≤ r) (ht : 1 ≤ t) :
+  EvenConjAt r (t * ((r - 1) * (3 * r + 2))) ↔ t = 1 ∧ r ≤ 10 ∨ t = 2 ∧ 3 ≤ r ∧ r ≤ 5
+E612.erdos612_even_classification (r d : ℕ) (hr : 2 ≤ r) (hd : 2 ≤ d) (hdiv : (r - 1) * (3 * r + 2) ∣ d) :
+  EvenConjAt r d ↔
+    (r, d) ∈
+      [(2, 8), (3, 22), (3, 44), (4, 42), (4, 84), (5, 68), (5, 136), (6, 100), (7, 138), (8, 182), (9, 232), (10, 288)]
+E612.erdos612_eppt_classification (r d : ℕ) (hr : 2 ≤ r) (hd : 2 ≤ d) (hdiv : (r - 1) * (3 * r + 2) ∣ d) :
+  EPPTAt r d ↔
+    (r, d) ∈
+      [(2, 8), (3, 22), (3, 44), (4, 42), (4, 84), (5, 68), (5, 136), (6, 100), (7, 138), (8, 182), (9, 232), (10, 288)]
+'E612.checked3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.checked10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Table.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Words.flag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

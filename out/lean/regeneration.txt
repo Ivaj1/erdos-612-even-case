@@ -1,0 +1,12 @@
+r=3 t=1 U=8 M=11 peak=10 iterations=8
+r=3 t=2 U=18 M=24 peak=24 iterations=47
+r=4 t=1 U=11 M=15 peak=14 iterations=8
+r=4 t=2 U=24 M=32 peak=32 iterations=50
+r=5 t=1 U=14 M=19 peak=19 iterations=15
+r=5 t=2 U=32 M=44 peak=44 iterations=82
+r=6 t=1 U=18 M=25 peak=24 iterations=14
+r=7 t=1 U=21 M=29 peak=29 iterations=21
+r=8 t=1 U=26 M=37 peak=36 iterations=35
+r=9 t=1 U=30 M=43 peak=43 iterations=38
+r=10 t=1 U=37 M=55 peak=54 iterations=99
+All eleven certificates and row proofs match byte for byte.

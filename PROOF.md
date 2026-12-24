@@ -13,10 +13,13 @@ Tuza (1989) says, for fixed r and d:
 In particular, for r ≥ 11 it is false for every admissible d, and for r = 2 (K_4-free graphs) it is true for d = 8 and
 false for d = 16, 24, 32, …
 
-**Status.** (A) is proved in Lean 4 for all r and t. (B) is proved in Lean for r = 2, d = 8. For the other eleven cases of (B)
-the reduction to a finite check is proved in Lean, and the finite check was done outside Lean, in two ways that share no code: one program computes a table (a potential) and
-a checker tests it on every transition; a second program, written separately from the statement of the local inequalities, computes the exact minimum again.
-The Lean theorems for (B) state the conjecture as above (minimum degree exactly d, some constant C); that C = 1 and minimum degree at least d suffice is in the written proof only.
+**Formal status.** Lean 4 proves (A) and the classification for minimum degree
+exactly d. It proves (B) with additive constant 1 at that exact degree.
+The written proof also applies to minimum degree at least d. The original
+degree-8 case uses Lemma 5 below. For the other eleven cases Lean uses
+[an alternative potential on triples](lean/VERIFICATION.md) derived from
+the same Lemma 4. The code checks the certificate inequalities in the kernel.
+The two earlier external computations remain independent cross-checks.
 
 This decides part (i) of Problem 612 for every r and every admissible d. Part (ii), on K_{2r+1}-free graphs, is not treated here.
 
@@ -109,7 +112,9 @@ program that tests (S) and (P) literally on every transition (`verify/src/main.r
 `Pot` of the Lean theorem `even_of_pot` (it asks slightly more: φ ≤ 0). For small cases `check_lower.py`
 recomputes everything in Python with numpy.
 
-## 3. The finite checks for (B)
+## 3. Original external checks for (B)
+
+These counts refer to the earlier Rust programs. The [Lean checks](lean/VERIFICATION.md) use different states and include all certificate data.
 
 | r | d | cap m on layer sizes | transitions checked | result |
 |---|---|---|---|---|
@@ -137,7 +142,9 @@ twelve cases; outputs in `out/second.txt`. As a control, the same method does no
 - `python check_all.py` (standard library, seconds): all of (A).
 - `lean/E612full.lean` (Lean 4.37.1 + Mathlib, `cd lean`, `lake exe cache get`, `lake build`, 10 to 60 minutes, depending on the machine):
   `erdos612_even_false_all` is (A); `erdos612_even_false_large` is the case r ≥ 11; `even_of_pot` is Lemma 4 + Lemma 5;
-  `even_two_eight` is (B) for r = 2, d = 8. Axioms: propext, Classical.choice, Quot.sound.
+  `even_two_eight` is (B) for r = 2, d = 8. The same build checks `lean/Classification.lean`.
+  Its `erdos612_even_iff` proves both directions for every r and t. Run
+  `lake env lean Tests.lean` for additional tests and an axiom audit.
 - `python check_lower.py 2 1`, `python check_lower.py 3 1` (needs numpy; seconds and under a minute).
 - All twelve cases (Rust, no packages): build `lower`, `verify` and `second` with `cargo build --release`, then `sh run_all.sh LOWER VERIFY THREADS` (it contains the parameters r, t, m, X), and `second r t m THREADS` with the m of the table.
   X only limits what the table remembers: every X is sound, but if it is too small the iteration does not converge (for example X = 10 for r = 5, t = 2).

@@ -1,5 +1,5 @@
 name = "erdos612full"
-defaultTargets = ["E612full"]
+defaultTargets = ["E612full", "Classification"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,9 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "E612full"
+
+[[lean_lib]]
+name = "Layer"
+
+[[lean_lib]]
+name = "Classification"

@@ -1,0 +1,12 @@
+$ lake env leanchecker --verbose Layer.Words Layer.Check Layer.Load Layer.Sound Layer.Tables
+replaying Layer.Tables
+replaying Layer.Sound
+replaying Layer.Load
+replaying Layer.Check
+replaying Layer.Words
+Exit status 0
+
+$ lake env leanchecker --verbose Layer.Bound Classification
+replaying Classification
+replaying Layer.Bound
+Exit status 0

@@ -1,0 +1,48 @@
+⚠ [18447/18466] Replayed E612full
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: E612full.lean:5890:0: 'E612.erdos612_even_false_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5891:0: 'E612.erdos612_even_false_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5892:0: 'E612.even_of_pot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5893:0: 'E612.even_two_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18448/18466] Ran E612full:irArts
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18452/18466] Built Layer.Words (891ms)
+✔ [18454/18466] Built Layer.Check (730ms)
+✔ [18456/18466] Built Layer.Load (1.5s)
+✔ [18458/18466] Built Layer.Sound (2.9s)
+⚠ [18460/18466] Built Layer.Bound (7.5s)
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18461/18466] Ran Layer.Bound:irArts
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18462/18466] Built Layer.Tables (161s)
+⚠ [18464/18466] Built Classification (6.6s)
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Classification.lean:144:0: 'E612.sharp_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:145:0: 'E612.sharp_3_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:146:0: 'E612.sharp_3_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:147:0: 'E612.sharp_4_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:148:0: 'E612.sharp_4_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:149:0: 'E612.sharp_5_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:150:0: 'E612.sharp_5_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:151:0: 'E612.sharp_6_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:152:0: 'E612.sharp_7_138' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:153:0: 'E612.sharp_8_182' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:154:0: 'E612.sharp_9_232' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:155:0: 'E612.sharp_10_288' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:156:0: 'E612.erdos612_even_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:157:0: 'E612.erdos612_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:158:0: 'E612.erdos612_even_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Classification.lean:159:0: 'E612.erdos612_eppt_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18465/18466] Ran Classification:irArts
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: E612full.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18466 jobs).

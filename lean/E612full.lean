@@ -5412,8 +5412,9 @@ theorem degsum (lay : V → ℕ) (hlay : ∀ u v, G.Adj u v → lay u ≤ lay v 
   simp only [sum_add_distrib, ← mul_sum, ← card_filter]
 
 open Classical in
-theorem exists_layers {k d : ℕ} (hc : G.Connected) (hcl : G.CliqueFree (k + 1))
+theorem exists_layers_first {k d : ℕ} (hc : G.Connected) (hcl : G.CliqueFree (k + 1))
     (hd : ∀ v, d ≤ G.degree v) : ∃ n s : ℕ → ℕ,
+      d ≤ n 1 ∧
       (∑ i ∈ range (G.diam + 1), n i ≤ Fintype.card V) ∧
       (∀ i ≤ G.diam, 1 ≤ s i ∧ s i ≤ k ∧ s i ≤ n i) ∧
       (∀ j, condS d (n j) (n (j + 1)) (n (j + 2)) (s (j + 1))) ∧
@@ -5519,7 +5520,11 @@ theorem exists_layers {k d : ℕ} (hc : G.Connected) (hcl : G.CliqueFree (k + 1)
     intro j K1 h
     rw [← card_union_of_disjoint ((hdisj j).mono inter_subset_right inter_subset_right),
       ← inter_union_distrib_left, inter_eq_left.2 h]
-  refine ⟨fun i => (L i).card, fun i => (K i).card, ?_, ?_, ?_, ?_⟩
+  refine ⟨fun i => (L i).card, fun i => (K i).card, ?_, ?_, ?_, ?_, ?_⟩
+  · have hsub : G.neighborFinset x ⊆ L 1 := by
+      intro v hv
+      exact (memL 1 v).mpr (SimpleGraph.dist_eq_one_iff_adj.mpr (G.mem_neighborFinset x v |>.mp hv))
+    exact (hd x).trans (by rw [← SimpleGraph.card_neighborFinset_eq_degree]; exact card_le_card hsub)
   · rw [← card_biUnion]
     · exact card_le_univ _
     · intro a _ b _ hab
@@ -5611,6 +5616,16 @@ theorem exists_layers {k d : ℕ} (hc : G.Connected) (hcl : G.CliqueFree (k + 1)
       refine ⟨(K1 ∩ L (j + 1)).card, mem_range.2 (by omega), e4, by omega, ?_⟩
       rw [← e1, e2]
       exact h4
+
+open Classical in
+theorem exists_layers {k d : ℕ} (hc : G.Connected) (hcl : G.CliqueFree (k + 1))
+    (hd : ∀ v, d ≤ G.degree v) : ∃ n s : ℕ → ℕ,
+      (∑ i ∈ range (G.diam + 1), n i ≤ Fintype.card V) ∧
+      (∀ i ≤ G.diam, 1 ≤ s i ∧ s i ≤ k ∧ s i ≤ n i) ∧
+      (∀ j, condS d (n j) (n (j + 1)) (n (j + 2)) (s (j + 1))) ∧
+      (∀ j, condP k d (n j) (n (j + 1)) (n (j + 2)) (n (j + 3)) (s (j + 1)) (s (j + 2))) := by
+  obtain ⟨n, s, _, rest⟩ := exists_layers_first G hc hcl hd
+  exact ⟨n, s, rest⟩
 
 end graph
 
@@ -5788,23 +5803,37 @@ theorem seq_bound {k d p m X : ℕ} {φ : ℕ → ℕ → ℕ → ℕ → ℕ} (
     linarith
   exact_mod_cast h2
 
-/-- A valid potential proves the conjectured bound, with additive constant `1`. -/
-theorem even_of_pot (r t m X : ℕ) (hr : 2 ≤ r) (ht : 0 < t) (φ : ℕ → ℕ → ℕ → ℕ → ℕ)
-    (hm : 3 * (t * (2 * r ^ 2 - 1)) ≤ 2 * m + 6)
-    (hφ : Pot (2 * r - 1) (t * ((r - 1) * (3 * r + 2))) (t * (2 * r ^ 2 - 1)) m X φ) :
-    EvenConjAt r (t * ((r - 1) * (3 * r + 2))) := by
-  refine ⟨1, fun V _ H _ hc hcl hmin => ?_⟩
+/-- The bound with the explicit additive constant one. -/
+def SharpAt (r d : ℕ) : Prop :=
+  ∀ (V : Type) [Fintype V] (H : SimpleGraph V) [DecidableRel H.Adj],
+    H.Connected → H.CliqueFree (2 * r) → H.minDegree = d →
+      (H.diam : ℝ) ≤ 2 * (r - 1) * (3 * r + 2) / (2 * r ^ 2 - 1) * (Fintype.card V / d) + 1
+
+theorem SharpAt.conj {r d : ℕ} (h : SharpAt r d) : EvenConjAt r d := ⟨1, h⟩
+
+/-- Common algebraic step for both kinds of finite certificates. -/
+theorem sharp_of_seq (r t : ℕ) (hr : 2 ≤ r) (ht : 0 < t)
+    (bound : let k := 2*r-1
+             let d := t * ((r-1)*(3*r+2))
+             let p := t * (2*r^2-1)
+             ∀ (n s : ℕ → ℕ) (D : ℕ), 2 ≤ p → d ≤ n 1 →
+               (∀ i ≤ D, 1 ≤ s i ∧ s i ≤ k ∧ s i ≤ n i) →
+               (∀ j, condS d (n j) (n (j+1)) (n (j+2)) (s (j+1))) →
+               (∀ j, condP k d (n j) (n (j+1)) (n (j+2)) (n (j+3)) (s (j+1)) (s (j+2))) →
+               p * (D+1) + 4 ≤ 2 * (∑ i ∈ range (D+1), n i) + 2*p) :
+    SharpAt r (t * ((r-1)*(3*r+2))) := by
+  intro V _ H _ hc hcl hmin
   have hr2 : 1 ≤ 2 * r ^ 2 := by nlinarith
   have hcl' : H.CliqueFree (2 * r - 1 + 1) := by
     rwa [show 2 * r - 1 + 1 = 2 * r by omega]
-  obtain ⟨n, s, h0, h1, hS, hP⟩ := exists_layers H hc hcl'
+  obtain ⟨n, s, hfirst, h0, h1, hS, hP⟩ := exists_layers_first H hc hcl'
     (fun v => hmin ▸ H.minDegree_le_degree v)
   have hp2 : 2 ≤ t * (2 * r ^ 2 - 1) := by
     have : 2 ≤ 2 * r ^ 2 - 1 := by
       have : 4 ≤ r ^ 2 := by nlinarith
       omega
     exact this.trans (Nat.le_mul_of_pos_left _ ht)
-  have hb := seq_bound hφ hp2 hm n s H.diam h1 hS hP
+  have hb := bound n s H.diam hp2 hfirst h1 hS hP
   have hb2 : t * (2 * r ^ 2 - 1) * (H.diam + 1) + 4 ≤
       2 * Fintype.card V + 2 * (t * (2 * r ^ 2 - 1)) := by omega
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
@@ -5824,6 +5853,22 @@ theorem even_of_pot (r t m X : ℕ) (hr : 2 ≤ r) (ht : 0 < t) (φ : ℕ → �
     field_simp
   rw [e1, ← sub_le_iff_le_add, le_div_iff₀ (mul_pos ht' hM)]
   nlinarith
+
+/-- A valid potential proves the conjectured bound, with additive constant `1`. -/
+theorem sharp_of_pot (r t m X : ℕ) (hr : 2 ≤ r) (ht : 0 < t) (φ : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hm : 3 * (t * (2 * r ^ 2 - 1)) ≤ 2 * m + 6)
+    (hφ : Pot (2 * r - 1) (t * ((r - 1) * (3 * r + 2))) (t * (2 * r ^ 2 - 1)) m X φ) :
+    SharpAt r (t * ((r - 1) * (3 * r + 2))) := by
+  apply sharp_of_seq r t hr ht
+  intro k d p n s D hp2 _ h1 hS hP
+  exact seq_bound hφ hp2 hm n s D h1 hS hP
+
+/-- A valid potential proves the conjectured bound, with additive constant `1`. -/
+theorem even_of_pot (r t m X : ℕ) (hr : 2 ≤ r) (ht : 0 < t) (φ : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hm : 3 * (t * (2 * r ^ 2 - 1)) ≤ 2 * m + 6)
+    (hφ : Pot (2 * r - 1) (t * ((r - 1) * (3 * r + 2))) (t * (2 * r ^ 2 - 1)) m X φ) :
+    EvenConjAt r (t * ((r - 1) * (3 * r + 2))) := by
+  exact (sharp_of_pot r t m X hr ht φ hm hφ).conj
 
 /-! ## The case `r = 2`, `d = 8` -/
 
