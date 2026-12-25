@@ -3,31 +3,35 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V5.md)** has an exact decision procedure for every admissible pair. For every $r \ge 12\,633\,107$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V8.md)** has an exact decision procedure for every admissible pair. For every $r \ge 8\,424\,353$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
+### Hexagonal averaging and rank 17
+
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. The 150 other successful exploratory scans lack individual certificates and remain in the pending count.
+
 ### Compensation across residue classes
 
 The [v7 report](PART-II-V7.md) and [Lean entry point](lean/OddDischarge.lean) give new inequalities for compensating local deficits and transferring mass within residue classes modulo three. For $r\ge17$ and $5\le t\le9$, the diameter bound is equivalent to the absence of a witness satisfying the new restrictions.
 
-At $r=12{,}633{,}106$ and $t=9$, any deficit period with $3\mid n$ must have **$n\ge22{,}265{,}850$**. Whether such a period exists is unknown. Three obstructions limit local proof strategies. The examples have positive surplus and leave all 13,582,215 pending pairs unresolved.
+At $r=12{,}633{,}106$ and $t=9$, any deficit period with $3\mid n$ must have **$n\ge22{,}265{,}850$**. This was a conditional lower bound in v7. The v8 result for $t=9$ now rules out such periods at this rank. The three v7 obstructions concern local proof strategies and have positive surplus.
 
 ### A five-layer criterion
 
 The [v6 report](PART-II-V6.md) and [Lean entry point](lean/OddScalar.lean) give an equivalent test. The bound fails exactly when a cyclic sequence of positive layer widths passes the local tests on every five consecutive layers and has mean below $rt$. For fixed $t$, the number of states is $O(d^2)$. This estimate concerns state count only.
 
-For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, where $H$ counts exceptional layer pairs defined in the report. The report also gives conditions for interpolation between ranks. Five obstructions limit the rank descent method and leave the 13,582,215 pending pairs unchanged.
+For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, where $H$ counts exceptional layer pairs defined in the report. The report also gives conditions for interpolation between ranks. Five obstructions limit the rank descent method and left the then-current inventory unchanged.
 
 ### Explicit results
 
-For every $r\ge12\,633\,107$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Progress.large_asymptotic` in [OddProgress.lean](lean/OddProgress.lean). The threshold is sufficient. Its optimality is unknown.
+For every $r\ge8\,424\,353$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Hex.large_iff` and `explicit_eventual` in [HexInventory.lean](lean/Odd/HexInventory.lean). The threshold is sufficient. Its optimality is unknown.
 
 For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 4 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
 
-| Rank $r$ | All true multipliers $t$ through rank 16 |
+| Rank $r$ | All true multipliers $t$ through rank 17 |
 |---|---|
 | 2 | Every positive integer |
 | 3 | 1–21 |
@@ -36,27 +40,29 @@ For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and
 | 7 | 1–13 |
 | 8, 9, 12 | 1–11 |
 | 10, 11, 13, 14, 15 | 1–9 and 11 |
-| 16 | 1–9 |
+| 16, 17 | 1–9 |
 
 For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
 
 ### What remains to be evaluated
 
-For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](lean/tools/odd/progress.csv) contains **13,582,215 pending pairs**, counted in Lean by `Progress.pending_count`.
+For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](out/odd-v8/pending.csv) contains **9,058,425 pending pairs**, counted in Lean by `Hex.pending_count`.
 
 | $t$ | Ranks awaiting explicit evaluation |
 |---|---|
-| 5 | 17–127 |
-| 6 | 17–139 |
-| 7 | 17–756 |
-| 8 | 17–948,167 |
-| 9 | 17–12,633,106 |
+| 5 | 18–127 |
+| 6 | 18–139 |
+| 7 | 18–756 |
+| 8 | 18–633,136 |
+| 9 | 18–8,424,352 |
 
-The [Spanish calculator](lean/tools/odd/explorar-v5.html) runs offline after download. The Lean command below prints `unevaluated` on pending pairs. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
+For the current table use `E612.Odd.Hex.verdict r t` after importing `OddHex`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddHexTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
 
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+For v8, Astra Max reports an incremental build with 19,705 jobs, 42 transitive axiom reports, 25 examples and kernel replays for 20 modules. Astra Medium matched the patch on public v7 against the archive and inspected the statements. See [instructions and logs](PART-II-V8.md#reproduction).
 
 For v7, Astra Max reports an incremental build with 19,659 jobs, 101 theorem axiom reports, 12 examples and kernel replays for 15 new modules. Astra Medium matched the patch against the archive and inspected the statements. See [instructions and logs](PART-II-V7.md#reproduction-and-scope-of-checking).
 
@@ -106,6 +112,7 @@ lake build Odd.JointCycles
 lake env lean JointCyclesTests.lean
 lake env lean OddScalarTests.lean
 lake env lean OddDischargeTests.lean
+lake env lean OddHexTests.lean
 lake env lean --run ExportProgress.lean 12633107 9
 lake env lean --run ExportProgress.lean 12633107 10
 ```

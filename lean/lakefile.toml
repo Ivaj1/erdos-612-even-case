@@ -1,7 +1,7 @@
 name = "erdos612full"
 # The sources intentionally use Mathlib through Lean’s legacy import syntax.
 allowNonModules = true
-defaultTargets = ["E612full", "Classification", "OddClassification", "OddAsymptotic", "OddFurther", "OddInfinite", "OddReduced", "OddProgress", "OddScalar", "OddDischarge"]
+defaultTargets = ["E612full", "Classification", "OddClassification", "OddAsymptotic", "OddFurther", "OddInfinite", "OddReduced", "OddProgress", "OddScalar", "OddDischarge", "OddHex"]
 
 [[require]]
 name = "mathlib"
@@ -43,3 +43,6 @@ name = "OddScalar"
 
 [[lean_lib]]
 name = "OddDischarge"
+
+[[lean_lib]]
+name = "OddHex"

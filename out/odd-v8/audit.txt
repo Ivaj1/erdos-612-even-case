@@ -1,0 +1,159 @@
+Checked SeventeenT5.lean
+Checked SeventeenT6.lean
+Checked SeventeenT7.lean
+Checked SeventeenT8.lean
+Checked SeventeenT9.lean
+t=8, J=2498, h=7576, rank=633137, beta=26010992607656237184, fees=(7,10), mask=(29,1)
+t=9, J=22286, h=66937, rank=8424353, beta=206692164655260233184, fees=(8,15), mask=(29,2)
+9058425 remaining, 4523790 newly classified.
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+def E612.Odd.Hex.waiting : ℕ → ℕ → Prop :=
+fun r t => 18 ≤ r ∧ r < Hex.stop t
+def E612.Odd.Hex.stop : ℕ → ℕ :=
+fun t =>
+  if t = 5 then 128
+  else if t = 6 then 140 else if t = 7 then 757 else if t = 8 then 633137 else if t = 9 then 8424353 else 0
+structure E612.Odd.Hex.Pairs (r t n : ℕ) (a u : ℕ → ℕ) : Prop
+number of parameters: 5
+fields:
+  E612.Odd.Hex.Pairs.pa : Function.Periodic a n
+  E612.Odd.Hex.Pairs.pu : Function.Periodic u n
+  E612.Odd.Hex.Pairs.full : ∀ (i : ℕ), 1 ≤ u i
+  E612.Odd.Hex.Pairs.eq : ∀ (i : ℕ), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1)
+  E612.Odd.Hex.Pairs.pair : ∀ (i : ℕ), a i * u (i + 1) + a (i + 1) * u i ≤ 2 * r * u i * u (i + 1)
+constructor:
+  E612.Odd.Hex.Pairs.mk {r t n : ℕ} {a u : ℕ → ℕ} (pa : Function.Periodic a n) (pu : Function.Periodic u n)
+    (full : ∀ (i : ℕ), 1 ≤ u i) (eq : ∀ (i : ℕ), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1))
+    (pair : ∀ (i : ℕ), a i * u (i + 1) + a (i + 1) * u i ≤ 2 * r * u i * u (i + 1)) : Hex.Pairs r t n a u
+structure E612.Odd.Hex.Scan.Certificate (r t U : ℕ) (D : Hex.Scan.Debt) : Prop
+number of parameters: 4
+fields:
+  E612.Odd.Hex.Scan.Certificate.cap : ∀ (x y p : ℕ), D x y p ≤ U + 1 - t
+  E612.Odd.Hex.Scan.Certificate.tail : ∀ (x y p : ℕ), U < p → D x y p = 0
+  E612.Odd.Hex.Scan.Certificate.mono : ∀ (x y p q : ℕ), 1 ≤ p → p ≤ q → q ≤ U → D x y q ≤ D x y p
+  E612.Odd.Hex.Scan.Certificate.check : ∀ (x y w : ℕ),
+      1 ≤ x →
+        1 ≤ y →
+          1 ≤ w →
+            w ≤ U →
+              x + y < t * (3 * r - 1) + w →
+                y ≤ 2 * r * w →
+                  D x y (Hex.Scan.first r (t * (3 * r - 1)) U x y w) + t ≤ D y (t * (3 * r - 1) + w - x - y) w + w
+constructor:
+  E612.Odd.Hex.Scan.Certificate.mk {r t U : ℕ} {D : Hex.Scan.Debt} (cap : ∀ (x y p : ℕ), D x y p ≤ U + 1 - t)
+    (tail : ∀ (x y p : ℕ), U < p → D x y p = 0) (mono : ∀ (x y p q : ℕ), 1 ≤ p → p ≤ q → q ≤ U → D x y q ≤ D x y p)
+    (check :
+      ∀ (x y w : ℕ),
+        1 ≤ x →
+          1 ≤ y →
+            1 ≤ w →
+              w ≤ U →
+                x + y < t * (3 * r - 1) + w →
+                  y ≤ 2 * r * w →
+                    D x y (Hex.Scan.first r (t * (3 * r - 1)) U x y w) + t ≤ D y (t * (3 * r - 1) + w - x - y) w + w) :
+    Hex.Scan.Certificate r t U D
+def E612.Odd.Hex.Mix.common : ℕ → ℕ → Prop :=
+fun r t => ∃ P, ∀ (a b : Hex.Mix.State), Hex.Mix.edge r t a b → P a + ↑t ≤ P b + ↑b.2.2
+E612.Odd.Hex.original {r t d : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (hd : d = t * (3 * r - 1)) (done : ¬Hex.waiting r t) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C) ↔
+    Progress.rule r t
+E612.Odd.Hex.explicit_original {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Hex.waiting r (d / (3 * r - 1))) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+    Progress.rule r (d / (3 * r - 1))
+E612.Odd.Hex.explicit_eventual {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Hex.waiting r (d / (3 * r - 1))) : Eventual r d ↔ Progress.rule r (d / (3 * r - 1))
+E612.Odd.Hex.sharp {r t : ℕ} (hr : 2 ≤ r) (ht : 0 < t) (done : ¬Hex.waiting r t) :
+  Progress.rule r t ↔
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected → G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V
+E612.Odd.Hex.large_iff {r t : ℕ} (hr : 8424353 ≤ r) (ht : 0 < t) : Claim r (t * (3 * r - 1)) ↔ t ≤ 9
+E612.Odd.Hex.remaining_iff :
+  (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Progress.rule r t)) ↔
+    ∀ (r t : ℕ), Hex.waiting r t → Claim r (t * (3 * r - 1))
+E612.Odd.Hex.residual {r t : ℕ} (h : Hex.waiting r t) :
+  Claim r (t * (3 * r - 1)) ↔ ¬∃ n a, Discharge.Residual r t (t * (3 * r - 1)) n a
+E612.Odd.Hex.gain {r t : ℕ} (old : Progress.waiting r t) (done : ¬Hex.waiting r t) : Claim r (t * (3 * r - 1))
+E612.Odd.Hex.solved_count : ({p | p.2 ∈ Progress.pending p.1} \ {p | p.2 ∈ Hex.pending p.1}).ncard = 4523790
+E612.Odd.Hex.pending_count : {p | p.2 ∈ Hex.pending p.1}.ncard = 9058425
+E612.Odd.Hex.Limits.rank8 {j h r : ℕ} {b : ℤ}
+  (pay : Hex.Funded { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b })
+  (safe : Hex.Safe { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b }) : 633137 ≤ r
+E612.Odd.Hex.Limits.rank9 {j h r : ℕ} {b : ℤ}
+  (pay : Hex.Funded { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b })
+  (safe : Hex.Safe { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b }) : 8424353 ≤ r
+E612.Odd.Hex.Mix.mix8 : ¬Hex.Mix.common 18 8
+E612.Odd.Hex.Mix.mix9 : ¬Hex.Mix.common 18 9
+E612.Odd.Hex.Scan.sound {r t U : ℕ} {D : Hex.Scan.Debt} (hr : 2 ≤ r) (ht : 1 ≤ t) (hU : t ≤ U)
+  (ok : Hex.Scan.Certificate r t U D) : Claim r (t * (3 * r - 1))
+E612.Odd.Hex.Sector.monotone_labels {U : ℕ} {α : Type} (A L : α → Fin U → ℝ) (E : α → Fin U → α → Fin U → Prop)
+  (closed : ∀ (x : α) (i : Fin U) (y : α) (j i' : Fin U), E x i y j → i ≤ i' → E x i' y j)
+  (step : ∀ (x : α) (i : Fin U) (y : α) (j : Fin U), E x i y j → A y j - A x i ≤ L y j) :
+  ∃ B, (∀ (x : α), Monotone (B x)) ∧ ∀ (x : α) (i : Fin U) (y : α) (j : Fin U), E x i y j → B y j - B x i ≤ L y j
+'E612.Odd.Hex.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.explicit_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.explicit_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.solved_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank17_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank17_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank17_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank17_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank17_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Limits.rank8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Limits.rank9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Mix.mix8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Mix.mix9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Scan.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.debt_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.no_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.cycled_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.reflected_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.monotone_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.tangent' does not depend on any axioms
+'E612.Odd.Hex.Sector.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Hex.Sector.jump' does not depend on any axioms
+42 transitive axiom reports checked.
+25 kernel examples checked.
