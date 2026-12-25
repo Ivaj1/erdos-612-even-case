@@ -1,0 +1,551 @@
+Lean 4.37.1, LEAN_NUM_THREADS=1, separate replay processes with the Lake environment.
+Successful logs grouped by module set.
+
+$ leanchecker --verbose Odd.JointT8Part0
+replaying Odd.JointT8Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part1
+replaying Odd.JointT8Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part10
+replaying Odd.JointT8Part10
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part11
+replaying Odd.JointT8Part11
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part12
+replaying Odd.JointT8Part12
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part13
+replaying Odd.JointT8Part13
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part14
+replaying Odd.JointT8Part14
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part15
+replaying Odd.JointT8Part15
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part16
+replaying Odd.JointT8Part16
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part17
+replaying Odd.JointT8Part17
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part18
+replaying Odd.JointT8Part18
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part19
+replaying Odd.JointT8Part19
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part2
+replaying Odd.JointT8Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part20
+replaying Odd.JointT8Part20
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part21
+replaying Odd.JointT8Part21
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part22
+replaying Odd.JointT8Part22
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part23
+replaying Odd.JointT8Part23
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part24
+replaying Odd.JointT8Part24
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part25
+replaying Odd.JointT8Part25
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part26
+replaying Odd.JointT8Part26
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part27
+replaying Odd.JointT8Part27
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part28
+replaying Odd.JointT8Part28
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part29
+replaying Odd.JointT8Part29
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part3
+replaying Odd.JointT8Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part30
+replaying Odd.JointT8Part30
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part31
+replaying Odd.JointT8Part31
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part32
+replaying Odd.JointT8Part32
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part33
+replaying Odd.JointT8Part33
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part34
+replaying Odd.JointT8Part34
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part35
+replaying Odd.JointT8Part35
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part36
+replaying Odd.JointT8Part36
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part37
+replaying Odd.JointT8Part37
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part38
+replaying Odd.JointT8Part38
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part39
+replaying Odd.JointT8Part39
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part4
+replaying Odd.JointT8Part4
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part5
+replaying Odd.JointT8Part5
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part6
+replaying Odd.JointT8Part6
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part7
+replaying Odd.JointT8Part7
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part8
+replaying Odd.JointT8Part8
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Part9
+replaying Odd.JointT8Part9
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part0
+replaying Odd.JointT9Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part1
+replaying Odd.JointT9Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part10
+replaying Odd.JointT9Part10
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part11
+replaying Odd.JointT9Part11
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part12
+replaying Odd.JointT9Part12
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part13
+replaying Odd.JointT9Part13
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part14
+replaying Odd.JointT9Part14
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part15
+replaying Odd.JointT9Part15
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part16
+replaying Odd.JointT9Part16
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part17
+replaying Odd.JointT9Part17
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part18
+replaying Odd.JointT9Part18
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part19
+replaying Odd.JointT9Part19
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part2
+replaying Odd.JointT9Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part20
+replaying Odd.JointT9Part20
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part21
+replaying Odd.JointT9Part21
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part22
+replaying Odd.JointT9Part22
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part23
+replaying Odd.JointT9Part23
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part24
+replaying Odd.JointT9Part24
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part25
+replaying Odd.JointT9Part25
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part26
+replaying Odd.JointT9Part26
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part27
+replaying Odd.JointT9Part27
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part28
+replaying Odd.JointT9Part28
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part29
+replaying Odd.JointT9Part29
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part3
+replaying Odd.JointT9Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part30
+replaying Odd.JointT9Part30
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part31
+replaying Odd.JointT9Part31
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part32
+replaying Odd.JointT9Part32
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part33
+replaying Odd.JointT9Part33
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part34
+replaying Odd.JointT9Part34
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part35
+replaying Odd.JointT9Part35
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part36
+replaying Odd.JointT9Part36
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part37
+replaying Odd.JointT9Part37
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part38
+replaying Odd.JointT9Part38
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part39
+replaying Odd.JointT9Part39
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part4
+replaying Odd.JointT9Part4
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part40
+replaying Odd.JointT9Part40
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part41
+replaying Odd.JointT9Part41
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part42
+replaying Odd.JointT9Part42
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part43
+replaying Odd.JointT9Part43
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part44
+replaying Odd.JointT9Part44
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part45
+replaying Odd.JointT9Part45
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part46
+replaying Odd.JointT9Part46
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part5
+replaying Odd.JointT9Part5
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part6
+replaying Odd.JointT9Part6
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part7
+replaying Odd.JointT9Part7
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part8
+replaying Odd.JointT9Part8
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Part9
+replaying Odd.JointT9Part9
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Part4
+replaying Odd.HalfT7Part4
+Exit status 0
+
+$ leanchecker --verbose Odd.Exceptional13
+replaying Odd.Exceptional13
+Exit status 0
+
+$ leanchecker --verbose Odd.Exceptional14
+replaying Odd.Exceptional14
+Exit status 0
+
+$ leanchecker --verbose Odd.Exceptional15
+replaying Odd.Exceptional15
+Exit status 0
+
+$ leanchecker --verbose Odd.FourDirect16
+replaying Odd.FourDirect16
+Exit status 0
+
+$ leanchecker --verbose Odd.FourDirect25
+replaying Odd.FourDirect25
+Exit status 0
+
+$ leanchecker --verbose Odd.FourDirect31
+replaying Odd.FourDirect31
+Exit status 0
+
+$ leanchecker --verbose Odd.FourDirect36
+replaying Odd.FourDirect36
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfMotion Odd.HalfBound
+replaying Odd.HalfBound
+replaying Odd.HalfMotion
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfEdge Odd.HalfT6Table Odd.HalfT6Edge
+replaying Odd.HalfT6Edge
+replaying Odd.HalfT6Table
+replaying Odd.HalfEdge
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT4Data Odd.HalfT4Part0 Odd.HalfT4Table
+replaying Odd.HalfT4Table
+replaying Odd.HalfT4Part0
+replaying Odd.HalfT4Data
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT5Data Odd.HalfT5Edge Odd.HalfT5Part0 Odd.HalfT5Part1 Odd.HalfT5Table
+replaying Odd.HalfT5Table
+replaying Odd.HalfT5Part1
+replaying Odd.HalfT5Part0
+replaying Odd.HalfT5Edge
+replaying Odd.HalfT5Data
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT6Data
+replaying Odd.HalfT6Data
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT6Part0
+replaying Odd.HalfT6Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT6Part1
+replaying Odd.HalfT6Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT6Part2
+replaying Odd.HalfT6Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT6Part3
+replaying Odd.HalfT6Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Data
+replaying Odd.HalfT7Data
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Edge
+replaying Odd.HalfT7Edge
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Part0
+replaying Odd.HalfT7Part0
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Part1
+replaying Odd.HalfT7Part1
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Part2
+replaying Odd.HalfT7Part2
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Part3
+replaying Odd.HalfT7Part3
+Exit status 0
+
+$ leanchecker --verbose Odd.JointCore Odd.JointTest Odd.JointTile Odd.JointTree Odd.JointGlobal Odd.JointFees Odd.JointCross Odd.JointShift Odd.JointStep Odd.JointAverage Odd.JointBound Odd.JointBridge
+replaying Odd.JointBridge
+replaying Odd.JointBound
+replaying Odd.JointAverage
+replaying Odd.JointStep
+replaying Odd.JointShift
+replaying Odd.JointCross
+replaying Odd.JointFees
+replaying Odd.JointGlobal
+replaying Odd.JointTree
+replaying Odd.JointTile
+replaying Odd.JointTest
+replaying Odd.JointCore
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT8Vertices Odd.JointT8Table Odd.JointEight
+replaying Odd.JointEight
+replaying Odd.JointT8Table
+replaying Odd.JointT8Vertices
+Exit status 0
+
+$ leanchecker --verbose Odd.JointT9Vertices Odd.JointT9Table Odd.JointNine
+replaying Odd.JointNine
+replaying Odd.JointT9Table
+replaying Odd.JointT9Vertices
+Exit status 0
+
+$ leanchecker --verbose Odd.Larger Odd.DirectCheck Odd.FourLoad
+replaying Odd.FourLoad
+replaying Odd.DirectCheck
+replaying Odd.Larger
+Exit status 0
+
+$ leanchecker --verbose Odd.JointLimits
+replaying Odd.JointLimits
+Exit status 0
+
+$ leanchecker --verbose Odd.PaletteLocal Odd.PaletteArithmetic Odd.PaletteLetters Odd.PaletteBFS Odd.PaletteBuild Odd.PaletteDegree Odd.PaletteExact Odd.PaletteTest
+replaying Odd.PaletteTest
+replaying Odd.PaletteExact
+replaying Odd.PaletteDegree
+replaying Odd.PaletteBuild
+replaying Odd.PaletteBFS
+replaying Odd.PaletteLetters
+replaying Odd.PaletteArithmetic
+replaying Odd.PaletteLocal
+Exit status 0
+
+$ leanchecker --verbose OddProgress
+replaying OddProgress
+Exit status 0
+
+$ leanchecker --verbose Odd.Ribbon Odd.Ribbon10 Odd.Ribbon11 Odd.Ribbon12 Odd.Ribbon13 Odd.RibbonTable
+replaying Odd.RibbonTable
+replaying Odd.Ribbon13
+replaying Odd.Ribbon12
+replaying Odd.Ribbon11
+replaying Odd.Ribbon10
+replaying Odd.Ribbon
+Exit status 0
+
+$ leanchecker --verbose Odd.ExplicitRule
+replaying Odd.ExplicitRule
+Exit status 0
+
+$ leanchecker --verbose Odd.SixteenT5
+replaying Odd.SixteenT5
+Exit status 0
+
+$ leanchecker --verbose Odd.SixteenT6
+replaying Odd.SixteenT6
+Exit status 0
+
+$ leanchecker --verbose Odd.SixteenT7
+replaying Odd.SixteenT7
+Exit status 0
+
+$ leanchecker --verbose Odd.SixteenT8
+replaying Odd.SixteenT8
+Exit status 0
+
+$ leanchecker --verbose Odd.SixteenT9
+replaying Odd.SixteenT9
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfT7Table
+replaying Odd.HalfT7Table
+Exit status 0
+
+$ leanchecker --verbose Odd.Upper
+replaying Odd.Upper
+Exit status 0
+
+$ leanchecker --verbose Odd.HalfReach Odd.HalfT6Reach
+replaying Odd.HalfT6Reach
+replaying Odd.HalfReach
+Exit status 0
+
+All 166 new theorem modules replayed.

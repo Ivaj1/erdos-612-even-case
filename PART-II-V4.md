@@ -1,6 +1,6 @@
 # Erdős #612(ii) with fixed minimum degree
 
-This report extends [v3](PART-II-V3.md) and supersedes its inventory. All earlier theorem files are unchanged. Astra Max generated these results. No human review, acceptance or priority is claimed.
+For the improved thresholds and current inventory see [v5](PART-II-V5.md). This historical report extends [v3](PART-II-V3.md) and supersedes its inventory. All earlier theorem files are unchanged. Astra Max generated these results. No human review, acceptance or priority is claimed.
 
 ## Statement and scope
 

@@ -1,0 +1,24 @@
+$ lake env bash (queries below)
+$ lean --run ExportProgress.lean 13 10
+r=13 t=10 d=380 false
+$ lean --run ExportProgress.lean 13 11
+r=13 t=11 d=418 true
+$ lean --run ExportProgress.lean 15 11
+r=15 t=11 d=484 true
+$ lean --run ExportProgress.lean 16 9
+r=16 t=9 d=423 true
+$ lean --run ExportProgress.lean 16 10
+r=16 t=10 d=470 false
+$ lean --run ExportProgress.lean 17
+[17,[5, 6, 7, 8, 9]]
+$ lean --run ExportProgress.lean 140 6
+r=140 t=6 d=2514 true
+$ lean --run ExportProgress.lean 948168 8
+r=948168 t=8 d=22756024 true
+$ lean --run ExportProgress.lean 12633106 9
+r=12633106 t=9 d=341093853 unevaluated
+$ lean --run ExportProgress.lean 12633107 9
+r=12633107 t=9 d=341093880 true
+Exit status 0
+$ python3 tools/odd/progress.py --show 13 10 (last line of output decoded)
+{'r': 13, 't': 10, 'd': 380, 'period': 378} mass 49138 deficit 2

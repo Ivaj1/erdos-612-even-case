@@ -3,28 +3,19 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V4.md)** has an exact decision procedure for every admissible pair. For every $r \ge 37\,475\,205$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V5.md)** has an exact decision procedure for every admissible pair. For every $r \ge 12\,633\,107$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
-### Classification for sufficiently large ranks
+### Explicit results
 
-[OddReduced.lean](lean/OddReduced.lean) proves the result in the original degree notation. For each fixed $r \ge 37\,475\,205$ and $d>1$ divisible by $3r-1$, the conjectured bound holds as $n$ grows if and only if $d\le 9(3r-1)$. See `E612.Odd.Reduced.large_asymptotic`. The order threshold and additive constant may depend on $r,d$. The rank threshold is sufficient and may be far from optimal.
+For every $r\ge12\,633\,107$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Progress.large_asymptotic` in [OddProgress.lean](lean/OddProgress.lean). The threshold is sufficient. Its optimality is unknown.
 
-| Multiplier | Sufficient rank for a positive answer | Lean theorem |
-|---|---:|---|
-| 6 | 380 | `sixth` |
-| 7 | 3,262 | `seventh` |
-| 8 | 1,799,402 | `Pulse.eight` |
-| 9 | 37,475,205 | `Pulse.nine` |
+For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 4 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
 
-Each row proves $rt(D+1)\le n$ throughout its range. The preceding rank in each row is pending. [Bands.lean](lean/Odd/Bands.lean) proves failure for all $r\ge13,t\ge14$ and for all $r\ge53,t\ge10$. For example, at $t=10$ the answers for ranks 51, 52 and 53 are false, pending and false.
-
-### Explicit classification through rank 12
-
-| $r$ | All true multipliers $t$ |
+| Rank $r$ | All true multipliers $t$ through rank 16 |
 |---|---|
 | 2 | Every positive integer |
 | 3 | 1–21 |
@@ -32,19 +23,30 @@ Each row proves $rt(D+1)\le n$ throughout its range. The preceding rank in each 
 | 5, 6 | 1–14 |
 | 7 | 1–13 |
 | 8, 9, 12 | 1–11 |
-| 10, 11 | 1–9 and 11 |
+| 10, 11, 13, 14, 15 | 1–9 and 11 |
+| 16 | 1–9 |
 
-For both $r=10$ and $r=11$, the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
+For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
 
 ### What remains to be evaluated
 
-The [first report](PART-II.md) proves termination for every pair. With $S$ layer states and potential bound $B$, the relaxation uses at most $SB+1$ rounds. The state space can make evaluation impractical. The [second report](PART-II-V2.md) extends the explicit ranges. The [third report](PART-II-V3.md) reduces the remaining inputs to a finite set. The [fourth report](PART-II-V4.md) improves both large-rank thresholds and supplies periodic counterexamples for 45,020 additional pairs.
+For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](lean/tools/odd/progress.csv) contains **13,582,215 pending pairs**, counted in Lean by `Progress.pending_count`.
 
-The [current inventory](lean/tools/odd/reduced.csv) has **39,278,801 pending pairs** in 18 rows including the final empty range. Lean proves the count in `E612.Odd.Reduced.pending_count`. For $r\ge13$ outside this inventory the bound holds exactly when $t\le9$. At $r=13$ the pending multipliers are 10 through 13. The [Spanish calculator](lean/tools/odd/explorar-v4.html) runs offline after download. The Lean command below prints `unevaluated` when the explicit tests leave a pair pending. The full procedure `Reduced.resolve` decides every admissible pair in principle.
+| $t$ | Ranks awaiting explicit evaluation |
+|---|---|
+| 5 | 17–127 |
+| 6 | 17–139 |
+| 7 | 17–756 |
+| 8 | 17–948,167 |
+| 9 | 17–12,633,106 |
+
+The [Spanish calculator](lean/tools/odd/explorar-v5.html) runs offline after download. The Lean command below prints `unevaluated` on pending pairs. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
+
+The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
 
-Astra Max generated the part (ii) results and reports an incremental Lean build, kernel replay of 163 new v4 modules, 44 axiom reports and 48 examples. Astra Medium reviewed the original release, contributed the [asymptotic bridge](lean/OddAsymptotic.lean) and independently reproduced the v3 and v4 builds, kernel replays and inventory checks using cached dependencies. See the separate records for [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks). These are AI checks. Independent human review and priority remain unconfirmed.
+Astra Max generated the part (ii) results and reports a staged build and kernel replays for 166 new v5 theorem modules and the separate cycle module. Together the two suites give 96 axiom reports and 60 examples. Astra Medium contributed the [asymptotic bridge](lean/OddAsymptotic.lean), reproduced the [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks) checks, and matched the v5 archive against its patch, inventory and offline viewer. These are AI checks. Independent human review and priority remain unconfirmed.
 
 ## Part (i) · Even forbidden clique
 
@@ -77,17 +79,20 @@ the [1989 statement, page 78](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6
 ```sh
 cd lean
 lake exe cache get
-bash tools/odd/build-v4.sh
+bash tools/odd/build-v5.sh
 lake env lean Tests.lean
 lake env lean OddTests.lean
 lake env lean OddFurtherTests.lean
 lake env lean OddInfiniteTests.lean
 lake env lean OddReducedTests.lean
-lake env lean --run ExportReduced.lean 37475205 9
-lake env lean --run ExportReduced.lean 37475205 10
+lake env lean OddProgressTests.lean
+lake build Odd.JointCycles
+lake env lean JointCyclesTests.lean
+lake env lean --run ExportProgress.lean 12633107 9
+lake env lean --run ExportProgress.lean 12633107 10
 ```
 
-The staged script ends with `lake build`. The example commands return `true` and `false`, respectively. Allow several hours for a cold build and replay. See [reproduction instructions](PART-II-V4.md#reproduction) for certificate regeneration and kernel checks.
+The staged script ends with `lake build`. The example commands return `true` and `false`, respectively. Allow several hours for a cold build and replay. See [reproduction instructions](PART-II-V5.md#reproduction) for certificate regeneration and kernel checks.
 
 See [verification notes](lean/VERIFICATION.md) for the reduction, the
 table format, kernel replay, and optional regeneration. All proof inputs

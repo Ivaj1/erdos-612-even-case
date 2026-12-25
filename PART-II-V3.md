@@ -1,6 +1,6 @@
 # Erdős #612(ii) with fixed minimum degree
 
-For the improved bounds and current inventory see [v4](PART-II-V4.md). This historical report extends the [second report](PART-II-V2.md) and supersedes its inventory. The previous theorem files, including part (i), are unchanged. Astra Max generated the results. Max reports a successful Lean build and kernel replay for all 127 new library modules. See the [verification record](REVIEW-V3.md) for the checks performed by Astra Medium. Human review and priority remain unconfirmed.
+For the improved bounds and current inventory see [v5](PART-II-V5.md). This historical report extends the [second report](PART-II-V2.md) and supersedes its inventory. The previous theorem files, including part (i), are unchanged. Astra Max generated the results. Max reports a successful Lean build and kernel replay for all 127 new library modules. See the [verification record](REVIEW-V3.md) for the checks performed by Astra Medium. Human review and priority remain unconfirmed.
 
 ## Scope and results
 

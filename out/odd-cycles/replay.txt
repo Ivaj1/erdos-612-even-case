@@ -1,0 +1,3 @@
+$ lake env leanchecker --verbose Odd.JointCycles
+replaying Odd.JointCycles
+Exit status 0

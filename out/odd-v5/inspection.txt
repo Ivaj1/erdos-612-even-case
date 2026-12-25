@@ -1,0 +1,162 @@
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.stop : ℕ → ℕ :=
+fun t =>
+  if t = 5 then 128
+  else if t = 6 then 140 else if t = 7 then 757 else if t = 8 then 948168 else if t = 9 then 12633107 else 0
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+@necessary_rule : ∀ {r t : ℕ}, 2 ≤ r → 0 < t → Claim r (t * (3 * r - 1)) → rule r t
+remaining_iff : (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ rule r t)) ↔
+  ∀ (r t : ℕ), waiting r t → Claim r (t * (3 * r - 1))
+@explicit_original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ¬waiting r (d / (3 * r - 1)) →
+          ((∃ C,
+              ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+                G.Connected →
+                  G.CliqueFree (2 * r + 1) →
+                    G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+            rule r (d / (3 * r - 1)))
+@explicit_eventual : ∀ {r d : ℕ},
+  2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → ¬waiting r (d / (3 * r - 1)) → (Eventual r d ↔ rule r (d / (3 * r - 1)))
+def E612.Odd.Progress.waiting : ℕ → ℕ → Prop :=
+fun r t => 17 ≤ r ∧ r < stop t
+def E612.Odd.Palette.Legal : {d : ℕ} → ℕ → Palette.Letter d → Palette.Letter d → Palette.Letter d → Prop :=
+fun {d} k A B C =>
+  0 < Palette.cell B 0 ∧
+    ∀ i < k,
+      0 < Palette.cell B i → d ≤ Palette.others k A (k - 1 - i) + Palette.others k B i + Palette.others k C (k - 1 - i)
+def E612.Odd.Palette.Pass : ℕ → ℕ → ℕ → Prop :=
+fun k d p => ∃ f, ∀ (A B C : Palette.Letter d), Palette.Legal k A B C → ↑(f A B) + p ≤ Palette.mass k B + ↑(f B C)
+@Palette.degree_iff : ∀ {d r : ℕ},
+  2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Claim r d ↔ Palette.Pass (2 * r) d (r * (d / (3 * r - 1))))
+@Palette.evaluate_iff : ∀ {r t : ℕ}, 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Palette.evaluate r t = true)
+@upper : ∀ {r t : ℕ}, 13 ≤ r → 10 ≤ t → (Claim r (t * (3 * r - 1)) ↔ r ≤ 15 ∧ t = 11)
+@classified : ∀ {r t : ℕ}, 13 ≤ r → 0 < t → ¬waiting r t → (Claim r (t * (3 * r - 1)) ↔ t ≤ 9 ∨ r ≤ 15 ∧ t = 11)
+@large_degree : ∀ {r d : ℕ}, 12633107 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Claim r d ↔ d ≤ 9 * (3 * r - 1))
+@large_asymptotic : ∀ {r d : ℕ},
+  12633107 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C N,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              N ≤ Fintype.card V →
+                G.Connected →
+                  G.CliqueFree (2 * r + 1) →
+                    G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          d ≤ 9 * (3 * r - 1))
+@resolve_original : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          resolve r (d / (3 * r - 1)) = true)
+@resolve_eventual : ∀ {r d : ℕ}, 2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Eventual r d ↔ resolve r (d / (3 * r - 1)) = true)
+@resolve_sharp : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      (resolve r t = true ↔
+        ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V)
+pending_count : {p | p.2 ∈ Progress.pending p.1}.ncard = 13582215
+'E612.Odd.Palette.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.bfs_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.min_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.degree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.decide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Palette.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.reserve_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.safe8' does not depend on any axioms
+'E612.Odd.Joint.safe9' does not depend on any axioms
+'E612.Odd.Joint.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.reach8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.reach9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.rank8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.rank9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.necessary_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.explicit_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.explicit_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.upper_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.split_at_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.first_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.first_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.large_except_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.large_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.large_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.mem_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.finite_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.uses_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.resolve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.resolve_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.resolve_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.resolve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.mem_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.mem_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.entries_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.solved_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.up_to_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.sixteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT4.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT5.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT6.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Half.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT6.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT6.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT6.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT7.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Half.reuse_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Half.on_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT5.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.HalfT7.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

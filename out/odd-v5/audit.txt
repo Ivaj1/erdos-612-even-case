@@ -1,0 +1,182 @@
+$ bash tools/odd/audit-v5.sh --node
+74 periods, 31778 layers, 4173 overlapping pairs
+r=13 t=11 U=42 M=64 peak=64 iterations=132
+r=14 t=11 U=43 M=66 peak=66 iterations=108
+r=15 t=11 U=46 M=72 peak=72 iterations=136
+Checked Exceptional13.lean
+Checked Exceptional14.lean
+Checked Exceptional15.lean
+r=16 t=4 U=13 M=20 peak=20 iterations=16
+r=17 t=4 U=13 M=20 peak=20 iterations=19
+r=18 t=4 U=13 M=20 peak=20 iterations=19
+r=19 t=4 U=14 M=22 peak=22 iterations=20
+r=20 t=4 U=14 M=22 peak=22 iterations=22
+r=21 t=4 U=15 M=24 peak=24 iterations=24
+r=22 t=4 U=15 M=24 peak=24 iterations=23
+r=23 t=4 U=15 M=24 peak=24 iterations=25
+r=24 t=4 U=16 M=26 peak=26 iterations=27
+r=25 t=4 U=16 M=26 peak=26 iterations=28
+r=26 t=4 U=16 M=26 peak=26 iterations=28
+r=27 t=4 U=17 M=28 peak=28 iterations=29
+r=28 t=4 U=17 M=28 peak=28 iterations=30
+r=29 t=4 U=17 M=28 peak=28 iterations=34
+r=30 t=4 U=18 M=30 peak=30 iterations=35
+r=31 t=4 U=18 M=30 peak=30 iterations=35
+r=32 t=4 U=19 M=32 peak=32 iterations=36
+r=33 t=4 U=19 M=32 peak=32 iterations=35
+r=34 t=4 U=19 M=32 peak=32 iterations=37
+r=35 t=4 U=19 M=32 peak=32 iterations=39
+r=36 t=4 U=19 M=32 peak=32 iterations=40
+r=37 t=4 U=20 M=34 peak=34 iterations=41
+r=38 t=4 U=21 M=36 peak=36 iterations=42
+r=39 t=4 U=21 M=36 peak=36 iterations=44
+Checked FourDirect16.lean
+Checked FourDirect25.lean
+Checked FourDirect31.lean
+Checked FourDirect36.lean
+r=16 t=5 U=18 M=28 peak=28 iterations=21
+r=16 t=6 U=23 M=36 peak=36 iterations=31
+r=16 t=7 U=28 M=44 peak=44 iterations=34
+r=16 t=8 U=32 M=50 peak=50 iterations=65
+r=16 t=9 U=38 M=60 peak=60 iterations=49
+Checked SixteenT5.lean
+Checked SixteenT6.lean
+Checked SixteenT7.lean
+Checked SixteenT8.lean
+Checked SixteenT9.lean
+r=40 t=4 fixed point after 26 passes, peak 5439
+Checked HalfT4Data.lean
+Checked HalfT4Part0.lean
+Checked HalfT4Table.lean
+r=157 t=5 fixed point after 42 passes, peak 7767
+Checked HalfT5Data.lean
+Checked HalfT5Part0.lean
+Checked HalfT5Part1.lean
+Checked HalfT5Table.lean
+r=162 t=6 fixed point after 79 passes, peak 19050
+Checked HalfT6Data.lean
+Checked HalfT6Part0.lean
+Checked HalfT6Part1.lean
+Checked HalfT6Part2.lean
+Checked HalfT6Part3.lean
+Checked HalfT6Table.lean
+r=995 t=7 fixed point after 74 passes, peak 22502
+Checked HalfT7Data.lean
+Checked HalfT7Part0.lean
+Checked HalfT7Part1.lean
+Checked HalfT7Part2.lean
+Checked HalfT7Part3.lean
+Checked HalfT7Part4.lean
+Checked HalfT7Table.lean
+Expanded integer check, t = 8, N = 2848, D = 65536, U = 36, L = 33423, Q = 4100, R = 1050000
+75231 sorted leaves in increasing resolutions 3660 2997 9477 10832 48265
+450562 oriented leaves cover 8111104 unit triangles exactly once
+4059825 vertices satisfy rotation and reflection, no edge conflicts
+437439922 local inequalities, slopes 34300 through 126736, largest correction 787840 of 935844, passes 3
+5370 roots and 80375 checked leaves.
+Checked JointT8Vertices
+Checked JointT8Part0
+Checked JointT8Part1
+Checked JointT8Part2
+Checked JointT8Part3
+Checked JointT8Part4
+Checked JointT8Part5
+Checked JointT8Part6
+Checked JointT8Part7
+Checked JointT8Part8
+Checked JointT8Part9
+Checked JointT8Part10
+Checked JointT8Part11
+Checked JointT8Part12
+Checked JointT8Part13
+Checked JointT8Part14
+Checked JointT8Part15
+Checked JointT8Part16
+Checked JointT8Part17
+Checked JointT8Part18
+Checked JointT8Part19
+Checked JointT8Part20
+Checked JointT8Part21
+Checked JointT8Part22
+Checked JointT8Part23
+Checked JointT8Part24
+Checked JointT8Part25
+Checked JointT8Part26
+Checked JointT8Part27
+Checked JointT8Part28
+Checked JointT8Part29
+Checked JointT8Part30
+Checked JointT8Part31
+Checked JointT8Part32
+Checked JointT8Part33
+Checked JointT8Part34
+Checked JointT8Part35
+Checked JointT8Part36
+Checked JointT8Part37
+Checked JointT8Part38
+Checked JointT8Part39
+Checked JointT8Table
+Expanded integer check, t = 9, N = 2848, D = 65536, U = 36, L = 33423, Q = 37000, R = 14000000
+91157 sorted leaves in increasing resolutions 3781 2467 7422 16667 60820
+546070 oriented leaves cover 8111104 unit triangles exactly once
+4059825 vertices satisfy rotation and reflection, no edge conflicts
+505651151 local inequalities, slopes 33549 through 123656, largest correction 862130 of 902421, passes 3
+5370 roots and 96269 checked leaves.
+Checked JointT9Vertices
+Checked JointT9Part0
+Checked JointT9Part1
+Checked JointT9Part2
+Checked JointT9Part3
+Checked JointT9Part4
+Checked JointT9Part5
+Checked JointT9Part6
+Checked JointT9Part7
+Checked JointT9Part8
+Checked JointT9Part9
+Checked JointT9Part10
+Checked JointT9Part11
+Checked JointT9Part12
+Checked JointT9Part13
+Checked JointT9Part14
+Checked JointT9Part15
+Checked JointT9Part16
+Checked JointT9Part17
+Checked JointT9Part18
+Checked JointT9Part19
+Checked JointT9Part20
+Checked JointT9Part21
+Checked JointT9Part22
+Checked JointT9Part23
+Checked JointT9Part24
+Checked JointT9Part25
+Checked JointT9Part26
+Checked JointT9Part27
+Checked JointT9Part28
+Checked JointT9Part29
+Checked JointT9Part30
+Checked JointT9Part31
+Checked JointT9Part32
+Checked JointT9Part33
+Checked JointT9Part34
+Checked JointT9Part35
+Checked JointT9Part36
+Checked JointT9Part37
+Checked JointT9Part38
+Checked JointT9Part39
+Checked JointT9Part40
+Checked JointT9Part41
+Checked JointT9Part42
+Checked JointT9Part43
+Checked JointT9Part44
+Checked JointT9Part45
+Checked JointT9Part46
+Checked JointT9Table
+[Lean output in inspection.txt]
+79 transitive axiom reports checked.
+55 kernel examples checked.
+Checked all 74 coloured periods and the three exceptional indices.
+Offline viewer checked on 431340 queries and three large inputs.
+Matched all 1016 rows exported by Lean.
+Counts by multiplier {5: 111, 6: 123, 7: 740, 8: 948151, 9: 12633090}
+7 intervals, 13582215 unevaluated pairs.
+Exit status 0

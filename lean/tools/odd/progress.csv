@@ -1,0 +1,8 @@
+r_min,r_max_inclusive,count_per_r,unevaluated_t_inclusive
+13,16,0,
+17,127,5,5-9
+128,139,4,6-9
+140,756,3,7-9
+757,948167,2,8-9
+948168,12633106,1,9
+12633107,infinity,0,

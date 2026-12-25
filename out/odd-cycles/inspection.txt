@@ -1,0 +1,40 @@
+def E612.Odd.Joint.Limits.seen : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun t J h r b z v n => n * (3 * t) ≤ 5696 * b ∨ (9 * t * r + 3 * h) * n ≤ 17088 * r * b + 2848 * h * z + 8544 * J * v
+def E612.Odd.Joint.Limits.side : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ → Adaptive.Fees → Adaptive.Fees → Prop :=
+fun t J h r i j s f g =>
+  ∀ (p q : ℕ),
+    1 ≤ p →
+      p < 36 →
+        1 ≤ q →
+          q < 36 →
+            seen t J h r q 1 1 j →
+              seen t J h r (p * q) (p + q) (max p q) (i * q + j * p + min p q) → f p - g q ≤ (↑q - ↑t) * s
+def E612.Odd.Joint.Limits.localTest : ℕ → ℕ → ℕ → ℕ → (ℕ → ℕ) → Prop :=
+fun t J h r P =>
+  ∀ (i j k : ℕ),
+    i + j + k + 2 = 2848 →
+      ∃ f g e,
+        side t J h r i j (Adaptive.S P j k i 1) f g ∧
+          side t J h r j k (Adaptive.S P k i j 1) g e ∧ side t J h r k i (Adaptive.S P i j k 1) e f
+@local_of_verified : ∀ {ρ : Spec} {P : ℕ → ℕ},
+  Safe ρ → Adaptive.Anchor P → Rows ρ P 60 → localTest ρ.t ρ.reach ρ.offset ρ.rank P
+@flexible9 : ∀ {J h r : ℕ} {bias : ℤ},
+  funded T9.cfg J bias → 3 * (J + 26) < h → localTest 9 J h r T9.vals → 12560692 ≤ r
+@flexible8 : ∀ {J h r : ℕ} {bias : ℤ}, funded T8.cfg J bias → 3 * (J + 27) < h → localTest 8 J h r T8.vals → 939162 ≤ r
+'E612.Odd.Joint.Limits.seen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.local_of_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.at9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.at8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.slopes9' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Joint.Limits.slopes8' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Joint.Limits.exclude9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.exclude8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.flexible9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.flexible8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.forcing9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.forcing8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.stable9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.stable8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.width9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Joint.Limits.width8' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+$ lake --log-level=error build Odd.JointCycles
+✔ [18743/18744] Built Odd.JointCycles (10s)
+Build completed successfully (18744 jobs).
+Exit status 0
