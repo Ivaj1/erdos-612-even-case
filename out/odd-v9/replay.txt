@@ -1,0 +1,301 @@
+lake env leanchecker --verbose Odd.ShearT8Part0
+replaying Odd.ShearT8Part0
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part1
+replaying Odd.ShearT8Part1
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part2
+replaying Odd.ShearT8Part2
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part3
+replaying Odd.ShearT8Part3
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part4
+replaying Odd.ShearT8Part4
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part5
+replaying Odd.ShearT8Part5
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part6
+replaying Odd.ShearT8Part6
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part7
+replaying Odd.ShearT8Part7
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part8
+replaying Odd.ShearT8Part8
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part9
+replaying Odd.ShearT8Part9
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part10
+replaying Odd.ShearT8Part10
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part11
+replaying Odd.ShearT8Part11
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part12
+replaying Odd.ShearT8Part12
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part13
+replaying Odd.ShearT8Part13
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part14
+replaying Odd.ShearT8Part14
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part15
+replaying Odd.ShearT8Part15
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part16
+replaying Odd.ShearT8Part16
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part17
+replaying Odd.ShearT8Part17
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part18
+replaying Odd.ShearT8Part18
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part19
+replaying Odd.ShearT8Part19
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part20
+replaying Odd.ShearT8Part20
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part21
+replaying Odd.ShearT8Part21
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part22
+replaying Odd.ShearT8Part22
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part23
+replaying Odd.ShearT8Part23
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part24
+replaying Odd.ShearT8Part24
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part25
+replaying Odd.ShearT8Part25
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part26
+replaying Odd.ShearT8Part26
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part27
+replaying Odd.ShearT8Part27
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part28
+replaying Odd.ShearT8Part28
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part29
+replaying Odd.ShearT8Part29
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part30
+replaying Odd.ShearT8Part30
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part31
+replaying Odd.ShearT8Part31
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part32
+replaying Odd.ShearT8Part32
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part33
+replaying Odd.ShearT8Part33
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part34
+replaying Odd.ShearT8Part34
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part35
+replaying Odd.ShearT8Part35
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part36
+replaying Odd.ShearT8Part36
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part37
+replaying Odd.ShearT8Part37
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part38
+replaying Odd.ShearT8Part38
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT8Part39
+replaying Odd.ShearT8Part39
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part0
+replaying Odd.ShearT9Part0
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part1
+replaying Odd.ShearT9Part1
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part2
+replaying Odd.ShearT9Part2
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part3
+replaying Odd.ShearT9Part3
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part4
+replaying Odd.ShearT9Part4
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part5
+replaying Odd.ShearT9Part5
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part6
+replaying Odd.ShearT9Part6
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part7
+replaying Odd.ShearT9Part7
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part8
+replaying Odd.ShearT9Part8
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part9
+replaying Odd.ShearT9Part9
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part10
+replaying Odd.ShearT9Part10
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part11
+replaying Odd.ShearT9Part11
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part12
+replaying Odd.ShearT9Part12
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part13
+replaying Odd.ShearT9Part13
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part14
+replaying Odd.ShearT9Part14
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part15
+replaying Odd.ShearT9Part15
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part16
+replaying Odd.ShearT9Part16
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part17
+replaying Odd.ShearT9Part17
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part18
+replaying Odd.ShearT9Part18
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part19
+replaying Odd.ShearT9Part19
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part20
+replaying Odd.ShearT9Part20
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part21
+replaying Odd.ShearT9Part21
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part22
+replaying Odd.ShearT9Part22
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part23
+replaying Odd.ShearT9Part23
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part24
+replaying Odd.ShearT9Part24
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part25
+replaying Odd.ShearT9Part25
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part26
+replaying Odd.ShearT9Part26
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part27
+replaying Odd.ShearT9Part27
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part28
+replaying Odd.ShearT9Part28
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part29
+replaying Odd.ShearT9Part29
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part30
+replaying Odd.ShearT9Part30
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part31
+replaying Odd.ShearT9Part31
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part32
+replaying Odd.ShearT9Part32
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part33
+replaying Odd.ShearT9Part33
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part34
+replaying Odd.ShearT9Part34
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part35
+replaying Odd.ShearT9Part35
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part36
+replaying Odd.ShearT9Part36
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part37
+replaying Odd.ShearT9Part37
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part38
+replaying Odd.ShearT9Part38
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part39
+replaying Odd.ShearT9Part39
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part40
+replaying Odd.ShearT9Part40
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part41
+replaying Odd.ShearT9Part41
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part42
+replaying Odd.ShearT9Part42
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part43
+replaying Odd.ShearT9Part43
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part44
+replaying Odd.ShearT9Part44
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part45
+replaying Odd.ShearT9Part45
+Exit status 0
+lake env leanchecker --verbose Odd.ShearT9Part46
+replaying Odd.ShearT9Part46
+Exit status 0
++ lake env leanchecker --verbose Odd.ShearCore Odd.ShearT8Vertices Odd.ShearT8Table Odd.ShearT9Vertices Odd.ShearT9Table
+replaying Odd.ShearT9Table
+replaying Odd.ShearT9Vertices
+replaying Odd.ShearT8Table
+replaying Odd.ShearT8Vertices
+replaying Odd.ShearCore
++ lake env leanchecker --verbose Odd.ShearTile Odd.ShearTree Odd.ShearFees Odd.ShearBridge Odd.ShearEdge Odd.ShearLine Odd.ShearAverage Odd.ShearPlans Odd.ShearFloor Odd.ShearNine Odd.ShearTail Odd.ShearInventory Odd.LipBorder Odd.LipStep Odd.LipPlans Odd.LoopEnergy Odd.LoopPressure Odd.LoopSpan Odd.LoopLower Odd.LoopUpper Odd.LoopFilter Odd.LoopBarrier Odd.LoopDual Odd.LoopSmooth OddShear
+replaying OddShear
+replaying Odd.LoopSmooth
+replaying Odd.LoopDual
+replaying Odd.LoopBarrier
+replaying Odd.LoopFilter
+replaying Odd.LoopUpper
+replaying Odd.LoopLower
+replaying Odd.LoopSpan
+replaying Odd.LoopPressure
+replaying Odd.LoopEnergy
+replaying Odd.LipPlans
+replaying Odd.LipStep
+replaying Odd.LipBorder
+replaying Odd.ShearInventory
+replaying Odd.ShearTail
+replaying Odd.ShearNine
+replaying Odd.ShearFloor
+replaying Odd.ShearPlans
+replaying Odd.ShearAverage
+replaying Odd.ShearLine
+replaying Odd.ShearEdge
+replaying Odd.ShearBridge
+replaying Odd.ShearFees
+replaying Odd.ShearTree
+replaying Odd.ShearTile
++ echo 'Exit status 0'
+Exit status 0
++ lake env leanchecker --verbose Odd.LoopMirror Odd.LoopWalk OddMirror
+replaying OddMirror
+replaying Odd.LoopWalk
+replaying Odd.LoopMirror
++ echo 'Exit status 0'
+Exit status 0

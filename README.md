@@ -3,11 +3,17 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V8.md)** has an exact decision procedure for every admissible pair. For every $r \ge 8\,424\,353$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V9.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
+
+### Boundary estimates and the pair relaxation
+
+The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establish **2,151,173 additional positive cases** across five intervals. The first ranks covered by the new proofs are 99, 134, 518, 462,872 and 6,443,719 for multipliers 5 through 9 respectively.
+
+[Mirror.exact_reduction](lean/OddMirror.lean) gives an equivalence for the pair relaxation only. Absence of a profitable loop implies the diameter bound for graphs of minimum degree exactly $d$ by `Mirror.sufficient`. A negative loop in the relaxation still needs the [five-width test](PART-II-V6.md) to yield a graph counterexample.
 
 ### Hexagonal averaging and rank 17
 
@@ -27,7 +33,7 @@ For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, wh
 
 ### Explicit results
 
-For every $r\ge8\,424\,353$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Hex.large_iff` and `explicit_eventual` in [HexInventory.lean](lean/Odd/HexInventory.lean). The threshold is sufficient. Its optimality is unknown.
+For every $r\ge6\,443\,719$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Shear.large_iff` and `explicit_eventual` in [ShearInventory.lean](lean/Odd/ShearInventory.lean). The threshold is sufficient. Its optimality is unknown.
 
 For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 4 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
 
@@ -46,21 +52,23 @@ For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, t
 
 ### What remains to be evaluated
 
-For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](out/odd-v8/pending.csv) contains **9,058,425 pending pairs**, counted in Lean by `Hex.pending_count`.
+For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](out/odd-v9/pending.csv) contains **6,907,252 pending pairs**, counted in Lean by `Shear.pending_count`.
 
 | $t$ | Ranks awaiting explicit evaluation |
 |---|---|
-| 5 | 18–127 |
-| 6 | 18–139 |
-| 7 | 18–756 |
-| 8 | 18–633,136 |
-| 9 | 18–8,424,352 |
+| 5 | 18–98 |
+| 6 | 18–133 |
+| 7 | 18–517 |
+| 8 | 18–462,871 |
+| 9 | 18–6,443,718 |
 
-For the current table use `E612.Odd.Hex.verdict r t` after importing `OddHex`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddHexTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
+For the current table use `E612.Odd.Shear.verdict r t` after importing `OddShear`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddShearTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
 
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+For v9, Astra Max reports an incremental build with 19,949 jobs, 120 new modules replayed with `leanchecker`, 58 transitive axiom reports and 26 examples. Astra Medium matched the patch against the archive and inspected the statements and inventory. See [instructions and logs](PART-II-V9.md#reproduction-and-scope).
 
 For v8, Astra Max reports an incremental build with 19,705 jobs, 42 transitive axiom reports, 25 examples and kernel replays for 20 modules. Astra Medium matched the patch on public v7 against the archive and inspected the statements. See [instructions and logs](PART-II-V8.md#reproduction).
 
@@ -113,6 +121,7 @@ lake env lean JointCyclesTests.lean
 lake env lean OddScalarTests.lean
 lake env lean OddDischargeTests.lean
 lake env lean OddHexTests.lean
+lake env lean OddShearTests.lean
 lake env lean --run ExportProgress.lean 12633107 9
 lake env lean --run ExportProgress.lean 12633107 10
 ```

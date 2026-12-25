@@ -1,0 +1,253 @@
+$ bash tools/odd/audit-v9.sh
+5370 roots and 96269 checked leaves.
+Checked ShearT9Vertices
+Checked ShearT9Part0
+Checked ShearT9Part1
+Checked ShearT9Part2
+Checked ShearT9Part3
+Checked ShearT9Part4
+Checked ShearT9Part5
+Checked ShearT9Part6
+Checked ShearT9Part7
+Checked ShearT9Part8
+Checked ShearT9Part9
+Checked ShearT9Part10
+Checked ShearT9Part11
+Checked ShearT9Part12
+Checked ShearT9Part13
+Checked ShearT9Part14
+Checked ShearT9Part15
+Checked ShearT9Part16
+Checked ShearT9Part17
+Checked ShearT9Part18
+Checked ShearT9Part19
+Checked ShearT9Part20
+Checked ShearT9Part21
+Checked ShearT9Part22
+Checked ShearT9Part23
+Checked ShearT9Part24
+Checked ShearT9Part25
+Checked ShearT9Part26
+Checked ShearT9Part27
+Checked ShearT9Part28
+Checked ShearT9Part29
+Checked ShearT9Part30
+Checked ShearT9Part31
+Checked ShearT9Part32
+Checked ShearT9Part33
+Checked ShearT9Part34
+Checked ShearT9Part35
+Checked ShearT9Part36
+Checked ShearT9Part37
+Checked ShearT9Part38
+Checked ShearT9Part39
+Checked ShearT9Part40
+Checked ShearT9Part41
+Checked ShearT9Part42
+Checked ShearT9Part43
+Checked ShearT9Part44
+Checked ShearT9Part45
+Checked ShearT9Part46
+Checked ShearT9Table
+5370 roots and 80375 checked leaves.
+Checked ShearT8Vertices
+Checked ShearT8Part0
+Checked ShearT8Part1
+Checked ShearT8Part2
+Checked ShearT8Part3
+Checked ShearT8Part4
+Checked ShearT8Part5
+Checked ShearT8Part6
+Checked ShearT8Part7
+Checked ShearT8Part8
+Checked ShearT8Part9
+Checked ShearT8Part10
+Checked ShearT8Part11
+Checked ShearT8Part12
+Checked ShearT8Part13
+Checked ShearT8Part14
+Checked ShearT8Part15
+Checked ShearT8Part16
+Checked ShearT8Part17
+Checked ShearT8Part18
+Checked ShearT8Part19
+Checked ShearT8Part20
+Checked ShearT8Part21
+Checked ShearT8Part22
+Checked ShearT8Part23
+Checked ShearT8Part24
+Checked ShearT8Part25
+Checked ShearT8Part26
+Checked ShearT8Part27
+Checked ShearT8Part28
+Checked ShearT8Part29
+Checked ShearT8Part30
+Checked ShearT8Part31
+Checked ShearT8Part32
+Checked ShearT8Part33
+Checked ShearT8Part34
+Checked ShearT8Part35
+Checked ShearT8Part36
+Checked ShearT8Part37
+Checked ShearT8Part38
+Checked ShearT8Part39
+Checked ShearT8Table
+t=8, J=1823, h=5551, rank=462872, beta=75393929634880147488, fees=(7,9), mask=(29,1)
+t=9, J=17044, h=51211, rank=6443719, beta=603593843719247444736, fees=(8,10), mask=(29,2)
+6907252 remaining, 2151173 newly classified.
+t=8, strict triples=8, derivative sums and balance [0, 0, 0, 0, 0, 0, 0, -133116431970087599442064042222570642616511103299]
+t=9, strict triples=8, derivative sums and balance [0, 0, 0, 0, 0, 0, 0, -770116612273613411963442534631427876913273419621]
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+def E612.Odd.Shear.waiting : ℕ → ℕ → Prop :=
+fun r t => 18 ≤ r ∧ r < Shear.stop t
+def E612.Odd.Shear.stop : ℕ → ℕ :=
+fun t =>
+  if t = 5 then 99
+  else if t = 6 then 134 else if t = 7 then 518 else if t = 8 then 462872 else if t = 9 then 6443719 else 0
+def E612.Odd.Flux.passes : ℕ → ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun r t n a u =>
+  have M := Flux.mass t n u;
+  have A := Flux.area r t n a u;
+  Flux.cost r t < M ∧ 2 * Flux.cost r t ^ 2 < 3 * ↑r * ↑n ∧ 2 * Flux.cost r t * M < 3 * A ∧ 3 * A ≤ 2 * M ^ 2
+def E612.Odd.Flux.cost : ℕ → ℕ → ℚ :=
+fun r t => (↑r * ↑t - (↑t - 1)) / (↑t - 1)
+def E612.Odd.Mirror.reduced : ℕ → ℕ → ℕ → Mirror.Label → Prop :=
+fun r d t B =>
+  Mirror.increasing r d B ∧
+    Mirror.sites r d t B ∧ ∀ (x y w : ℕ), Mirror.live r d y x w → 0 ≤ B x y (Mirror.first r d x y w) + B y x w
+E612.Odd.Mirror.threshold {r d x y u w : ℕ} (v : Mirror.live r d y x w) :
+  Mirror.link r d x y u w ↔ Mirror.first r d x y w ≤ u
+E612.Odd.Mirror.equivalent {r d t : ℕ} : (∃ P, Mirror.transfer r d t P) ↔ ∃ B, Mirror.reduced r d t B
+E612.Odd.Mirror.cap_eq {d t : ℕ} : Mirror.cap d t = t * ((d + t) * ((d + t) * t)) + 2 * t
+E612.Odd.Mirror.truncate {r d t : ℕ} :
+  Mirror.clear (Mirror.edge r d) Mirror.price t ↔ Mirror.clear (Mirror.finiteEdge r d t) Mirror.price t
+E612.Odd.Mirror.exact_reduction {r d t : ℕ} :
+  (∃ B, Mirror.reduced r d t B) ↔ Mirror.clear (Mirror.finiteEdge r d t) Mirror.price t
+E612.Odd.Mirror.sufficient {r d t : ℕ} (hr : 2 ≤ r) (ht : 0 < t) (hd : d = t * (3 * r - 1))
+  (h : Mirror.clear (Mirror.finiteEdge r d t) Mirror.price t) : Claim r d
+E612.Odd.Shear.original {r t d : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (hd : d = t * (3 * r - 1)) (done : ¬Shear.waiting r t) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C) ↔
+    Progress.rule r t
+E612.Odd.Shear.sharp {r t : ℕ} (hr : 2 ≤ r) (ht : 0 < t) (done : ¬Shear.waiting r t) :
+  Progress.rule r t ↔
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected → G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V
+E612.Odd.Shear.explicit_original {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Shear.waiting r (d / (3 * r - 1))) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+    Progress.rule r (d / (3 * r - 1))
+E612.Odd.Shear.explicit_eventual {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Shear.waiting r (d / (3 * r - 1))) : Eventual r d ↔ Progress.rule r (d / (3 * r - 1))
+E612.Odd.Shear.remaining_iff :
+  (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Progress.rule r t)) ↔
+    ∀ (r t : ℕ), Shear.waiting r t → Claim r (t * (3 * r - 1))
+E612.Odd.Shear.solved_count : ({p | p.2 ∈ Hex.pending p.1} \ {p | p.2 ∈ Shear.pending p.1}).ncard = 2151173
+E612.Odd.Shear.pending_count : {p | p.2 ∈ Shear.pending p.1}.ncard = 6907252
+E612.Odd.Shear.Limits.exact8 {j h r : ℕ} {b : ℤ}
+  (safe : Hex.Safe { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b })
+  (fund : Shear.Funded { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b }) : 462872 ≤ r
+E612.Odd.Shear.Limits.exact9 {j h r : ℕ} {b : ℤ}
+  (safe : Hex.Safe { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b })
+  (fund : Shear.Funded { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b }) : 6443719 ≤ r
+E612.Odd.Shear.Limits.free8 {j h r : ℕ} {b : ℤ}
+  (safe : Hex.Safe { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b })
+  (fund : Shear.Limits.relaxed { s := Joint.T8.cfg, reach := j, offset := h, rank := r, bias := b }) : 318083 ≤ r
+E612.Odd.Shear.Limits.free9 {j h r : ℕ} {b : ℤ}
+  (safe : Hex.Safe { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b })
+  (fund : Shear.Limits.relaxed { s := Joint.T9.cfg, reach := j, offset := h, rank := r, bias := b }) : 4214089 ≤ r
+E612.Odd.Flux.graph {r t d : ℕ} (hr : 2 ≤ r) (ht : 2 ≤ t) (hd : d = t * (3 * r - 1)) :
+  ¬Claim r d ↔
+    ∃ n ≤ Loads.limit d t,
+      ∃ a,
+        Scalar.Word (2 * r) d n a (Scalar.excess d n a) ∧
+          Scalar.failed r t n a ∧ (∀ (i : ℕ), a i ≤ 2 * d) ∧ Flux.screen r t n a (Scalar.excess d n a)
+E612.Odd.Flux.test {r t d s : ℕ} {a u : ℕ → ℕ} (h : Scalar.Word (2 * r) d (3 * s) a u) (hr : 2 ≤ r) (ht : 2 ≤ t)
+  (hd : d = t * (3 * r - 1)) (bad : Scalar.failed r t (3 * s) a) : Flux.passes r t (3 * s) a u
+E612.Odd.Flux.Barrier.survives : Flux.passes 18 9 363 Flux.Barrier.a Flux.Barrier.u
+E612.Odd.Flux.Barrier.illegal : ¬Scalar.Word (2 * 18) 477 363 Flux.Barrier.a Flux.Barrier.u
+E612.Odd.Flux.Dual.failure (t : ℕ) (ht : t = 8 ∨ t = 9) (b : Fin 7 → ℝ) :
+  ∃ s, Flux.Dual.legal t s ∧ ↑(Flux.Dual.balance t s) + deriv (Flux.Dual.path b t s) 0 < 0
+'E612.Odd.Mirror.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.finite_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mirror.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Lip.border_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Lip.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Lip.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Lip.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Lip.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.Band.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.coupons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.Limits.exact8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.Limits.exact9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.Limits.free8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.Limits.free9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Barrier.entries' does not depend on any axioms
+'E612.Odd.Flux.Barrier.averages' does not depend on any axioms
+'E612.Odd.Flux.Barrier.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Barrier.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Barrier.illegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Dual.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Dual.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Dual.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Dual.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Flux.Dual.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.explicit_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.explicit_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Shear.solved_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+58 transitive axiom reports checked.
+26 kernel examples checked.
+Exit status 0
