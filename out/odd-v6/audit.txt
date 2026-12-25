@@ -1,0 +1,274 @@
+{'markers': 10421, 'periods': 74, 'layers': 31778}
+All scalar certificates match the source.
+t r_max d_max cap_limit states_at_max min_period_3k min_period_other
+5 127 1900 15 3481871841 60 80
+6 139 2496 18 8551006807 63 85
+7 756 15869 21 466409588023 333 442
+8 948167 22756000 24 1244876683249424601 406359 541810
+9 12633106 341093853 27 352292711159511811693 5329593 7106123
+Residual pairs 13582215
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+def E612.Odd.Progress.stop : ℕ → ℕ :=
+fun t =>
+  if t = 5 then 128
+  else if t = 6 then 140 else if t = 7 then 757 else if t = 8 then 948168 else if t = 9 then 12633107 else 0
+def E612.Odd.Scalar.candidate : ℕ → ℕ → ℕ → ℕ → (ℕ → ℕ) → Prop :=
+fun r t d n a =>
+  0 < n ∧
+    n ≤ Mark.states d (Mark.limit r d) ∧
+      Scalar.longEnough r t n ∧
+        Function.Periodic a n ∧
+          (∀ (i : ℕ), a i ≤ 2 * d) ∧
+            Scalar.listOK (2 * r) d n a ∧ Scalar.failed r t n a ∧ Scalar.Outer d t n a (Scalar.excess d n a)
+def E612.Odd.Scalar.obstruction : ℕ → ℕ → Prop :=
+fun r t =>
+  have d := t * (3 * r - 1);
+  Progress.waiting r t ∧
+    ∃ n a,
+      Scalar.candidate r t d n a ∧
+        ∀ (s : ℕ),
+          2 ≤ s →
+            s < r ∨ Progress.stop t ≤ s →
+              ∀ (m : ℕ → ℕ),
+                Function.Periodic m (3 * n) → ¬Phase.project d (2 * s) (t * (3 * s - 1)) a (Scalar.excess d n a) m
+def E612.Odd.Phase.project : ℕ → ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun d K D a u m =>
+  Phase.capOK K D u m ∧
+    Phase.Box (fun i => ↑(Phase.low K D u m i) - ↑(a (i + 2))) (fun i => ↑(Phase.high u m i) - ↑(a (i + 2))) (↑D - ↑d)
+def E612.Odd.Phase.Box : (ℕ → ℤ) → (ℕ → ℤ) → ℤ → Prop :=
+fun lo hi D =>
+  (∀ (i j : ℕ), i % 3 = j % 3 → lo i ≤ hi j) ∧
+    ∀ (i j k : ℕ), i % 3 = 0 → j % 3 = 1 → k % 3 = 2 → lo i + lo j + lo k ≤ D ∧ D ≤ hi i + hi j + hi k
+@Scalar.degree : ∀ {r d : ℕ},
+  2 ≤ r →
+    2 ≤ d →
+      3 * r - 1 ∣ d →
+        ((∃ C,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              G.Connected →
+                G.CliqueFree (2 * r + 1) →
+                  G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          Scalar.solve r (d / (3 * r - 1)) = true)
+@Scalar.eventual : ∀ {r d : ℕ}, 2 ≤ r → 2 ≤ d → 3 * r - 1 ∣ d → (Eventual r d ↔ Scalar.solve r (d / (3 * r - 1)) = true)
+@Scalar.sharp : ∀ {r t : ℕ},
+  2 ≤ r →
+    0 < t →
+      (Scalar.solve r t = true ↔
+        ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V)
+Scalar.remaining : (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Progress.rule r t)) ↔
+  ¬∃ r t, Scalar.obstruction r t
+@Scalar.induction_step : ∀ {r t : ℕ},
+  Progress.waiting r t →
+    (∀ (s : ℕ), 2 ≤ s → s < r → Claim s (t * (3 * s - 1))) → (¬Claim r (t * (3 * r - 1)) ↔ Scalar.obstruction r t)
+@Mark.word_iff : ∀ {r t d : ℕ},
+  2 ≤ r →
+    0 < t →
+      d = t * (3 * r - 1) →
+        (¬Claim r d ↔
+          ∃ n ≤ Mark.states d (Mark.limit r d),
+            ∃ a, Scalar.Word (2 * r) d n a (Scalar.excess d n a) ∧ Scalar.failed r t n a ∧ ∀ (i : ℕ), a i ≤ 2 * d)
+@Mark.quadratic : ∀ {r t d : ℕ},
+  2 ≤ r →
+    d = t * (3 * r - 1) → Fintype.card (Mark.Node d (Mark.limit r d)) ≤ (2 * d + 1) ^ 2 * (5 * t * (5 * t + 1) + 1)
+@Scalar.search_iff : ∀ {r t d : ℕ},
+  17 ≤ r → 5 ≤ t → t ≤ 9 → d = t * (3 * r - 1) → (¬Claim r d ↔ ∃ n a, Scalar.candidate r t d n a)
+@Phase.project_iff : ∀ {d k K D n : ℕ} {a u m : ℕ → ℕ},
+  Scalar.Word k d n a u → 3 ∣ n → Function.Periodic m n → (Phase.project d K D a u m ↔ ∃ b, Phase.Fits K D n b u m)
+@Phase.interval : ∀ {n v w r t s R : ℕ} {a b u m p q : ℕ → ℕ},
+  2 ≤ r →
+    0 < t →
+      2 ≤ s →
+        2 ≤ R →
+          Phase.Fits (2 * r) (t * (3 * r - 1)) n a u m →
+            Phase.Fits (2 * s) (t * (3 * s - 1)) n b u p →
+              3 ∣ n →
+                Scalar.failed r t n a →
+                  0 < v + w →
+                    (v + w) * R = v * r + w * s →
+                      (∀ (i : ℕ), (v + w) * q i = v * m i + w * p i) →
+                        Function.Periodic q n → ¬Claim R (t * (3 * R - 1))
+@Scalar.residual : ∀ {r t d : ℕ} {V : Type} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  G.Connected →
+    G.CliqueFree (2 * r + 1) →
+      G.minDegree = d →
+        17 ≤ r →
+          5 ≤ t →
+            t ≤ 9 →
+              d = t * (3 * r - 1) →
+                ∃ x,
+                  (r + 1) * (r * t * (G.diam + 1)) ≤
+                      (r + 1) * Fintype.card V + r * t * Scalar.events G x d (Scalar.cutoff t) ∧
+                    3 * Scalar.events G x d (Scalar.cutoff t) ≤ G.diam + 1 ∧
+                      (Scalar.events G x d (Scalar.cutoff t) ≤ r + 1 → r * t * G.diam ≤ Fintype.card V)
+@Scalar.Word.peak : ∀ {r t n d U : ℕ} {a u : ℕ → ℕ},
+  Scalar.Word (2 * r) d n a u →
+    2 ≤ r →
+      d = t * (3 * r - 1) →
+        Scalar.failed r t n a →
+          0 < U → U ≤ 16 → 2 * r * U ≤ d → ∃ i < n, Scalar.small d a (i + 1) ∧ (U < u i ∨ U < u (i + 3))
+@Scalar.Word.length : ∀ {r t d n : ℕ} {a u : ℕ → ℕ},
+  Scalar.Word (2 * r) d n a u → 2 ≤ r → 0 < t → d = t * (3 * r - 1) → Scalar.failed r t n a → Scalar.longEnough r t n
+Progress.pending_count : {p | p.2 ∈ Progress.pending p.1}.ncard = 13582215
+'E612.Odd.Loads.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.bump_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.pass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Circuit.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.witness_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Loads.failure_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Flank.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.to_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Circuit.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mark.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.project_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.change_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.Mix.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.barrier5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.barrier6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.barrier7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.barrier8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Phase.barrier9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.no_small_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.Word.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.wrap_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.bfs_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.induction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths13_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths13_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths14_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths14_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths14_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths15_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths15_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths15_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths16_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths16_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths16_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths16_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths17_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths17_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths17_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths17_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths18_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths18_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths18_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths19_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths19_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths19_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths20_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths20_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths20_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths21_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths21_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths21_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths22_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths22_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths23_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths23_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths23_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths24_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths24_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths25_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths25_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths26_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths26_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths27_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths27_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths28_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths28_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths29_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths29_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths30_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths30_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths31_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths31_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths32_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths33_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths34_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths35_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths35_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths36_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths36_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths37_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths37_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths38_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths38_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths39_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths40_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths41_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths42_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths43_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths44_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths45_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths46_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths47_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths48_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths49_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths50_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Scalar.widths52_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+140 transitive axiom reports checked.
+21 kernel examples checked.
+Exit status 0

@@ -9,6 +9,12 @@ This repository studies both parts of the [1989 conjecture, pp. 78–79](https:/
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
+### A five-layer criterion
+
+The [v6 report](PART-II-V6.md) and [Lean entry point](lean/OddScalar.lean) give an equivalent test. The bound fails exactly when a cyclic sequence of positive layer widths passes the local tests on every five consecutive layers and has mean below $rt$. For fixed $t$, the number of states is $O(d^2)$. This estimate concerns state count only.
+
+For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, where $H$ counts exceptional layer pairs defined in the report. The report also gives conditions for interpolation between ranks. Five obstructions limit the rank descent method and leave the 13,582,215 pending pairs unchanged.
+
 ### Explicit results
 
 For every $r\ge12\,633\,107$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Progress.large_asymptotic` in [OddProgress.lean](lean/OddProgress.lean). The threshold is sufficient. Its optimality is unknown.
@@ -45,6 +51,8 @@ The [Spanish calculator](lean/tools/odd/explorar-v5.html) runs offline after dow
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+For v6, Astra Max reports an incremental build with 19,627 jobs, kernel replays for 32 new modules, 140 axiom reports and 21 examples. The width test also reproduced 74 v5 counterexamples. Astra Medium matched the archive against the patch and inspected the statements. See [reproduction instructions and logs](PART-II-V6.md#reproduction).
 
 Astra Max generated the part (ii) results and reports a staged build and kernel replays for 166 new v5 theorem modules and the separate cycle module. Together the two suites give 96 axiom reports and 60 examples. Astra Medium contributed the [asymptotic bridge](lean/OddAsymptotic.lean), reproduced the [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks) checks, and matched the v5 archive against its patch, inventory and offline viewer. These are AI checks. Independent human review and priority remain unconfirmed.
 
@@ -88,6 +96,7 @@ lake env lean OddReducedTests.lean
 lake env lean OddProgressTests.lean
 lake build Odd.JointCycles
 lake env lean JointCyclesTests.lean
+lake env lean OddScalarTests.lean
 lake env lean --run ExportProgress.lean 12633107 9
 lake env lean --run ExportProgress.lean 12633107 10
 ```
