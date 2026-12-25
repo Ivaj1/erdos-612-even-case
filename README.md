@@ -3,11 +3,33 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V10.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V11.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
+
+### V11 results by level of verification
+
+Of the [6,906,875 pairs pending in v10](out/odd-v10/pending.csv), **16** have new unconditional Lean proofs, **6,653,920** have positive results from exact integer checks outside Lean and **252,939** remain unevaluated. Lean proves that the certificate conditions suffice for the original graph bound. The kernel has yet to check the external data, so **6,906,859 pairs** remain open at the kernel level.
+
+| $t$ | New Lean proofs by rank | External checks only | Unevaluated |
+|---|---|---|---|
+| 6 | 19–30 | 31–80 | None |
+| 7 | 19–22 | 23–278 | None |
+| 8 | None | 19–96 and 25,255–462,871 | 97–25,254 |
+| 9 | None | 19–96 and 227,878–6,443,718 | 97–227,877 |
+
+Computational coverage is complete for $t=6,7$. Full formal verification of these two columns still requires 306 external entries. The [Lean interface](lean/OddCatalog.lean) distinguishes unconditional results from `with_certificate`, which requires evidence. See the [v11 report](PART-II-V11.md) for the precise statements and [intervals](out/odd-v11/intervals.csv) for inclusive bounds.
+
+Download the [portable table](out/odd-v11/tabla-v11.zip) and open `consulta.html`, or download the [offline Spanish page](out/odd-v11/consulta.html) alone. From the repository root run
+
+```sh
+python3 lean/tools/odd/catalog/query.py 278 7
+python3 lean/tools/odd/catalog/query.py 97 9
+```
+
+The first example has an external individual certificate. The second returns an unknown value. The [478-row manifest](out/odd-v11/certificates.csv) includes 16 pairs with separate kernel proofs. The repository includes four sample individual certificates, code to regenerate the others and both compressed interval certificates.
 
 ### Multiplier five and rank 18
 
@@ -21,7 +43,7 @@ The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establ
 
 ### Hexagonal averaging and rank 17
 
-The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. The other 150 successful exploratory scans remained pending in v8. The v10 proofs cover 27 of them.
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v11 table for current evidence.
 
 ### Compensation across residue classes
 
@@ -54,22 +76,15 @@ For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and
 
 For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
 
-### What remains to be evaluated
+### Earlier readers
 
-For $r\ge17$, the answer is true exactly when $t\le9$ outside the four intervals below. Their endpoints are inclusive. The [inventory](out/odd-v10/pending.csv) contains **6,906,875 pending pairs**, counted in Lean by `Dilation.pending_count`.
-
-| $t$ | Ranks awaiting explicit evaluation |
-|---|---|
-| 6 | 19–80 |
-| 7 | 19–278 |
-| 8 | 19–462,871 |
-| 9 | 19–6,443,718 |
-
-For the current table use `E612.Odd.Dilation.verdict r t` after importing `OddDilation`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddDilationTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
+The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
 
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+For v11, Astra Max reports an incremental build with 20,081 jobs, 16 new modules replayed with `leanchecker`, 35 transitive axiom reports and 26 examples. Astra Medium matched the patch and archive and checked the table and reader. See [instructions and logs](PART-II-V11.md#reproduction).
 
 For v10, Astra Max reports an incremental build with 20,047 jobs, 48 new modules replayed with `leanchecker`, 61 transitive axiom reports and 30 examples. Astra Medium matched the patch against the archive and inspected the statements and inventory. See [instructions and logs](PART-II-V10.md#reproduction-and-attribution).
 
@@ -128,6 +143,7 @@ lake env lean OddDischargeTests.lean
 lake env lean OddHexTests.lean
 lake env lean OddShearTests.lean
 lake env lean OddDilationTests.lean
+lake env lean OddCatalogTests.lean
 lake env lean --run ExportProgress.lean 12633107 9
 lake env lean --run ExportProgress.lean 12633107 10
 ```

@@ -1,0 +1,51 @@
+Checked BandT6.lean
+Checked BandT7.lean
+Manifest covers 478 positions
+Round trip 19,6,1238224,4864695731f4e70b
+Round trip 19,7,1802610,5b3d3205e7c0beda
+Round trip 19,8,3773268,62ba9cc7df5846fc
+Round trip 19,9,4666327,2a5728e017ac2a5f
+t=8 J=88 leaves=450562 triangles=8111104 local=255420654 coupled=744384096 verified
+Rejected 12 damaged samples.
+L11 raw SHA-256 8 1eebac82cffcbdfc0c479435ea4568fd284a24f8814ef61e9da887d83f471846
+t=9 J=590 leaves=546070 triangles=8111104 local=251372630 coupled=732246514 verified
+L11 raw SHA-256 9 9c50da403a9dca7f9befeeb96226f2c75adfcd1057b597e7f229d0db9a2ed608
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+'E612.Odd.Table.Band.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Band.via_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.checked30_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.checked28_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.coupled_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.no_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.safe8' does not depend on any axioms
+'E612.Odd.Link.safe9' does not depend on any axioms
+'E612.Odd.Link.paid8' does not depend on any axioms
+'E612.Odd.Link.paid9' does not depend on any axioms
+'E612.Odd.Link.from8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Link.from9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.conditional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.kernel_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.unknown_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.evaluated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.with_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Catalog.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+35 transitive axiom reports checked.
+26 kernel examples checked.
+Exit status 0

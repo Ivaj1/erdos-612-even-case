@@ -1,0 +1,26 @@
+lake env leanchecker --verbose Odd.BandT7
+replaying Odd.BandT7
+Exit status 0
+lake env leanchecker --verbose Odd.BandT6
+replaying Odd.BandT6
+Exit status 0
+lake env leanchecker --verbose Odd.Band Odd.BandSound Odd.BandProof Odd.BandCases Odd.Catalog
+replaying Odd.Catalog
+replaying Odd.BandCases
+replaying Odd.BandProof
+replaying Odd.BandSound
+replaying Odd.Band
+Exit status 0
+lake env leanchecker --verbose Odd.LinkRow Odd.LinkEdge Odd.LinkLine Odd.LinkClaim Odd.LinkPlans Odd.LinkTest Odd.LinkIntervals
+replaying Odd.LinkIntervals
+replaying Odd.LinkTest
+replaying Odd.LinkPlans
+replaying Odd.LinkClaim
+replaying Odd.LinkLine
+replaying Odd.LinkEdge
+replaying Odd.LinkRow
+Exit status 0
+lake env leanchecker --verbose Odd.CatalogInventory OddCatalog
+replaying OddCatalog
+replaying Odd.CatalogInventory
+Exit status 0
