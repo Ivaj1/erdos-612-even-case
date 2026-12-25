@@ -1,0 +1,212 @@
+t=5 r=31 n=141 K=9 surplus=614
+t=6 r=37 n=147 K=9 surplus=867
+t=7 r=41 n=162 K=9 surplus=1090
+t=8 r=50 n=177 K=9 surplus=1505
+t=9 r=200 n=696 K=30 surplus=6682
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+def E612.Odd.Progress.stop : ℕ → ℕ :=
+fun t =>
+  if t = 5 then 128
+  else if t = 6 then 140 else if t = 7 then 757 else if t = 8 then 948168 else if t = 9 then 12633107 else 0
+def E612.Odd.Discharge.length : ℕ → ℕ → ℕ → Prop :=
+fun r t n =>
+  if n % 3 = 0 then 5 * (r * t) + 2 * r + 37 ≤ 5 * t + 10 * (n / 3 * (t - 1))
+  else 3 * (r * t) + 17 ≤ t + 4 * (n * (t - 1))
+structure E612.Odd.Discharge.Residual (r t d n : ℕ) (a : ℕ → ℕ) : Prop
+number of parameters: 5
+fields:
+  E612.Odd.Discharge.Residual.original : Scalar.candidate r t d n a
+  E612.Odd.Discharge.Residual.travel : Discharge.length r t n
+  E612.Odd.Discharge.Residual.visits : ∀ (i : ℕ), ∃ j < n, 5 * a (i + 2 + 3 * j) + r < 5 * r * t
+  E612.Odd.Discharge.Residual.density : let H := Scalar.tally d (Scalar.cutoff t) n a (Scalar.excess d n a);
+    0 < H ∧ 3 * H < n ∧ 8 + t * H ≤ (5 * (r * t) + t - 6) * (n - 3 * H)
+  E612.Odd.Discharge.Residual.switch : ∀ (i : ℕ), ¬Discharge.Tiling r t a (Scalar.excess d n a) i n 0
+constructor:
+  E612.Odd.Discharge.Residual.mk {r t d n : ℕ} {a : ℕ → ℕ} (original : Scalar.candidate r t d n a)
+    (travel : Discharge.length r t n) (visits : ∀ (i : ℕ), ∃ j < n, 5 * a (i + 2 + 3 * j) + r < 5 * r * t)
+    (density :
+      let H := Scalar.tally d (Scalar.cutoff t) n a (Scalar.excess d n a);
+      0 < H ∧ 3 * H < n ∧ 8 + t * H ≤ (5 * (r * t) + t - 6) * (n - 3 * H))
+    (switch : ∀ (i : ℕ), ¬Discharge.Tiling r t a (Scalar.excess d n a) i n 0) : Discharge.Residual r t d n a
+def E612.Odd.Discharge.First : ℕ → ℕ → Prop :=
+fun r t =>
+  have d := t * (3 * r - 1);
+  Progress.waiting r t ∧
+    ∃ n a,
+      Discharge.Residual r t d n a ∧
+        ∀ (s : ℕ),
+          2 ≤ s →
+            s < r ∨ Progress.stop t ≤ s →
+              ∀ (m : ℕ → ℕ),
+                Function.Periodic m (3 * n) → ¬Phase.project d (2 * s) (t * (3 * s - 1)) a (Scalar.excess d n a) m
+def E612.Odd.Discharge.Pays : ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ → Prop :=
+fun r t a u i k b =>
+  1000 * t * k + Discharge.credit r (a (i + k + 1)) + Discharge.credit r (a i) ≤
+    1000 * ∑ j ∈ Finset.range k, u (i + 1 + j) + Discharge.credit r (a (i + 1)) + Discharge.credit r (a (i + k)) +
+      Discharge.tax r t * b
+def E612.Odd.Discharge.Barrier.Stops : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun r t K n =>
+  ∃ a u,
+    Scalar.Word (2 * r) (t * (3 * r - 1)) n a u ∧
+      Scalar.listOK (2 * r) (t * (3 * r - 1)) n a ∧
+        r * t * n < ∑ j ∈ Finset.range n, a j ∧
+          (∀ (i m : ℕ), 0 < m → ¬Discharge.Partition r t K a u i (m * n)) ∧
+            ∀ (i m b : ℕ), Discharge.Pieces r t K a u i (m * n) b → m ≤ 2 * b
+E612.Odd.Discharge.original {r t d : ℕ} (b : Discharge.Band r t d) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C) ↔
+    ¬∃ n a, Discharge.Residual r t d n a
+E612.Odd.Discharge.asymptotic {r t d : ℕ} (b : Discharge.Band r t d) :
+  Eventual r d ↔ ¬∃ n a, Discharge.Residual r t d n a
+E612.Odd.Discharge.remaining :
+  (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Progress.rule r t)) ↔ ¬∃ r t, Discharge.First r t
+E612.Odd.Discharge.graph {r t d : ℕ} {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (b : Discharge.Band r t d) (hc : G.Connected) (hk : G.CliqueFree (2 * r + 1)) (hδ : G.minDegree = d) :
+  ∃ x,
+    (have H := Scalar.events G x d (Scalar.cutoff t);
+      8 * (r * t * (G.diam + 1)) + t * H ≤ 8 * Fintype.card V + (5 * (r * t) + t - 6) * (G.diam + 1 - 3 * H)) ∧
+      (r * t * (G.diam + 1) ≤ Fintype.card V ∨ Discharge.length r t (G.diam + 1)) ∧
+        ∀ (i j : ℕ),
+          Discharge.Tiling r t (Scalar.levels G x) (Scalar.excess d (G.diam + 1) (Scalar.levels G x)) i (G.diam + 1) j →
+            12 * (r * t * (G.diam + 1)) ≤ 12 * Fintype.card V + 5 * (r * t) * j
+E612.Odd.Discharge.Wave.obstruction {m t : ℕ} (ht : 5 ≤ t) (top : t ≤ 9) (hm : 0 < m) (R₀ : ℕ) :
+  ∃ r d a u,
+    R₀ ≤ r ∧
+      Discharge.Band r t d ∧
+        Scalar.Word (2 * r) d (3 * (2 * m)) a u ∧
+          Scalar.listOK (2 * r) d (3 * (2 * m)) a ∧
+            (∀ (i : ℕ), u i ≤ 4 * t - 1) ∧
+              Scalar.tally d (Scalar.cutoff t) (3 * (2 * m)) a u = 2 * m ∧
+                ∑ i ∈ Finset.range (3 * (2 * m)), a i = r * t * (3 * (2 * m)) + 2 * m * t ∧
+                  ∀ j < m,
+                    Scalar.alarm d (Scalar.cutoff t) a u (3 * j) = 1 ∧
+                      Discharge.Wave.groupCost r d a u (3 * j) < 0 ∧
+                        2 * (u (3 * j + 1) + u (3 * j + 2)) + u (3 * j) + u (3 * j + 3) < 6 * t
+E612.Odd.Discharge.Seam.no_transfer {r t d : ℕ} (b : Discharge.Band r t d) (F : ℕ → ℕ → ℝ) (l m n : ℝ)
+  (pos : 0 < l + m + n) :
+  ¬∀ (a u : ℕ → ℕ),
+      Scalar.Word (2 * r) d 6 a u →
+        (l + m + n) * ↑t + F (a 4) (a 5) ≤ l * ↑(u 2) + m * ↑(u 3) + n * ↑(u 4) + F (a 1) (a 2)
+E612.Odd.Discharge.Barrier.example9 : Discharge.Barrier.Stops 200 9 30 696
+'E612.Odd.Discharge.table' does not depend on any axioms
+'E612.Odd.Discharge.Star.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Star.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Band.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Band.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.heavy_table' does not depend on any axioms
+'E612.Odd.Discharge.Star.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Pays.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.three_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.a0' depends on axioms: [propext]
+'E612.Odd.Discharge.Wave.a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.a3' depends on axioms: [propext]
+'E612.Odd.Discharge.Wave.a4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.cases3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.zp' depends on axioms: [propext]
+'E612.Odd.Discharge.Wave.wa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.vu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.wu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.alarm_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.Params.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Wave.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Seam.per' depends on axioms: [propext]
+'E612.Odd.Discharge.Seam.on_period' depends on axioms: [propext, Quot.sound]
+'E612.Odd.Discharge.Seam.Fit.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Seam.Fit.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Seam.Fit.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Seam.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Seam.no_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Tiling.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Tiling.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Descends.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Descends.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Descends.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Descends.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.pays_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.example5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.example6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.example7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.example8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Barrier.example9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.positive_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.refilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Partition.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.skip_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.Pieces.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Discharge.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+101 transitive axiom reports checked.
+12 kernel examples checked.

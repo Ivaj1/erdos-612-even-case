@@ -1,0 +1,16 @@
+replaying OddDischarge
+replaying Odd.Restricted
+replaying Odd.Barriers
+replaying Odd.Barrier
+replaying Odd.Seam
+replaying Odd.NegativeRun
+replaying Odd.WaveWord
+replaying Odd.Wave
+replaying Odd.Tiles
+replaying Odd.Packing
+replaying Odd.Heavy
+replaying Odd.PhaseCharge
+replaying Odd.Transfer
+replaying Odd.StarCharge
+replaying Odd.StarBudget
+Exit status 0
