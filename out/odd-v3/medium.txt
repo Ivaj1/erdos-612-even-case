@@ -1,0 +1,297 @@
+Astra Medium | Lean 4.37.1 | 794d78b57526bc671746c24f3689dbb9cb740d41
+Successful leanchecker replays against installed imports, grouped by module name
+Odd.AdaptiveBridge
+Odd.AdaptiveCollect
+Odd.AdaptiveCore
+Odd.AdaptiveFees
+Odd.AdaptiveGlobal
+Odd.AdaptivePack
+Odd.AdaptiveSurface
+Odd.AdaptiveT9Part0
+Odd.AdaptiveT9Part1
+Odd.AdaptiveT9Part10
+Odd.AdaptiveT9Part11
+Odd.AdaptiveT9Part12
+Odd.AdaptiveT9Part13
+Odd.AdaptiveT9Part14
+Odd.AdaptiveT9Part15
+Odd.AdaptiveT9Part16
+Odd.AdaptiveT9Part17
+Odd.AdaptiveT9Part18
+Odd.AdaptiveT9Part19
+Odd.AdaptiveT9Part2
+Odd.AdaptiveT9Part20
+Odd.AdaptiveT9Part21
+Odd.AdaptiveT9Part22
+Odd.AdaptiveT9Part23
+Odd.AdaptiveT9Part24
+Odd.AdaptiveT9Part25
+Odd.AdaptiveT9Part26
+Odd.AdaptiveT9Part27
+Odd.AdaptiveT9Part28
+Odd.AdaptiveT9Part29
+Odd.AdaptiveT9Part3
+Odd.AdaptiveT9Part30
+Odd.AdaptiveT9Part31
+Odd.AdaptiveT9Part32
+Odd.AdaptiveT9Part33
+Odd.AdaptiveT9Part34
+Odd.AdaptiveT9Part35
+Odd.AdaptiveT9Part36
+Odd.AdaptiveT9Part37
+Odd.AdaptiveT9Part38
+Odd.AdaptiveT9Part39
+Odd.AdaptiveT9Part4
+Odd.AdaptiveT9Part40
+Odd.AdaptiveT9Part5
+Odd.AdaptiveT9Part6
+Odd.AdaptiveT9Part7
+Odd.AdaptiveT9Part8
+Odd.AdaptiveT9Part9
+Odd.AdaptiveTable
+Odd.AdaptiveTest
+Odd.AdaptiveTile
+Odd.AdaptiveTree
+Odd.AdaptiveVertices
+Odd.Atlas
+Odd.Eventual
+Odd.FiveBound
+Odd.FiveCheck
+Odd.FiveData
+Odd.FivePart0
+Odd.FivePart1
+Odd.FivePart2
+Odd.FiveSound
+Odd.FiveStep
+Odd.FiveTable
+Odd.FourBound
+Odd.FourCheck
+Odd.FourData
+Odd.FourPart0
+Odd.FourPart1
+Odd.FourPart2
+Odd.FourSound
+Odd.FourStep
+Odd.FourTable
+Odd.Grid
+Odd.GridBound
+Odd.GridCheck
+Odd.GridData
+Odd.GridSmall
+Odd.GridSound
+Odd.GridStep
+Odd.Grouped
+Odd.MeshBound
+Odd.MeshCheck
+Odd.MeshCompare
+Odd.MeshFast
+Odd.MeshMasks
+Odd.MeshMotion
+Odd.MeshPack
+Odd.MeshParallel
+Odd.MeshSmall13
+Odd.MeshSmall14
+Odd.MeshSmall15
+Odd.MeshSound
+Odd.MeshStep
+Odd.MeshTransfer
+Odd.MeshWindow
+Odd.Middle
+Odd.Multiples
+Odd.PackedT7Data
+Odd.PackedT7Part0
+Odd.PackedT7Part1
+Odd.PackedT7Part10
+Odd.PackedT7Part11
+Odd.PackedT7Part2
+Odd.PackedT7Part3
+Odd.PackedT7Part4
+Odd.PackedT7Part5
+Odd.PackedT7Part6
+Odd.PackedT7Part7
+Odd.PackedT7Part8
+Odd.PackedT7Part9
+Odd.PackedT7Table
+Odd.Plans
+Odd.Profiles
+Odd.Remaining
+Odd.Replace
+Odd.Runs
+Odd.StillAverage
+Odd.StillBound
+Odd.StillCheck
+Odd.StillCross
+Odd.StillShift
+Odd.StillSlots
+Odd.StillSound
+Odd.StillStep
+Odd.StillT8Data
+Odd.StillT8Part0
+Odd.StillT8Part1
+Odd.StillT8Part10
+Odd.StillT8Part11
+Odd.StillT8Part12
+Odd.StillT8Part13
+Odd.StillT8Part14
+Odd.StillT8Part15
+Odd.StillT8Part16
+Odd.StillT8Part17
+Odd.StillT8Part18
+Odd.StillT8Part19
+Odd.StillT8Part2
+Odd.StillT8Part3
+Odd.StillT8Part4
+Odd.StillT8Part5
+Odd.StillT8Part6
+Odd.StillT8Part7
+Odd.StillT8Part8
+Odd.StillT8Part9
+Odd.StillT8Table
+Odd.Stroke
+Odd.Thirty
+Odd.WideAverage
+Odd.WideBound
+Odd.WideShift
+Odd.WideStep
+Odd.WindowT6Data
+Odd.WindowT6Part0
+Odd.WindowT6Part1
+Odd.WindowT6Part2
+Odd.WindowT6Part3
+Odd.WindowT6Part4
+Odd.WindowT6Part5
+Odd.WindowT6Part6
+Odd.WindowT6Part7
+Odd.WindowT6Table
+OddFurther
+OddInfinite
+165 distinct modules
+
+OddFurtherTests.lean
+'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grouped.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grouped.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Profile.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grid.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Grid.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Four.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Four.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Five.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Five.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.verified_book' does not depend on any axioms
+'E612.Odd.Stroke.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.frontier_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.threshold_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.medium_table' depends on axioms: [propext, Classical.choice]
+'E612.Odd.medium_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.extra_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.medium_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_true_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.mem_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.small_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.large_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eventual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.improved_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.report_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.report_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OddInfiniteTests.lean
+'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Data.Checked.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.from_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.take_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.WindowT6.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.WindowT6.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PackedT7.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PackedT7.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Fast.Slide.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.total_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.feasible_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.reserve_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.block_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.StillT8.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.StillT8.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Still.Slots.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Wide.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.test_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.flat_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.Rule.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.leaf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.node_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.G_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.all_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.chart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.dimension' does not depend on any axioms
+'E612.Odd.Adaptive.verified_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Adaptive.anchored' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Adaptive.allRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_except_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.pending_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.finite_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.through_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.extra_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.mem_pending' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Ranges.low_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.high_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.medium_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.large_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.uses_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.resolve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ranges.explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -44,7 +44,7 @@ The [current inventory](lean/tools/odd/reduced.csv) has **39,278,801 pending pai
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
 
-Astra Max generated the part (ii) results and reports an incremental Lean build, kernel replay of 163 new v4 modules, 44 axiom reports and 48 examples. Astra Medium reviewed the original release, contributed the [asymptotic bridge](lean/OddAsymptotic.lean) and checked the v4 archive against its patch, the inventory and the offline viewer. See the separate records for [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks). These are AI checks. Independent human review and priority remain unconfirmed.
+Astra Max generated the part (ii) results and reports an incremental Lean build, kernel replay of 163 new v4 modules, 44 axiom reports and 48 examples. Astra Medium reviewed the original release, contributed the [asymptotic bridge](lean/OddAsymptotic.lean) and independently reproduced the v3 and v4 builds, kernel replays and inventory checks using cached dependencies. See the separate records for [v3](REVIEW-V3.md) and [v4](PART-II-V4.md#recorded-checks). These are AI checks. Independent human review and priority remain unconfirmed.
 
 ## Part (i) · Even forbidden clique
 

@@ -1,0 +1,227 @@
+Astra Medium | Lean 4.37.1 | e2f044c6257a1e150e67259eab60d2d00499bbad
+Successful leanchecker replays against installed imports, grouped by module name
+Odd.Bands
+Odd.Bottleneck
+Odd.PathCode
+Odd.PathCodeMasks
+Odd.PathCodePart0
+Odd.PathCodePart1
+Odd.PathCodePart10
+Odd.PathCodePart11
+Odd.PathCodePart12
+Odd.PathCodePart13
+Odd.PathCodePart14
+Odd.PathCodePart15
+Odd.PathCodePart16
+Odd.PathCodePart17
+Odd.PathCodePart18
+Odd.PathCodePart19
+Odd.PathCodePart2
+Odd.PathCodePart20
+Odd.PathCodePart21
+Odd.PathCodePart22
+Odd.PathCodePart23
+Odd.PathCodePart24
+Odd.PathCodePart25
+Odd.PathCodePart26
+Odd.PathCodePart27
+Odd.PathCodePart28
+Odd.PathCodePart29
+Odd.PathCodePart3
+Odd.PathCodePart30
+Odd.PathCodePart31
+Odd.PathCodePart4
+Odd.PathCodePart5
+Odd.PathCodePart6
+Odd.PathCodePart7
+Odd.PathCodePart8
+Odd.PathCodePart9
+Odd.PathCodeTable
+Odd.PathRun
+Odd.PathSound
+Odd.PulseAverage
+Odd.PulseBound
+Odd.PulseBridge
+Odd.PulseCore
+Odd.PulseCross
+Odd.PulseEight
+Odd.PulseFees
+Odd.PulseGlobal
+Odd.PulseNine
+Odd.PulseShift
+Odd.PulseStep
+Odd.PulseT8Part0
+Odd.PulseT8Part1
+Odd.PulseT8Part10
+Odd.PulseT8Part11
+Odd.PulseT8Part12
+Odd.PulseT8Part13
+Odd.PulseT8Part14
+Odd.PulseT8Part15
+Odd.PulseT8Part16
+Odd.PulseT8Part17
+Odd.PulseT8Part18
+Odd.PulseT8Part19
+Odd.PulseT8Part2
+Odd.PulseT8Part3
+Odd.PulseT8Part4
+Odd.PulseT8Part5
+Odd.PulseT8Part6
+Odd.PulseT8Part7
+Odd.PulseT8Part8
+Odd.PulseT8Part9
+Odd.PulseT8Table
+Odd.PulseT8Vertices
+Odd.PulseT9Part0
+Odd.PulseT9Part1
+Odd.PulseT9Part10
+Odd.PulseT9Part11
+Odd.PulseT9Part12
+Odd.PulseT9Part13
+Odd.PulseT9Part14
+Odd.PulseT9Part15
+Odd.PulseT9Part16
+Odd.PulseT9Part17
+Odd.PulseT9Part18
+Odd.PulseT9Part19
+Odd.PulseT9Part2
+Odd.PulseT9Part20
+Odd.PulseT9Part21
+Odd.PulseT9Part22
+Odd.PulseT9Part23
+Odd.PulseT9Part24
+Odd.PulseT9Part25
+Odd.PulseT9Part26
+Odd.PulseT9Part27
+Odd.PulseT9Part28
+Odd.PulseT9Part29
+Odd.PulseT9Part3
+Odd.PulseT9Part30
+Odd.PulseT9Part31
+Odd.PulseT9Part32
+Odd.PulseT9Part33
+Odd.PulseT9Part34
+Odd.PulseT9Part35
+Odd.PulseT9Part36
+Odd.PulseT9Part37
+Odd.PulseT9Part38
+Odd.PulseT9Part39
+Odd.PulseT9Part4
+Odd.PulseT9Part40
+Odd.PulseT9Part41
+Odd.PulseT9Part42
+Odd.PulseT9Part43
+Odd.PulseT9Part44
+Odd.PulseT9Part45
+Odd.PulseT9Part46
+Odd.PulseT9Part5
+Odd.PulseT9Part6
+Odd.PulseT9Part7
+Odd.PulseT9Part8
+Odd.PulseT9Part9
+Odd.PulseT9Table
+Odd.PulseT9Vertices
+Odd.PulseTest
+Odd.PulseTile
+Odd.PulseTree
+Odd.Ramp
+Odd.RampMasks
+Odd.RampPart0
+Odd.RampPart1
+Odd.RampPart10
+Odd.RampPart11
+Odd.RampPart12
+Odd.RampPart13
+Odd.RampPart14
+Odd.RampPart15
+Odd.RampPart16
+Odd.RampPart17
+Odd.RampPart18
+Odd.RampPart19
+Odd.RampPart2
+Odd.RampPart20
+Odd.RampPart21
+Odd.RampPart22
+Odd.RampPart23
+Odd.RampPart24
+Odd.RampPart25
+Odd.RampPart26
+Odd.RampPart27
+Odd.RampPart28
+Odd.RampPart29
+Odd.RampPart3
+Odd.RampPart4
+Odd.RampPart5
+Odd.RampPart6
+Odd.RampPart7
+Odd.RampPart8
+Odd.RampPart9
+Odd.RampSound
+Odd.RampTable
+Odd.Route
+Odd.RouteTail
+Odd.Short
+Odd.Strip
+OddReduced
+163 distinct modules
+
+OddReducedTests.lean
+'E612.Odd.Bottleneck.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Bottleneck.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Pulse.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Stroke.constant_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ramp.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Ramp.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PathCode.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.PathCode.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Short.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.allColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.marked_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.rank_false_from_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Strip.high_false_from_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.first_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.first_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_except_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.large_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.finite_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.waiting_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.uses_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.resolve_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.mem_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.entries_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reduced.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Replace.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ExportReduced.lean
+r=13 t=14 d=532 false
+r=51 t=10 d=1520 false
+r=52 t=10 d=1550 unevaluated
+r=53 t=10 d=1580 false
+r=1799401 t=8 d=43185616 unevaluated
+r=1799402 t=8 d=43185640 true
+r=37475204 t=9 d=1011830499 unevaluated
+r=37475205 t=9 d=1011830526 true
+r=37475205 t=10 d=1124256140 false
+r=10 t=9 d=261 true
+r=10 t=10 d=290 false
+r=10 t=11 d=319 true
+[13,[10, 11, 12, 13]]
