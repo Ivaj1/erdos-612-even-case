@@ -3,11 +3,15 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V9.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V10.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
+
+### Multiplier five and rank 18
+
+The [v10 report](PART-II-V10.md) establishes **377 additional positive cases**. The theorem [five_original](lean/OddDilation.lean) proves the diameter bound for $t=5$ at every admissible rank. The [classification theorems](lean/Odd/DilationInventory.lean) now cover every multiplier for $2\le r\le18$. The bound also holds for $t=6$ from rank 81 and for $t=7$ from rank 279.
 
 ### Boundary estimates and the pair relaxation
 
@@ -17,7 +21,7 @@ The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establ
 
 ### Hexagonal averaging and rank 17
 
-The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. The 150 other successful exploratory scans lack individual certificates and remain in the pending count.
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. The other 150 successful exploratory scans remained pending in v8. The v10 proofs cover 27 of them.
 
 ### Compensation across residue classes
 
@@ -33,11 +37,11 @@ For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, wh
 
 ### Explicit results
 
-For every $r\ge6\,443\,719$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Shear.large_iff` and `explicit_eventual` in [ShearInventory.lean](lean/Odd/ShearInventory.lean). The threshold is sufficient. Its optimality is unknown.
+For every $r\ge6\,443\,719$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Dilation.large_iff` and `explicit_eventual` in [DilationInventory.lean](lean/Odd/DilationInventory.lean). The threshold is sufficient. Its optimality is unknown.
 
-For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 4 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
+For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 5 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
 
-| Rank $r$ | All true multipliers $t$ through rank 17 |
+| Rank $r$ | All true multipliers $t$ through rank 18 |
 |---|---|
 | 2 | Every positive integer |
 | 3 | 1–21 |
@@ -46,27 +50,28 @@ For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and
 | 7 | 1–13 |
 | 8, 9, 12 | 1–11 |
 | 10, 11, 13, 14, 15 | 1–9 and 11 |
-| 16, 17 | 1–9 |
+| 16–18 | 1–9 |
 
 For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
 
 ### What remains to be evaluated
 
-For $r\ge17$, the answer is true exactly when $t\le9$ outside the five intervals below. Their endpoints are inclusive. The [inventory](out/odd-v9/pending.csv) contains **6,907,252 pending pairs**, counted in Lean by `Shear.pending_count`.
+For $r\ge17$, the answer is true exactly when $t\le9$ outside the four intervals below. Their endpoints are inclusive. The [inventory](out/odd-v10/pending.csv) contains **6,906,875 pending pairs**, counted in Lean by `Dilation.pending_count`.
 
 | $t$ | Ranks awaiting explicit evaluation |
 |---|---|
-| 5 | 18–98 |
-| 6 | 18–133 |
-| 7 | 18–517 |
-| 8 | 18–462,871 |
-| 9 | 18–6,443,718 |
+| 6 | 19–80 |
+| 7 | 19–278 |
+| 8 | 19–462,871 |
+| 9 | 19–6,443,718 |
 
-For the current table use `E612.Odd.Shear.verdict r t` after importing `OddShear`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddShearTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
+For the current table use `E612.Odd.Dilation.verdict r t` after importing `OddDilation`. It returns `none` precisely on the pending intervals. See [boundary examples](lean/OddDilationTests.lean). The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.lean` retain the historical v5 inventory and can report newly settled cases as unevaluated. The exact procedure `Progress.resolve` covers all admissible inputs. Its [general criterion](lean/Odd/PaletteTest.lean) uses two integers per layer. For $L=(2d+1)(d+1)$ letters there are $L^2$ states and at most $L^3$ triple constraints. This is polynomial in the numerical degree $d$. It can still be prohibitively expensive for large degrees.
 
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+For v10, Astra Max reports an incremental build with 20,047 jobs, 48 new modules replayed with `leanchecker`, 61 transitive axiom reports and 30 examples. Astra Medium matched the patch against the archive and inspected the statements and inventory. See [instructions and logs](PART-II-V10.md#reproduction-and-attribution).
 
 For v9, Astra Max reports an incremental build with 19,949 jobs, 120 new modules replayed with `leanchecker`, 58 transitive axiom reports and 26 examples. Astra Medium matched the patch against the archive and inspected the statements and inventory. See [instructions and logs](PART-II-V9.md#reproduction-and-scope).
 
@@ -122,6 +127,7 @@ lake env lean OddScalarTests.lean
 lake env lean OddDischargeTests.lean
 lake env lean OddHexTests.lean
 lake env lean OddShearTests.lean
+lake env lean OddDilationTests.lean
 lake env lean --run ExportProgress.lean 12633107 9
 lake env lean --run ExportProgress.lean 12633107 10
 ```

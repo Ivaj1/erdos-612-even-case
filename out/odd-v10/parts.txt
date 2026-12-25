@@ -1,0 +1,75 @@
+New modules and completion lines from incremental Lake runs.
+The final default build follows in build.txt.
+
+✔ [18490/18528] Built Odd.ReturnT6Data (89s)
+✔ [18491/18528] Built Odd.ReturnT5Data (14s)
+✔ [18497/18532] Built Odd.ReturnT7Data (89s)
+✔ [18509/18536] Built Odd.ReturnT7Part4 (371s)
+✔ [18510/18536] Built Odd.ReturnT7Part3 (316s)
+✔ [18511/18536] Built Odd.ReturnT7Part0 (224s)
+✔ [18512/18536] Built Odd.ReturnT7Part1 (262s)
+✔ [18527/18536] Built Odd.ReturnT7Part2 (269s)
+✔ [18534/18536] Built Odd.ReturnT7Table (14s)
+Build completed successfully (18536 jobs).
+
+✔ [18505/18510] Built Odd.ReturnT5Part1 (141s)
+✔ [18506/18510] Built Odd.ReturnT5Part0 (95s)
+✔ [18509/18510] Built Odd.ReturnT5Table (10s)
+Build completed successfully (18510 jobs).
+
+✔ [18505/18514] Built Odd.ReturnT6Part3 (287s)
+✔ [18506/18514] Built Odd.ReturnT6Part2 (264s)
+✔ [18507/18514] Built Odd.ReturnT6Part0 (222s)
+✔ [18509/18514] Built Odd.ReturnT6Part1 (276s)
+✔ [18513/18514] Built Odd.ReturnT6Table (18s)
+Build completed successfully (18514 jobs).
+
+✔ [18507/18508] Built Odd.ReturnT5Reach (78s)
+Build completed successfully (18508 jobs).
+
+✔ [18505/18508] Built Odd.ReturnReach (7.6s)
+✔ [18507/18508] Built Odd.ReturnT6Reach (398s)
+Build completed successfully (18508 jobs).
+
+✔ [18472/18478] Built Odd.Dilate (6.8s)
+✔ [18476/18492] Built Odd.DilateSound (8.2s)
+✔ [18603/18640] Built Odd.DilateLoad (2.0s)
+✔ [18605/18640] Built Odd.DilateS39T5 (188s)
+✔ [18622/18640] Built Odd.DilateS20T5 (65s)
+✔ [18639/18640] Built Odd.DilateProof (45s)
+Build completed successfully (18640 jobs).
+
+✔ [18661/18674] Built Odd.ReturnBorder (13s)
+✔ [18665/18674] Built Odd.ReturnStep (40s)
+✔ [18667/18674] Built Odd.DilateBlock (8.3s)
+✔ [18668/18674] Built Odd.DilateDrift (13s)
+✔ [18671/18674] Built Odd.ReturnT5Plan (15s)
+✔ [18672/18674] Built Odd.DilateLoops (27s)
+Build completed successfully (18674 jobs).
+
+✔ [18637/18644] Built Odd.WindowPulse (18s)
+✔ [18639/18644] Built Odd.WindowSpan (9.3s)
+✔ [18641/18644] Built Odd.WindowBarrier (20s)
+✔ [18643/18644] Built Odd.WindowBridge (11s)
+Build completed successfully (18644 jobs).
+
+✔ [18662/18674] Built Odd.ReturnT6Plan (11s)
+✔ [18673/18694] Built Odd.ReturnT7Plan (17s)
+✔ [18693/18694] Built Odd.WindowFixed (33s)
+Build completed successfully (18694 jobs).
+
+✔ [18473/18480] Built Odd.EighteenT8 (198s)
+✔ [18474/18480] Built Odd.EighteenT7 (100s)
+✔ [18475/18480] Built Odd.EighteenT6 (92s)
+✔ [18476/18480] Built Odd.EighteenT9 (268s)
+Build completed successfully (18480 jobs).
+
+✔ [18649/18652] Built Odd.OffsetTriangle (8.4s)
+✔ [18651/18652] Built Odd.OffsetSlope (7.3s)
+Build completed successfully (18652 jobs).
+
+✔ [20027/20045] Built Odd.DilationInventory (8.4s)
+✔ [20039/20045] Built Odd.OffsetAverage (15s)
+✔ [20041/20045] Built Odd.OffsetTriangle (8.0s)
+✔ [20043/20045] Built OddDilation (7.3s)
+Build completed successfully (20045 jobs).

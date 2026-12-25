@@ -1,0 +1,195 @@
+Checked DilateS20T5.lean
+Checked DilateS39T5.lean
+Checked ReturnT5Data.lean
+Checked ReturnT5Part0.lean
+Checked ReturnT5Part1.lean
+Checked ReturnT5Table.lean
+Checked ReturnT6Data.lean
+Checked ReturnT6Part0.lean
+Checked ReturnT6Part1.lean
+Checked ReturnT6Part2.lean
+Checked ReturnT6Part3.lean
+Checked ReturnT6Table.lean
+Checked ReturnT7Data.lean
+Checked ReturnT7Part0.lean
+Checked ReturnT7Part1.lean
+Checked ReturnT7Part2.lean
+Checked ReturnT7Part3.lean
+Checked ReturnT7Part4.lean
+Checked ReturnT7Table.lean
+Checked EighteenT6.lean
+Checked EighteenT7.lean
+Checked EighteenT8.lean
+Checked EighteenT9.lean
+low6 121 -4 -69
+high6 139 0 42
+low7 121 -7 -81
+high7 130 10 225
+low8 115 -11 -90
+high8 160 -11 141
+low9 127 -18 -75
+high9 160 -19 159
+Fixed loop 434 -2 -3 error sum 0 two-step error at 15 -18 error at cap 14 -369
+6906875 pending pairs in four intervals
+64512 exact offset distributions checked against the triangle formula
+def E612.Odd.Claim : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+      H.Connected →
+        H.CliqueFree (2 * r + 1) → H.minDegree = d → ↑H.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C
+def E612.Odd.Eventual : ℕ → ℕ → Prop :=
+fun r d =>
+  ∃ C N,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card V →
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C
+def E612.Odd.Progress.rule : ℕ → ℕ → Prop :=
+fun r t =>
+  r = 2 ∨
+    t ≤ 9 ∨
+      t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+def E612.Odd.Dilation.waiting : ℕ → ℕ → Prop :=
+fun r t => 19 ≤ r ∧ r < Dilation.stop t
+def E612.Odd.Dilation.stop : ℕ → ℕ :=
+fun t => if t = 6 then 81 else if t = 7 then 279 else if t = 8 then 462872 else if t = 9 then 6443719 else 0
+structure E612.Odd.Window.Possible (k r s t n : ℕ) (b w : ℕ → ℕ) : Prop
+number of parameters: 7
+fields:
+  E612.Odd.Window.Possible.periodic : Function.Periodic b n
+  E612.Odd.Window.Possible.caps : Function.Periodic w n
+  E612.Odd.Window.Possible.full : ∀ (i : ℕ), 0 < w i
+  E612.Odd.Window.Possible.pair : ∀ (i : ℕ),
+      b (i + 1) * w (i + 1) + b (i + 2) * w i < 2 * s * w i * w (i + 1) + max (w i) (w (i + 1))
+  E612.Odd.Window.Possible.test : Window.Confined k r s t b w
+constructor:
+  E612.Odd.Window.Possible.mk {k r s t n : ℕ} {b w : ℕ → ℕ} (periodic : Function.Periodic b n)
+    (caps : Function.Periodic w n) (full : ∀ (i : ℕ), 0 < w i)
+    (pair : ∀ (i : ℕ), b (i + 1) * w (i + 1) + b (i + 2) * w i < 2 * s * w i * w (i + 1) + max (w i) (w (i + 1)))
+    (test : Window.Confined k r s t b w) : Window.Possible k r s t n b w
+def E612.Odd.Window.Criterion : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun k r s t A B =>
+  ∀ (n : ℕ) (b w : ℕ → ℕ),
+    Window.Possible k r s t n b w →
+      0 ≤ A * ↑(∑ i ∈ Finset.range n, (↑(w i) - ↑t)) + B * ↑(∑ i ∈ Finset.range n, Table.Drift.motion t s b i)
+E612.Odd.Table.Dilate.via_table {r s t : ℕ} {T : Table} (ok : Table.Dilate.Checked T) (hk : T.k = 2 * s)
+  (hh : T.h = 2 * t) (hs : T.R = t * (3 * s - 2) + 2 * T.U) (ht' : t ≤ T.U) (hr : 2 ≤ r) (ht : 0 < t) (lo : r ≤ s)
+  (hi : s ≤ 2 * r) : Claim r (t * (3 * r - 1))
+E612.Odd.Window.graph {k r s t : ℕ} {A B : ℝ} (hr : 2 ≤ r) (ht : 0 < t) (ok : Window.Criterion k r s t A B)
+  (pos : 0 < ↑r * A + ↑s * B) : Claim r (t * (3 * r - 1))
+E612.Odd.Offset.Local (P : Offset.Labels) (K : ℤ) (r s t : ℕ) : Prop
+E612.Odd.Offset.graph {r s t : ℕ} {K : ℤ} {P : Offset.Labels} (hr : 2 ≤ r) (ht : 0 < t) (hk : 0 < K)
+  (localPay : Offset.Local P K r s t) : Claim r (t * (3 * r - 1))
+E612.Odd.Offset.triangle_eq {r : ℕ} (hr : 0 < r) (P : Offset.Labels) (s x y u : ℕ) :
+  Offset.total P r s x y u = Offset.triangle P r s x y u
+E612.Odd.Offset.reduced_graph {r s t : ℕ} {K : ℤ} {P : Offset.Labels} (hr : 2 ≤ r) (ht : 0 < t) (hk : 0 < K)
+  (h : Offset.Reduced P K r s t) : Claim r (t * (3 * r - 1))
+E612.Odd.Offset.necessary {r s t : ℕ} {K : ℤ} {P : Offset.Labels} (ht : 5 ≤ t) (hs : 0 < s) (big : s * t < r)
+  (pay : Offset.Reduced P K r s t) : ↑r * K * (↑t - 4) ≤ Offset.force P s t
+E612.Odd.Offset.no_fixed_tail {s t : ℕ} {K : ℤ} (ht : 5 ≤ t) (hs : 0 < s) (hk : 0 < K) (P : Offset.Labels) (R : ℕ) :
+  ∃ r ≥ R, 2 ≤ r ∧ ¬Offset.Reduced P K r s t
+E612.Odd.Window.impossible {k r s t : ℕ} {A B : ℝ} (hk : 0 < k) (hs : 2 ≤ s) (ht : 5 ≤ t) (hr : Window.q k * s * t < r)
+  (h : Window.Criterion k r s t A B) : ↑r * A + ↑s * B ≤ 0
+E612.Odd.Window.Fixed.not_projected (a u : ℕ → ℕ)
+  (eq : ∀ (i : ℕ), a i + a (i + 1) + a (i + 2) = 9 * (3 * 18 - 1) + u (i + 1)) :
+  Table.Dilate.proj 18 27 a ≠ Window.Fixed.b ∨ (fun i => u (i + 1)) ≠ Window.Fixed.w
+E612.Odd.Table.Drift.blocked {r t : ℕ} {A B : ℝ} {P : ℕ → Table.Drift.State → ℝ} (hr : 18 ≤ r) (hr' : r ≤ 36)
+  (lo : 6 ≤ t) (hi : t ≤ 9) (h : Table.Drift.PhasePays t A B P) : ↑r * A + 36 * B ≤ 0
+E612.Odd.Dilation.original {r t d : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (hd : d = t * (3 * r - 1))
+  (done : ¬Dilation.waiting r t) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑d) + C) ↔
+    Progress.rule r t
+E612.Odd.Dilation.explicit_original {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Dilation.waiting r (d / (3 * r - 1))) :
+  (∃ C,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        G.Connected →
+          G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+    Progress.rule r (d / (3 * r - 1))
+E612.Odd.Dilation.explicit_eventual {r d : ℕ} (hr : 2 ≤ r) (hd : 2 ≤ d) (hm : 3 * r - 1 ∣ d)
+  (done : ¬Dilation.waiting r (d / (3 * r - 1))) : Eventual r d ↔ Progress.rule r (d / (3 * r - 1))
+E612.Odd.Dilation.sharp {r t : ℕ} (hr : 2 ≤ r) (ht : 0 < t) (done : ¬Dilation.waiting r t) :
+  Progress.rule r t ↔
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected → G.CliqueFree (2 * r + 1) → G.minDegree = t * (3 * r - 1) → r * t * (G.diam + 1) ≤ Fintype.card V
+E612.Odd.Dilation.through_eighteen {r t : ℕ} (hr : 2 ≤ r) (hi : r ≤ 18) (ht : 1 ≤ t) :
+  Claim r (t * (3 * r - 1)) ↔ Progress.rule r t
+E612.Odd.Dilation.through_five {r t : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (small : t ≤ 5) : Claim r (t * (3 * r - 1))
+E612.Odd.Dilation.five_original {r : ℕ} (hr : 2 ≤ r) :
+  ∃ C,
+    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.Connected →
+        G.CliqueFree (2 * r + 1) →
+          G.minDegree = 5 * (3 * r - 1) → ↑G.diam ≤ (3 * ↑r - 1) / ↑r * (↑(Fintype.card V) / ↑(5 * (3 * r - 1))) + C
+E612.Odd.Dilation.remaining_iff :
+  (∀ (r t : ℕ), 2 ≤ r → 0 < t → (Claim r (t * (3 * r - 1)) ↔ Progress.rule r t)) ↔
+    ∀ (r t : ℕ), Dilation.waiting r t → Claim r (t * (3 * r - 1))
+E612.Odd.Dilation.pending_count : {p | p.2 ∈ Dilation.pending p.1}.ncard = 6906875
+E612.Odd.Dilation.solved_count : ({p | p.2 ∈ Shear.pending p.1} \ {p | p.2 ∈ Dilation.pending p.1}).ncard = 377
+'E612.Odd.Table.Dilate.project_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Dilate.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Dilate.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Dilate.via_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Dilate.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Drift.exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Drift.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Drift.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.triangle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.local_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.reduced_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Offset.no_fixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.Fixed.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.Fixed.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.Fixed.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.Fixed.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Window.Fixed.not_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Return.border_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Return.entry_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Return.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Return.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Mesh.Return.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ReturnT5.from18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ReturnT5.tailRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ReturnT6.tailRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.ReturnT7.tailRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank18_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank18_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank18_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.rank18_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.through_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.five_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.through_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.explicit_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.explicit_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.verdict_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.verdict_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.pending_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Dilation.solved_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+61 transitive axiom reports checked.
+30 kernel examples checked.

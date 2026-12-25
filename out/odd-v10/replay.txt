@@ -1,0 +1,116 @@
+$ lake env leanchecker --verbose Odd.DilateS20T5
+replaying Odd.DilateS20T5
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.DilateS39T5
+replaying Odd.DilateS39T5
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.EighteenT6
+replaying Odd.EighteenT6
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.EighteenT7
+replaying Odd.EighteenT7
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.EighteenT8
+replaying Odd.EighteenT8
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.EighteenT9
+replaying Odd.EighteenT9
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT5Part0
+replaying Odd.ReturnT5Part0
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT5Part1
+replaying Odd.ReturnT5Part1
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT5Reach
+replaying Odd.ReturnT5Reach
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT6Part0
+replaying Odd.ReturnT6Part0
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT6Part1
+replaying Odd.ReturnT6Part1
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT6Part2
+replaying Odd.ReturnT6Part2
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT6Part3
+replaying Odd.ReturnT6Part3
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT6Reach
+replaying Odd.ReturnT6Reach
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT7Part0
+replaying Odd.ReturnT7Part0
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT7Part1
+replaying Odd.ReturnT7Part1
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT7Part2
+replaying Odd.ReturnT7Part2
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT7Part3
+replaying Odd.ReturnT7Part3
+Exit status 0
+
+$ lake env leanchecker --verbose Odd.ReturnT7Part4
+replaying Odd.ReturnT7Part4
+Exit status 0
+
+lake env leanchecker --verbose Odd.Dilate{,Load,Sound,Proof,Block,Drift,Loops}
+replaying Odd.DilateLoops
+replaying Odd.DilateDrift
+replaying Odd.DilateBlock
+replaying Odd.DilateProof
+replaying Odd.DilateSound
+replaying Odd.DilateLoad
+replaying Odd.Dilate
+Exit status 0
+lake env leanchecker --verbose Odd.Window{Pulse,Span,Barrier,Bridge,Fixed}
+replaying Odd.WindowFixed
+replaying Odd.WindowBridge
+replaying Odd.WindowBarrier
+replaying Odd.WindowSpan
+replaying Odd.WindowPulse
+Exit status 0
+lake env leanchecker --verbose Odd.Return{Reach,Border,Step} Odd.ReturnT{5,6,7}{Data,Table,Plan}
+replaying Odd.ReturnT7Plan
+replaying Odd.ReturnT7Table
+replaying Odd.ReturnT7Data
+replaying Odd.ReturnT6Plan
+replaying Odd.ReturnT6Table
+replaying Odd.ReturnT6Data
+replaying Odd.ReturnT5Plan
+replaying Odd.ReturnT5Table
+replaying Odd.ReturnT5Data
+replaying Odd.ReturnStep
+replaying Odd.ReturnBorder
+replaying Odd.ReturnReach
+Exit status 0
+
+lake env leanchecker --verbose Odd.OffsetAverage Odd.OffsetTriangle Odd.OffsetSlope Odd.DilationInventory OddDilation
+replaying OddDilation
+replaying Odd.DilationInventory
+replaying Odd.OffsetSlope
+replaying Odd.OffsetTriangle
+replaying Odd.OffsetAverage
+Exit status 0
+
+48 distinct new library modules replayed successfully.
