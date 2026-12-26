@@ -1,0 +1,364 @@
+lake build Odd.PrismT8Part0
+✔ [18/19] Built Odd.PrismT8Part0 (66s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part1
+✔ [18/19] Built Odd.PrismT8Part1 (46s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part10
+✔ [18/19] Built Odd.PrismT8Part10 (116s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part11
+✔ [18/19] Built Odd.PrismT8Part11 (73s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part12
+✔ [18/19] Built Odd.PrismT8Part12 (76s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part13
+✔ [18/19] Built Odd.PrismT8Part13 (109s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part14
+✔ [18/19] Built Odd.PrismT8Part14 (77s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part15
+✔ [18/19] Built Odd.PrismT8Part15 (124s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part16
+✔ [18/19] Built Odd.PrismT8Part16 (115s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part17
+✔ [18/19] Built Odd.PrismT8Part17 (126s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part18
+✔ [18/19] Built Odd.PrismT8Part18 (122s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part19
+✔ [18/19] Built Odd.PrismT8Part19 (66s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part2
+✔ [18/19] Built Odd.PrismT8Part2 (68s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part20
+✔ [18/19] Built Odd.PrismT8Part20 (86s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part21
+✔ [18/19] Built Odd.PrismT8Part21 (59s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part22
+✔ [18/19] Built Odd.PrismT8Part22 (62s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part23
+✔ [18/19] Built Odd.PrismT8Part23 (113s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part24
+✔ [18/19] Built Odd.PrismT8Part24 (74s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part25
+✔ [18/19] Built Odd.PrismT8Part25 (126s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part26
+✔ [18/19] Built Odd.PrismT8Part26 (67s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part27
+✔ [18/19] Built Odd.PrismT8Part27 (57s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part28
+✔ [18/19] Built Odd.PrismT8Part28 (84s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part29
+✔ [18/19] Built Odd.PrismT8Part29 (57s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part3
+✔ [18/19] Built Odd.PrismT8Part3 (75s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part30
+✔ [18/19] Built Odd.PrismT8Part30 (82s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part31
+✔ [18/19] Built Odd.PrismT8Part31 (68s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part32
+✔ [18/19] Built Odd.PrismT8Part32 (67s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part33
+✔ [18/19] Built Odd.PrismT8Part33 (70s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part34
+✔ [18/19] Built Odd.PrismT8Part34 (113s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part35
+✔ [18/19] Built Odd.PrismT8Part35 (173s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part36
+✔ [18/19] Built Odd.PrismT8Part36 (208s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part37
+✔ [18/19] Built Odd.PrismT8Part37 (250s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part38
+✔ [18/19] Built Odd.PrismT8Part38 (131s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part39
+✔ [18/19] Built Odd.PrismT8Part39 (5.1s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part4
+✔ [18/19] Built Odd.PrismT8Part4 (91s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part5
+✔ [18/19] Built Odd.PrismT8Part5 (83s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part6
+✔ [18/19] Built Odd.PrismT8Part6 (80s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part7
+✔ [18/19] Built Odd.PrismT8Part7 (88s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part8
+✔ [18/19] Built Odd.PrismT8Part8 (118s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Part9
+✔ [18/19] Built Odd.PrismT8Part9 (65s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT8Table
+✔ [98/99] Built Odd.PrismT8Table (1.9s)
+Build completed successfully (99 jobs).
+Exit status 0
+lake build Odd.PrismT9Part0
+✔ [18/19] Built Odd.PrismT9Part0 (39s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part1
+✔ [18/19] Built Odd.PrismT9Part1 (25s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part10
+✔ [18/19] Built Odd.PrismT9Part10 (33s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part11
+✔ [18/19] Built Odd.PrismT9Part11 (35s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part12
+✔ [18/19] Built Odd.PrismT9Part12 (30s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part13
+✔ [18/19] Built Odd.PrismT9Part13 (40s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part14
+✔ [18/19] Built Odd.PrismT9Part14 (39s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part15
+✔ [18/19] Built Odd.PrismT9Part15 (45s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part16
+✔ [18/19] Built Odd.PrismT9Part16 (35s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part17
+✔ [18/19] Built Odd.PrismT9Part17 (34s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part18
+✔ [18/19] Built Odd.PrismT9Part18 (32s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part19
+✔ [18/19] Built Odd.PrismT9Part19 (32s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part2
+✔ [18/19] Built Odd.PrismT9Part2 (30s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part20
+✔ [18/19] Built Odd.PrismT9Part20 (31s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part21
+✔ [18/19] Built Odd.PrismT9Part21 (22s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part22
+✔ [18/19] Built Odd.PrismT9Part22 (30s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part23
+✔ [18/19] Built Odd.PrismT9Part23 (50s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part24
+✔ [18/19] Built Odd.PrismT9Part24 (28s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part25
+✔ [18/19] Built Odd.PrismT9Part25 (86s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part26
+✔ [18/19] Built Odd.PrismT9Part26 (58s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part27
+✔ [18/19] Built Odd.PrismT9Part27 (60s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part28
+✔ [18/19] Built Odd.PrismT9Part28 (71s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part29
+✔ [18/19] Built Odd.PrismT9Part29 (48s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part3
+✔ [18/19] Built Odd.PrismT9Part3 (21s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part30
+✔ [18/19] Built Odd.PrismT9Part30 (85s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part31
+✔ [18/19] Built Odd.PrismT9Part31 (56s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part32
+✔ [18/19] Built Odd.PrismT9Part32 (35s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part33
+✔ [18/19] Built Odd.PrismT9Part33 (79s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part34
+✔ [18/19] Built Odd.PrismT9Part34 (59s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part35
+✔ [18/19] Built Odd.PrismT9Part35 (85s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part36
+✔ [18/19] Built Odd.PrismT9Part36 (99s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part37
+✔ [18/19] Built Odd.PrismT9Part37 (77s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part38
+✔ [18/19] Built Odd.PrismT9Part38 (102s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part39
+✔ [18/19] Built Odd.PrismT9Part39 (60s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part4
+✔ [18/19] Built Odd.PrismT9Part4 (25s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part40
+✔ [18/19] Built Odd.PrismT9Part40 (88s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part41
+✔ [18/19] Built Odd.PrismT9Part41 (59s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part42
+✔ [18/19] Built Odd.PrismT9Part42 (71s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part43
+✔ [18/19] Built Odd.PrismT9Part43 (114s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part44
+✔ [18/19] Built Odd.PrismT9Part44 (105s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part45
+✔ [18/19] Built Odd.PrismT9Part45 (82s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part46
+✔ [18/19] Built Odd.PrismT9Part46 (41s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part5
+✔ [18/19] Built Odd.PrismT9Part5 (38s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part6
+✔ [18/19] Built Odd.PrismT9Part6 (28s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part7
+✔ [18/19] Built Odd.PrismT9Part7 (29s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part8
+✔ [18/19] Built Odd.PrismT9Part8 (26s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Part9
+✔ [18/19] Built Odd.PrismT9Part9 (23s)
+Build completed successfully (19 jobs).
+Exit status 0
+lake build Odd.PrismT9Table
+✔ [112/113] Built Odd.PrismT9Table (1.5s)
+Build completed successfully (113 jobs).
+Exit status 0
+python3 tools/odd/prism/stage.py --t 8 --parts 39 39
+lake build Odd.PrismT8Vertices
+Build completed successfully (17 jobs).
+lake build Odd.PrismT8Part39
+Build completed successfully (19 jobs).
+lake env leanchecker --verbose Odd.PrismT8Part39
+replaying Odd.PrismT8Part39
+Verified Odd.PrismT8Part39

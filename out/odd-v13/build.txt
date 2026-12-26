@@ -1,0 +1,8 @@
+$ LEAN_NUM_THREADS=1 lake build
+✔ [20345/20363] Built Odd.PrismReach (7.0s)
+✔ [20349/20363] Built Odd.PrismInventory (5.4s)
+✔ [20355/20363] Built Odd.PrismQuery (7.7s)
+✔ [20361/20363] Built OddPrism (6.5s)
+Build completed successfully (20363 jobs).
+Repeated import warnings 223722
+Exit status 0

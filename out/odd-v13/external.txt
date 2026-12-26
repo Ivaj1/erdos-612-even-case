@@ -1,0 +1,135 @@
+python3 tools/odd/prism_data.py 9 --check
+5370 roots and 96269 checked leaves.
+Checked PrismT9Vertices
+Checked PrismT9Part0
+Checked PrismT9Part1
+Checked PrismT9Part2
+Checked PrismT9Part3
+Checked PrismT9Part4
+Checked PrismT9Part5
+Checked PrismT9Part6
+Checked PrismT9Part7
+Checked PrismT9Part8
+Checked PrismT9Part9
+Checked PrismT9Part10
+Checked PrismT9Part11
+Checked PrismT9Part12
+Checked PrismT9Part13
+Checked PrismT9Part14
+Checked PrismT9Part15
+Checked PrismT9Part16
+Checked PrismT9Part17
+Checked PrismT9Part18
+Checked PrismT9Part19
+Checked PrismT9Part20
+Checked PrismT9Part21
+Checked PrismT9Part22
+Checked PrismT9Part23
+Checked PrismT9Part24
+Checked PrismT9Part25
+Checked PrismT9Part26
+Checked PrismT9Part27
+Checked PrismT9Part28
+Checked PrismT9Part29
+Checked PrismT9Part30
+Checked PrismT9Part31
+Checked PrismT9Part32
+Checked PrismT9Part33
+Checked PrismT9Part34
+Checked PrismT9Part35
+Checked PrismT9Part36
+Checked PrismT9Part37
+Checked PrismT9Part38
+Checked PrismT9Part39
+Checked PrismT9Part40
+Checked PrismT9Part41
+Checked PrismT9Part42
+Checked PrismT9Part43
+Checked PrismT9Part44
+Checked PrismT9Part45
+Checked PrismT9Part46
+Checked PrismT9Table
+python3 tools/odd/prism_data.py 8 --check
+5370 roots and 80375 checked leaves.
+Checked PrismT8Vertices
+Checked PrismT8Part0
+Checked PrismT8Part1
+Checked PrismT8Part2
+Checked PrismT8Part3
+Checked PrismT8Part4
+Checked PrismT8Part5
+Checked PrismT8Part6
+Checked PrismT8Part7
+Checked PrismT8Part8
+Checked PrismT8Part9
+Checked PrismT8Part10
+Checked PrismT8Part11
+Checked PrismT8Part12
+Checked PrismT8Part13
+Checked PrismT8Part14
+Checked PrismT8Part15
+Checked PrismT8Part16
+Checked PrismT8Part17
+Checked PrismT8Part18
+Checked PrismT8Part19
+Checked PrismT8Part20
+Checked PrismT8Part21
+Checked PrismT8Part22
+Checked PrismT8Part23
+Checked PrismT8Part24
+Checked PrismT8Part25
+Checked PrismT8Part26
+Checked PrismT8Part27
+Checked PrismT8Part28
+Checked PrismT8Part29
+Checked PrismT8Part30
+Checked PrismT8Part31
+Checked PrismT8Part32
+Checked PrismT8Part33
+Checked PrismT8Part34
+Checked PrismT8Part35
+Checked PrismT8Part36
+Checked PrismT8Part37
+Checked PrismT8Part38
+Checked PrismT8Part39
+Checked PrismT8Table
+Exit status 0
+$ python3 tools/odd/prism/reproduce.py --links
+t=8 J=46 leaves=450562 triangles=8111104 local=255420654 with_middle=1488603962 verified
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+t 8 reach 46 offset 226 beta 103383041534741280 rank 15180 binding ['row-span'] span 15180
+R12 raw SHA-256 8 32fd5c88ef7ead09cdff2d4ba83fe60e6b2be7ade79395bd87f234c9761dc822
+ peak=899718 steps=2040061 cells=450562 J=46
+Regenerated R12 8
+t=9 J=340 leaves=546070 triangles=8111104 local=251372630 with_middle=1464333124 verified
+t 9 reach 340 offset 1099 beta 528741535285558848 rank 133482 binding ['pair 2,4'] span 75485
+R12 raw SHA-256 9 05fd4103565b6fb0a8c879f19970315f272d98213ba3e213595b86829c59fb00
+ peak=902404 steps=2288136 cells=546070 J=340
+Regenerated R12 9
+$ python3 tools/odd/prism/reproduce.py --row 160 8
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+Round trip 160,8,255810486,d80b43b5599ab35e
+$ python3 tools/odd/prism/reproduce.py --row 160 9
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+Round trip 160,9,318752569,6612d2c59f420e44
+$ python3 tools/odd/prism/query.py --check
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+$ node tools/odd/prism/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+$ python3 tools/odd/prism/query.py 4991304 9
+{"r": 4991304, "t": 9, "d": 134765199, "index": 5454460, "value": true, "evidence": "kernel", "source": "Prism"}
+$ python3 tools/odd/prism/query.py 295634 8
+{"r": 295634, "t": 8, "d": 7095208, "index": 295937, "value": true, "evidence": "kernel", "source": "Prism"}
+$ python3 tools/odd/prism/query.py 200000 9
+{"r": 200000, "t": 9, "d": 5399991, "index": 663156, "value": true, "evidence": "external", "source": "R12"}
+$ python3 tools/odd/prism/query.py 15180 8
+{"r": 15180, "t": 8, "d": 364312, "index": 15483, "value": true, "evidence": "external", "source": "R12"}
+$ python3 tools/odd/prism/query.py 133482 9
+{"r": 133482, "t": 9, "d": 3604005, "index": 596638, "value": true, "evidence": "external", "source": "R12"}
+$ python3 tools/odd/prism/query.py 500 9
+{"r": 500, "t": 9, "d": 13491, "index": 463656, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/prism/query.py 10 --d 290
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/prism/query.py 10 --d 319
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+Exit status 0

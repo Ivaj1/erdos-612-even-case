@@ -1,0 +1,295 @@
+leanchecker --verbose Odd.PrismT8Part0
+replaying Odd.PrismT8Part0
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part1
+replaying Odd.PrismT8Part1
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part10
+replaying Odd.PrismT8Part10
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part11
+replaying Odd.PrismT8Part11
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part12
+replaying Odd.PrismT8Part12
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part13
+replaying Odd.PrismT8Part13
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part14
+replaying Odd.PrismT8Part14
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part15
+replaying Odd.PrismT8Part15
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part16
+replaying Odd.PrismT8Part16
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part17
+replaying Odd.PrismT8Part17
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part18
+replaying Odd.PrismT8Part18
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part19
+replaying Odd.PrismT8Part19
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part2
+replaying Odd.PrismT8Part2
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part20
+replaying Odd.PrismT8Part20
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part21
+replaying Odd.PrismT8Part21
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part22
+replaying Odd.PrismT8Part22
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part23
+replaying Odd.PrismT8Part23
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part24
+replaying Odd.PrismT8Part24
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part25
+replaying Odd.PrismT8Part25
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part26
+replaying Odd.PrismT8Part26
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part27
+replaying Odd.PrismT8Part27
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part28
+replaying Odd.PrismT8Part28
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part29
+replaying Odd.PrismT8Part29
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part3
+replaying Odd.PrismT8Part3
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part30
+replaying Odd.PrismT8Part30
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part31
+replaying Odd.PrismT8Part31
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part32
+replaying Odd.PrismT8Part32
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part33
+replaying Odd.PrismT8Part33
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part34
+replaying Odd.PrismT8Part34
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part35
+replaying Odd.PrismT8Part35
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part36
+replaying Odd.PrismT8Part36
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part37
+replaying Odd.PrismT8Part37
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part38
+replaying Odd.PrismT8Part38
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part39
+replaying Odd.PrismT8Part39
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part4
+replaying Odd.PrismT8Part4
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part5
+replaying Odd.PrismT8Part5
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part6
+replaying Odd.PrismT8Part6
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part7
+replaying Odd.PrismT8Part7
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part8
+replaying Odd.PrismT8Part8
+Exit status 0
+leanchecker --verbose Odd.PrismT8Part9
+replaying Odd.PrismT8Part9
+Exit status 0
+leanchecker --verbose Odd.PrismT8Table
+replaying Odd.PrismT8Table
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part0
+replaying Odd.PrismT9Part0
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part1
+replaying Odd.PrismT9Part1
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part10
+replaying Odd.PrismT9Part10
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part11
+replaying Odd.PrismT9Part11
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part12
+replaying Odd.PrismT9Part12
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part13
+replaying Odd.PrismT9Part13
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part14
+replaying Odd.PrismT9Part14
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part15
+replaying Odd.PrismT9Part15
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part16
+replaying Odd.PrismT9Part16
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part17
+replaying Odd.PrismT9Part17
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part18
+replaying Odd.PrismT9Part18
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part19
+replaying Odd.PrismT9Part19
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part2
+replaying Odd.PrismT9Part2
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part20
+replaying Odd.PrismT9Part20
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part21
+replaying Odd.PrismT9Part21
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part22
+replaying Odd.PrismT9Part22
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part23
+replaying Odd.PrismT9Part23
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part24
+replaying Odd.PrismT9Part24
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part25
+replaying Odd.PrismT9Part25
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part26
+replaying Odd.PrismT9Part26
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part27
+replaying Odd.PrismT9Part27
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part28
+replaying Odd.PrismT9Part28
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part29
+replaying Odd.PrismT9Part29
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part3
+replaying Odd.PrismT9Part3
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part30
+replaying Odd.PrismT9Part30
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part31
+replaying Odd.PrismT9Part31
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part32
+replaying Odd.PrismT9Part32
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part33
+replaying Odd.PrismT9Part33
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part34
+replaying Odd.PrismT9Part34
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part35
+replaying Odd.PrismT9Part35
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part36
+replaying Odd.PrismT9Part36
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part37
+replaying Odd.PrismT9Part37
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part38
+replaying Odd.PrismT9Part38
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part39
+replaying Odd.PrismT9Part39
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part4
+replaying Odd.PrismT9Part4
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part40
+replaying Odd.PrismT9Part40
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part41
+replaying Odd.PrismT9Part41
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part42
+replaying Odd.PrismT9Part42
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part43
+replaying Odd.PrismT9Part43
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part44
+replaying Odd.PrismT9Part44
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part45
+replaying Odd.PrismT9Part45
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part46
+replaying Odd.PrismT9Part46
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part5
+replaying Odd.PrismT9Part5
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part6
+replaying Odd.PrismT9Part6
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part7
+replaying Odd.PrismT9Part7
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part8
+replaying Odd.PrismT9Part8
+Exit status 0
+leanchecker --verbose Odd.PrismT9Part9
+replaying Odd.PrismT9Part9
+Exit status 0
+leanchecker --verbose Odd.PrismT9Table
+replaying Odd.PrismT9Table
+Exit status 0
+lake env leanchecker --verbose Odd.PrismCore Odd.PrismPack Odd.PrismWindow Odd.PrismTile Odd.PrismTree Odd.PrismFees Odd.PrismBridge Odd.PrismEdge Odd.PrismLine Odd.PrismClaim Odd.PrismLink Odd.PrismPlans Odd.PrismBalance Odd.PrismSplit Odd.PrismAdjusted Odd.PrismSkew Odd.PrismObstacle Odd.PrismT8Vertices Odd.PrismT9Vertices
+replaying Odd.PrismT9Vertices
+replaying Odd.PrismT8Vertices
+replaying Odd.PrismObstacle
+replaying Odd.PrismSkew
+replaying Odd.PrismAdjusted
+replaying Odd.PrismSplit
+replaying Odd.PrismBalance
+replaying Odd.PrismPlans
+replaying Odd.PrismLink
+replaying Odd.PrismClaim
+replaying Odd.PrismLine
+replaying Odd.PrismEdge
+replaying Odd.PrismBridge
+replaying Odd.PrismFees
+replaying Odd.PrismTree
+replaying Odd.PrismTile
+replaying Odd.PrismWindow
+replaying Odd.PrismPack
+replaying Odd.PrismCore
+Exit status 0
+lake env leanchecker --verbose Odd.PrismIntervals Odd.PrismReach Odd.PrismInventory Odd.PrismQuery OddPrism
+replaying OddPrism
+replaying Odd.PrismQuery
+replaying Odd.PrismInventory
+replaying Odd.PrismReach
+replaying Odd.PrismIntervals
+Exit status 0
