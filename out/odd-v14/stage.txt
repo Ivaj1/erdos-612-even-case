@@ -1,0 +1,14 @@
+t=8 J=46 records=450562 runs=1133662 nonzero=375 bytes=123130854
+8 regenerated 0d01c1efbb134f4c326785c34a2d71d7ae2b20defdae7c22cf6bf26b52a6ab59
+t=9 J=340 records=546070 runs=1215868 nonzero=608 bytes=143758443
+9 regenerated ce4aee8674f69dac70b40fb7d522a85a83991c95986ab9e666e14816fe0167c7
+ peak=935594 steps=4356447 cells=450562 J=40
+t=8 J=40 records=450562 runs=1133662 nonzero=709 bytes=123165924
+extra8 regenerated dfe22b21d47a8ef4121be25f59b3b9fad9d1cdf8deac1f54539eef7d03d0a608
+ peak=897504 steps=2989592 cells=546070 J=260
+t=9 J=260 records=546070 runs=1215868 nonzero=858 bytes=143784693
+warp9 regenerated 6593259db2102bd330f5675466b9e33f86c23ef4deb703a56f889c7941442391
+T9 modules 113 proofs 480 639 leaves 96269 runs 1215868
+V9 modules 113 proofs 480 639 leaves 96269 runs 1215868
+T8 modules 100 proofs 396 612 leaves 80375 runs 1133662
+V8 modules 100 proofs 396 612 leaves 80375 runs 1133662

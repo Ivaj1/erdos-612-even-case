@@ -1,0 +1,6 @@
+ peak=935594 steps=4356447 cells=450562 J=40
+t 8 rejected reserve transfer
+t 8 rejected local transfer
+ peak=897504 steps=2989592 cells=546070 J=260
+t 9 rejected reserve transfer
+t 9 rejected local transfer

@@ -1,0 +1,39 @@
+lake env leanchecker --verbose Odd.VaryEdge Odd.VaryLine Odd.VaryClaim Odd.VaryTest Odd.VaryFloor Odd.VaryPlans
+replaying Odd.VaryPlans
+replaying Odd.VaryFloor
+replaying Odd.VaryTest
+replaying Odd.VaryClaim
+replaying Odd.VaryLine
+replaying Odd.VaryEdge
+Exit status 0
+lake env leanchecker --verbose Odd.WeaveLoad Odd.WeaveCore Odd.WeaveCross Odd.WeaveSegment Odd.WeaveFlex Odd.WeaveFixed Odd.WeavePack Odd.WeaveDiscount Odd.WeaveGeometry Odd.WeaveTree Odd.WeaveRows Odd.WeaveSpend Odd.WeaveTransfer Odd.WeaveLink Odd.WeaveLower Odd.WeaveHeights Odd.WeaveVertex9 Odd.WeaveBound Odd.WeaveEight
+replaying Odd.WeaveEight
+replaying Odd.WeaveBound
+replaying Odd.WeaveVertex9
+replaying Odd.WeaveHeights
+replaying Odd.WeaveLower
+replaying Odd.WeaveLink
+replaying Odd.WeaveTransfer
+replaying Odd.WeaveSpend
+replaying Odd.WeaveRows
+replaying Odd.WeaveTree
+replaying Odd.WeaveGeometry
+replaying Odd.WeaveDiscount
+replaying Odd.WeavePack
+replaying Odd.WeaveFixed
+replaying Odd.WeaveFlex
+replaying Odd.WeaveSegment
+replaying Odd.WeaveCross
+replaying Odd.WeaveCore
+replaying Odd.WeaveLoad
+Exit status 0
+lake env leanchecker --verbose Odd.WeavePrices Odd.WeaveInterval8 Odd.WeaveInterval9 Odd.WeaveIntervals Odd.WeaveCovered Odd.WeaveInventory Odd.WeaveQuery OddWeave
+replaying OddWeave
+replaying Odd.WeaveQuery
+replaying Odd.WeaveInventory
+replaying Odd.WeaveCovered
+replaying Odd.WeaveIntervals
+replaying Odd.WeaveInterval9
+replaying Odd.WeaveInterval8
+replaying Odd.WeavePrices
+Exit status 0

@@ -64,3 +64,7 @@ name = "OddCredit"
 
 [[lean_lib]]
 name = "OddPrism"
+
+# Build after python3 tools/odd/weave/prepare.py, see tools/odd/build-v14.sh.
+[[lean_lib]]
+name = "OddWeave"

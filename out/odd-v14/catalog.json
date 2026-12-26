@@ -1,0 +1,86 @@
+{
+  "base": "a6c3c375a04cb56eb5fb244c61d43cb054c7070d",
+  "by_source": {
+    "C11": 642,
+    "Prism": 1619653,
+    "Vary": 31325,
+    "Weave": 5138276,
+    "kernel": 28,
+    "unknown": 116951
+  },
+  "by_t": {
+    "6": {
+      "external": 49,
+      "kernel": 13,
+      "unknown": 0
+    },
+    "7": {
+      "external": 255,
+      "kernel": 5,
+      "unknown": 0
+    },
+    "8": {
+      "external": 169,
+      "kernel": 448816,
+      "unknown": 13868
+    },
+    "9": {
+      "external": 169,
+      "kernel": 6340448,
+      "unknown": 103083
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 642,
+    "kernel": 6789282,
+    "unknown": 116951
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "Prism": "kernel-checked uniform interval proof using the two ranges",
+    "Vary": "kernel-checked interval with per-excess costs",
+    "Weave": "kernel-checked R12 evidence using the v13 witnesses",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "certificates.csv": "8cff20cbe7040807af9c98ec45143bff3f4fbcb063d84081df191d5108b8da0f",
+    "intervals.csv": "8757a7628eb5ff92a1dbb6f8a7da32d0f0f8825e3027d1aec89f8dc55d340b1f",
+    "kernel.bits": "739f1724a9a7b162c25b371d03d4771177f3b916210fd6c5b8ed57c7c90eff25",
+    "known.bits": "62e669de7be64070c0cc4a98f7335532de7c1c75f094269d941c7a24a73ec9ee",
+    "positive.bits": "62e669de7be64070c0cc4a98f7335532de7c1c75f094269d941c7a24a73ec9ee"
+  },
+  "total": 6906875,
+  "version": 14
+}

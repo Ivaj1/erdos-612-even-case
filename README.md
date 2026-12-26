@@ -3,33 +3,34 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V11.md)** has an exact decision procedure for every admissible pair. For every $r \ge 6\,443\,719$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V14.md)** has an exact decision procedure for every admissible pair. For every $r \ge 103\,276$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
-### V11 results by level of verification
+### V14 results by level of verification
 
-Of the [6,906,875 pairs pending in v10](out/odd-v10/pending.csv), **16** have new unconditional Lean proofs, **6,653,920** have positive results from exact integer checks outside Lean and **252,939** remain unevaluated. Lean proves that the certificate conditions suffice for the original graph bound. The kernel has yet to check the external data, so **6,906,859 pairs** remain open at the kernel level.
+Of the [6,906,875 pairs pending in v10](out/odd-v10/pending.csv), **6,789,282 have Lean proofs**, **642 have only external integer certificates** and **116,951 remain unevaluated**. Every evaluated pair in this inventory is positive. The full classification remains open.
 
-| $t$ | New Lean proofs by rank | External checks only | Unevaluated |
+| $t$ | Ranks with Lean proofs | External checks only | Unevaluated |
 |---|---|---|---|
-| 6 | 19–30 | 31–80 | None |
-| 7 | 19–22 | 23–278 | None |
-| 8 | None | 19–96 and 25,255–462,871 | 97–25,254 |
-| 9 | None | 19–96 and 227,878–6,443,718 | 97–227,877 |
+| 6 | 19–31 | 32–80 | None |
+| 7 | 19–23 | 24–278 | None |
+| 8 | 19–23 and 14,061–462,871 | 24–192 | 193–14,060 |
+| 9 | 19–23 and 103,276–6,443,718 | 24–192 | 193–103,275 |
 
-Computational coverage is complete for $t=6,7$. Full formal verification of these two columns still requires 306 external entries. The [Lean interface](lean/OddCatalog.lean) distinguishes unconditional results from `with_certificate`, which requires evidence. See the [v11 report](PART-II-V11.md) for the precise statements and [intervals](out/odd-v11/intervals.csv) for inclusive bounds.
+The [Lean statements](lean/OddWeave.lean) cover the original and asymptotic bounds unconditionally outside **117,593** pairs. This number includes the 642 external results. For those pairs, `Weave.with_certificate` requires proof that the individual certificate is valid. The [manifest](out/odd-v14/certificates.csv) contains 670 rows, of which 28 also have separate kernel proofs. Computational coverage for $t=6,7$ is complete. These two columns still have 304 external-only entries.
 
-Download the [portable table](out/odd-v11/tabla-v11.zip) and open `consulta.html`, or download the [offline Spanish page](out/odd-v11/consulta.html) alone. From the repository root run
+Download the [portable table](out/odd-v14/tabla-v14.zip) and open `consulta.html`, or download the [offline Spanish page](out/odd-v14/consulta.html) alone. The [v14 report](PART-II-V14.md) explains the [inclusive intervals](out/odd-v14/intervals.csv). From the repository root, the following examples return an external positive, an unknown and a kernel positive, respectively.
 
 ```sh
-python3 lean/tools/odd/catalog/query.py 278 7
-python3 lean/tools/odd/catalog/query.py 97 9
+python3 lean/tools/odd/weave/query.py 192 9
+python3 lean/tools/odd/weave/query.py 193 9
+python3 lean/tools/odd/weave/query.py 103276 9
 ```
 
-The first example has an external individual certificate. The second returns an unknown value. The [478-row manifest](out/odd-v11/certificates.csv) includes 16 pairs with separate kernel proofs. The repository includes four sample individual certificates, code to regenerate the others and both compressed interval certificates.
+The [v11 table](out/odd-v11/tabla-v11.zip) and the [v11](PART-II-V11.md), [v12](PART-II-V12.md) and [v13](PART-II-V13.md) reports preserve the earlier evidence and counts.
 
 ### Multiplier five and rank 18
 
@@ -43,7 +44,7 @@ The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establ
 
 ### Hexagonal averaging and rank 17
 
-The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v11 table for current evidence.
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v14 table for current evidence.
 
 ### Compensation across residue classes
 
@@ -59,7 +60,7 @@ For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, wh
 
 ### Explicit results
 
-For every $r\ge6\,443\,719$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See `E612.Odd.Dilation.large_iff` and `explicit_eventual` in [DilationInventory.lean](lean/Odd/DilationInventory.lean). The threshold is sufficient. Its optimality is unknown.
+For every $r\ge103\,276$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See [Weave.original and Weave.asymptotic](lean/OddWeave.lean) and the [definition of the remaining set](lean/Odd/WeaveInventory.lean). The threshold is sufficient. Its optimality is unknown.
 
 For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 5 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
 
@@ -83,6 +84,8 @@ The [Spanish calculator](lean/tools/odd/explorar-v5.html) and `ExportProgress.le
 The [v5 report](PART-II-V5.md) explains the construction. The [cycle appendix](PART-II-CYCLES.md) proves limitations of a specific certificate method under stated assumptions. The obstructions leave the graph inventory unchanged.
 
 Earlier work includes [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611), [Cambie and Jooken](https://arxiv.org/abs/2502.08626) on repeatable layers, [Kitamura](https://github.com/KitaKen1/erdos-612-lean) on the $K_5$ bound and a $K_7$ counterexample, and [Chen and Chen](https://arxiv.org/abs/2609.03346) on large-degree counterexamples. The general conjecture had already been refuted.
+
+Astra Max generated the v12–v14 results and supplied the logs. For v14, Max reports incremental builds, 467 new library modules replayed with `leanchecker`, 78 transitive axiom reports and 51 examples. Astra Medium matched the patch chain to the archive and checked the inventory and readers. See [v14 reproduction instructions](PART-II-V14.md#reproduction).
 
 For v11, Astra Max reports an incremental build with 20,081 jobs, 16 new modules replayed with `leanchecker`, 35 transitive axiom reports and 26 examples. Astra Medium matched the patch and archive and checked the table and reader. See [instructions and logs](PART-II-V11.md#reproduction).
 
@@ -118,7 +121,15 @@ See [PROOF.md](PROOF.md) for the part (i) argument and earlier results.
 
 ## Lean verification for both parts
 
-The default build now proves the whole classification for part (i).
+**V14 uses a separate Lake target.** The default build covers part (ii) through v13. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
+
+```sh
+bash tools/odd/build-v14.sh
+bash tools/odd/audit-v14.sh
+bash tools/odd/replay-v14.sh
+```
+
+The default build proves the whole classification for part (i).
 [Classification.lean](lean/Classification.lean) combines the original
 negative theorem, the original certificate for d = 8, and eleven new
 kernel-checked tables. The degree theorem `E612.erdos612_even_classification`

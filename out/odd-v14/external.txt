@@ -1,0 +1,21 @@
+$ python3 tools/odd/weave/parameters.py
+t 8 J 40 q 100000000 start 25878393710 changed caps 49 rank 14061 offset 202 binding [(2, 3)]
+t 9 J 260 q 100000000 start 37783962540 changed caps 0 rank 103276 offset 859 binding [(2, 4)]
+$ python3 tools/odd/weave/query.py --check
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+$ node tools/odd/weave/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+$ python3 tools/odd/weave/reproduce.py --check
+ peak=935594 steps=4356447 cells=450562 J=40
+t=8 J=40 leaves=450562 triangles=8111104 local=255420654 with_middle=1488603962 verified
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+V14 raw SHA-256 8 5aa13b77dd93b7f1cf5940c4db1aefb93dc3f8d3c7b8d109874ea4c99b06675e
+Round trip 192,8,367993974,f0fcd0295eab87c7
+ peak=897504 steps=2989592 cells=546070 J=260
+t=9 J=260 leaves=546070 triangles=8111104 local=251372630 with_middle=1464333124 verified
+V14 raw SHA-256 9 ab6037c420a3f33ba80065d861bfb29ce2f1e98e19f4103c9dd9bd4c4814440e
+Round trip 192,9,458617289,5f2031e9d4d1c3da
+$ python3 tools/odd/weave/reproduce.py --row 161 9
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+Round trip 161,9,322739298,42758f4d398b3670
+Exit status 0

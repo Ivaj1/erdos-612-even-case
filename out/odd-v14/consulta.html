@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Erdős 612 (ii) · Consulta local de la tabla v14</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163445;background:#f7f6f2;font-family:system-ui,sans-serif;line-height:1.55}main{margin:auto;width:min(92%,790px);padding:40px 0}header{border-top:4px solid #163445;padding-top:14px}small{letter-spacing:.09em;font-weight:650;text-transform:uppercase;font-size:.78rem}h1,h2{font:normal 2.6rem/1.15 Georgia,serif;margin:16px 0 0}h2{font-size:1.65rem}p{margin:10px 0 18px}form,.examples{display:flex;align-items:end;gap:10px;flex-wrap:wrap}form{padding:16px 0 20px}label{flex:1;font-weight:620;min-width:130px}input,select,button{font:inherit;line-height:1.4;border-radius:5px;padding:10px 12px;border:1px solid #9dabb2;background:#fff;color:#163445}input,select{width:100%;margin-top:4px;height:46px}button{cursor:pointer;background:#153c4b;color:white;height:46px;border:1px solid #153c4b}button:hover{background:#326571}output{display:block;background:#dfefea;color:#124b41;padding:20px 22px;border-left:5px solid #1b7260;border-radius:4px;margin-bottom:10px;min-height:138px}output.unknown{color:#6e4313;background:#fff0d8;border-color:#c18422}output.no{color:#842d2e;background:#fbe6df;border-color:#ab5244}output strong{display:block;font-size:1.32rem}output p{margin:5px 0}output span{overflow-wrap:anywhere;font-size:.92rem;font-variant-numeric:tabular-nums}.examples{align-items:center;margin:12px 0 36px}.examples button{padding:4px 10px;font-size:.85rem;background:transparent;border:1px solid #a3afb2;color:#163445;height:auto}.examples button:hover{background:#e1e9e9}section{border-top:1px solid #9dabb2;padding:7px 0 16px}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #d6d9d6;font-variant-numeric:tabular-nums}th:first-child{padding-left:0}td:last-child,th:last-child{text-align:right}.metric{display:flex;gap:3px;height:12px;border-radius:3px;overflow:hidden}.metric b{background:#1b7260;width:98.3067%}.metric i{background:#ce9038;flex:1}footer{font-size:.87rem;color:#415865}@media(max-width:520px){main{padding:22px 0}form button{width:100%}h1{font-size:2.1rem}table{font-size:.83rem}td,th{padding:6px 3px}label{min-width:100px}}
+</style>
+<main>
+<header><small>Combinatoria · Informe v14</small><h1>Erdős 612, apartado (ii)</h1>
+<p>Consulta la cota del diámetro en grafos conexos sin cliques de tamaño 2r + 1, con grado mínimo exactamente d = t(3r − 1).</p></header>
+<form id="form">
+<label>Rango r<input id="r" inputmode="numeric" value="133482" required></label>
+<label>Parámetro<select id="mode"><option value="t">Multiplicador t</option><option value="d">Grado d</option></select></label>
+<label>Valor<input id="v" inputmode="numeric" value="9" required></label>
+<button>Consultar</button>
+</form>
+<output aria-live="polite" id="answer"><strong id="result"></strong><p id="why"></p><span id="data"></span></output>
+<div class="examples">Ejemplos <button data-p="10 10">(10, 10)</button><button data-p="10 11">(10, 11)</button><button data-p="97 9">(97, 9)</button><button data-p="500 9">(500, 9)</button><button data-p="133482 9">(133482, 9)</button><button data-p="103276 9">(103276, 9)</button></div>
+<section>
+<h2>Los 6.906.875 pares de v10</h2>
+<p>Se han evaluado 6.789.924 pares y quedan 116.951 sin respuesta. Todos los pares evaluados de este conjunto son positivos.</p>
+<div class="metric" aria-hidden="true"><b></b><i></i></div>
+<table><thead><tr><th>t</th><th>Intervalo original de r</th><th>Sin evaluar</th><th>Pendientes</th></tr></thead>
+<tbody>
+<tr><th>6</th><td>19–80</td><td>Ninguno</td><td>0</td></tr>
+<tr><th>7</th><td>19–278</td><td>Ninguno</td><td>0</td></tr>
+<tr><th>8</th><td>19–462.871</td><td>193–14.060</td><td>13.868</td></tr>
+<tr><th>9</th><td>19–6.443.718</td><td>193–103.275</td><td>103.083</td></tr>
+</tbody></table>
+<p><b>Prueba en Lean.</b> El kernel verifica 6.789.282 pares de la tabla. Los certificados uniformes cubren r ≥ 14.061 para t = 8 y r ≥ 103.276 para t = 9. Hay además 28 pruebas individuales en la tabla, con r entre 19 y 31 para t = 6 y entre 19 y 23 para t = 7, 8 y 9. Fuera del conjunto de v10 se aplica la regla ya demostrada.</p>
+<p><b>Verificación externa.</b> En otros 642 pares se ha comprobado un certificado con aritmética entera en C++. Lean demuestra que las condiciones del certificado bastan. La comprobación de los datos de esos pares sigue fuera del kernel.</p>
+</section>
+<footer>Consulta local por intervalos. No requiere conexión. El índice empieza en cero y solo existe para los pares de la tabla de v10.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const format = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+function lookup(r,t){
+ const row=({6:[0n,80n],7:[62n,278n],8:[322n,462871n],9:[463175n,6443718n]})[String(t)];
+ if(row && r>=19n && r<=row[1]){
+  const i=row[0]+r-19n;
+  if((t===6n&&r<=31n)||(t>=7n&&r<=23n))return [true,"kernel",i];
+  if(t<=7n||r<=(t===8n?192n:192n))return [true,"C11",i];
+  if(r<(t===8n?14061n:103276n))return [null,"unknown",i];
+  if(r>=(t===8n?295634n:4991304n))return [true,"Prism",i];
+  if(r>=(t===8n?15180n:133482n))return [true,"Weave",i];
+  return [true,"Vary",i];
+ }
+ return [r===2n||t<=9n||(t===10n&&(r<=9n||r===12n))||(t===11n&&r<=15n)||
+ (r<=7n&&t<=13n)||(r<=6n&&t<=14n)||(r<=4n&&t<=16n)||(r<=3n&&t<=21n),"kernel-v10",null];
+}
+function show(){
+ const a=el("r").value.trim(),b=el("v").value.trim(),degree=el("mode").value==="d";
+ const valid=/^\d+$/.test(a)&&/^\d+$/.test(b)&&BigInt(a)>=2n&&BigInt(b)>0n;
+ if(!valid||(degree&&BigInt(b)%(3n*BigInt(a)-1n)!==0n)){
+  el("result").textContent="Par no admisible";
+  el("why").textContent="Usa enteros con r ≥ 2 y t ≥ 1. El grado d debe ser múltiplo de 3r − 1.";
+  el("answer").className="unknown";el("data").textContent="";return;
+ }
+ const r=BigInt(a),k=3n*r-1n,t=degree?BigInt(b)/k:BigInt(b);
+ const [answer,status,idx]=lookup(r,t);
+ el("result").textContent=answer===null?"Sin evaluar":answer?"La cota se cumple":"La cota es falsa";
+ el("answer").className=answer===null?"unknown":answer?"":"no";
+ el("why").textContent=({Weave:"El kernel de Lean ha comprobado la geometría, las etiquetas y las reservas del certificado R12 para este intervalo.",Prism:"El kernel de Lean ha comprobado un certificado uniforme que cubre este intervalo.",kernel:"El kernel de Lean ha comprobado la prueba para este par.","kernel-v10":"Regla de v10 comprobada por el kernel de Lean.",C11:"Certificado individual C11 verificado en C++. La comprobación de datos en Lean está pendiente.",Vary:"El kernel de Lean ha verificado este intervalo con un coste específico para cada exceso.",unknown:"La tabla v14 aún no clasifica este par. No se ha extrapolado desde los rangos vecinos."})[status];
+ el("data").textContent="r = "+format(r)+" · t = "+format(t)+" · d = "+format(k*t)+(idx===null?"":" · índice "+format(idx));
+}
+el("form").addEventListener("submit",e=>{e.preventDefault();show()});
+document.querySelectorAll("[data-p]").forEach(x=>x.addEventListener("click",()=>{const [a,b]=x.dataset.p.split(" ");el("r").value=a;el("v").value=b;el("mode").value="t";show()}));
+el("mode").addEventListener("change",show);
+el("r").addEventListener("input",show);el("v").addEventListener("input",show);show();
+</script>
+</html>
