@@ -1,0 +1,4 @@
+t 8 rejected reserve transfer
+t 8 rejected local transfer
+t 9 rejected reserve transfer
+t 9 rejected local transfer

@@ -1,0 +1,54 @@
+lake env leanchecker --verbose Odd.CreditR19T8
+replaying Odd.CreditR19T8
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR19T9
+replaying Odd.CreditR19T9
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR31T6
+replaying Odd.CreditR31T6
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR23T7
+replaying Odd.CreditR23T7
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR20T8
+replaying Odd.CreditR20T8
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR20T9
+replaying Odd.CreditR20T9
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR21T8
+replaying Odd.CreditR21T8
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR21T9
+replaying Odd.CreditR21T9
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR22T8
+replaying Odd.CreditR22T8
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR22T9
+replaying Odd.CreditR22T9
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR23T8
+replaying Odd.CreditR23T8
+Exit status 0
+lake env leanchecker --verbose Odd.CreditR23T9
+replaying Odd.CreditR23T9
+Exit status 0
+lake env leanchecker --verbose Odd.Credit{,Load,Grid,Sound,Proof,Cases} Odd.Reserve{Edge,Line,Claim,Test}
+replaying Odd.ReserveTest
+replaying Odd.ReserveClaim
+replaying Odd.ReserveLine
+replaying Odd.ReserveEdge
+replaying Odd.CreditCases
+replaying Odd.CreditProof
+replaying Odd.CreditSound
+replaying Odd.CreditGrid
+replaying Odd.CreditLoad
+replaying Odd.Credit
+Exit status 0
+lake env leanchecker --verbose Odd.ReserveBarrier Odd.ReservePlans Odd.CreditInventory OddCredit
+replaying OddCredit
+replaying Odd.CreditInventory
+replaying Odd.ReservePlans
+replaying Odd.ReserveBarrier
+Exit status 0

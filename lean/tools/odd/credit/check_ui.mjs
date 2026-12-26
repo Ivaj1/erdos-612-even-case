@@ -1,0 +1,39 @@
+// Optional cross-check of the offline page with Node 18+.
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import assert from 'node:assert/strict';
+const data = new URL('../../../../out/odd-v12/',import.meta.url);
+const read = f => readFileSync(new URL(f,data),'utf8');
+const fields = {};
+const document = {
+  getElementById(id){
+    if(!fields[id])fields[id]={value:({mode:'t',r:'278',v:'7'})[id]||'',addEventListener(){}};
+    return fields[id];
+  },
+  querySelectorAll(){return [];}
+};
+const source=read('consulta.html').split('<script>')[1].split('</script>')[0];
+const {lookup,show}=runInNewContext(source+'\n;({lookup,show})',{document},{timeout:5000});
+for(const row of read('intervals.csv').trim().split('\n').slice(1)){
+  const [t,lo,hi,off,len,value,s,level]=row.split(',');
+  assert.equal(level,s==='kernel'||s==='unknown'?s:'external');
+  for(let r=Number(lo);r<=Number(hi);++r){
+    const result=lookup(BigInt(r),BigInt(t));
+    assert.equal(result[0],value==='true'?true:null);
+    assert.equal(result[1],s);
+    assert.equal(result[2],BigInt(off)+BigInt(r)-BigInt(lo));
+  }
+}
+for(const [r,t,val] of [[10,10,false],[10,11,true],[11,10,false],[11,11,true],[12,10,true],
+ [2,10n**38n,true],[18,9,true],[6443719,9,true],[10n**29n,11,false]]){
+  const [v,s,i]=lookup(BigInt(r),BigInt(t));
+  assert.equal(v,val);assert.equal(s,'kernel-v10');assert.equal(i,null);
+}
+for(const [r,v,mode,text] of [
+ ['129','9','t','Sin evaluar'],['128','9','t','La cota se cumple'],['10','290','d','La cota es falsa'],['10','319','d','La cota se cumple'],
+ ['278','5831','d','La cota se cumple'],['278','5832','d','Par no admisible'],
+ ['2','','t','Par no admisible'],['2','-1','t','Par no admisible'],['1','7','t','Par no admisible']]){
+  fields.r.value=r;fields.v.value=v;fields.mode.value=mode;show();
+  assert.equal(fields.result.textContent,text);
+}
+console.log('Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.');

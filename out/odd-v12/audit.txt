@@ -1,0 +1,80 @@
+Manifest covers 542 positions
+Round trip 31,6,3254116,a912be992c3047d8
+Round trip 23,7,2627900,31f43ed8c68c5f2b
+Round trip 19,8,3773268,62ba9cc7df5846fc
+Round trip 20,8,4170286,5fdeedd72b714bed
+Round trip 21,8,4587168,2140b3608a10807a
+Round trip 22,8,5023914,cf902715e78a9675
+Round trip 23,8,5480524,926fae4f8f6972b2
+Round trip 19,9,4666327,2a5728e017ac2a5f
+Round trip 20,9,5159499,16b91ddf95381b0b
+Round trip 21,9,5677448,6e9ea152c1389a82
+Round trip 22,9,6220174,519099b6956db840
+Round trip 23,9,6787677,38e7c24d79ab3477
+t=8 J=48 leaves=450562 triangles=8111104 local=255420654 with_middle=1488603962 verified
+Rejected 36 damaged samples.
+t 8 reach 48 offset 226 beta 112568266511934240 rank 15655 binding ['row-span'] span 15655
+R12 raw SHA-256 8 91be48451cc1f13bf71ef54b540a1221c4db39f19b2d2b3cbd965403fbc1bf16
+t=9 J=357 leaves=546070 triangles=8111104 local=251372630 with_middle=1464333124 verified
+t 9 reach 357 offset 1150 beta 582937513985234496 rank 139901 binding ['pair 2,4'] span 79069
+R12 raw SHA-256 9 9ab98f6d2998556ac5b796dad4284385f6e6e4617987a1f2affc0f22e64fc18f
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+'E612.Odd.Table.Credit.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked31_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_31_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked23_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_23_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked19_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_19_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked20_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_20_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked21_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_21_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked22_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_22_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked23_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_23_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked19_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_19_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked20_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_20_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked21_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_21_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked22_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_22_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.checked23_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Credit.case_23_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.no_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.safe8' does not depend on any axioms
+'E612.Odd.Reserve.safe9' does not depend on any axioms
+'E612.Odd.Reserve.paid8' does not depend on any axioms
+'E612.Odd.Reserve.paid9' does not depend on any axioms
+'E612.Odd.Reserve.from8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.from9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Reserve.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.conditional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.kernel_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.unknown_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.evaluated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.external_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.with_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Credit.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+56 transitive axiom reports checked.
+31 kernel examples checked.
+Exit status 0

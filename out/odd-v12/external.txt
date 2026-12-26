@@ -1,0 +1,23 @@
+Manifest covers 542 positions
+t=8 J=48 leaves=450562 triangles=8111104 local=255420654 with_middle=1488603962 verified
+t 8 reach 48 offset 226 beta 112568266511934240 rank 15655 binding ['row-span'] span 15655
+R12 raw SHA-256 8 91be48451cc1f13bf71ef54b540a1221c4db39f19b2d2b3cbd965403fbc1bf16
+ peak=877300 steps=1839002 cells=450562 J=48
+Regenerated R12 8
+t=9 J=357 leaves=546070 triangles=8111104 local=251372630 with_middle=1464333124 verified
+t 9 reach 357 offset 1150 beta 582937513985234496 rank 139901 binding ['pair 2,4'] span 79069
+R12 raw SHA-256 9 9ab98f6d2998556ac5b796dad4284385f6e6e4617987a1f2affc0f22e64fc18f
+ peak=900068 steps=1874273 cells=546070 J=357
+Regenerated R12 9
+Manifest covers 542 positions
+Round trip 128,9,204259497,44bb5eeace004d93
+Manifest covers 542 positions
+Verified individual certificates 8 127 128
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+{"r": 19, "t": 9, "d": 504, "index": 463175, "value": true, "evidence": "kernel", "source": "kernel"}
+{"r": 23, "t": 9, "d": 612, "index": 463179, "value": true, "evidence": "kernel", "source": "kernel"}
+{"r": 128, "t": 9, "d": 3447, "index": 463284, "value": true, "evidence": "external", "source": "C11"}
+{"r": 129, "t": 9, "d": 3474, "index": 463285, "value": null, "evidence": "unknown", "source": "unknown"}
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+Exit status 0

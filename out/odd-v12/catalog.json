@@ -1,0 +1,81 @@
+{
+  "base": "606b5178fe17bbc916ef13db4d02f6c254922aa6",
+  "by_source": {
+    "C11": 514,
+    "R12": 6751035,
+    "kernel": 28,
+    "unknown": 155298
+  },
+  "by_t": {
+    "6": {
+      "external": 49,
+      "kernel": 13,
+      "unknown": 0
+    },
+    "7": {
+      "external": 255,
+      "kernel": 5,
+      "unknown": 0
+    },
+    "8": {
+      "external": 447322,
+      "kernel": 5,
+      "unknown": 15526
+    },
+    "9": {
+      "external": 6303923,
+      "kernel": 5,
+      "unknown": 139772
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 6751549,
+    "kernel": 28,
+    "unknown": 155298
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "R12": "external integer check for a rank interval",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "intervals.csv": "81771fc792bc2cee426521af5279256a3b9c5516b0b76a9ba2e3e940aeeeb6fa",
+    "kernel.bits": "500a1f24ef8108683db0ece14ca227cc651efcb5ce9db73c0e05838767a404ee",
+    "known.bits": "1709bce9e990d150389a8f240a3e11221caa7e5fadefd4d7972da6cb54c98a6a",
+    "positive.bits": "1709bce9e990d150389a8f240a3e11221caa7e5fadefd4d7972da6cb54c98a6a"
+  },
+  "total": 6906875,
+  "version": 12
+}
