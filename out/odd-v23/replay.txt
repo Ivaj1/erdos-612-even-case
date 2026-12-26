@@ -1,0 +1,85 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Only v23. All 55 new modules covered, each listed once in successful commands.
+
+call lake env leanchecker --verbose Odd.GullyQ8 Odd.GullyQ14 Odd.GullyQ35 Odd.GullyQ36
+replaying Odd.GullyQ36
+replaying Odd.GullyQ35
+replaying Odd.GullyQ14
+replaying Odd.GullyQ8
+status 0 wall=174.852s user=106.975s sys=52.978s rss=5974528KiB
+call lake env leanchecker --verbose Odd.GullyQ21 Odd.GullyQ22 Odd.GullyQ23 Odd.GullyQ24 Odd.GullyQ25 Odd.GullyQ26 Odd.GullyQ27 Odd.GullyQ28 Odd.GullyQ29 Odd.GullyQ30 Odd.GullyQ31 Odd.GullyQ32 Odd.GullyQ33 Odd.GullyQ34
+replaying Odd.GullyQ34
+replaying Odd.GullyQ33
+replaying Odd.GullyQ32
+replaying Odd.GullyQ31
+replaying Odd.GullyQ30
+replaying Odd.GullyQ29
+replaying Odd.GullyQ28
+replaying Odd.GullyQ27
+replaying Odd.GullyQ26
+replaying Odd.GullyQ25
+replaying Odd.GullyQ24
+replaying Odd.GullyQ23
+replaying Odd.GullyQ22
+replaying Odd.GullyQ21
+status 0 wall=608.542s user=274.143s sys=214.182s rss=6098500KiB
+call lake env leanchecker --verbose Odd.GullyQ7 Odd.GullyQ9 Odd.GullyQ10 Odd.GullyQ11 Odd.GullyQ12 Odd.GullyQ13
+replaying Odd.GullyQ13
+replaying Odd.GullyQ12
+replaying Odd.GullyQ11
+replaying Odd.GullyQ10
+replaying Odd.GullyQ9
+replaying Odd.GullyQ7
+status 0 wall=517.350s user=320.767s sys=115.282s rss=5987596KiB
+
+call lake env leanchecker --verbose Odd.GullyQ15 Odd.GullyQ16 Odd.GullyQ17 Odd.GullyQ18 Odd.GullyQ19 Odd.GullyQ20
+replaying Odd.GullyQ20
+replaying Odd.GullyQ19
+replaying Odd.GullyQ18
+replaying Odd.GullyQ17
+replaying Odd.GullyQ16
+replaying Odd.GullyQ15
+status 0 wall=532.315s user=253.648s sys=133.154s rss=5817344KiB
+
+call lake env leanchecker --verbose Odd.GullyC41T9
+replaying Odd.GullyC41T9
+status 0 wall=239.972s user=188.111s sys=39.966s rss=9613124KiB
+
+call lake env leanchecker --verbose Odd.GullyC45T8
+replaying Odd.GullyC45T8
+status 0 wall=233.293s user=186.306s sys=39.267s rss=8748772KiB
+
+call lake env leanchecker --verbose Odd.GullyCode Odd.GullyLoad Odd.GullyPass Odd.GullyData Odd.GullyTile Odd.GullyAxis Odd.GullyGeometry Odd.GullyProjection Odd.GullyMove Odd.GullySlope Odd.GullySound Odd.GullyPages Odd.GullyCertified Odd.GullyHull Odd.GullySegments Odd.GullyCredit
+replaying Odd.GullyCredit
+replaying Odd.GullySegments
+replaying Odd.GullyHull
+replaying Odd.GullyCertified
+replaying Odd.GullyPages
+replaying Odd.GullySound
+replaying Odd.GullySlope
+replaying Odd.GullyMove
+replaying Odd.GullyProjection
+replaying Odd.GullyGeometry
+replaying Odd.GullyAxis
+replaying Odd.GullyTile
+replaying Odd.GullyData
+replaying Odd.GullyPass
+replaying Odd.GullyLoad
+replaying Odd.GullyCode
+status 0 wall=352.606s user=112.808s sys=203.549s rss=6160000KiB
+
+call lake env leanchecker --verbose Odd.GullyQuery OddGully Odd.GullyWords Odd.GullyFinish
+replaying Odd.GullyFinish
+replaying Odd.GullyWords
+replaying OddGully
+replaying Odd.GullyQuery
+status 0 wall=113.151s user=30.811s sys=58.679s rss=3974800KiB
+
+call lake env leanchecker --verbose Odd.GullyExample
+replaying Odd.GullyExample
+status 0 wall=22.654s user=7.027s sys=14.692s rss=3978784KiB
+
+call lake env leanchecker --verbose Odd.GullyTrace Odd.GullyRepeat
+replaying Odd.GullyRepeat
+replaying Odd.GullyTrace
+status 0 wall=36.967s user=11.617s sys=25.029s rss=3974616KiB

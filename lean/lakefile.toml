@@ -68,3 +68,39 @@ name = "OddPrism"
 # Build after python3 tools/odd/weave/prepare.py, see tools/odd/build-v14.sh.
 [[lean_lib]]
 name = "OddWeave"
+
+# Uses the same cached inputs as OddWeave. See tools/odd/build-v15.sh.
+[[lean_lib]]
+name = "OddRim"
+
+# Uses the same cached inputs as OddRim. See tools/odd/build-v16.sh.
+[[lean_lib]]
+name = "OddPort"
+
+# Uses the same cached inputs as OddPort. See tools/odd/build-v17.sh.
+[[lean_lib]]
+name = "OddCross"
+
+# Uses the same cached inputs as OddCross. See tools/odd/build-v18.sh.
+[[lean_lib]]
+name = "OddStrip"
+
+# Prepare Weave and ten C11 inputs with tools/odd/build-v19.sh.
+[[lean_lib]]
+name = "OddAtlas"
+
+# Same inherited inputs as OddAtlas. See tools/odd/build-v20.sh.
+[[lean_lib]]
+name = "OddBeam"
+
+# Use tools/odd/build-v21.sh for all four sets of input data.
+[[lean_lib]]
+name = "OddAnchor"
+
+# Use tools/odd/build-v22.sh to prepare and verify binary inputs.
+[[lean_lib]]
+name = "OddSlab"
+
+# Use tools/odd/build-v23.sh to prepare and verify binary inputs.
+[[lean_lib]]
+name = "OddGully"

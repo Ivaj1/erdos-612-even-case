@@ -1,0 +1,19 @@
+lake env leanchecker --verbose Odd.StripBlock Odd.StripCycle Odd.StripDataEight Odd.StripDataMiddle Odd.StripDataNine Odd.StripEnd Odd.StripFaces Odd.StripFront Odd.StripGate Odd.StripIntervals Odd.StripLocal Odd.StripQuery Odd.StripRange Odd.StripSlope Odd.StripSurface Odd.StripTrace OddStrip
+replaying OddStrip
+replaying Odd.StripTrace
+replaying Odd.StripSurface
+replaying Odd.StripSlope
+replaying Odd.StripRange
+replaying Odd.StripQuery
+replaying Odd.StripLocal
+replaying Odd.StripIntervals
+replaying Odd.StripGate
+replaying Odd.StripFront
+replaying Odd.StripFaces
+replaying Odd.StripEnd
+replaying Odd.StripDataNine
+replaying Odd.StripDataMiddle
+replaying Odd.StripDataEight
+replaying Odd.StripCycle
+replaying Odd.StripBlock
+Exit status 0

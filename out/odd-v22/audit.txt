@@ -1,0 +1,162 @@
+call bash tools/odd/audit-v22.sh
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 65 files 1200838200 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v21 and v22 have identical answer bits, known bits and historical manifests.
+Kernel positions 6906391 + 31 = 6906422
+Remaining C11 193 checks 31164020568 original bytes 43449993636 peak 637923504
+Remaining blocks 67 dense bytes 2704045768 {'cells': 676011442, 'comparisons': 9130240227, 'fields': 329134975, 'bytes': 423136360}
+9 456 13194 61 1687 20
+Local patches 18 exposed directed edges 1966
+8 86 4748 62 1357 8
+Local patches 7 exposed directed edges 786
+7 1 0 0
+8 33 458 36001
+9 36 496 50065
+10 32 444 51762
+11 25 342 45055
+12 20 258 46270
+13 16 182 41383
+14 18 115 79432
+15 22 110 93712
+16 23 104 96987
+17 22 92 87807
+18 18 81 78513
+19 15 71 68270
+20 14 61 57311
+21 12 54 49851
+22 9 46 40555
+23 7 38 30882
+24 6 31 22944
+25 4 27 19169
+26 3 21 13355
+27 2 16 9053
+28 2 12 5974
+29 1 8 3401
+30 1 5 1785
+31 1 3 872
+32 1 1 208
+33 1 0 0
+34 1 0 0
+35 1 0 0
+36 1 0 0
+'E612.Odd.Cross.Strip.Slab.leader_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Leader.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.tight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.nonfront' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.leaders_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Leader.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Leader.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.leader_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.covered_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.peak_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.slot_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.peaks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.peak_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.sum_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.first_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.last_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.loc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.readVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.readXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.flagAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.compareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Board.refund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.axes193' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.valid193' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.walls193' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.grad193' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.complete193' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.block193' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Short.End.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Short.Improved.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Short.Improved.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Short.Improved.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Improved.result8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.unit_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Tooth.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Tooth.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Tooth.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.crestTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.crestBoundary' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.high9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.octagonTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.octagonBoundary' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.limits8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Tooth.high8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.Checked.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked42_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked43_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked44_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked38_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked39_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked40_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.low8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.low9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.kernel_iff' depends on axioms: [propext, Quot.sound]
+'E612.Odd.Slab.kernel_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.individual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.pending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.complete_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.tail_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.complete_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.complete_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.other_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.through_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.conditional_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.block_inventory' does not depend on any axioms
+'E612.Odd.Slab.reduced_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Slab.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+109 transitive axiom reports checked.
+51 kernel examples checked.
+Exit status 0
+status 0 wall=43.281s user=35.914s sys=8.086s rss=5143684KiB

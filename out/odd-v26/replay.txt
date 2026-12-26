@@ -1,0 +1,20 @@
+call bash tools/odd/replay-v26.sh 205
+replaying Odd.WideBlock205
+replaying Odd.WideRun2052
+replaying Odd.WideRun2051
+replaying Odd.WideRun2050
+replaying Odd.WideSound
+replaying Odd.WideGeometry
+replaying Odd.WideCode
+replaying Odd.WideWords
+status 0 wall=233.760s user=152.726s sys=79.725s rss=7154328KiB
+call bash tools/odd/replay-v26.sh radial
+replaying Odd.Radial8
+replaying Odd.Radial9
+replaying Odd.RadialRegions
+replaying Odd.RadialLedger
+status 0 wall=136.513s user=89.294s sys=46.472s rss=8185448KiB
+call bash tools/odd/replay-v26.sh finish
+replaying Odd.WideFinish
+replaying Odd.RadialLocal
+status 0 wall=38.122s user=19.192s sys=18.733s rss=4645716KiB

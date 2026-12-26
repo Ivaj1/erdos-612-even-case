@@ -1,0 +1,18 @@
+lake env leanchecker --verbose Odd.RimBorder Odd.RimCheck Odd.RimClaim Odd.RimCorner Odd.RimCovered Odd.RimData8 Odd.RimData9 Odd.RimInventory Odd.RimLimit Odd.RimLine Odd.RimOptimal Odd.RimPad Odd.RimPlans Odd.RimQuery Odd.RimShift OddRim
+replaying OddRim
+replaying Odd.RimShift
+replaying Odd.RimQuery
+replaying Odd.RimPlans
+replaying Odd.RimPad
+replaying Odd.RimOptimal
+replaying Odd.RimLine
+replaying Odd.RimLimit
+replaying Odd.RimInventory
+replaying Odd.RimData9
+replaying Odd.RimData8
+replaying Odd.RimCovered
+replaying Odd.RimCorner
+replaying Odd.RimClaim
+replaying Odd.RimCheck
+replaying Odd.RimBorder
+Exit status 0

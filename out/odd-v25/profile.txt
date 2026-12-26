@@ -1,0 +1,71 @@
+Linux cgroup CPU quota/period in us and memory limit in bytes
+400000 100000
+17179869184
+New build bytes including inputs and project outputs under lib/lean and ir before archiving any temporary setup descriptions
+81781643	total
+16455392	total
+47934417	total
+12812272	total
+Above in order: 199-201 total, corresponding olean, 202-204 total, corresponding olean
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31869034496 166395904 100% /workspace
+call python3 tools/odd/tile/groups.py 199 202
+TileRun1990 27 458 67889 191039646
+TileRun1991 39 791 104824 294974736
+TileRun1992 23 227 30953 87101742
+TileRun2020 28 463 68909 196804104
+TileRun2021 39 796 106405 303892680
+TileRun2022 23 228 31434 89775504
+status 0 wall=0.150s user=0.138s sys=0.012s rss=9472KiB
+call python3 tools/odd/tile/inputs.py
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 70 files 1259738274 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+status 0 wall=12.189s user=9.306s sys=2.602s rss=78660KiB
+call python3 tools/odd/tile/query.py --check
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v25 evidence, all six promoted positions, all interval boundaries and exceptions checked.
+status 0 wall=0.088s user=0.057s sys=0.028s rss=19104KiB
+call python3 tools/odd/tile/query.py 204 --d 5499
+{"r": 204, "t": 9, "d": 5499, "index": 463360, "value": true, "evidence": "kernel", "source": "Tile202"}
+status 0 wall=0.055s user=0.043s sys=0.012s rss=13184KiB
+call python3 tools/odd/tile/query.py 205 9
+{"r": 205, "t": 9, "d": 5526, "index": 463361, "value": true, "evidence": "external", "source": "Block"}
+status 0 wall=0.053s user=0.044s sys=0.008s rss=13184KiB
+call python3 tools/odd/tile/census.py
+(199, 201, 51, 12, 8, 3911566, 3917192, 546, 27, 1476, 203666, 573116124)
+(202, 204, 51, 12, 8, 4029617, 8064944, 546, 27, 1487, 206748, 590472288)
+checked 2 blocks {'cells': 7941183, 'stream_bytes': 11982136, 'stripes': 2963, 'rows': 410414, 'lanes': 1163588412} largest bytes 8064944
+projected 64 blocks {'cells': 664274990, 'stream_bytes': 1329120772, 'stripes': 131342, 'rows': 21283306, 'lanes': 99139598124} largest bytes 40791320
+status 0 wall=6.718s user=6.675s sys=0.015s rss=8960KiB
+call python3 tools/odd/tile/radial.py
+Active ranks on distinct forward triples 155017
+External finite test passed 8 46 85 D 40 cuts 6193 triples 5313
+Active ranks on distinct forward triples 1134928
+External finite test passed 9 42 192 D 40 cuts 14353 triples 12558
+status 0 wall=11.551s user=11.464s sys=0.029s rss=20920KiB
+usage: query.py [-h] [--d D] [--check] [--write] [r] [t]
+query.py: error: d must be a positive multiple of 3r-1
+Correctly rejected inadmissible d at 204
+call node tools/odd/tile/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+status 0 wall=11.658s user=11.574s sys=0.099s rss=42064KiB
+call python3 tools/odd/tile/prepare.py 199 202
+199,201,3911566,265330,20700361,29,169,254
+202,204,4029617,276470,22035970,29,171,257
+199-201.bin 3917192 0f6787251e2618d235644886c4f449cfcfa7b44329391df164a7ab01a0153a93
+202-204.bin 8064944 3044ec940260244e82f10209d732a0dc42c5e7ffc038d97b593b9f6b6b8703f2
+status 0 wall=3.583s user=2.721s sys=0.867s rss=84036KiB
+call python3 tools/odd/tile/rays.py
+upper8 steps 137 mass 5 score 1646 first (868,12)
+lower8 steps 140 mass -2 score -468 first (896,12)
+lower9 steps 131 mass -7 score -2049 first (1959,14)
+status 0 wall=10.773s user=10.083s sys=0.601s rss=82436KiB

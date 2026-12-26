@@ -1,0 +1,20 @@
+Cloud storage in bytes. Each compression line gives count (for setup files), input bytes and compressed bytes.
+Only generated invocation arguments and diagnostics were compressed after round-trip checks.
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31542636544 492793856  99% /workspace
+Archived transient setup files after checking each byte 43 288419907 12734370
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31266865152 768565248  98% /workspace
+Archived transient setup files after checking each byte 26 174050354 7671987
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31311650816 723779584  98% /workspace
+Archived transient setup files after checking each byte 10 66942398 2950683
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31649497088 385933312  99% /workspace
+Archived transient setup files after checking each byte 15 101882180 4542156
+Compressed and verified generated diagnostic log bs 37389218 251639
+Compressed and verified generated diagnostic log bg 37388977 251211
+Compressed and verified generated diagnostic log bc 7319867 50532
+Compressed and verified generated diagnostic log retryGullyC45T8 7318464 50237
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31463309312 572121088  99% /workspace

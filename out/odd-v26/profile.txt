@@ -1,0 +1,40 @@
+Serial staged builds on 4 CPU quota cores, 16 GiB cgroup memory, 32 GB volume. Times use wall clock and getrusage(RUSAGE_CHILDREN).
+Generation and exact byte comparison on regeneration
+call python3 tools/odd/wide/prepare.py
+205,207,4149424,275806,22278567,31,174,262
+205-207.bin 8304642 6d2a1c55395adade05b2a9658eecd2876670b246304bd181c20735b28b97bbfd
+status 0 wall=3.418s user=2.541s sys=1.018s rss=83852KiB
+call python3 tools/odd/wide/prepare.py
+205,207,4149424,275806,22278567,31,174,262
+205-207.bin 8304642 6d2a1c55395adade05b2a9658eecd2876670b246304bd181c20735b28b97bbfd
+status 0 wall=2.728s user=2.030s sys=0.707s rss=83920KiB
+Independent integer verification and recovery of both sets of weights
+Recovered 40 primitive positive weights from the paths over the rationals.
+t=8 reference=85 paths=40 steps=7151 ranks=46..85 occupied=40 distinct forward triples=5686 outside v25 either orientation=5617
+All 40 rank coefficients vanish. Exact weighted centred mass -1123511569634169060542072011468835605112044292829303019618169003132277012659922487091271807877612892883641450061677562847635168110013960576915240527886023013809085571174849628550826617753219954265500000
+Weighted mean mass per path -247485235563665228929957173276032732086311613851158266503646604981593292676807979254951563305204844112841776563677105123884075662830209554438009876180268203196489311493625/1582891679422496544241463367486766206364022222214141622221436126656160896108824721078935448974194440975699222929097622307778660149331930289931020331135001731483335793457496
+Recovered 15 primitive positive weights from the paths over the rationals.
+t=9 reference=192 paths=15 steps=2028 ranks=42..56 occupied=15 distinct forward triples=949 outside v25 either orientation=947
+All 15 rank coefficients vanish. Exact weighted centred mass -312798273254116644698848634284656619933803959633528841392203512480
+Weighted mean mass per path -3606321748939379622039023485/497028465248522570597245395408
+node tools/odd/wide/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+Static totals and chart match the CSV 6906436 439
+python3 tools/odd/wide/query.py
+{"r": 207, "t": 9, "d": 5580, "index": 463363, "value": true, "evidence": "kernel", "source": "Wide205"}
+{"r": 208, "t": 9, "d": 5607, "index": 463364, "value": true, "evidence": "external", "source": "Block"}
+usage: query.py [-h] [--d D] [--check] [--write] [r] [t]
+query.py: error: d must be a positive multiple of 3r-1
+python3 tools/odd/wide/space.py (before archiving)
+Projecting fallback 208 210 bytes 8547848 triples, stripes, rows, lanes (3072, 7725, 650565, 1912661100)
+Projecting fallback 211 213 bytes 8794566 triples, stripes, rows, lanes (3072, 7783, 659942, 1967947044)
+Remaining 63 streams from v25, total and largest in bytes 1320816130 40791320
+Projected triples, stripes, rows, lanes using the two v26 schedules 39554 221710 21458139 99678576018
+205 bytes of build outputs 69423798 including olean 21440240 and temporary setup descriptions 47404961
+radial bytes of build outputs 35730728 including olean 1850736 and temporary setup descriptions 33465766
+finish bytes of build outputs 7251078 including olean 351424 and temporary setup descriptions 6883185
+v26 input bytes 8304642
+Available bytes on this volume 165965824
+Initial available bytes 165969920
+Archived and compared the 14 transient v26 .setup.json files 87753912 bytes to 3878396 bytes
+Resulting available bytes 249884672

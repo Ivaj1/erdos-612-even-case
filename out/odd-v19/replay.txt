@@ -1,0 +1,78 @@
+Incremental kernel replays, staged to limit memory.
+The theory run included earlier versions of Odd.AtlasQuery and OddAtlas.
+The last command checks their final versions together with the other new bridge modules.
+
+lake env leanchecker --verbose Odd.AtlasCode Odd.AtlasEdges Odd.AtlasRowsEight Odd.AtlasRowsNine Odd.AtlasRowsMiddle Odd.AtlasBoundEight Odd.AtlasBoundNine Odd.AtlasBoundMiddle
+replaying Odd.AtlasBoundMiddle
+replaying Odd.AtlasBoundNine
+replaying Odd.AtlasBoundEight
+replaying Odd.AtlasRowsMiddle
+replaying Odd.AtlasRowsNine
+replaying Odd.AtlasRowsEight
+replaying Odd.AtlasEdges
+replaying Odd.AtlasCode
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasMiniSix Odd.AtlasMiniSeven Odd.AtlasMiniOct
+replaying Odd.AtlasMiniOct
+replaying Odd.AtlasMiniSeven
+replaying Odd.AtlasMiniSix
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasBudget Odd.AtlasChain Odd.AtlasCover Odd.AtlasEnd Odd.AtlasGates Odd.AtlasLocal Odd.AtlasMini Odd.AtlasMiniProof Odd.AtlasMove Odd.AtlasNear Odd.AtlasPlane Odd.AtlasProof Odd.AtlasQuery Odd.AtlasRange Odd.AtlasSheet Odd.AtlasShort Odd.AtlasSlope Odd.AtlasSplit Odd.AtlasSurfaces Odd.AtlasTrace Odd.AtlasWalk Odd.AtlasWinding OddAtlas
+replaying OddAtlas
+replaying Odd.AtlasWinding
+replaying Odd.AtlasWalk
+replaying Odd.AtlasTrace
+replaying Odd.AtlasSurfaces
+replaying Odd.AtlasSplit
+replaying Odd.AtlasSlope
+replaying Odd.AtlasShort
+replaying Odd.AtlasSheet
+replaying Odd.AtlasRange
+replaying Odd.AtlasQuery
+replaying Odd.AtlasProof
+replaying Odd.AtlasPlane
+replaying Odd.AtlasNear
+replaying Odd.AtlasMove
+replaying Odd.AtlasMiniProof
+replaying Odd.AtlasMini
+replaying Odd.AtlasLocal
+replaying Odd.AtlasGates
+replaying Odd.AtlasEnd
+replaying Odd.AtlasCover
+replaying Odd.AtlasChain
+replaying Odd.AtlasBudget
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasC24 Odd.AtlasC28
+replaying Odd.AtlasC28
+replaying Odd.AtlasC24
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasC30 Odd.AtlasC29 Odd.AtlasC25
+replaying Odd.AtlasC25
+replaying Odd.AtlasC29
+replaying Odd.AtlasC30
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasC27 Odd.AtlasC26
+replaying Odd.AtlasC26
+replaying Odd.AtlasC27
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasC33 Odd.AtlasC32 Odd.AtlasC31
+replaying Odd.AtlasC31
+replaying Odd.AtlasC32
+replaying Odd.AtlasC33
+Exit status 0
+
+lake env leanchecker --verbose Odd.AtlasJump Odd.AtlasWide Odd.AtlasSeven Odd.AtlasQuery OddAtlas
+replaying OddAtlas
+replaying Odd.AtlasQuery
+replaying Odd.AtlasSeven
+replaying Odd.AtlasWide
+replaying Odd.AtlasJump
+Exit status 0
+
+47 distinct library modules replayed.

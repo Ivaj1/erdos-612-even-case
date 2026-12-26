@@ -1,0 +1,69 @@
+call python3 tools/odd/slab/profile.py
+v21 and v22 have identical answer bits, known bits and historical manifests.
+Kernel positions 6906391 + 31 = 6906422
+Remaining C11 193 checks 31164020568 original bytes 43449993636 peak 637923504
+Remaining blocks 67 dense bytes 2704045768 {'cells': 676011442, 'comparisons': 9130240227, 'fields': 329134975, 'bytes': 423136360}
+v21 batch accounting in order of batches, entries, padding, strips
+First (449230, 24981998, 302780, 449230)
+Remaining (48436190, 4587853706, 32482612, 48400236)
+v22 strip accounting for 193-195 in order of q, proof chunks, bands, rows
+7 1 0 0
+8 33 458 36001
+9 36 496 50065
+10 32 444 51762
+11 25 342 45055
+12 20 258 46270
+13 16 182 41383
+14 18 115 79432
+15 22 110 93712
+16 23 104 96987
+17 22 92 87807
+18 18 81 78513
+19 15 71 68270
+20 14 61 57311
+21 12 54 49851
+22 9 46 40555
+23 7 38 30882
+24 6 31 22944
+25 4 27 19169
+26 3 21 13355
+27 2 16 9053
+28 2 12 5974
+29 1 8 3401
+30 1 5 1785
+31 1 3 872
+32 1 1 208
+33 1 0 0
+34 1 0 0
+35 1 0 0
+36 1 0 0
+Chunks 348 bands 3076 rows 1030617 padded lanes 2813584410
+Rank intervals still within Bounds [(196, 198), (199, 201), (202, 204)]
+Rank intervals with 14*b-1 > 4095 37
+Storage projections for the 67 remaining square layouts, ignoring bit and proof bounds
+one 24-bit price array bytes 4094211660 peak 123341232
+three 24-bit literals bytes 12282634980 peak 370023696
+Hypothetical C11 crops at the current cutoffs, without testing the witnesses
+8 radius <= 2047 45 84 within 40 outside 1 packed literal bytes excluding headers 9408281760
+9 radius <= 2047 41 75 within 35 outside 117 packed literal bytes excluding headers 9529006725
+Projected counts only. No v22 board was checked for the following blocks.
+196 198 bands 3076 rows 1046522 padded lanes 2900958984
+199 201 bands 3076 rows 1062830 padded lanes 2990803620
+202 204 bands 3072 rows 1076045 padded lanes 3073184520
+453 458 bands 3098 rows 2429942 padded lanes 15580788104
+status 0 wall=1.584s user=1.217s sys=0.069s rss=13452KiB
+
+call python3 tools/odd/slab/probe.py --extra
+first,last,bands,padded_lanes,nonempty_rows,slots,fronts,horizontal,both_axes,four_directions,neighbours,radius16,tight
+193,195,3076,2813584410,950612,334883445,49948528,19437064,13586959,8430405,2332275,110941,6318
+196,198,3076,2900958984,965559,345538278,51512237,20835005,15226028,9070961,2506477,127733,6646
+295,298,3090,6598581220,1459667,792571269,117079419,44848982,32121887,19351206,5162105,283732,12761
+453,458,3098,15580788104,2243630,1879318037,277028892,112033606,83922250,46347544,13123121,745071,27606
+status 0 wall=71.663s user=69.615s sys=1.655s rss=142976KiB
+
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v21 and v22 have identical answer bits, known bits and historical manifests.
+Kernel positions 6906391 + 31 = 6906422
+Remaining C11 193 checks 31164020568 original bytes 43449993636 peak 637923504
+Remaining blocks 67 dense bytes 2704045768 {'cells': 676011442, 'comparisons': 9130240227, 'fields': 329134975, 'bytes': 423136360}
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.

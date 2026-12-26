@@ -1,0 +1,107 @@
+call bash tools/odd/audit-v25.sh
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 70 files 1259738274 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+TileRun1990 27 458 67889 191039646
+TileRun1991 39 791 104824 294974736
+TileRun1992 23 227 30953 87101742
+TileRun2020 28 463 68909 196804104
+TileRun2021 39 796 106405 303892680
+TileRun2022 23 228 31434 89775504
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v25 evidence, all six promoted positions, all interval boundaries and exceptions checked.
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.certifySlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.key_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.aligned_children' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.key_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.level_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.query_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.charge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.costly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.full199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.good199' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.sharp199' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.plan199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.block199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.claim199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.full202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.good202' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.sharp202' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.plan202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.block202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.claim202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.add_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.sample8' does not depend on any axioms
+'E612.Odd.Sector.sample9' does not depend on any axioms
+'E612.Odd.Sector.must8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.must9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.excluded8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.excluded9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.check8_1' does not depend on any axioms
+'E612.Odd.Sector.check8_2' does not depend on any axioms
+'E612.Odd.Sector.three8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.check9_1' does not depend on any axioms
+'E612.Odd.Sector.check9_2' does not depend on any axioms
+'E612.Odd.Sector.three9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.through204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Tile.inventory' does not depend on any axioms
+'E612.Odd.Sector.Taper.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.upper8_ok' does not depend on any axioms
+'E612.Odd.Sector.Taper.lower8_ok' does not depend on any axioms
+'E612.Odd.Sector.Taper.lower9_ok' does not depend on any axioms
+'E612.Odd.Sector.Taper.no_linear8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.centre9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.no_taper9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Sector.Taper.no_clip9' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.Odd.Tile.original {r t d : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (hd : d = t * (3 * r - 1)) (done : ¬Tile.remaining r t) :
+  (∃ C N,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        N ≤ Fintype.card V →
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+    r = 2 ∨
+      t ≤ 9 ∨
+        t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+E612.Odd.Tile.exact_reduction :
+  (∀ (r t d : ℕ), 2 ≤ r → 1 ≤ t → d = t * (3 * r - 1) → (Eventual r d ↔ Progress.rule r t)) ↔
+    (∀ (r : ℕ), 46 ≤ r → r ≤ 85 → Eventual r (8 * (3 * r - 1))) ∧
+      (∀ (r : ℕ), 42 ≤ r → r ≤ 192 → Eventual r (9 * (3 * r - 1))) ∧
+        ∀ (r : ℕ), 205 ≤ r → r ≤ 455 → Eventual r (9 * (3 * r - 1))
+E612.Odd.Sector.Large (P : Sector.Family) (M : ℕ → ℝ) (j H t L J : ℕ) (ε : ℝ) : Prop
+68 transitive axiom reports checked.
+9 kernel examples checked.
+Exit status 0
+status 0 wall=25.107s user=15.725s sys=9.656s rss=5194872KiB

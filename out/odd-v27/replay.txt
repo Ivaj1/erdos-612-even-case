@@ -1,0 +1,9 @@
+call bash tools/odd/replay-v27.sh
+replaying Odd.ChamberFinish
+replaying Odd.ChamberChord
+replaying Odd.ChamberEight
+replaying Odd.ChamberNine
+replaying Odd.ChamberPolynomial
+replaying Odd.ChamberStep
+replaying Odd.Chamber
+status 0 wall=187.610s user=117.690s sys=68.387s rss=4229752KiB

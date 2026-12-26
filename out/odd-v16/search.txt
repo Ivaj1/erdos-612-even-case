@@ -1,0 +1,6 @@
+t 8 initial 995 runs [(12, 12, 1, 121), (10, 13, 1, 21), (8, 14, 1, 30), (8, 13, 1, 45)]
+centred mass -1 common ranks in search interval []
+same data as kernel witness True
+t 9 initial 1019 runs [(14, 14, 1, 2), (14, 13, 1, 96), (12, 14, 1, 66), (9, 15, 1, 49)]
+centred mass -1 common ranks in search interval []
+same data as kernel witness True

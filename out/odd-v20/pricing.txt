@@ -1,0 +1,4 @@
+tools/odd/beam/reprice.py:67: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result=linprog(obj,B,rhs-gap,bounds=np.stack([-bound,bound],axis=1),
+small rows 43480 LP margin 0.00020656746488113972 byte-identical True
+large rows 105149 LP margin 0.00018901260349996697 byte-identical True

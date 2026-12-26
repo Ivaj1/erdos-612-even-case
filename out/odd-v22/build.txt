@@ -1,0 +1,169 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Cached diagnostics and warnings omitted. The first SlabData run was interrupted (143).
+The next call built it. Check and Load succeeded on the first call.
+95 new compiled modules, 813484856 bytes of .olean files, including 637016880 bytes in six individual C11 modules.
+
+call lake build Odd.SlabWalls
+✔ [18553/18560] Built Odd.SlabCheck (6.2s)
+✔ [18555/18560] Built Odd.SlabLoad (5.5s)
+✖ [18557/18560] Building Odd.SlabData (79s)
+error: Lean exited with code 143
+error: build failed
+status 1 wall=103.004s user=86.634s sys=16.835s rss=5190664KiB
+
+call lake build Odd.SlabWalls
+✔ [18557/18560] Built Odd.SlabData (22s)
+✔ [18559/18560] Built Odd.SlabWalls (13s)
+Build completed successfully (18560 jobs).
+status 0 wall=49.595s user=34.284s sys=16.166s rss=6139520KiB
+
+call lake build Odd.SlabQ8 Odd.SlabQ14 Odd.SlabQ23 Odd.SlabQ7
+✔ [18559/18568] Built Odd.SlabChunk (6.1s)
+✔ [18561/18568] Built Odd.SlabQ14 (42s)
+✔ [18562/18568] Built Odd.SlabQ8 (48s)
+✔ [18565/18568] Built Odd.SlabQ7 (12s)
+✔ [18567/18568] Built Odd.SlabQ23 (21s)
+Build completed successfully (18568 jobs).
+status 0 wall=75.870s user=101.081s sys=38.066s rss=6974460KiB
+
+call lake build Odd.SlabQ15 Odd.SlabQ9 Odd.SlabQ16 Odd.SlabQ10 Odd.SlabQ17 Odd.SlabQ11 Odd.SlabQ18 Odd.SlabQ12 Odd.SlabQ19 Odd.SlabQ13 Odd.SlabQ20 Odd.SlabQ21 Odd.SlabQ22 Odd.SlabQ24 Odd.SlabQ25 Odd.SlabQ26 Odd.SlabQ27 Odd.SlabQ28 Odd.SlabQ29 Odd.SlabQ30 Odd.SlabQ31 Odd.SlabQ32 Odd.SlabQ33 Odd.SlabQ34 Odd.SlabQ35 Odd.SlabQ36
+✔ [18561/18612] Built Odd.SlabQ35 (7.9s)
+✔ [18563/18612] Built Odd.SlabQ36 (7.9s)
+✔ [18564/18612] Built Odd.SlabQ33 (7.5s)
+✔ [18565/18612] Built Odd.SlabQ34 (7.5s)
+✔ [18566/18612] Built Odd.SlabQ32 (9.0s)
+✔ [18567/18612] Built Odd.SlabQ31 (10s)
+✔ [18568/18612] Built Odd.SlabQ30 (10s)
+✔ [18569/18612] Built Odd.SlabQ29 (11s)
+✔ [18570/18612] Built Odd.SlabQ28 (13s)
+✔ [18571/18612] Built Odd.SlabQ27 (13s)
+✔ [18572/18612] Built Odd.SlabQ26 (20s)
+✔ [18573/18612] Built Odd.SlabQ25 (20s)
+✔ [18574/18612] Built Odd.SlabQ24 (24s)
+✔ [18575/18612] Built Odd.SlabQ22 (29s)
+✔ [18576/18612] Built Odd.SlabQ21 (32s)
+✔ [18577/18612] Built Odd.SlabQ20 (33s)
+✔ [18578/18612] Built Odd.SlabQ13 (38s)
+✔ [18579/18612] Built Odd.SlabQ19 (35s)
+✔ [18580/18612] Built Odd.SlabQ18 (36s)
+✔ [18581/18612] Built Odd.SlabQ12 (46s)
+✔ [18582/18612] Built Odd.SlabQ11 (48s)
+✔ [18583/18612] Built Odd.SlabQ17 (46s)
+✔ [18584/18612] Built Odd.SlabQ16 (51s)
+✔ [18585/18612] Built Odd.SlabQ10 (58s)
+✔ [18586/18612] Built Odd.SlabQ15 (53s)
+✔ [18611/18612] Built Odd.SlabQ9 (60s)
+Build completed successfully (18612 jobs).
+status 0 wall=377.432s user=574.032s sys=171.075s rss=8489180KiB
+
+call lake build Odd.SlabCertified
+✔ [18625/18642] Built Odd.SlabRange (7.9s)
+✔ [18627/18642] Built Odd.SlabAxis (9.3s)
+✔ [18629/18642] Built Odd.SlabGeometry (8.3s)
+✔ [18631/18642] Built Odd.SlabGuard (6.3s)
+✔ [18633/18642] Built Odd.SlabSize (9.1s)
+✔ [18635/18642] Built Odd.SlabMove (7.7s)
+✔ [18637/18642] Built Odd.SlabSlope (8.4s)
+✔ [18639/18642] Built Odd.SlabSound (7.0s)
+✔ [18641/18642] Built Odd.SlabCertified (7.9s)
+Build completed successfully (18642 jobs).
+status 0 wall=72.213s user=64.368s sys=30.407s rss=4811436KiB
+
+call lake build Odd.SlabC42T8 Odd.SlabC38T9
+✔ [18645/18650] Built Odd.SlabBroad (18s)
+✔ [18647/18650] Built Odd.SlabC42T8 (188s)
+✔ [18649/18650] Built Odd.SlabC38T9 (221s)
+Build completed successfully (18650 jobs).
+status 0 wall=251.477s user=408.224s sys=36.422s rss=6394080KiB
+
+call lake build Odd.SlabC43T8 Odd.SlabC39T9 Odd.SlabC44T8 Odd.SlabC40T9
+✔ [18647/18654] Built Odd.SlabC44T8 (249s)
+✔ [18648/18654] Built Odd.SlabC40T9 (310s)
+✔ [18649/18654] Built Odd.SlabC43T8 (245s)
+✔ [18653/18654] Built Odd.SlabC39T9 (344s)
+Build completed successfully (18654 jobs).
+status 0 wall=603.948s user=933.254s sys=88.301s rss=6235364KiB
+
+call lake build Odd.SlabCrest
+✔ [18548/18593] Built Odd.SlabCrestSpec (7.3s)
+✔ [18576/18613] Built Odd.SlabCrest17 (60s)
+✔ [18577/18613] Built Odd.SlabCrest16 (104s)
+✔ [18578/18613] Built Odd.SlabCrest15 (115s)
+✔ [18579/18613] Built Odd.SlabCrest14 (86s)
+✔ [18580/18613] Built Odd.SlabCrest13 (63s)
+✔ [18581/18613] Built Odd.SlabCrest12 (110s)
+✔ [18582/18613] Built Odd.SlabCrest11 (103s)
+✔ [18583/18613] Built Odd.SlabCrest10 (76s)
+✔ [18584/18613] Built Odd.SlabCrest9 (61s)
+✔ [18585/18613] Built Odd.SlabCrest8 (78s)
+✔ [18586/18613] Built Odd.SlabCrest7 (69s)
+✔ [18587/18613] Built Odd.SlabCrest6 (62s)
+✔ [18588/18613] Built Odd.SlabCrest5 (89s)
+✔ [18589/18613] Built Odd.SlabCrest4 (52s)
+✔ [18590/18613] Built Odd.SlabCrest3 (48s)
+✔ [18591/18613] Built Odd.SlabCrest2 (46s)
+✔ [18592/18613] Built Odd.SlabCrest1 (64s)
+✔ [18593/18613] Built Odd.SlabCrest0 (46s)
+✔ [18612/18613] Built Odd.SlabCrest (33s)
+Build completed successfully (18613 jobs).
+status 0 wall=1394.739s user=1105.930s sys=136.465s rss=6651916KiB
+
+call lake build Odd.SlabTail Odd.SlabOct Odd.SlabLow
+✔ [18580/18658] Built Odd.SlabEight (18s)
+✔ [18597/18670] Built Odd.SlabOctCycle (14s)
+✔ [18603/18674] Built Odd.SlabBalance (17s)
+✔ [18616/18676] Built Odd.SlabPayment (13s)
+✔ [18627/18676] Built Odd.SlabCycle (12s)
+✔ [18686/18726] Built Odd.SlabTail (15s)
+✔ [18693/18740] Built Odd.SlabOct (20s)
+✔ [18777/18778] Built Odd.SlabLow (11s)
+Build completed successfully (18778 jobs).
+status 0 wall=180.133s user=103.257s sys=36.217s rss=4572240KiB
+
+call lake build Odd.SlabOctVerified
+✔ [18605/18615] Built Odd.SlabOctagonSpec (10s)
+✔ [18609/18615] Built Odd.SlabOctagon0 (71s)
+✔ [18611/18617] Built Odd.SlabOctagon1 (44s)
+✔ [18613/18619] Built Odd.SlabOctagon2 (50s)
+✔ [18615/18621] Built Odd.SlabOctagon3 (43s)
+✔ [18618/18627] Built Odd.SlabOctagon4 (59s)
+✔ [18620/18627] Built Odd.SlabOctagon5 (46s)
+✔ [18622/18627] Built Odd.SlabOctagon6 (72s)
+✔ [18624/18627] Built Odd.SlabOctagon (21s)
+✔ [18626/18627] Built Odd.SlabOctVerified (17s)
+Build completed successfully (18627 jobs).
+status 0 wall=462.982s user=382.734s sys=51.065s rss=6440040KiB
+
+call lake build Odd.SlabUniform
+✔ [18652/18653] Built Odd.SlabUniform (7.6s)
+Build completed successfully (18653 jobs).
+status 0 wall=32.331s user=18.825s sys=12.071s rss=4335688KiB
+
+call bash tools/odd/build-v22.sh
+Direct Lean inputs 65 files 1200838200 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddSlab
+✔ [21869/21873] Built Odd.SlabQuery (21s)
+✔ [21871/21873] Built OddSlab (8.8s)
+Build completed successfully (21873 jobs).
+Repeated import warnings 223720
+status 0 wall=79.833s user=46.986s sys=26.176s rss=5134724KiB
+
+call bash tools/odd/build-v22.sh
+Direct Lean inputs 65 files 1200838200 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddSlab Odd.SlabCoherence
+✔ [21874/21877] Built Odd.SlabPeaks (16s)
+✔ [21876/21877] Built Odd.SlabCoherence (10s)
+Build completed successfully (21877 jobs).
+Repeated import warnings 223720
+status 0 wall=75.856s user=46.699s sys=23.359s rss=4962164KiB
+
+call bash tools/odd/build-v22.sh
+Direct Lean inputs 65 files 1200838200 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddSlab Odd.SlabLeaders
+✔ [21878/21879] Built Odd.SlabLeaders (8.9s)
+Build completed successfully (21879 jobs).
+Repeated import warnings 223720
+status 0 wall=53.334s user=34.467s sys=20.257s rss=5049020KiB

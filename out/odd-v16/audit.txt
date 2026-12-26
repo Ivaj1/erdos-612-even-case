@@ -1,0 +1,87 @@
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+t=8 steps=650 reference=249 distinct=57 centred mass=-1
+t=9 steps=638 reference=249 distinct=57 centred mass=-1
+t=8 windows=650 max first=249 min last=194 disconnected=0
+Different extreme demands come from windows 0 648
+One price per centred cut cannot suffice across ranks 193 through 249.
+t=9 windows=638 max first=249 min last=194 disconnected=0
+Different extreme demands come from windows 290 636
+One price per centred cut cannot suffice across ranks 193 through 249.
+700 deterministic extra windows tested. 192 nonempty
+t=8 r=11432 d=274360 old states=180957936240441 new states=12947073641163
+t=9 r=99980 d=2699451 old states=22065152277780613 new states=1340815065756814
+'E612.Odd.Port.Band.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.Band.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.Band.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.obstruction8' does not depend on any axioms
+'E612.Odd.Port.excluded8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.obstruction9' does not depend on any axioms
+'E612.Odd.Port.excluded9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.easier' depends on axioms: [propext]
+'E612.Odd.Port.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.mirror' does not depend on any axioms
+'E612.Odd.Port.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.six_per' depends on axioms: [propext]
+'E612.Odd.Port.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.twice' depends on axioms: [propext]
+'E612.Odd.Port.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.obstruction_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.needs_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.holes8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.holes9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.Seam.flip' depends on axioms: [propext]
+'E612.Odd.Port.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.swap' does not depend on any axioms
+'E612.Odd.Port.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.exact_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.must_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.fixed8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Port.fixed9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.kernel_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.unknown_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.external_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.complete_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+72 transitive axiom reports checked.
+23 kernel examples checked.
+Exit status 0

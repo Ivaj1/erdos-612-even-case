@@ -1,0 +1,429 @@
+python3 tools/odd/weave/prepare.py
+8 cached 0d01c1efbb134f4c326785c34a2d71d7ae2b20defdae7c22cf6bf26b52a6ab59
+9 cached ce4aee8674f69dac70b40fb7d522a85a83991c95986ab9e666e14816fe0167c7
+extra8 cached dfe22b21d47a8ef4121be25f59b3b9fad9d1cdf8deac1f54539eef7d03d0a608
+warp9 cached 6593259db2102bd330f5675466b9e33f86c23ef4deb703a56f889c7941442391
+python3 tools/odd/atlas/credit.py
+24-7.c11 a27e6880ff4e7bea22d572b980371b6058afa39eb17ff8923a9ce16089f2f552
+25-7.c11 d9481e86f4d9347c95e7fdc809695ea244a19f7a3537a93f56e8d460a1eaca51
+26-7.c11 694b372224515cfea28b918b16211b40430213cf28808294ff4d369c1dda0ca0
+27-7.c11 9d2a25bbb7eedae02c830739d3c2510d2e2a789a49e2c1a886b47c8cea4e39d9
+28-7.c11 10cc743717c29732bae5fbefdabd87b28b98e425b2b301c20a3bc46f25f4c8b3
+29-7.c11 b0f9d72a90df3b9b60a6792b1bf605d201e91b3374a668af4e7e6c57586dc525
+30-7.c11 8e60f5d38deed138eaefce731100dcb616fa50d28fd6882006adc8999db66f05
+31-7.c11 e646a03434c3a029bf778099b60d99dd062d27c5c5214a193d7b65bdb0b00008
+32-7.c11 b11b14b8f92b464dfbfb9da4e2e552cd774f4bfa986a6b01e22c407a2252b16c
+33-7.c11 0aa9989562296d29415be2048f50ff271d1140746b7a304db317e9416e97efb4
+python3 tools/odd/beam/compact.py
+190e94e3821c5af59bbbc72e3202f6b34768d1380f29ba2ffc1a60fdb350c80d  24-8.c11
+f53cd982aa36c44de8af2800474435dbcaebdbf5d258d2fb1b88e6fe8a64f86a  24-9.c11
+a9176d491e4750a5a0158abbd291c73b967bc0fe100bf70f75c1539378203c2c  25-8.c11
+ea6bb9e034e520cf647901699060df0cd2ed3448e680aab5ce0a96be55e1185e  25-9.c11
+8493597687d0533187a89a6fe49782caedbe1983a6b5d1b66561f91d5f25f050  26-8.c11
+0f056f7a90d3c62b43f9a611a49adcda2ae625d160e100010579d4ccd703a806  26-9.c11
+ed85bbe4575c77fb6a7a59fa9362815b8cdf2f3680dc87628fbba7740a5883ec  27-8.c11
+d996e4e3ad052a091ab53e5b1aa69964266675275759cba45902d5a77bd1b591  27-9.c11
+3450e44ede57878054c6c48bce3eacbb24adb9418d0585b5d77e609e9f16d1ab  28-8.c11
+58985b5ea032b0257035175b7b04284fae871eb0c686bb5d89202ce1b21d6474  28-9.c11
+9afc031386786920718d87e18f424df3d3bef0550bb9de97a4a5cd51064eaf63  29-8.c11
+b36f614385a23af60a9aff6b17f0442915c253b6b444f9e9d87037f2c64cfc72  29-9.c11
+c3f78e33464f912d3a5e3ef72814554a0217a3298b867b35b17dd0ea413f5c22  30-8.c11
+4ea7acf24e50b671818c4b3bd7b81f0ee6cc2fdd8435102483a34faf6be57bc1  30-9.c11
+1d6eae126fa6927ee26c25defcb27043052103f7606f1e88190fc7e12fec7074  31-8.c11
+52a2af120f909e57ef02675e5ec43e7dcbff7b9a7c90bfa1eacf781cf4bcabe6  31-9.c11
+27a9bd8c5b2bd9e937279e481973b039b467b7d92c205cb26962268d18f59868  32-8.c11
+b857ca2699ccc7776ee368d355b0dfec2bd7bccc23124c30f9e80a472572e12e  32-9.c11
+$ LEAN_NUM_THREADS=1 lake build OddBeam
+ℹ [18448/18575] Replayed E612full
+info: E612full.lean:5890:0: 'E612.erdos612_even_false_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5891:0: 'E612.erdos612_even_false_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5892:0: 'E612.even_of_pot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: E612full.lean:5893:0: 'E612.even_two_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18452/18575] Replayed Odd.Kitamura
+warning: Odd/Kitamura.lean:200:0: automatically included section variable(s) unused in theorem `Erdos612.mem_closedNonneighborFinset`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:207:0: automatically included section variable(s) unused in theorem `Erdos612.exists_maximum_clique_subset`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:215:22: This simp argument is unused:
+  SimpleGraph.isClique_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [candidates]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Odd/Kitamura.lean:225:0: automatically included section variable(s) unused in theorem `Erdos612.exists_maximum_clique_extension`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:261:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Odd/Kitamura.lean:290:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Odd/Kitamura.lean:316:24: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Odd/Kitamura.lean:321:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Odd/Kitamura.lean:412:0: automatically included section variable(s) unused in theorem `Erdos612.mem_bfsLayer`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:434:0: automatically included section variable(s) unused in theorem `Erdos612.bfsPrevLayer_zero`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:438:0: automatically included section variable(s) unused in theorem `Erdos612.bfsPrevLayer_succ`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:443:0: automatically included section variable(s) unused in theorem `Erdos612.dist_getVert_eq_of_length_eq_dist`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:464:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:488:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:499:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:583:8: automatically included section variable(s) unused in theorem `_private.Odd.Kitamura.0.Erdos612.card_three_union_le`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:703:24: This simp argument is unused:
+  R
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [A, B, C] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Odd/Kitamura.lean:829:24: This simp argument is unused:
+  R
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [A, B, C] at hcoverReal ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Odd/Kitamura.lean:925:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:930:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:922:8: automatically included section variable(s) unused in theorem `_private.Odd.Kitamura.0.Erdos612.minDegree_eq_zero_of_connected_diam_eq_zero`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Odd/Kitamura.lean:939:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Odd/Kitamura.lean:978:6: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18454/18575] Replayed Odd.Sufficiency
+⚠ [18456/18575] Replayed Odd.Realize
+⚠ [18458/18575] Replayed Odd.Caps
+warning: Odd/Caps.lean:50:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18460/18575] Replayed Odd.Necessity
+⚠ [18462/18575] Replayed Odd.Core
+⚠ [18464/18575] Replayed Odd.Exact
+⚠ [18480/18575] Replayed Odd.Iteration
+⚠ [18647/18679] Replayed Odd.Bound
+⚠ [18649/18679] Replayed Odd.Small
+⚠ [18651/18679] Replayed Odd.Grid
+⚠ [18653/18679] Replayed Odd.GridCheck
+⚠ [18655/18679] Replayed Odd.MeshCheck
+⚠ [18657/18679] Replayed Odd.MeshPack
+⚠ [18659/18679] Replayed Odd.MeshFast
+⚠ [18661/18679] Replayed Odd.MeshSound
+⚠ [18663/18679] Replayed Odd.MeshMasks
+⚠ [18665/18679] Replayed Odd.StillCheck
+⚠ [18669/18723] Replayed Odd.StillSlots
+⚠ [18671/18723] Replayed Odd.AdaptivePack
+⚠ [18673/18723] Replayed Odd.AdaptiveTest
+⚠ [18677/18723] Replayed Odd.MeshCompare
+⚠ [18679/18723] Replayed Odd.MeshTransfer
+⚠ [18681/18723] Replayed Odd.MeshStep
+⚠ [18683/18723] Replayed Odd.MeshMotion
+⚠ [18685/18723] Replayed Odd.GridSound
+⚠ [18687/18723] Replayed Odd.GridStep
+⚠ [18689/18723] Replayed Odd.GridBound
+⚠ [18691/18723] Replayed Odd.MeshBound
+⚠ [18693/18765] Replayed Odd.MeshParallel
+⚠ [18695/18765] Replayed Odd.StillCross
+⚠ [18699/18765] Replayed Odd.WideShift
+⚠ [18701/18765] Replayed Odd.WideStep
+⚠ [18703/18765] Replayed Odd.WideAverage
+⚠ [18705/18765] Replayed Odd.WideBound
+⚠ [18721/18765] Replayed Odd.AdaptiveTile
+⚠ [18723/18765] Replayed Odd.AdaptiveTree
+⚠ [18725/18765] Replayed Odd.AdaptiveGlobal
+⚠ [19047/19102] Replayed Odd.StillT8Data
+⚠ [19058/19102] Replayed Odd.Blocks
+⚠ [19060/19102] Replayed Odd.K19Negative
+⚠ [19064/19102] Replayed Odd.K21Negative
+⚠ [19068/19102] Replayed Odd.Quick
+⚠ [19070/19102] Replayed Odd.K23Negative
+⚠ [19074/19102] Replayed Odd.K25Negative
+⚠ [19076/19102] Replayed Odd.K21Gap
+⚠ [19078/19102] Replayed Odd.K23Gap
+⚠ [19080/19102] Replayed Odd.Arc
+info: Odd/Arc.lean:41:14: Try this:
+  [apply] rwa [e]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+info: Odd/Arc.lean:41:14: Try this:
+  [apply] rwa [e]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+info: Odd/Arc.lean:41:14: Try this:
+  [apply] rwa [e]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+info: Odd/Arc.lean:41:14: Try this:
+  [apply] rwa [e]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+warning: Odd/Arc.lean:123:91: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Odd/Arc.lean:123:91: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [19082/19102] Replayed Odd.Large
+⚠ [19084/19102] Replayed Odd.Triples
+⚠ [19086/19102] Replayed Odd.K7Negative
+⚠ [19087/19118] Replayed Odd.Uniform
+⚠ [19089/19118] Replayed Odd.Tail
+⚠ [19092/19118] Replayed Odd.K9Negative
+⚠ [19094/19118] Replayed Odd.K11Negative
+⚠ [19105/19142] Replayed Odd.Threshold
+⚠ [19107/19142] Replayed Odd.Trial
+⚠ [19109/19142] Replayed Odd.Optimized
+⚠ [19111/19142] Replayed Odd.Window
+⚠ [19116/19142] Replayed Odd.K13Negative
+⚠ [19118/19142] Replayed Odd.K15Negative
+⚠ [19120/19142] Replayed Odd.K17Negative
+⚠ [19122/19142] Replayed OddClassification
+info: OddClassification.lean:485:0: 'E612.Odd.Relax.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:486:0: 'E612.Odd.relax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:487:0: 'E612.Odd.mem_inventory' depends on axioms: [propext, Quot.sound]
+info: OddClassification.lean:488:0: 'E612.Odd.inventory_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:489:0: 'E612.Odd.rank_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:490:0: 'E612.Odd.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:491:0: 'E612.Odd.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:492:0: 'E612.Odd.uniform_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:493:0: 'E612.Odd.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:494:0: 'E612.Odd.Uniform.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:495:0: 'E612.Odd.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:496:0: 'E612.Odd.Uniform.large_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:497:0: 'E612.Odd.high_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:498:0: 'E612.Odd.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:499:0: 'E612.Odd.kitamura' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:500:0: 'E612.Odd.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:501:0: 'E612.Odd.Arc.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:502:0: 'E612.Odd.Arc.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:503:0: 'E612.Odd.K7.false_from_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:504:0: 'E612.Odd.K9.false_from_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:505:0: 'E612.Odd.K11.false_from_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:506:0: 'E612.Odd.K13.false_from_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:507:0: 'E612.Odd.K15.false_from_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:508:0: 'E612.Odd.K17.false_from_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:509:0: 'E612.Odd.k7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:510:0: 'E612.Odd.k9_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:511:0: 'E612.Odd.k11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:512:0: 'E612.Odd.k13_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:513:0: 'E612.Odd.k15_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:514:0: 'E612.Odd.k17_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:515:0: 'E612.Odd.k19_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:516:0: 'E612.Odd.k21_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:517:0: 'E612.Odd.k23_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:518:0: 'E612.Odd.k25_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:519:0: 'E612.Odd.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:520:0: 'E612.Odd.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:521:0: 'E612.Odd.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:522:0: 'E612.Odd.eppt_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OddClassification.lean:523:0: 'E612.Odd.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [19124/19142] Replayed Odd.Grouped
+⚠ [19126/19142] Replayed Odd.Profiles
+⚠ [19128/19142] Replayed Odd.Replace
+⚠ [19130/19142] Replayed Odd.Eventual
+⚠ [19132/19142] Replayed Odd.Multiples
+⚠ [19134/19142] Replayed Odd.FiveCheck
+⚠ [19136/19170] Replayed Odd.FiveSound
+⚠ [19138/19170] Replayed Odd.FiveStep
+⚠ [19140/19170] Replayed Odd.FiveBound
+⚠ [19142/19170] Replayed Odd.FiveData
+⚠ [19144/19170] Replayed Odd.FivePart0
+⚠ [19146/19170] Replayed Odd.FivePart1
+⚠ [19148/19170] Replayed Odd.FivePart2
+⚠ [19150/19170] Replayed Odd.FiveTable
+⚠ [19154/19170] Replayed Odd.FourSound
+⚠ [19156/19170] Replayed Odd.FourStep
+⚠ [19158/19170] Replayed Odd.FourData
+⚠ [19160/19170] Replayed Odd.FourPart0
+⚠ [19161/19170] Replayed Odd.FourPart1
+⚠ [19162/19170] Replayed Odd.FourPart2
+⚠ [19163/19196] Replayed Odd.FourBound
+⚠ [19168/19196] Replayed Odd.FourTable
+⚠ [19170/19196] Replayed Odd.Stroke
+⚠ [19172/19196] Replayed Odd.Runs
+⚠ [19174/19196] Replayed Odd.Plans
+⚠ [19176/19196] Replayed Odd.Atlas
+⚠ [19178/19196] Replayed Odd.GridData
+⚠ [19180/19196] Replayed Odd.Thirty
+⚠ [19182/19196] Replayed Odd.GridSmall
+⚠ [19184/19196] Replayed Odd.Remaining
+⚠ [19186/19196] Replayed Odd.Middle
+⚠ [19188/19196] Replayed Odd.MeshSmall13
+⚠ [19190/19196] Replayed Odd.MeshSmall14
+⚠ [19192/19196] Replayed Odd.MeshSmall15
+⚠ [19194/19196] Replayed OddFurther
+⚠ [19196/19250] Replayed Odd.WindowT6Data
+⚠ [19198/19250] Replayed Odd.MeshWindow
+⚠ [19200/19250] Replayed Odd.WindowT6Part0
+⚠ [19202/19250] Replayed Odd.WindowT6Part1
+⚠ [19204/19250] Replayed Odd.WindowT6Part2
+⚠ [19206/19250] Replayed Odd.WindowT6Part3
+⚠ [19208/19250] Replayed Odd.WindowT6Part4
+⚠ [19210/19250] Replayed Odd.WindowT6Part5
+⚠ [19212/19250] Replayed Odd.WindowT6Part6
+⚠ [19214/19250] Replayed Odd.WindowT6Part7
+⚠ [19216/19250] Replayed Odd.WindowT6Table
+⚠ [19218/19250] Replayed Odd.PackedT7Data
+⚠ [19220/19250] Replayed Odd.PackedT7Part0
+⚠ [19222/19250] Replayed Odd.PackedT7Part1
+⚠ [19224/19250] Replayed Odd.PackedT7Part2
+⚠ [19226/19250] Replayed Odd.PackedT7Part3
+⚠ [19228/19250] Replayed Odd.PackedT7Part4
+⚠ [19230/19250] Replayed Odd.PackedT7Part5
+⚠ [19232/19250] Replayed Odd.PackedT7Part6
+⚠ [19234/19250] Replayed Odd.PackedT7Part7
+⚠ [19236/19250] Replayed Odd.PackedT7Part8
+⚠ [19238/19250] Replayed Odd.PackedT7Part9
+⚠ [19240/19250] Replayed Odd.PackedT7Part10
+⚠ [19242/19250] Replayed Odd.PackedT7Part11
+⚠ [19244/19250] Replayed Odd.PackedT7Table
+⚠ [19246/19252] Replayed Odd.StillT8Part0
+⚠ [19248/19252] Replayed Odd.StillT8Part1
+⚠ [19250/19264] Replayed Odd.StillT8Part2
+⚠ [19252/19264] Replayed Odd.StillT8Part3
+⚠ [19254/19264] Replayed Odd.StillT8Part4
+⚠ [19256/19264] Replayed Odd.StillT8Part5
+⚠ [19258/19264] Replayed Odd.StillT8Part6
+⚠ [19260/19264] Replayed Odd.StillT8Part7
+⚠ [19262/19278] Replayed Odd.StillT8Part8
+⚠ [19264/19278] Replayed Odd.StillT8Part9
+⚠ [19266/19278] Replayed Odd.StillT8Part10
+⚠ [19268/19278] Replayed Odd.StillT8Part11
+⚠ [19270/19278] Replayed Odd.StillT8Part12
+⚠ [19272/19278] Replayed Odd.StillT8Part13
+⚠ [19274/19278] Replayed Odd.StillT8Part14
+⚠ [19276/19278] Replayed Odd.StillT8Part15
+⚠ [19278/19306] Replayed Odd.StillT8Part16
+⚠ [19280/19306] Replayed Odd.StillT8Part17
+⚠ [19282/19306] Replayed Odd.StillT8Part18
+⚠ [19284/19306] Replayed Odd.StillT8Part19
+⚠ [19286/19306] Replayed Odd.StillSound
+⚠ [19288/19306] Replayed Odd.StillShift
+⚠ [19290/19306] Replayed Odd.StillStep
+⚠ [19291/19306] Replayed Odd.AdaptiveFees
+⚠ [19293/19306] Replayed Odd.AdaptiveBridge
+⚠ [19296/19324] Replayed Odd.StillAverage
+⚠ [19298/19324] Replayed Odd.StillBound
+⚠ [19300/19324] Replayed Odd.StillT8Table
+⚠ [19386/19412] Replayed OddInfinite
+⚠ [19390/19412] Replayed Odd.PulseTest
+⚠ [19392/19412] Replayed Odd.PulseCross
+⚠ [19394/19412] Replayed Odd.PulseShift
+⚠ [19396/19412] Replayed Odd.PulseStep
+⚠ [19398/19412] Replayed Odd.PulseTile
+⚠ [19400/19412] Replayed Odd.PulseTree
+⚠ [19401/19434] Replayed Odd.PulseAverage
+⚠ [19403/19434] Replayed Odd.PulseBound
+⚠ [19406/19434] Replayed Odd.PulseGlobal
+⚠ [19408/19434] Replayed Odd.PulseFees
+✔ [21601/21603] Built OddBeam (10s)
+Build completed successfully (21603 jobs).
+Repeated import warnings 223720
+Exit status 0

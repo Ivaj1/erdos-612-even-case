@@ -1,0 +1,65 @@
+External diagnostics, including optional cuts. Only the seven-point sample uses words in the Lean build.
+call python3 tools/odd/gully/profile.py --extra
+a,b,live_triples,slots,tight,tight_rows,tight_leaders,budget_spans,max_spans,monotone_runs,tilt_budget,tilt_max
+196,198,3066,345538278,51512237,575521,1829,14321569,17286630,24315100,4783980,5186926
+199,201,3066,356307918,53100083,584420,1824,14737597,17837247,22083590,4982565,5488757
+295,298,3080,792571269,117079419,868018,1807,32365086,39127851,48225653,10530693,11631520
+453,458,3086,1879318037,277028892,1335206,1733,76562412,92210778,128882323,24134639,26490753
+status 0 wall=159.067s user=148.747s sys=2.101s rss=142720KiB
+
+call python3 tools/odd/gully/words.py 196 199 295 453
+first,last,rows,points,words,bytes,sha256
+196,198,575521,51512237,4783980,5561971,67e0a7377ce6fbb123ff6b2cf4be1d129926feed5b4cc3e5218ee93ec45d7f9b
+199,201,584420,53100083,4982565,5790171,658f8c333d6c86c8d70a45dbd3e45fb350788eb7311892b082a5d6dc023a9664
+295,298,868018,117079419,10530693,12115893,90e9772d8061002e6a11728971277d99e759f6f5c4cb9054f25dd85f78499c59
+453,458,1335206,277028892,24134639,27545253,5f3d73c9b77081fa794bb1797e5ed382442102e1dfd3aadc2d025284e565c862
+status 0 wall=88.977s user=84.261s sys=5.919s rss=142976KiB
+
+call python3 tools/odd/gully/words.py 196
+first,last,rows,points,words,bytes,sha256
+196,198,575521,51512237,4783980,5561971,67e0a7377ce6fbb123ff6b2cf4be1d129926feed5b4cc3e5218ee93ec45d7f9b
+status 0 wall=9.781s user=9.435s sys=0.646s rss=96428KiB
+
+call python3 tools/odd/gully/reuse.py
+first,last,words,points,singleton_words,position_requests,distinct_windows,position_nodes,position_internals,monotone_words,monotone_points,distinct_queries,step_nodes,join_nodes,trace_nodes
+196,198,4783980,51512237,2272778,12030470,6987579,54638743,38635963,3647583,11137803,1406719,476,10559490,10559967
+199,201,4982565,53100083,2418374,12627574,7306565,56483949,39860747,3797140,11999386,1428803,482,10652416,10652899
+status 0 wall=167.257s user=159.987s sys=9.217s rss=747024KiB
+
+call python3 tools/odd/gully/inventory.py --record
+All 68 blocks accounted for, including two already proved in Lean.
+Remaining 66 full blocks, including the overlap at 456–458.
+projected_triples 203559
+padded_lanes 513906735622
+slot_rows 101746932
+slots 61825157326
+active_rows 60485824
+active 9122512652
+longest 6164
+status 0 wall=5.741s user=4.394s sys=1.090s rss=76884KiB
+
+set -euo pipefail
+python3 tools/odd/gully/query.py --check
+python3 tools/odd/gully/compare.py
+node tools/odd/gully/check_ui.mjs
+python3 tools/odd/gully/query.py 45 --d 1072
+python3 tools/odd/gully/query.py 41 --d 1098
+python3 tools/odd/gully/query.py 198 --d 5337
+python3 tools/odd/gully/query.py 199 9
+python3 tools/odd/gully/query.py 456 9
+python3 tools/odd/gully/query.py 10 10
+python3 tools/odd/gully/query.py 10 11
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v22 and v23 have identical answer bits, known bits and historical manifests.
+Kernel positions 6906422 + 5 = 6906427
+Remaining C11 191 checks 31122229434 original bytes 43391016399 peak 637923504
+Remaining blocks 66 dense bytes 2688864692 {'cells': 672216173, 'comparisons': 9078949694, 'fields': 327299460, 'bytes': 421071405}
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+{"r": 45, "t": 8, "d": 1072, "index": 348, "value": true, "evidence": "kernel", "source": "Sparse"}
+{"r": 41, "t": 9, "d": 1098, "index": 463197, "value": true, "evidence": "kernel", "source": "Sparse"}
+{"r": 198, "t": 9, "d": 5337, "index": 463354, "value": true, "evidence": "kernel", "source": "Gully"}
+{"r": 199, "t": 9, "d": 5364, "index": 463355, "value": true, "evidence": "external", "source": "Block"}
+{"r": 456, "t": 9, "d": 12303, "index": 463612, "value": true, "evidence": "kernel", "source": "Crest"}
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+status 0 wall=19.666s user=15.315s sys=0.504s rss=41940KiB

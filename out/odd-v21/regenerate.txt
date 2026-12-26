@@ -1,0 +1,55 @@
+Reconstruction stages as in tools/odd/regenerate-v21.sh
+call python3 tools/odd/weave/prepare.py --check
+status 0 wall=49.448s user=42.539s sys=4.915s rss=621120KiB
+call python3 tools/odd/atlas/credit.py --check
+status 0 wall=6.820s user=5.085s sys=1.481s rss=89024KiB
+call python3 tools/odd/beam/compact.py --check
+status 0 wall=28.118s user=23.551s sys=4.282s rss=89028KiB
+call python3 tools/odd/anchor/prepare.py --check
+status 0 wall=27.430s user=22.784s sys=4.201s rss=114332KiB
+call python3 tools/odd/prism/reproduce.py --links
+R12 raw SHA-256 8 32fd5c88ef7ead09cdff2d4ba83fe60e6b2be7ade79395bd87f234c9761dc822
+Regenerated R12 8
+R12 raw SHA-256 9 05fd4103565b6fb0a8c879f19970315f272d98213ba3e213595b86829c59fb00
+Regenerated R12 9
+status 0 wall=37.696s user=33.492s sys=4.027s rss=621016KiB
+call python3 -c from tools.odd.credit.reproduce import *; td=tempfile.TemporaryDirectory(); samples(Path(td.name),read_rows())
+Rejected 36 damaged samples.
+status 0 wall=22.033s user=14.037s sys=3.518s rss=89056KiB
+status 0 wall=171.879s user=141.690s sys=22.521s rss=621120KiB
+
+call python3 tools/odd/anchor/tracked.py
+Regenerated lean/tools/odd/credit/19-8.c11 07d35d6d2d9d011505c7d41925db7519581ebddb476ffe656d7da1a1a10a4a5e
+Regenerated lean/tools/odd/credit/19-9.c11 ec07098fbc8e36b922fc5e7963a246a1ac7d842888de10e9582d67a4fa28a9e4
+Regenerated lean/tools/odd/credit/20-8.c11 983b9ad08008fe835cdacd2f848e7c42b1344a1283775d57d7c89f37a7d5de9f
+Regenerated lean/tools/odd/credit/20-9.c11 cb0a3f56658b7d49df8f1aebd22e3750bae79fb62bfbf80b7fc129b95d2957b7
+Regenerated lean/tools/odd/credit/21-8.c11 6cbcff760d8e8b9938ca6800978d87ac8a25a32f41457a06087c9832ed54ea2f
+Regenerated lean/tools/odd/credit/21-9.c11 554bc9949381f34408af134e3220b27d2a9e5eb4d2e3ab8bae096e5c829956a9
+Regenerated lean/tools/odd/credit/22-8.c11 f4c6adfe71ae1e7d4989db16888dcd28cdac9d04fb493a1633542412fa878289
+Regenerated lean/tools/odd/credit/22-9.c11 27d74a2fa3e53681b9698c36d2bc4a523768c69c7877780431c247ca3aa6ac83
+Regenerated lean/tools/odd/credit/23-7.c11 e994c00d151e140de14200e896e50420f41384f007c6fcc509004fa7852dbe0e
+Regenerated lean/tools/odd/credit/23-8.c11 5f8a9f61f8639be758ab15085f1216a2d68b14cad753bb14a917db9170be80f1
+Regenerated lean/tools/odd/credit/23-9.c11 4936cb69553b7f8c56669ea6e26fb67578c7ad48733fa544c92ec3083ddcde07
+Regenerated lean/tools/odd/credit/31-6.c11 0cc4e0b9b9d9ddd8bc854e51672a221367b4a8448da1e9c9c7967dc6b7a24dd6
+Regenerated out/odd-v13/reserve8.r12.xz f09c80f0b8b314e4f27205390ecf51aae8f6f7bf66cdab0701091616bd3c0742
+Regenerated out/odd-v13/reserve9.r12.xz 044c9b0e9b9a429f09e6330b122d89738f70619e5da45052f5863a2e5995efc4
+status 0 wall=43.034s user=46.134s sys=7.662s rss=621040KiB
+
+call python3 tools/odd/anchor/archives.py ARCHIVES
+anchor 14 20607363 73082656d793ddbf0dbbcd9e0f2910557d6943c7c8dac586ffe3745463feda6c
+atlas 10 5594673 150e213ad9da4bdc6a834a108737ce9b9fa96e3cda849b611e0893e4e4ac53ac
+beam 18 17952436 27af93f24c56b16bfcaa70f6a1a4d97b65547620ed430bcf69ebab2a7a5ae596
+credit 12 7194976 29b82d2e5df81e28fc0b7dd18c86d817da761551d2c99c6302ac548c974deaba
+reserve 2 19480635 d3a29bd8051b57b5877e65edea38a6c4b8baa25e7ca4c7fac6e3e09cdf9b460b
+weave 4 84422110 75ed23c350d651ea6cfe7595438171686f5f18e475cf352823fdbf37bcfc539c
+All archive members, order, digests and sizes checked. 155252193 bytes
+status 0 wall=4.301s user=3.420s sys=0.481s rss=17732KiB
+
+call python3 tools/odd/anchor/repack.py
+Regenerated identical ZIP, extracted and verified anchor 14
+Regenerated identical ZIP, extracted and verified atlas 10
+Regenerated identical ZIP, extracted and verified beam 18
+Regenerated identical ZIP, extracted and verified credit 12
+Regenerated identical ZIP, extracted and verified reserve 2
+Regenerated identical ZIP, extracted and verified weave 4
+status 0 wall=27.727s user=23.879s sys=3.742s rss=17900KiB

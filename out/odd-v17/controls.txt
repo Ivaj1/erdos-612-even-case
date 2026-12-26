@@ -1,0 +1,42 @@
+$ python3 tools/odd/cross/negative.py
+Rejected reversed face at t = 8
+Rejected missing tails at t = 8
+Rejected flat surface at t = 8
+Rejected reversed face at t = 9
+Rejected missing tails at t = 9
+Rejected flat surface at t = 9
+$ python3 tools/odd/cross/limit.py
+Height test on the first strip requires rank at least 13234822190833/4466572499 at vertex 69 of face 930
+At rank 2500 widths 32395 2449 lie strictly inside the face.
+Price height 135901279263128938217065069488513/141872880031905783118409750000000000 and reach 79 violate the size test.
+$ python3 tools/odd/cross/walk.py
+r=5000, steps=3998, transfer cost=-24939, half-path mass excess=19939
+All cyclic contacts passed. Padded length 23991 and mass excess 182532
+r=10000, steps=7996, transfer cost=-59878, half-path mass excess=39878
+All cyclic contacts passed. Padded length 47979 and mass excess 365092
+r=95000, steps=75962, transfer cost=-2183841, half-path mass excess=378841
+All cyclic contacts passed. Padded length 455775 and mass excess 3468612
+$ node tools/odd/cross/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+$ python3 tools/odd/cross/query.py 193 8
+{"r": 193, "t": 8, "d": 4624, "index": 496, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/cross/query.py 11432 8
+{"r": 11432, "t": 8, "d": 274360, "index": 11735, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/cross/query.py 11433 8
+{"r": 11433, "t": 8, "d": 274384, "index": 11736, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/cross/query.py 193 9
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/cross/query.py 2999 9
+{"r": 2999, "t": 9, "d": 80964, "index": 466155, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/cross/query.py 3000 --d 80991
+{"r": 3000, "t": 9, "d": 80991, "index": 466156, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/cross/query.py 99980 9
+{"r": 99980, "t": 9, "d": 2699451, "index": 563136, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/cross/query.py 99981 9
+{"r": 99981, "t": 9, "d": 2699478, "index": 563137, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/cross/query.py 10 10
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/cross/query.py 11 11
+{"r": 11, "t": 11, "d": 352, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/cross/query.py 12 10
+{"r": 12, "t": 10, "d": 350, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}

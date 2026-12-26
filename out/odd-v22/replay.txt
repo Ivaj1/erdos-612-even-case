@@ -1,0 +1,164 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Only v22. All 95 new modules covered, each listed once in successful commands.
+
+call lake env leanchecker --verbose Odd.SlabCheck Odd.SlabLoad Odd.SlabData Odd.SlabWalls Odd.SlabChunk
+replaying Odd.SlabChunk
+replaying Odd.SlabWalls
+replaying Odd.SlabData
+replaying Odd.SlabLoad
+replaying Odd.SlabCheck
+status 0 wall=69.398s user=21.050s sys=47.447s rss=4931048KiB
+call lake env leanchecker --verbose Odd.SlabQ8 Odd.SlabQ14 Odd.SlabQ23
+replaying Odd.SlabQ23
+replaying Odd.SlabQ14
+replaying Odd.SlabQ8
+status 0 wall=123.919s user=86.281s sys=35.482s rss=6052488KiB
+call lake env leanchecker --verbose Odd.SlabQ7 Odd.SlabQ35 Odd.SlabQ36
+replaying Odd.SlabQ36
+replaying Odd.SlabQ35
+replaying Odd.SlabQ7
+status 0 wall=58.467s user=28.075s sys=29.711s rss=4087428KiB
+call lake env leanchecker --verbose Odd.SlabQ32 Odd.SlabQ33 Odd.SlabQ34
+replaying Odd.SlabQ34
+replaying Odd.SlabQ33
+replaying Odd.SlabQ32
+status 0 wall=52.170s user=20.702s sys=30.961s rss=3976744KiB
+call lake env leanchecker --verbose Odd.SlabQ29 Odd.SlabQ30 Odd.SlabQ31
+replaying Odd.SlabQ31
+replaying Odd.SlabQ30
+replaying Odd.SlabQ29
+status 0 wall=63.305s user=25.221s sys=36.641s rss=5360556KiB
+call lake env leanchecker --verbose Odd.SlabQ26 Odd.SlabQ27 Odd.SlabQ28
+replaying Odd.SlabQ28
+replaying Odd.SlabQ27
+replaying Odd.SlabQ26
+status 0 wall=78.276s user=35.694s sys=41.666s rss=5752280KiB
+call lake env leanchecker --verbose Odd.SlabQ22 Odd.SlabQ24 Odd.SlabQ25
+replaying Odd.SlabQ25
+replaying Odd.SlabQ24
+replaying Odd.SlabQ22
+status 0 wall=92.308s user=50.684s sys=40.643s rss=5915648KiB
+call lake env leanchecker --verbose Odd.SlabQ19 Odd.SlabQ20 Odd.SlabQ21
+replaying Odd.SlabQ21
+replaying Odd.SlabQ20
+replaying Odd.SlabQ19
+status 0 wall=163.229s user=102.616s sys=47.866s rss=5906416KiB
+call lake env leanchecker --verbose Odd.SlabQ15 Odd.SlabQ16 Odd.SlabQ17
+replaying Odd.SlabQ17
+replaying Odd.SlabQ16
+replaying Odd.SlabQ15
+status 0 wall=255.083s user=157.283s sys=68.552s rss=5778752KiB
+call lake env leanchecker --verbose Odd.SlabQ12 Odd.SlabQ13 Odd.SlabQ18
+replaying Odd.SlabQ18
+replaying Odd.SlabQ13
+replaying Odd.SlabQ12
+status 0 wall=295.218s user=155.742s sys=61.950s rss=5835232KiB
+call lake env leanchecker --verbose Odd.SlabQ9 Odd.SlabQ10 Odd.SlabQ11
+replaying Odd.SlabQ11
+replaying Odd.SlabQ10
+replaying Odd.SlabQ9
+status 0 wall=252.631s user=158.949s sys=56.076s rss=5106584KiB
+
+call lake env leanchecker --verbose Odd.SlabC42T8
+replaying Odd.SlabC42T8
+status 0 wall=100.675s user=73.841s sys=18.825s rss=4522732KiB
+call lake env leanchecker --verbose Odd.SlabC38T9
+replaying Odd.SlabC38T9
+status 0 wall=155.985s user=113.180s sys=22.598s rss=4737524KiB
+call lake env leanchecker --verbose Odd.SlabC44T8
+replaying Odd.SlabC44T8
+status 0 wall=96.280s user=79.078s sys=15.216s rss=4642064KiB
+call lake env leanchecker --verbose Odd.SlabC40T9
+replaying Odd.SlabC40T9
+status 0 wall=148.445s user=115.722s sys=21.834s rss=4890416KiB
+call lake env leanchecker --verbose Odd.SlabC43T8
+replaying Odd.SlabC43T8
+status 0 wall=136.494s user=105.974s sys=25.573s rss=4591196KiB
+call lake env leanchecker --verbose Odd.SlabC39T9
+replaying Odd.SlabC39T9
+status 0 wall=123.469s user=93.198s sys=16.508s rss=4813592KiB
+
+call lake env leanchecker --verbose Odd.SlabCrest17 Odd.SlabCrest16 Odd.SlabCrest15 Odd.SlabCrest14
+replaying Odd.SlabCrest14
+replaying Odd.SlabCrest15
+replaying Odd.SlabCrest16
+replaying Odd.SlabCrest17
+status 0 wall=385.794s user=265.641s sys=64.722s rss=5284780KiB
+call lake env leanchecker --verbose Odd.SlabCrest13 Odd.SlabCrest12 Odd.SlabCrest11 Odd.SlabCrest10
+replaying Odd.SlabCrest10
+replaying Odd.SlabCrest11
+replaying Odd.SlabCrest12
+replaying Odd.SlabCrest13
+status 0 wall=451.033s user=342.543s sys=71.667s rss=5495736KiB
+call lake env leanchecker --verbose Odd.SlabCrest9 Odd.SlabCrest8 Odd.SlabCrest7 Odd.SlabCrest6
+replaying Odd.SlabCrest6
+replaying Odd.SlabCrest7
+replaying Odd.SlabCrest8
+replaying Odd.SlabCrest9
+status 0 wall=415.410s user=318.315s sys=76.730s rss=5498692KiB
+call lake env leanchecker --verbose Odd.SlabCrest5 Odd.SlabCrest4 Odd.SlabCrest3 Odd.SlabCrest2
+replaying Odd.SlabCrest2
+replaying Odd.SlabCrest3
+replaying Odd.SlabCrest4
+replaying Odd.SlabCrest5
+status 0 wall=295.855s user=226.313s sys=51.441s rss=5496464KiB
+call lake env leanchecker --verbose Odd.SlabCrest1 Odd.SlabCrest0
+replaying Odd.SlabCrest0
+replaying Odd.SlabCrest1
+status 0 wall=114.357s user=88.665s sys=24.736s rss=5156424KiB
+
+call lake env leanchecker --verbose Odd.SlabOctagon6 Odd.SlabOctagon5 Odd.SlabOctagon4
+replaying Odd.SlabOctagon4
+replaying Odd.SlabOctagon5
+replaying Odd.SlabOctagon6
+status 0 wall=197.289s user=143.190s sys=38.474s rss=5162220KiB
+call lake env leanchecker --verbose Odd.SlabOctagon3 Odd.SlabOctagon2 Odd.SlabOctagon1 Odd.SlabOctagon0
+replaying Odd.SlabOctagon0
+replaying Odd.SlabOctagon1
+replaying Odd.SlabOctagon2
+replaying Odd.SlabOctagon3
+status 0 wall=297.585s user=219.088s sys=61.177s rss=5322948KiB
+
+call bash tools/odd/replay-v22.sh bridge
+lake env leanchecker --verbose Odd.SlabRange Odd.SlabAxis Odd.SlabGeometry Odd.SlabSize Odd.SlabSlope Odd.SlabGuard Odd.SlabMove Odd.SlabSound Odd.SlabCertified Odd.SlabEight Odd.SlabOctCycle Odd.SlabOct Odd.SlabOctagonSpec Odd.SlabOctagon Odd.SlabOctVerified Odd.SlabBroad Odd.SlabBalance Odd.SlabPayment Odd.SlabCycle Odd.SlabTail Odd.SlabCrestSpec Odd.SlabCrest Odd.SlabUniform Odd.SlabLow Odd.SlabQuery OddSlab
+replaying OddSlab
+replaying Odd.SlabQuery
+replaying Odd.SlabLow
+replaying Odd.SlabUniform
+replaying Odd.SlabCrest
+replaying Odd.SlabCrestSpec
+replaying Odd.SlabTail
+replaying Odd.SlabCycle
+replaying Odd.SlabPayment
+replaying Odd.SlabBalance
+replaying Odd.SlabBroad
+replaying Odd.SlabOctVerified
+replaying Odd.SlabOctagon
+replaying Odd.SlabOctagonSpec
+replaying Odd.SlabOct
+replaying Odd.SlabOctCycle
+replaying Odd.SlabEight
+replaying Odd.SlabCertified
+replaying Odd.SlabSound
+replaying Odd.SlabMove
+replaying Odd.SlabGuard
+replaying Odd.SlabSlope
+replaying Odd.SlabSize
+replaying Odd.SlabGeometry
+replaying Odd.SlabAxis
+replaying Odd.SlabRange
+Exit status 0
+status 0 wall=414.639s user=149.708s sys=261.495s rss=4814072KiB
+
+call bash tools/odd/replay-v22.sh peaks
+lake env leanchecker --verbose Odd.SlabPeaks Odd.SlabCoherence
+replaying Odd.SlabCoherence
+replaying Odd.SlabPeaks
+Exit status 0
+status 0 wall=42.254s user=8.870s sys=24.337s rss=3744752KiB
+
+call bash tools/odd/replay-v22.sh leaders
+lake env leanchecker --verbose Odd.SlabLeaders
+replaying Odd.SlabLeaders
+Exit status 0
+status 0 wall=17.261s user=6.452s sys=10.684s rss=3766664KiB

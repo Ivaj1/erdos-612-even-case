@@ -1,0 +1,28 @@
+The initial 202 wrapper was edited during execution and failed after replay. This log uses the clean retry.
+call bash tools/odd/replay-v25.sh 199
+replaying Odd.TileBlock199
+replaying Odd.TileRun1992
+replaying Odd.TileRun1991
+replaying Odd.TileRun1990
+replaying Odd.TileSound
+replaying Odd.TileRates
+replaying Odd.TileCover
+replaying Odd.TileKey
+replaying Odd.TileCode
+status 0 wall=282.866s user=184.596s sys=96.745s rss=6700468KiB
+call bash tools/odd/replay-v25.sh 202
+replaying Odd.TileBlock202
+replaying Odd.TileRun2022
+replaying Odd.TileRun2021
+replaying Odd.TileRun2020
+status 0 wall=227.108s user=170.100s sys=53.724s rss=6963624KiB
+call bash tools/odd/replay-v25.sh finish
+replaying Odd.TileFinish
+replaying Odd.TileProbes
+replaying Odd.TileSector
+status 0 wall=44.762s user=14.022s sys=29.738s rss=3975896KiB
+call bash tools/odd/replay-v25.sh rays
+replaying Odd.TileRays
+replaying Odd.TileSamples
+replaying Odd.TileTaper
+status 0 wall=39.723s user=11.945s sys=27.406s rss=3444612KiB

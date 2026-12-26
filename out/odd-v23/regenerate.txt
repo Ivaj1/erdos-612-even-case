@@ -1,0 +1,72 @@
+Rebuilt the three new inputs and checked the other groups against the existing manifest.
+call python3 tools/odd/gully/prepare.py --check
+196,198,3795269,903443,51290533,18,166,250
+196 198 cells 3795269 bytes per difference 1
+196-198.bin 3800811 6e221959b359e33d35fe07ee865071fb7d8cdd93b727db6b66c30293a1dcbc37
+status 0 wall=2.906s user=2.427s sys=0.487s rss=84044KiB
+call python3 tools/odd/gully/small.py --check
+Round trip 45,8,20551536,95d4dde1f1b7328c
+0da1e946a9666673d0cc7ebb64ee6e2ea1691186f2353af52b687d79c97f3d95  45-8.c11
+Round trip 41,9,21239598,bc96c29b5d0d51da
+ac38f0fb504cd7da31eb9094623f8bf69f00950b33c362eb322d759f8ae22cbe  41-9.c11
+status 0 wall=10.478s user=8.276s sys=2.050s rss=118044KiB
+call python3 tools/odd/gully/inputs.py
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+status 0 wall=10.738s user=9.200s sys=1.485s rss=78444KiB
+call python3 tools/odd/gully/archives.py ARCHIVES
+anchor 14 20607363 73082656d793ddbf0dbbcd9e0f2910557d6943c7c8dac586ffe3745463feda6c
+atlas 10 5594673 150e213ad9da4bdc6a834a108737ce9b9fa96e3cda849b611e0893e4e4ac53ac
+beam 18 17952436 27af93f24c56b16bfcaa70f6a1a4d97b65547620ed430bcf69ebab2a7a5ae596
+credit 12 7194976 29b82d2e5df81e28fc0b7dd18c86d817da761551d2c99c6302ac548c974deaba
+gully 3 4660397 9964ae34c8e9b4ad48a7b2e52a38148f1cbf53124d5be58867be23a8d723257d
+reserve 2 19480635 d3a29bd8051b57b5877e65edea38a6c4b8baa25e7ca4c7fac6e3e09cdf9b460b
+slab 7 16147471 3235a4e9044da6ac64b5ca9f1dfe8a2778e7c2579ae4259862502a6bcc60aebb
+weave 4 84422110 75ed23c350d651ea6cfe7595438171686f5f18e475cf352823fdbf37bcfc539c
+All archive members, order, digests and sizes checked. 176060061 bytes
+status 0 wall=4.522s user=4.019s sys=0.475s rss=19024KiB
+Repack the gully group in a new temporary directory, compare bytes, test unzip -qn and check each file
+Identical archive 3 4660397
+Extraction verified 3 new inputs
+status 0 wall=1.904s user=1.239s sys=0.632s rss=58100KiB
+
+call bash tools/odd/regenerate-v23.sh
+196,198,3795269,903443,51290533,18,166,250
+196 198 cells 3795269 bytes per difference 1
+196-198.bin 3800811 6e221959b359e33d35fe07ee865071fb7d8cdd93b727db6b66c30293a1dcbc37
+Round trip 45,8,20551536,95d4dde1f1b7328c
+0da1e946a9666673d0cc7ebb64ee6e2ea1691186f2353af52b687d79c97f3d95  45-8.c11
+Round trip 41,9,21239598,bc96c29b5d0d51da
+ac38f0fb504cd7da31eb9094623f8bf69f00950b33c362eb322d759f8ae22cbe  41-9.c11
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+status 0 wall=21.511s user=17.882s sys=3.470s rss=118052KiB
+
+call python3 tools/odd/gully/inputs.py
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+status 0 wall=15.022s user=12.842s sys=2.093s rss=59912KiB

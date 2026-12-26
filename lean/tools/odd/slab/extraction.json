@@ -1,0 +1,74 @@
+{
+  "version": 22,
+  "extract_into": "repository root",
+  "maximum_bytes_exclusive": 2147483648,
+  "required_external_archives": [],
+  "archives": [
+    {
+      "group": "anchor",
+      "name": "erdos-612-ii-v21-anchor.zip",
+      "bytes": 20607363,
+      "sha256": "73082656d793ddbf0dbbcd9e0f2910557d6943c7c8dac586ffe3745463feda6c",
+      "files": 14,
+      "expanded_bytes": 207123233
+    },
+    {
+      "group": "atlas",
+      "name": "erdos-612-ii-v21-atlas.zip",
+      "bytes": 5594673,
+      "sha256": "150e213ad9da4bdc6a834a108737ce9b9fa96e3cda849b611e0893e4e4ac53ac",
+      "files": 10,
+      "expanded_bytes": 64757660
+    },
+    {
+      "group": "beam",
+      "name": "erdos-612-ii-v21-beam.zip",
+      "bytes": 17952436,
+      "sha256": "27af93f24c56b16bfcaa70f6a1a4d97b65547620ed430bcf69ebab2a7a5ae596",
+      "files": 18,
+      "expanded_bytes": 170738946
+    },
+    {
+      "group": "credit",
+      "name": "erdos-612-ii-v21-credit.zip",
+      "bytes": 7194976,
+      "sha256": "29b82d2e5df81e28fc0b7dd18c86d817da761551d2c99c6302ac548c974deaba",
+      "files": 12,
+      "expanded_bytes": 84281624
+    },
+    {
+      "group": "reserve",
+      "name": "erdos-612-ii-v21-reserve.zip",
+      "bytes": 19480635,
+      "sha256": "d3a29bd8051b57b5877e65edea38a6c4b8baa25e7ca4c7fac6e3e09cdf9b460b",
+      "files": 2,
+      "expanded_bytes": 19474408
+    },
+    {
+      "group": "slab",
+      "name": "erdos-612-ii-v22-slab.zip",
+      "bytes": 16147471,
+      "sha256": "3235a4e9044da6ac64b5ca9f1dfe8a2778e7c2579ae4259862502a6bcc60aebb",
+      "files": 7,
+      "expanded_bytes": 140096823
+    },
+    {
+      "group": "weave",
+      "name": "erdos-612-ii-v21-weave.zip",
+      "bytes": 84422110,
+      "sha256": "75ed23c350d651ea6cfe7595438171686f5f18e475cf352823fdbf37bcfc539c",
+      "files": 4,
+      "expanded_bytes": 533839914
+    }
+  ],
+  "file_manifest": "lean/tools/odd/slab/binary-inputs.csv",
+  "file_manifest_sha256": "2be8062cfd0de7ffd782a13bb09dd4fa0f85766d65d16ecb795bc43f3bb37f0d",
+  "procedure": [
+    "Use the source checkout. Every archive is optional.",
+    "To use cached inputs, check this complete set with python3 tools/odd/slab/archives.py DIR from lean/.",
+    "From the repository root extract the seven listed ZIPs with unzip -n. All paths are relative to the root.",
+    "Credit and reserve duplicate tracked sources. The other five groups populate lean/.lake/.",
+    "Run bash tools/odd/build-v22.sh --prepare from lean/ and follow PART-II-V22.md before using a warm build."
+  ],
+  "deflate_version": "1.3.2"
+}

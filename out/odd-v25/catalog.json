@@ -1,0 +1,40 @@
+{
+  "base": "ba6bc111d08475864413acd4e231085784958575",
+  "counts": {
+    "external": 442,
+    "kernel": 6906433,
+    "unknown": 0
+  },
+  "derived_kernel_sha256": "5287ba4864a8f4ce7b097b8cab9d697890d0388328da55c5af380205c061b36d",
+  "planes": "Use v23 known and positive unchanged. For kernel XOR the v23 plane with the following patch at zero-based bit offset, least significant bit first.",
+  "residual": [
+    [
+      8,
+      46,
+      85,
+      "C11"
+    ],
+    [
+      9,
+      42,
+      192,
+      "C11"
+    ],
+    [
+      9,
+      205,
+      455,
+      "Block"
+    ]
+  ],
+  "sha256": {
+    "../../lean/tools/odd/tile/binary-inputs.csv": "5b748884cf6147cea9022d56e909deadf32b68a05dac2b07335c57330da54003",
+    "../odd-v23/kernel.bits": "85c0b5f3f2fed2ee981c86191ad243a566707675b67c2a40b21a4c4e5e546b23",
+    "../odd-v23/known.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "../odd-v23/positive.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "intervals.csv": "663622dbad2e0977f9a5a89fa4eab18a6df8526efab72b194662850ab3b4c4ca"
+  },
+  "version": 25,
+  "xor_offset": 463355,
+  "xor_word": 63
+}

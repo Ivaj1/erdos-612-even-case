@@ -1,0 +1,123 @@
+call bash tools/odd/audit-v24.sh
+Odd.JumpFinish uses the same 68 binary inputs as v23.
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+8 1 46 85 3 5 30 32 157166360 -68165630164320
+9 1 199 455 7 13 26 27 305721109644860 -379665030447248
+9 1 42 192 7 13 28 30 173486160626688 -473569593336448
+8 2 46 85 3 5 64 68 13535825680 -81429243768288
+9 2 199 455 7 13 94 103 41831041838979120 -64061150119990912
+9 2 42 192 7 13 111 121 236657125111680 -312645264799616
+8 3 46 85 3 5 148 153 4552538120 -73266337690992
+9 3 199 455 7 13 239 254 21507313014618795 -90552663176861088
+9 3 42 192 7 13 164 174 4579247889216 -131988402561120
+8 4 46 85 3 5 247 252 16317243280 -30133064631744
+9 4 199 455 7 13 272 275 41993212901640 -174584753352520448
+9 4 42 192 7 13 295 311 3623793264000 -253818503226624
+t 8 ranks 46 55 steps 140 mass -1 common ranks 0
+t 9 ranks 42 50 steps 131 mass -1 common ranks 0
+t 9 ranks 199 248 steps 614 mass -18 common ranks 0
+Balanced path 42 56 centred mass -1 steps 131 all coefficients zero
+Balanced path 199 279 centred mass -18 steps 614 all coefficients zero
+66 blocks, columns for v23, tighter gradients, then reflection
+projected_triples 203559 38783 20981 ratio 9.702
+padded_lanes 513906735622 153531762076 43900742186 ratio 11.706
+slot_rows 101746932 31531988 9413612 ratio 10.808
+slots 61825157326 16272381515 8729805660 ratio 7.082
+active_rows 60485824 20416185 5803761 ratio 10.422
+active 9122512652 3745942951 1873439400 ratio 4.869
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+'E612.Odd.Jump.no_excess_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.posted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.zeroed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.test42' does not depend on any axioms
+'E612.Odd.Jump.Balance.narrow42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.full42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.test199' does not depend on any axioms
+'E612.Odd.Jump.Balance.narrow199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.Balance.full199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.leafBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.window' does not depend on any axioms
+'E612.Odd.Jump.eight' does not depend on any axioms
+'E612.Odd.Jump.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.halves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.of_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.original_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.price_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.dot_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.vertices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.vertices_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.standard_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.slant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.avg_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Control.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.den_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.average_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.swap_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.swap_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.swap_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.HalfPlan.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.HalfPlan.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.HalfPlan.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.some_half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.path_mixed8_46' does not depend on any axioms
+'E612.Odd.Jump.excluded_mixed8_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.full_mixed8_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.path_mixed9_42' does not depend on any axioms
+'E612.Odd.Jump.excluded_mixed9_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.full_mixed9_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.path_mixed9_199' does not depend on any axioms
+'E612.Odd.Jump.excluded_mixed9_199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.full_mixed9_199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t8k1r46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k1r199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k1r42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t8k2r46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k2r199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k2r42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t8k3r46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k3r199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k3r42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t8k4r46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k4r199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Jump.no_t9k4r42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+82 transitive axiom reports checked.
+27 kernel examples checked.
+Exit status 0
+status 0 wall=43.380s user=31.038s sys=12.432s rss=5245216KiB

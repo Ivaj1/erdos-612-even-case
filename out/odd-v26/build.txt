@@ -1,0 +1,43 @@
+Successful targets from the staged v26 build. Previously built modules and repeated import diagnostics omitted.
+The first line for WideWords records its successful build during development of WideCode.
+✔ [2/5] Built Odd.WideWords (997ms)
+call lake build Odd.WideRun2052
+✔ [18567/18574] Built Odd.WideCode (7.2s)
+✔ [18569/18574] Built Odd.WideRun2050 (73s)
+✔ [18571/18574] Built Odd.WideRun2051 (75s)
+✔ [18573/18574] Built Odd.WideRun2052 (46s)
+Build completed successfully (18574 jobs).
+status 0 wall=216.955s user=167.372s sys=53.151s rss=7369100KiB
+call lake build Odd.WideBlock205
+✔ [21900/21934] Built Odd.WideGeometry (11s)
+✔ [21931/21934] Built Odd.WideSound (13s)
+✔ [21933/21934] Built Odd.WideBlock205 (12s)
+Build completed successfully (21934 jobs).
+status 0 wall=63.436s user=50.780s sys=24.370s rss=8350588KiB
+call lake build Odd.Radial9
+✔ [18538/18541] Built Odd.RadialLedger (21s)
+✔ [18540/18541] Built Odd.Radial9 (16s)
+Build completed successfully (18541 jobs).
+status 0 wall=59.748s user=38.725s sys=19.883s rss=5613540KiB
+call lake build Odd.Radial8
+✔ [18540/18541] Built Odd.Radial8 (95s)
+Build completed successfully (18541 jobs).
+status 0 wall=106.147s user=77.840s sys=28.934s rss=9067164KiB
+call lake build Odd.RadialRegions
+✔ [18546/18547] Built Odd.RadialRegions (8.2s)
+Build completed successfully (18547 jobs).
+status 0 wall=24.415s user=13.773s sys=11.736s rss=4560028KiB
+call lake build Odd.WideFinish
+✔ [22060/22063] Built Odd.RadialLocal (17s)
+✔ [22062/22063] Built Odd.WideFinish (6.9s)
+Build completed successfully (22063 jobs).
+status 0 wall=41.303s user=29.928s sys=12.961s rss=5774544KiB
+Final entry point on the prepared tree
+call bash tools/odd/build-v26.sh
+Direct Lean inputs 71 files 1268042916 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build Odd.WideFinish
+Build completed successfully (22063 jobs).
+Repeated import warnings 223720
+Exit status 0
+status 0 wall=33.395s user=23.281s sys=11.214s rss=919776KiB

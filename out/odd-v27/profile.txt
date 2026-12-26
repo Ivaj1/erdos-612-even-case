@@ -1,0 +1,56 @@
+Cloud, four CPU cores by quota, 16 GiB memory cap. One Lean process at a time.
+Wall time and getrusage(RUSAGE_CHILDREN) maximum RSS. Build stage times in build.txt.
+call bash tools/odd/build-v27.sh
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+wide 1 files 8304642 bytes
+Direct Lean inputs 71 files 1268042916 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v26 evidence, all nine promoted positions, all interval boundaries and exceptions checked.
+t=9, r=42+n, 332 rays, 151 ordered keys, 1208 zero coefficients, nonzero W,V 117 272
+Centred cost in increasing powers of n -86881948252931196802762410149375054295515626123925614648691971508128627962142917717905807172047181624222561058919802488529455129816526610639727355097272080342237488993841405603042723430335711136000 0 0
+t=8, r=46+n, 526 rays, 218 ordered keys, 1744 zero coefficients, nonzero W,V 234 416
+Centred cost in increasing powers of n -13090389991346090634084669493847572962521568101462487568077075569219312523196359632150857334297021836288620499772935185458357284441378055663054938804129899767015539077421024498074937309261239012461751898263014650325886256039713174075561358149053787062267782367817780684610809893316448902477493811378093329231980358689203261379029728884017850590472000 0 0
+t=9, ranks=[56, 52, 48, 42], steps=125, cost=-4, offsets=[462, 655, 854], heights=[450, 316, 137], scaled lower bound=1190
+t=8, ranks=[61, 56, 52, 46], steps=140, cost=-4, offsets=[492, 680, 851], heights=[411, 269, 116], scaled lower bound=2764
+v10 positions 6906875 {'kernel': 6906436, 'external': 439, 'unknown': 0} promoted 0
+status 0 wall=32.963s user=24.264s sys=9.567s rss=930192KiB
+52 transitive axiom reports checked.
+11 kernel examples checked.
+Total 56 60976923 olean 10505136 setup 47045513
+Chamber 7600916 setup 6693409
+ChamberPolynomial 7662103 setup 6693629
+ChamberFinish 7259354 setup 6883957
+ChamberChord 8853499 setup 6693515
+ChamberEight 11828517 setup 6693745
+ChamberStep 7900277 setup 6693514
+ChamberNine 9872257 setup 6693744
+All 7 Lean proof sources 378004
+Setup descriptions for all project modules in .lake/build/ir 291049271
+Reader regressions via python3 tools/odd/wide/query.py
+{"r": 46, "t": 8, "d": 1096, "index": 349, "value": true, "evidence": "external", "source": "C11"}
+{"r": 85, "t": 8, "d": 2032, "index": 388, "value": true, "evidence": "external", "source": "C11"}
+{"r": 86, "t": 8, "d": 2056, "index": 389, "value": true, "evidence": "kernel", "source": "Octagon"}
+{"r": 41, "t": 9, "d": 1098, "index": 463197, "value": true, "evidence": "kernel", "source": "Sparse"}
+{"r": 42, "t": 9, "d": 1125, "index": 463198, "value": true, "evidence": "external", "source": "C11"}
+{"r": 56, "t": 9, "d": 1503, "index": 463212, "value": true, "evidence": "external", "source": "C11"}
+{"r": 192, "t": 9, "d": 5175, "index": 463348, "value": true, "evidence": "external", "source": "C11"}
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": true, "evidence": "kernel", "source": "Slab"}
+{"r": 207, "t": 9, "d": 5580, "index": 463363, "value": true, "evidence": "kernel", "source": "Wide205"}
+{"r": 208, "t": 9, "d": 5607, "index": 463364, "value": true, "evidence": "external", "source": "Block"}
+{"r": 455, "t": 9, "d": 12276, "index": 463611, "value": true, "evidence": "external", "source": "Block"}
+{"r": 456, "t": 9, "d": 12303, "index": 463612, "value": true, "evidence": "kernel", "source": "Crest"}
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 11, "t": 11, "d": 352, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 12, "t": 10, "d": 350, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+usage: query.py [-h] [--d D] [--check] [--write] [r] [t]
+query.py: error: d must be a positive multiple of 3r-1
+Correctly rejected 1126 at rank 42

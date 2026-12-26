@@ -1,0 +1,46 @@
+python3 tools/odd/beam/query.py --check
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+python3 tools/odd/beam/compare.py
+v19 and v20 have identical answer bits, known bits and historical manifests.
+Kernel positions 6905208 + 1094 = 6906302
+Remaining C11 216 checks 31710212264 original bytes 44215532976 peak 637923504
+Remaining blocks 83 dense bytes 4216778744 {'cells': 1054194686, 'comparisons': 14249714839, 'fields': 513517257, 'bytes': 676217206}
+python3 tools/odd/beam/pack.py --inventory
+83 blocks, 4216778744 dense bytes, 676217206 packed bytes
+python3 tools/odd/beam/pack.py --rank 193
+1 blocks, 14722912 dense bytes, 2001597 packed bytes
+193 195 2001597 ab5e4dd86eb96874903c3a7eee29e0781a7876ddcf9d6b021ea383d3b3fce954
+python3 tools/odd/beam/paths.py
+r 197 earlier 193 moves 158 start 2589 1 end 560 560 total -76
+r 549 earlier 537 moves 441 start 7228 6 end 1547 1547 total -1310
+python3 tools/odd/beam/query.py 24 8
+{"r": 24, "t": 8, "d": 568, "index": 327, "value": true, "evidence": "kernel", "source": "Flex"}
+python3 tools/odd/beam/query.py 32 9
+{"r": 32, "t": 9, "d": 855, "index": 463188, "value": true, "evidence": "kernel", "source": "Flex"}
+python3 tools/odd/beam/query.py 33 9
+{"r": 33, "t": 9, "d": 882, "index": 463189, "value": true, "evidence": "external", "source": "C11"}
+python3 tools/odd/beam/query.py 88 8
+{"r": 88, "t": 8, "d": 2104, "index": 391, "value": true, "evidence": "external", "source": "C11"}
+python3 tools/odd/beam/query.py 89 --d 2128
+{"r": 89, "t": 8, "d": 2128, "index": 392, "value": true, "evidence": "kernel", "source": "Beam"}
+python3 tools/odd/beam/query.py 192 9
+{"r": 192, "t": 9, "d": 5175, "index": 463348, "value": true, "evidence": "external", "source": "C11"}
+python3 tools/odd/beam/query.py 193 9
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": true, "evidence": "external", "source": "Block"}
+python3 tools/odd/beam/query.py 549 9
+{"r": 549, "t": 9, "d": 14814, "index": 463705, "value": true, "evidence": "external", "source": "Block"}
+python3 tools/odd/beam/query.py 550 --d 14841
+{"r": 550, "t": 9, "d": 14841, "index": 463706, "value": true, "evidence": "kernel", "source": "Beam"}
+python3 tools/odd/beam/query.py 10 --d 290
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+python3 tools/odd/beam/query.py 10 --d 319
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+python3 tools/odd/beam/query.py 12 10
+{"r": 12, "t": 10, "d": 350, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+python3 tools/odd/beam/query.py 15 10
+{"r": 15, "t": 10, "d": 440, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+python3 tools/odd/beam/query.py 15 11
+{"r": 15, "t": 11, "d": 484, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+node tools/odd/beam/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+Exit status 0

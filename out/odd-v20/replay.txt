@@ -1,0 +1,70 @@
+lake env leanchecker --verbose Odd.BeamCheck Odd.BeamSheet Odd.BeamMove Odd.BeamNine Odd.BeamEight Odd.BeamJoin Odd.BeamLargeSpec Odd.BeamLarge0 Odd.BeamLarge1 Odd.BeamLarge2 Odd.BeamLarge3 Odd.BeamLarge4 Odd.BeamLarge5 Odd.BeamLarge6 Odd.BeamLarge7 Odd.BeamLarge8 Odd.BeamLarge9 Odd.BeamLarge10 Odd.BeamLarge
+replaying Odd.BeamLarge
+replaying Odd.BeamLarge10
+replaying Odd.BeamLarge9
+replaying Odd.BeamLarge8
+replaying Odd.BeamLarge7
+replaying Odd.BeamLarge6
+replaying Odd.BeamLarge5
+replaying Odd.BeamLarge4
+replaying Odd.BeamLarge3
+replaying Odd.BeamLarge2
+replaying Odd.BeamLarge1
+replaying Odd.BeamLarge0
+replaying Odd.BeamLargeSpec
+replaying Odd.BeamJoin
+replaying Odd.BeamEight
+replaying Odd.BeamNine
+replaying Odd.BeamMove
+replaying Odd.BeamSheet
+replaying Odd.BeamCheck
+lake env leanchecker --verbose Odd.BeamSmallSpec Odd.BeamSmall0 Odd.BeamSmall1 Odd.BeamSmall2 Odd.BeamSmall3 Odd.BeamSmall Odd.BeamCertified
+replaying Odd.BeamCertified
+replaying Odd.BeamSmall
+replaying Odd.BeamSmall3
+replaying Odd.BeamSmall2
+replaying Odd.BeamSmall1
+replaying Odd.BeamSmall0
+replaying Odd.BeamSmallSpec
+Exit status 0
+lake env leanchecker --verbose Odd.BeamC24T8 Odd.BeamC24T9
+replaying Odd.BeamC24T9
+replaying Odd.BeamC24T8
+lake env leanchecker --verbose Odd.BeamC28T8 Odd.BeamC28T9
+replaying Odd.BeamC28T9
+replaying Odd.BeamC28T8
+lake env leanchecker --verbose Odd.BeamC27T8 Odd.BeamC27T9
+replaying Odd.BeamC27T9
+replaying Odd.BeamC27T8
+lake env leanchecker --verbose Odd.BeamC25T8 Odd.BeamC25T9
+replaying Odd.BeamC25T9
+replaying Odd.BeamC25T8
+lake env leanchecker --verbose Odd.BeamC26T8 Odd.BeamC26T9
+replaying Odd.BeamC26T9
+replaying Odd.BeamC26T8
+lake env leanchecker --verbose Odd.BeamC32T8 Odd.BeamC32T9
+replaying Odd.BeamC32T9
+replaying Odd.BeamC32T8
+lake env leanchecker --verbose Odd.BeamC31T8 Odd.BeamC31T9
+replaying Odd.BeamC31T9
+replaying Odd.BeamC31T8
+lake env leanchecker --verbose Odd.BeamC29T8 Odd.BeamC29T9
+replaying Odd.BeamC29T9
+replaying Odd.BeamC29T8
+lake env leanchecker --verbose Odd.BeamC30T8 Odd.BeamC30T9
+replaying Odd.BeamC30T9
+replaying Odd.BeamC30T8
+Exit status 0
+lake env leanchecker --verbose Odd.BeamFlex Odd.BeamBarrier Odd.BeamLimit Odd.BeamDiscrete Odd.BeamSeparation Odd.BeamPack
+replaying Odd.BeamPack
+replaying Odd.BeamSeparation
+replaying Odd.BeamDiscrete
+replaying Odd.BeamLimit
+replaying Odd.BeamBarrier
+replaying Odd.BeamFlex
+Exit status 0
+lake env leanchecker --verbose Odd.BeamLow Odd.BeamQuery OddBeam
+replaying OddBeam
+replaying Odd.BeamQuery
+replaying Odd.BeamLow
+Exit status 0

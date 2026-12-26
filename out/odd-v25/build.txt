@@ -1,0 +1,56 @@
+Incremental build on v24, one worker. Successful commands, new builds and timing only.
+The earlier entry point built TileFinish. The final script builds both targets.
+call lake build Odd.TileCode
+✔ [18563/18564] Built Odd.TileCode (7.4s)
+Build completed successfully (18564 jobs).
+status 0 wall=21.194s user=11.409s sys=8.107s rss=4847412KiB
+Repeated import warnings 208
+call lake build Odd.TileRun1992
+✔ [18565/18570] Built Odd.TileRun1990 (65s)
+✔ [18567/18570] Built Odd.TileRun1991 (89s)
+✔ [18569/18570] Built Odd.TileRun1992 (57s)
+Build completed successfully (18570 jobs).
+status 0 wall=227.708s user=181.674s sys=45.366s rss=7462520KiB
+Repeated import warnings 208
+call lake build Odd.TileCover
+✔ [21891/21894] Built Odd.TileKey (6.5s)
+✔ [21893/21894] Built Odd.TileCover (6.7s)
+Build completed successfully (21894 jobs).
+status 0 wall=35.457s user=24.083s sys=14.546s rss=5246404KiB
+Repeated import warnings 223720
+call lake build Odd.TileBlock199
+✔ [21909/21926] Built Odd.TileRates (9.6s)
+✔ [21921/21926] Built Odd.TileSound (14s)
+✔ [21925/21926] Built Odd.TileBlock199 (23s)
+Build completed successfully (21926 jobs).
+status 0 wall=73.133s user=44.836s sys=33.996s rss=7905192KiB
+Repeated import warnings 223720
+call lake build Odd.TileBlock202
+✔ [21896/21926] Built Odd.TileRun2020 (93s)
+✔ [21903/21926] Built Odd.TileRun2021 (106s)
+✔ [21923/21926] Built Odd.TileRun2022 (45s)
+✔ [21925/21926] Built Odd.TileBlock202 (31s)
+Build completed successfully (21926 jobs).
+status 0 wall=302.628s user=227.349s sys=78.689s rss=8158352KiB
+Repeated import warnings 223720
+call bash tools/odd/build-v25.sh
+$ LEAN_NUM_THREADS=1 lake build Odd.TileFinish
+✔ [22024/22033] Built Odd.TileSector (8.6s)
+✔ [22030/22033] Built Odd.TileProbes (8.2s)
+✔ [22032/22033] Built Odd.TileFinish (7.9s)
+Build completed successfully (22033 jobs).
+Repeated import warnings 223720
+Exit status 0
+status 0 wall=53.932s user=38.211s sys=18.434s rss=5235508KiB
+call bash tools/odd/build-v25.sh
+$ LEAN_NUM_THREADS=1 lake build Odd.TileFinish
+Build completed successfully (22033 jobs).
+Repeated import warnings 223720
+$ LEAN_NUM_THREADS=1 lake build Odd.TileRays
+✔ [18534/18539] Built Odd.TileTaper (6.7s)
+✔ [18536/18539] Built Odd.TileSamples (6.0s)
+✔ [18538/18539] Built Odd.TileRays (5.9s)
+Build completed successfully (18539 jobs).
+Repeated import warnings 208
+Exit status 0
+status 0 wall=64.713s user=44.377s sys=23.504s rss=4584628KiB

@@ -1,0 +1,42 @@
+$ python3 tools/odd/rim/diagnose.py
+t=8 max row label 711488, min slope 34936, J=40, offset=145, q=356000
+crossing delta 10 window (355887, 370731) previous (388751, 336354)
+binding (rank, pair, first excluded multiple) (11433, (2, 3), 1427)
+corner (904, 88, 1856) (10, 1, 13) costs [-488509, 387555, 69426] sum -31528
+t=9 max row label 792954, min slope 36182, J=260, offset=808, q=411500
+crossing delta 11 window (411312, 411991) previous (444361, 376183)
+binding (rank, pair, first excluded multiple) (99981, (2, 4), 1690)
+corner (812, 72, 1964) (11, 1, 15) costs [-549016, 434706, 89750] sum -24560
+C11 only 642, listed checks 88873047928, dense payload bytes 129206372760, maximum 637923504
+$ python3 tools/odd/rim/compare.py
+known 6789924 -> 6795847 all changes at the two new intervals
+positive 6789924 -> 6795847 all changes at the two new intervals
+kernel 6789282 -> 6795205 all changes at the two new intervals
+The C11 manifest is identical to v14.
+$ node tools/odd/rim/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+$ python3 tools/odd/rim/query.py 11432 8
+{"r": 11432, "t": 8, "d": 274360, "index": 11735, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/rim/query.py 11433 8
+{"r": 11433, "t": 8, "d": 274384, "index": 11736, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/rim/query.py 99980 9
+{"r": 99980, "t": 9, "d": 2699451, "index": 563136, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/rim/query.py 99981 9
+{"r": 99981, "t": 9, "d": 2699478, "index": 563137, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/rim/query.py 99981 --d 2699478
+{"r": 99981, "t": 9, "d": 2699478, "index": 563137, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/rim/query.py 99981 10
+{"r": 99981, "t": 10, "d": 2999420, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/rim/query.py 10 10
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/rim/query.py 10 11
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/rim/query.py 192 8
+{"r": 192, "t": 8, "d": 4600, "index": 495, "value": true, "evidence": "external", "source": "C11"}
+$ python3 tools/odd/rim/query.py 193 8
+{"r": 193, "t": 8, "d": 4624, "index": 496, "value": null, "evidence": "unknown", "source": "unknown"}
+$ python3 tools/odd/rim/query.py 192 9
+{"r": 192, "t": 9, "d": 5175, "index": 463348, "value": true, "evidence": "external", "source": "C11"}
+$ python3 tools/odd/rim/query.py 193 9
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": null, "evidence": "unknown", "source": "unknown"}
+Exit status 0

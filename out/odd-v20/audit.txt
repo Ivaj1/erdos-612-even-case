@@ -1,0 +1,128 @@
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v19 and v20 have identical answer bits, known bits and historical manifests.
+Kernel positions 6905208 + 1094 = 6906302
+Remaining C11 216 checks 31710212264 original bytes 44215532976 peak 637923504
+Remaining blocks 83 dense bytes 4216778744 {'cells': 1054194686, 'comparisons': 14249714839, 'fields': 513517257, 'bytes': 676217206}
+8 89 3320 61 1335 9
+9 550 7905 60 1743 23
+Local patches 11 exposed directed edges 1195
+Round trip 24,8,5956998,a7e4cceb399a46a6
+190e94e3821c5af59bbbc72e3202f6b34768d1380f29ba2ffc1a60fdb350c80d  24-8.c11
+Round trip 24,9,7379957,df8e983e7980eacc
+f53cd982aa36c44de8af2800474435dbcaebdbf5d258d2fb1b88e6fe8a64f86a  24-9.c11
+Round trip 25,8,6453336,42adc4e35cebd9f7
+a9176d491e4750a5a0158abbd291c73b967bc0fe100bf70f75c1539378203c2c  25-8.c11
+Round trip 25,9,7997014,ff8ccfa7ca5538e1
+ea6bb9e034e520cf647901699060df0cd2ed3448e680aab5ce0a96be55e1185e  25-9.c11
+Round trip 26,8,6969538,6419925aa9b45469
+8493597687d0533187a89a6fe49782caedbe1983a6b5d1b66561f91d5f25f050  26-8.c11
+Round trip 26,9,8638848,e78ba9004df936e0
+0f056f7a90d3c62b43f9a611a49adcda2ae625d160e100010579d4ccd703a806  26-9.c11
+Round trip 27,8,7505604,260c2cf7bc25170c
+ed85bbe4575c77fb6a7a59fa9362815b8cdf2f3680dc87628fbba7740a5883ec  27-8.c11
+Round trip 27,9,9305459,36f2b4d61a5561a3
+d996e4e3ad052a091ab53e5b1aa69964266675275759cba45902d5a77bd1b591  27-9.c11
+Round trip 28,8,8061534,39484524e4499008
+3450e44ede57878054c6c48bce3eacbb24adb9418d0585b5d77e609e9f16d1ab  28-8.c11
+Round trip 28,9,9996847,bf5df6cde087a6f
+58985b5ea032b0257035175b7b04284fae871eb0c686bb5d89202ce1b21d6474  28-9.c11
+Round trip 29,8,8637328,d52b060947137c0b
+9afc031386786920718d87e18f424df3d3bef0550bb9de97a4a5cd51064eaf63  29-8.c11
+Round trip 29,9,10713012,93689c9592d67d14
+b36f614385a23af60a9aff6b17f0442915c253b6b444f9e9d87037f2c64cfc72  29-9.c11
+Round trip 30,8,9232986,cfdf76b8bcc703af
+c3f78e33464f912d3a5e3ef72814554a0217a3298b867b35b17dd0ea413f5c22  30-8.c11
+Round trip 30,9,11453954,8b6523e0fe87851
+4ea7acf24e50b671818c4b3bd7b81f0ee6cc2fdd8435102483a34faf6be57bc1  30-9.c11
+Round trip 31,8,9848508,6e2a427df53e975
+1d6eae126fa6927ee26c25defcb27043052103f7606f1e88190fc7e12fec7074  31-8.c11
+Round trip 31,9,12219673,d7961fd115991b5b
+52a2af120f909e57ef02675e5ec43e7dcbff7b9a7c90bfa1eacf781cf4bcabe6  31-9.c11
+Round trip 32,8,10483894,25c498f30cb279c7
+27a9bd8c5b2bd9e937279e481973b039b467b7d92c205cb26962268d18f59868  32-8.c11
+Round trip 32,9,13010169,2490c9f206438fe9
+b857ca2699ccc7776ee368d355b0dfec2bd7bccc23124c30f9e80a472572e12e  32-9.c11
+83 blocks, 4216778744 dense bytes, 676217206 packed bytes
+'E612.Odd.Cross.Strip.Mesh.Beam.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Surface.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Segment.move_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Segment.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.octavo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.size8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.result8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.size9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.result9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.fit8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.fit9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.smallTests' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.Beam.smallBoundary' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.Beam.largeTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.largeBoundary' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.Beam.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Barrier.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.Beam.Barrier.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.audit197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.audit549' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.short_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.reduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.Tape.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Fixed.Tape.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked24_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked24_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked25_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked25_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked26_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked26_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked27_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked27_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked28_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked28_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked29_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked29_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked30_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked30_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked31_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked31_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked32_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Flex.checked32_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.low8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.low9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.kernel_iff' depends on axioms: [propext, Quot.sound]
+'E612.Odd.Beam.kernel_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.complete_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.tail_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.complete_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.other_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.through_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.pending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.conditional_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.block_inventory' does not depend on any axioms
+'E612.Odd.Beam.reduced_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.individual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Beam.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+80 transitive axiom reports checked.
+58 kernel examples checked.
+Exit status 0

@@ -1,0 +1,22 @@
+Incremental build, cached dependencies. Selected lines from the final run.
+$ python3 tools/odd/weave/prepare.py
+8 cached 0d01c1efbb134f4c326785c34a2d71d7ae2b20defdae7c22cf6bf26b52a6ab59
+9 cached ce4aee8674f69dac70b40fb7d522a85a83991c95986ab9e666e14816fe0167c7
+extra8 cached dfe22b21d47a8ef4121be25f59b3b9fad9d1cdf8deac1f54539eef7d03d0a608
+warp9 cached 6593259db2102bd330f5675466b9e33f86c23ef4deb703a56f889c7941442391
+$ LEAN_NUM_THREADS=1 lake build
+Build completed successfully (20363 jobs).
+Repeated import warnings 223722
+$ LEAN_NUM_THREADS=1 lake build OddCross
+✔ [21339/21357] Built Odd.CrossNineEnd (8.7s)
+✔ [21344/21366] Built Odd.CrossNineLocal (5.8s)
+✔ [21346/21366] Built Odd.CrossNineRange (7.4s)
+✔ [21347/21366] Built Odd.CrossNineCycle (5.5s)
+✔ [21352/21366] Built Odd.CrossNineGate (7.5s)
+✔ [21356/21366] Built Odd.CrossNineTrace (6.5s)
+✔ [21360/21366] Built Odd.CrossNineSurface (6.6s)
+✔ [21362/21366] Built Odd.CrossQuery (7.5s)
+✔ [21364/21366] Built OddCross (5.6s)
+Build completed successfully (21366 jobs).
+Repeated import warnings 223720
+Exit status 0

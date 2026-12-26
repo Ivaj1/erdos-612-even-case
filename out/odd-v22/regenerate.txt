@@ -1,0 +1,53 @@
+Rebuilt the seven new inputs and checked the other groups against the existing manifest.
+call bash tools/odd/build-v22.sh --prepare
+193-195.grid 22358700 3be0576da37bb452d40991552b9adb38d80b404f9590e944b0f58c8d78aae7d5
+c6fd3ab88bcfc324f2d432326ae389aa9d40c906c1479f388ee1ecf651e67b7f  42-8.c11
+0a146b12be7bdb0b97e4e2ce65bd45f7e7fc63ca8074262c83e0781adbb2e473  43-8.c11
+a849d5250910534a06d7c693fc050d10f9523986bdd5d735415bd687df2a352c  44-8.c11
+ab722d4df71aa5c1b555c71f86380c44e5e79b8e818129142da6ef2df2725710  38-9.c11
+d4ac3f5b95e296dfc2ac49a659f2298a935def812c1e3b524e4cda36a86ff03c  39-9.c11
+ff6ccb61979e7c282e4ca1ff46aa59958e533bfa30d69b3321b1245168506f1e  40-9.c11
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 65 files 1200838200 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+status 0 wall=31.184s user=15.874s sys=6.824s rss=78728KiB
+
+call python3 tools/odd/slab/prepare.py --check
+193,195,3680728,887991,49570756,18
+193-195.grid 22358700 3be0576da37bb452d40991552b9adb38d80b404f9590e944b0f58c8d78aae7d5
+status 0 wall=3.130s user=1.908s sys=0.530s rss=84732KiB
+call python3 tools/odd/slab/small.py --check
+Round trip 42,8,17930274,9a062ca8f85c0d13
+c6fd3ab88bcfc324f2d432326ae389aa9d40c906c1479f388ee1ecf651e67b7f  42-8.c11
+Round trip 43,8,18784164,7a1287d9e2f86d2f
+0a146b12be7bdb0b97e4e2ce65bd45f7e7fc63ca8074262c83e0781adbb2e473  43-8.c11
+Round trip 44,8,19657918,a14ea11552f245fc
+a849d5250910534a06d7c693fc050d10f9523986bdd5d735415bd687df2a352c  44-8.c11
+Round trip 38,9,18273462,a99e7ebd17ffdce7
+ab722d4df71aa5c1b555c71f86380c44e5e79b8e818129142da6ef2df2725710  38-9.c11
+Round trip 39,9,19237397,f63876af73c656a9
+d4ac3f5b95e296dfc2ac49a659f2298a935def812c1e3b524e4cda36a86ff03c  39-9.c11
+Round trip 40,9,20226109,46e7b6a7ddba2dfe
+ff6ccb61979e7c282e4ca1ff46aa59958e533bfa30d69b3321b1245168506f1e  40-9.c11
+status 0 wall=24.574s user=15.820s sys=3.325s rss=137304KiB
+call python3 tools/odd/slab/archives.py ARCHIVES
+anchor 14 20607363 73082656d793ddbf0dbbcd9e0f2910557d6943c7c8dac586ffe3745463feda6c
+atlas 10 5594673 150e213ad9da4bdc6a834a108737ce9b9fa96e3cda849b611e0893e4e4ac53ac
+beam 18 17952436 27af93f24c56b16bfcaa70f6a1a4d97b65547620ed430bcf69ebab2a7a5ae596
+credit 12 7194976 29b82d2e5df81e28fc0b7dd18c86d817da761551d2c99c6302ac548c974deaba
+reserve 2 19480635 d3a29bd8051b57b5877e65edea38a6c4b8baa25e7ca4c7fac6e3e09cdf9b460b
+slab 7 16147471 3235a4e9044da6ac64b5ca9f1dfe8a2778e7c2579ae4259862502a6bcc60aebb
+weave 4 84422110 75ed23c350d651ea6cfe7595438171686f5f18e475cf352823fdbf37bcfc539c
+All archive members, order, digests and sizes checked. 171399664 bytes
+status 0 wall=8.262s user=22.873s sys=5.164s rss=137304KiB
+
+Repack the slab group in a new temporary directory, compare bytes and test unzip -qn
+Identical archive erdos-612-ii-v22-slab.zip 3235a4e9044da6ac64b5ca9f1dfe8a2778e7c2579ae4259862502a6bcc60aebb
+Extraction verified 7 files 140096823 bytes
+status 0 wall=12.189s user=4.571s sys=1.075s rss=44172KiB

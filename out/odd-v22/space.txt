@@ -1,0 +1,39 @@
+Cloud storage. The scratch copies were private source ZIPs. Each file had a matching Library receipt.
+Compared byte for byte before removal with the following command using the recorded N and commit.
+git archive --format=zip --prefix=erdos-612-ii-vN/ COMMIT
+No source, graph certificate, checkpoint or compiled module was removed.
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31827734528 207695872 100% /workspace
+Verified receipt and exact regeneration: erdos-612-ii-v10-lean.zip 83418985 bfdceacaa3bf72d13eb060b4956a8d23e308cbc2 4bd1932b53c9009d6f9cf399e8a1a69bb040e9d1fe30277a3256be618dd9cb64
+Available after dropping scratch duplicate 10 291115008
+Verified receipt and exact regeneration: erdos-612-ii-v11-lean.zip 105828238 7dc274d95566b298ea4cb8e097022604eab17914 2782d64f44870a87b0b17e824086db49d7ad03c0744b9439735bf295ac4de7e2
+Available after dropping scratch duplicate 11 396951552
+Verified receipt and exact regeneration: erdos-612-ii-v12-lean.zip 133804452 3fb56adb1fb1a943cb9515041a8c09bb9c73e45c 41a166fb8fe97ee52b9d53f8acd8bcc9b1a6887ac5ab6d15da12ac507777d90e
+Available after dropping scratch duplicate 12 530767872
+Verified receipt and exact regeneration: erdos-612-ii-v13-lean.zip 170141721 646c6938342e99432b6fdd95dae9af708588e909 c726049acb344990130b26bff6b940cc7a3f87feee9dd00c4e4c2afe220b67c9
+Available after dropping scratch duplicate 13 700755968
+Verified receipt and exact regeneration: erdos-612-ii-v14-lean.zip 172641664 954a4ded684ea31f9da40051e0e3bc896e5b4acd db2f895371212f0dcf6a7ab32d5b2a04b9c1967960ca209482cdc505c7333d13
+Available after dropping scratch duplicate 14 873402368
+Verified receipt and exact regeneration: erdos-612-ii-v15-lean.zip 172716205 d930537c517636280e53497d3696d6226d0ae005 cf18b54ba77cae6e99e0d1bd5e1e41cc252df8b26f66e0606d7ecaf3b0db8d07
+Available after dropping scratch duplicate 15 1046126592
+Verified receipt and exact regeneration: erdos-612-ii-v16-lean.zip 172759960 935bf67972afba4a3859191be579099d6095c799 6e88ff7920548d3bf9212a817caaf8aee397b66e8dca4d4568be6ccfbb0670e0
+Available after dropping scratch duplicate 16 1218891776
+Verified receipt and exact regeneration: erdos-612-ii-v17-lean.zip 172904146 606228b1d12bca3c0dd5613a1e758d991c987a1d 48fe250afb716ee770fc6139f148d2f6be36111adef00a170ced120834b0a59e
+Available after dropping scratch duplicate 17 1391767552
+Verified receipt and exact regeneration: erdos-612-ii-v18-lean.zip 173196232 d528dc77966ab10a3ad8eda468573a0b092cad1b 19d04af6db8389a51e74da5039f208033bb5a2250c26600c1773959d41d05d0d
+Available after dropping scratch duplicate 18 1565007872
+Verified receipt and exact regeneration: erdos-612-ii-v19-lean.zip 174032169 4d22e9fbacb5a6e115d38a2d65d09793dc5e2f2f fcaf7e6f2a645166356e5621dc13523a431bcb7ec7657589227fe84d33352480
+Available after dropping scratch duplicate 19 1739051008
+Verified receipt and exact regeneration: erdos-612-ii-v20-lean.zip 175138140 6687f5632fbdf49a8d69636d9888794518c2bcc4 e4cd2ef82e2e00524bf37287240ed915ac32871fc865cd87da004867921292bf
+Available after dropping scratch duplicate 20 1914200064
+Verified receipt and exact regeneration: erdos-612-ii-v8-lean.zip 65042896 75abbb621dc16f15ce3b6e8965996903ea609ec0 24d7d10d1a843ca1cb3eccd32adf3fdd41c53099b7c2b09b6c69e71e7aa22952
+Available after dropping scratch duplicate 8 1979248640
+Verified receipt and exact regeneration: erdos-612-ii-v9-lean.zip 80719145 ffc4a8c04823cbb0994b3d08ba509f22eb06b3dd 58f993868b734ac6a79f77eb8bd9fb4d6e129f5d5c0085d82c54838461a32fa2
+Available after dropping scratch duplicate 9 2059972608
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+overlay        33770192896 29975457792 2059972608  94% /workspace
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31326744576 708685824  98% /workspace
+Checked temporary Lake invocation arguments after compilation. Olean files and traces retained. 51 files, 341430012 bytes, lossless copy 15035739 bytes
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+overlay        33770192896 31000207360 1035223040  97% /workspace

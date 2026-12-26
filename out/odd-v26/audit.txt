@@ -1,0 +1,112 @@
+call bash tools/odd/audit-v26.sh
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+wide 1 files 8304642 bytes
+Direct Lean inputs 71 files 1268042916 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+WideRun2050 29 757 69930 202657140
+WideRun2051 39 1257 107989 312952122
+WideRun2052 23 369 31913 92483874
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v26 evidence, all nine promoted positions, all interval boundaries and exceptions checked.
+'E612.WideWords.flag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.WideWords.flag_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.WideWords.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Bounds.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Board.limitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Board.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Board.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.readTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.readPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.localXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.gridXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.flagAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.Stream.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.compareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.certifySlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.full205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.good205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.sharp205' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.plan205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.block205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.claim205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.adjusts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.merge_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.cert8' does not depend on any axioms
+'E612.Odd.Radial.cert9' does not depend on any axioms
+'E612.Odd.Radial.cert56' does not depend on any axioms
+'E612.Odd.Radial.no_flux8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_flux9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_flux56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_base8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_base9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_base56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_trial8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.no_trial9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.finite_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.regions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Radial.regions_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.through207' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.regional_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.requires_variation8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.requires_variation9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Wide.inventory' does not depend on any axioms
+E612.Odd.Wide.original {r t d : ℕ} (hr : 2 ≤ r) (ht : 1 ≤ t) (hd : d = t * (3 * r - 1)) (done : ¬Wide.remaining r t) :
+  (∃ C N,
+      ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+        N ≤ Fintype.card V →
+          G.Connected →
+            G.CliqueFree (2 * r + 1) → G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+    r = 2 ∨
+      t ≤ 9 ∨
+        t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨ t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21
+E612.Odd.Wide.exact_reduction :
+  (∀ (r t d : ℕ), 2 ≤ r → 1 ≤ t → d = t * (3 * r - 1) → (Eventual r d ↔ Progress.rule r t)) ↔
+    (∀ (r : ℕ), 46 ≤ r → r ≤ 85 → Eventual r (8 * (3 * r - 1))) ∧
+      (∀ (r : ℕ), 42 ≤ r → r ≤ 192 → Eventual r (9 * (3 * r - 1))) ∧
+        ∀ (r : ℕ), 208 ≤ r → r ≤ 455 → Eventual r (9 * (3 * r - 1))
+E612.Odd.Wide.regional_reduction (g h : ℕ → ℝ) :
+  (∀ (r t d : ℕ), 2 ≤ r → 1 ≤ t → d = t * (3 * r - 1) → (Eventual r d ↔ Progress.rule r t)) ↔
+    (∃ M, Radial.Regions M g 46 85 8) ∧
+      (∃ M, Radial.Regions M h 42 192 9) ∧ ∀ (r : ℕ), 208 ≤ r → r ≤ 455 → Eventual r (9 * (3 * r - 1))
+E612.Odd.Radial.no_flux8 (P : Sector.Family) (h : ∀ (r : ℕ), 46 ≤ r → r ≤ 85 → Port.Good 85 r 8 (P r)) (A : Port.Rate)
+  (g : ℕ → ℝ) : ¬Radial.Fits 46 85 8 P A g
+E612.Odd.Radial.no_flux9 (P : Sector.Family) (h : ∀ (r : ℕ), 42 ≤ r → r ≤ 192 → Port.Good 192 r 9 (P r)) (A : Port.Rate)
+  (g : ℕ → ℝ) : ¬Radial.Fits 42 192 9 P A g
+E612.Odd.Radial.no_flux56 (P : Sector.Family) (h : ∀ (r : ℕ), 42 ≤ r → r ≤ 56 → Port.Good 56 r 9 (P r)) (A : Port.Rate)
+  (g : ℕ → ℝ) : ¬Radial.Fits 42 56 9 P A g
+E612.Odd.Radial.regions_iff {L H t : ℕ} {M : Jump.Model} {g : ℕ → ℝ} (lo : 2 ≤ L) :
+  Radial.Regions M g L H t ↔ ∀ (r : ℕ), L ≤ r → r ≤ H → Port.Good H r t (Radial.value H t M g r)
+64 transitive axiom reports checked.
+10 kernel examples checked.
+Exit status 0
+status 0 wall=25.302s user=16.398s sys=9.060s rss=5282568KiB

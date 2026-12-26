@@ -3,34 +3,49 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V14.md)** has an exact decision procedure for every admissible pair. For every $r \ge 103\,276$, the bound holds exactly for multipliers 1 through 9. The global explicit classification remains incomplete.
+* **[Part (ii)](PART-II-V27.md)** has a complete computational classification by exact certificates. **439 affirmative cases still depend on external checks.** No human review of v27 is claimed.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
-### V14 results by level of verification
+### V27 classification
 
-Of the [6,906,875 pairs pending in v10](out/odd-v10/pending.csv), **6,789,282 have Lean proofs**, **642 have only external integer certificates** and **116,951 remain unevaluated**. Every evaluated pair in this inventory is positive. The full classification remains open.
+The [v10 inventory](out/odd-v10/pending.csv) contains 6,906,875 pairs. All have affirmative answers by the recorded evidence. **6,906,436** have Lean kernel proofs, **439** have only external integer certificates and **zero** are unevaluated. The classification by certificates is as follows.
 
-| $t$ | Ranks with Lean proofs | External checks only | Unevaluated |
-|---|---|---|---|
-| 6 | 19–31 | 32–80 | None |
-| 7 | 19–23 | 24–278 | None |
-| 8 | 19–23 and 14,061–462,871 | 24–192 | 193–14,060 |
-| 9 | 19–23 and 103,276–6,443,718 | 24–192 | 193–103,275 |
+| Rank $r$ | All affirmative multipliers $t$ |
+|---|---|
+| 2 | All positive integers |
+| 3 | 1–21 |
+| 4 | 1–16 |
+| 5, 6 | 1–14 |
+| 7 | 1–13 |
+| 8, 9, 12 | 1–11 |
+| 10, 11, 13, 14, 15 | 1–9 and 11 |
+| 16 and above | 1–9 |
 
-The [Lean statements](lean/OddWeave.lean) cover the original and asymptotic bounds unconditionally outside **117,593** pairs. This number includes the 642 external results. For those pairs, `Weave.with_certificate` requires proof that the individual certificate is valid. The [manifest](out/odd-v14/certificates.csv) contains 670 rows, of which 28 also have separate kernel proofs. Computational coverage for $t=6,7$ is complete. These two columns still have 304 external-only entries.
+[Wide.original](lean/Odd/WideFinish.lean) proves the equivalence in Lean outside the three inclusive ranges below. `Wide.exact_reduction` identifies exactly the remaining proof obligation for the global equivalence. In particular, for $r\ge456$ Lean proves the bound holds exactly when $1\le t\le9$.
 
-Download the [portable table](out/odd-v14/tabla-v14.zip) and open `consulta.html`, or download the [offline Spanish page](out/odd-v14/consulta.html) alone. The [v14 report](PART-II-V14.md) explains the [inclusive intervals](out/odd-v14/intervals.csv). From the repository root, the following examples return an external positive, an unknown and a kernel positive, respectively.
+| $t$ | Ranks with external evidence only | Count | Evidence |
+|---|---|---:|---|
+| 8 | 46–85 | 40 | C11 |
+| 9 | 42–192 | 151 | C11 |
+| 9 | 208–455 | 248 | 63 integer certificate blocks |
+
+[Chamber.all_remaining](lean/Odd/ChamberFinish.lean) rules out a particular family of affine price models for these cases. This obstruction concerns the method. It leaves the graph classification and evidence levels from [v26](PART-II-V26.md) unchanged.
+
+Download the [Spanish offline reader](out/odd-v26/consulta.html) or inspect the [CSV](out/odd-v26/intervals.csv) and [v27 inventory](out/odd-v27/inventory.json). From the repository root, the examples below return an external positive and a kernel positive respectively.
 
 ```sh
-python3 lean/tools/odd/weave/query.py 192 9
-python3 lean/tools/odd/weave/query.py 193 9
-python3 lean/tools/odd/weave/query.py 103276 9
+python3 lean/tools/odd/wide/query.py 42 --d 1125
+python3 lean/tools/odd/wide/query.py 456 9
 ```
 
-The [v11 table](out/odd-v11/tabla-v11.zip) and the [v11](PART-II-V11.md), [v12](PART-II-V12.md) and [v13](PART-II-V13.md) reports preserve the earlier evidence and counts.
+**Reproduction** · Follow the [input and cache instructions](REPRODUCE-V27.md) before building `Odd.ChamberFinish`. The default build omits this target. See the [input bundle](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v27-inputs) and [SHA-256 manifest](lean/tools/odd/wide/binary-inputs.csv).
+
+Astra Max generated the v15–v27 work and reports an incremental v27 build, replay of seven new modules, 52 axiom reports and 11 examples. Astra Medium checked the source packages, inventory, inherited archives and reader. The numbered reports below describe earlier snapshots. Their base identifiers refer to the original working snapshots.
+
+[v14](PART-II-V14.md) · [v15](PART-II-V15.md) · [v16](PART-II-V16.md) · [v17](PART-II-V17.md) · [v18](PART-II-V18.md) · [v19](PART-II-V19.md) · [v20](PART-II-V20.md) · [v21](PART-II-V21.md) · [v22](PART-II-V22.md) · [v23](PART-II-V23.md) · [v24](PART-II-V24.md) · [v25](PART-II-V25.md) · [v26](PART-II-V26.md) · [v27](PART-II-V27.md)
 
 ### Multiplier five and rank 18
 
@@ -44,7 +59,7 @@ The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establ
 
 ### Hexagonal averaging and rank 17
 
-The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v14 table for current evidence.
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v27 inventory for current evidence.
 
 ### Compensation across residue classes
 
@@ -57,23 +72,6 @@ At $r=12{,}633{,}106$ and $t=9$, any deficit period with $3\mid n$ must have **$
 The [v6 report](PART-II-V6.md) and [Lean entry point](lean/OddScalar.lean) give an equivalent test. The bound fails exactly when a cyclic sequence of positive layer widths passes the local tests on every five consecutive layers and has mean below $rt$. For fixed $t$, the number of states is $O(d^2)$. This estimate concerns state count only.
 
 For $r\ge17$ and $5\le t\le9$, the graph estimate is $D+1\le n/(rt)+H/(r+1)$, where $H$ counts exceptional layer pairs defined in the report. The report also gives conditions for interpolation between ranks. Five obstructions limit the rank descent method and left the then-current inventory unchanged.
-
-### Explicit results
-
-For every $r\ge103\,276$ the bound holds **if and only if** $1\le t\le9$. In terms of the admissible degree this is $d\le9(3r-1)$. See [Weave.original and Weave.asymptotic](lean/OddWeave.lean) and the [definition of the remaining set](lean/Odd/WeaveInventory.lean). The threshold is sufficient. Its optimality is unknown.
-
-For $r\ge13$ and $t\ge10$ the only true pairs $(r,t)$ are **(13,11), (14,11) and (15,11)**. See [Upper.lean](lean/Odd/Upper.lean). Multipliers 1 through 5 are true for every $r\ge2$. All true cases satisfy $rt(D+1)\le n$.
-
-| Rank $r$ | All true multipliers $t$ through rank 18 |
-|---|---|
-| 2 | Every positive integer |
-| 3 | 1–21 |
-| 4 | 1–16 |
-| 5, 6 | 1–14 |
-| 7 | 1–13 |
-| 8, 9, 12 | 1–11 |
-| 10, 11, 13, 14, 15 | 1–9 and 11 |
-| 16–18 | 1–9 |
 
 For ranks 10, 11, 13, 14 and 15 the answers at $t=9,10,11,12$ are true, false, true, false. At $t=10$ the answers for $r=9,10,11,12$ are true, false, false, true.
 
@@ -121,7 +119,7 @@ See [PROOF.md](PROOF.md) for the part (i) argument and earlier results.
 
 ## Lean verification for both parts
 
-**V14 uses a separate Lake target.** The default build covers part (ii) through v13. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
+**For v27 use the [reproduction guide](REPRODUCE-V27.md).** The following commands document the earlier v14 target. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
 
 ```sh
 bash tools/odd/build-v14.sh

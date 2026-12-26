@@ -1,0 +1,22 @@
+lake env leanchecker --verbose Odd.CrossBond Odd.CrossCycle Odd.CrossEnd Odd.CrossGate Odd.CrossLimit Odd.CrossLocal Odd.CrossNineCycle Odd.CrossNineEnd Odd.CrossNineGate Odd.CrossNineLocal Odd.CrossNineRange Odd.CrossNineSurface Odd.CrossNineTrace Odd.CrossQuery Odd.CrossRange Odd.CrossScale Odd.CrossSurface Odd.CrossTrace Odd.CrossWalk OddCross
+replaying OddCross
+replaying Odd.CrossWalk
+replaying Odd.CrossTrace
+replaying Odd.CrossSurface
+replaying Odd.CrossScale
+replaying Odd.CrossRange
+replaying Odd.CrossQuery
+replaying Odd.CrossNineTrace
+replaying Odd.CrossNineSurface
+replaying Odd.CrossNineRange
+replaying Odd.CrossNineLocal
+replaying Odd.CrossNineGate
+replaying Odd.CrossNineEnd
+replaying Odd.CrossNineCycle
+replaying Odd.CrossLocal
+replaying Odd.CrossLimit
+replaying Odd.CrossGate
+replaying Odd.CrossEnd
+replaying Odd.CrossCycle
+replaying Odd.CrossBond
+Exit status 0

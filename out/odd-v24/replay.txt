@@ -1,0 +1,18 @@
+The first command preceded the addition of JumpBalance and JumpRanks to the root.
+The second command replays both additions and the final root.
+
+call bash tools/odd/replay-v24.sh
+replaying Odd.JumpFinish
+replaying Odd.JumpSlope
+replaying Odd.JumpWitness
+replaying Odd.JumpDual
+replaying Odd.JumpWalk
+replaying Odd.JumpHull
+replaying Odd.JumpFrame
+status 0 wall=156.461s user=84.168s sys=70.706s rss=4318772KiB
+
+call lake env leanchecker --verbose Odd.JumpBalance Odd.JumpRanks Odd.JumpFinish
+replaying Odd.JumpFinish
+replaying Odd.JumpRanks
+replaying Odd.JumpBalance
+status 0 wall=54.316s user=23.380s sys=30.464s rss=4043724KiB

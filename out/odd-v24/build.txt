@@ -1,0 +1,51 @@
+Incremental builds. Showing calls, newly built Jump modules, status and per-command child resource measurements.
+Older replay warnings are omitted. The final command checks the named root after adding JumpRanks.
+
+call lake build Odd.JumpWitness
+✔ [18540/18543] Built Odd.JumpDual (8.3s)
+✔ [18542/18543] Built Odd.JumpWitness (70s)
+Build completed successfully (18543 jobs).
+status 0 wall=99.626s user=84.387s sys=20.825s rss=5466080KiB
+Repeated import warnings 208
+
+call lake build Odd.JumpWalk Odd.JumpSlope
+✔ [18553/18617] Built Odd.JumpWalk (11s)
+✔ [21891/21892] Built Odd.JumpSlope (13s)
+Build completed successfully (21892 jobs).
+status 0 wall=52.308s user=41.845s sys=21.069s rss=5501204KiB
+Repeated import warnings 223720
+
+call lake build Odd.JumpFrame
+✔ [18530/18531] Built Odd.JumpFrame (9.3s)
+Build completed successfully (18531 jobs).
+status 0 wall=24.693s user=16.225s sys=10.146s rss=4674056KiB
+Repeated import warnings 208
+
+First root build was invalidated by a simultaneous source correction in JumpFinish. The retry follows.
+call lake build Odd.JumpFinish
+✔ [21984/21995] Built Odd.JumpHull (7.4s)
+✖ [21994/21995] Building Odd.JumpFinish (8.3s)
+changed since build began; rerun the build
+status 1 wall=38.035s user=24.130s sys=15.148s rss=5319960KiB
+Repeated import warnings 223720
+
+call lake build Odd.JumpFinish
+✔ [21994/21995] Built Odd.JumpFinish (9.2s)
+Build completed successfully (21995 jobs).
+status 0 wall=34.408s user=20.903s sys=16.728s rss=5323300KiB
+Repeated import warnings 223720
+
+call lake build Odd.JumpRanks
+✔ [18531/18535] Built Odd.JumpBalance (9.9s)
+✔ [18534/18535] Built Odd.JumpRanks (12s)
+Build completed successfully (18535 jobs).
+status 0 wall=36.918s user=26.326s sys=14.614s rss=5138012KiB
+Repeated import warnings 208
+
+call bash tools/odd/build-v24.sh
+$ LEAN_NUM_THREADS=1 lake build Odd.JumpFinish
+✔ [21998/21999] Built Odd.JumpFinish (8.0s)
+Build completed successfully (21999 jobs).
+Repeated import warnings 223720
+Exit status 0
+status 0 wall=54.481s user=38.819s sys=17.890s rss=5286988KiB

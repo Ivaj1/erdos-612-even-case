@@ -1,0 +1,92 @@
+{
+  "base": "935bf67972afba4a3859191be579099d6095c799",
+  "by_source": {
+    "C11": 642,
+    "Cross": 108221,
+    "Prism": 1619653,
+    "Rim": 5923,
+    "Vary": 31325,
+    "Weave": 5138276,
+    "kernel": 28,
+    "unknown": 2807
+  },
+  "by_t": {
+    "6": {
+      "external": 49,
+      "kernel": 13,
+      "unknown": 0
+    },
+    "7": {
+      "external": 255,
+      "kernel": 5,
+      "unknown": 0
+    },
+    "8": {
+      "external": 11409,
+      "kernel": 451444,
+      "unknown": 0
+    },
+    "9": {
+      "external": 97150,
+      "kernel": 6343743,
+      "unknown": 2807
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 108863,
+    "kernel": 6795205,
+    "unknown": 2807
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "Cross": "external integer surface check, conditional Lean theorem",
+    "Prism": "kernel-checked uniform interval proof using the two ranges",
+    "Rim": "kernel-checked interval with an exterior correction",
+    "Vary": "kernel-checked interval with per-excess costs",
+    "Weave": "kernel-checked R12 evidence using the v13 witnesses",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "certificates.csv": "8cff20cbe7040807af9c98ec45143bff3f4fbcb063d84081df191d5108b8da0f",
+    "intervals.csv": "ff198adbec2d617a6e9f0cf0a79b79acd4554bd8ac72a9fd6a0500e27cddb7b1",
+    "kernel.bits": "b7390f65df3cd9641ea03e7fb158a978171a9e48615d8d1583966b8adb01ae0e",
+    "known.bits": "cee0f06a53a217eeada72eda5f3fc0f53182abc40339ae6ee9b3dc29e754d952",
+    "positive.bits": "cee0f06a53a217eeada72eda5f3fc0f53182abc40339ae6ee9b3dc29e754d952",
+    "surface8.json": "470a3e72c55b4b73d8ab1aa9e05360f0a63d332602384173ee4fe134d3e10a8b",
+    "surface9.json": "52066896fecffd243d5b521b492beb7ed8ec4f06b51de18740602eb23783cadf"
+  },
+  "total": 6906875,
+  "version": 17
+}

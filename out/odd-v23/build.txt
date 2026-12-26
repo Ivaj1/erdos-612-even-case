@@ -1,0 +1,127 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Cached diagnostics and import warnings omitted. The first Pass tactic failed and was corrected.
+C45T8 exited with 137 during concurrent work. The separate build passed. Final named targets passed.
+55 new compiled modules, 116234464 bytes of .olean files, including 92987736 bytes in two individual C11 modules.
+
+call lake build Odd.GullyPass Odd.GullyData Odd.GullyAxis
+✔ [18562/18586] Built Odd.GullyCode (6.4s)
+✔ [18566/18586] Built Odd.GullyLoad (6.0s)
+✖ [18567/18586] Building Odd.GullyPass (6.1s)
+error: Odd/GullyPass.lean:18:2: Tactic `tauto` failed
+✔ [18573/18586] Built Odd.GullyData (10s)
+✔ [18583/18586] Built Odd.GullyTile (5.8s)
+✔ [18585/18586] Built Odd.GullyAxis (6.5s)
+error: build failed
+status 1 wall=86.314s user=40.404s sys=29.417s rss=4831276KiB
+
+call lake build Odd.GullyQ14 Odd.GullyQ8
+✔ [18563/18568] Built Odd.GullyPass (7.0s)
+✔ [18565/18568] Built Odd.GullyQ14 (29s)
+✔ [18567/18568] Built Odd.GullyQ8 (35s)
+Build completed successfully (18568 jobs).
+status 0 wall=51.471s user=62.375s sys=22.666s rss=6975964KiB
+
+call lake build Odd.GullyQ7 Odd.GullyQ8 Odd.GullyQ9 Odd.GullyQ10 Odd.GullyQ11 Odd.GullyQ12 Odd.GullyQ13 Odd.GullyQ14 Odd.GullyQ15 Odd.GullyQ16 Odd.GullyQ17 Odd.GullyQ18 Odd.GullyQ19 Odd.GullyQ20 Odd.GullyQ21 Odd.GullyQ22 Odd.GullyQ23 Odd.GullyQ24 Odd.GullyQ25 Odd.GullyQ26 Odd.GullyQ27 Odd.GullyQ28 Odd.GullyQ29 Odd.GullyQ30 Odd.GullyQ31 Odd.GullyQ32 Odd.GullyQ33 Odd.GullyQ34 Odd.GullyQ35 Odd.GullyQ36
+✔ [18565/18624] Built Odd.GullyQ35 (8.8s)
+✔ [18567/18624] Built Odd.GullyQ36 (9.6s)
+✔ [18569/18624] Built Odd.GullyQ34 (7.8s)
+✔ [18570/18624] Built Odd.GullyQ33 (7.0s)
+✔ [18571/18624] Built Odd.GullyQ32 (9.1s)
+✔ [18572/18624] Built Odd.GullyQ31 (10s)
+✔ [18573/18624] Built Odd.GullyQ30 (13s)
+✔ [18574/18624] Built Odd.GullyQ29 (14s)
+✔ [18575/18624] Built Odd.GullyQ28 (17s)
+✔ [18576/18624] Built Odd.GullyQ27 (16s)
+✔ [18577/18624] Built Odd.GullyQ26 (26s)
+✔ [18578/18624] Built Odd.GullyQ25 (28s)
+✔ [18579/18624] Built Odd.GullyQ24 (36s)
+✔ [18580/18624] Built Odd.GullyQ23 (38s)
+✔ [18581/18624] Built Odd.GullyQ22 (50s)
+✔ [18582/18624] Built Odd.GullyQ21 (47s)
+✔ [18583/18624] Built Odd.GullyQ20 (41s)
+✔ [18584/18624] Built Odd.GullyQ19 (47s)
+✔ [18585/18624] Built Odd.GullyQ18 (51s)
+✔ [18586/18624] Built Odd.GullyQ17 (47s)
+✔ [18588/18624] Built Odd.GullyQ15 (53s)
+✔ [18589/18624] Built Odd.GullyQ16 (61s)
+✔ [18590/18624] Built Odd.GullyQ13 (56s)
+✔ [18591/18624] Built Odd.GullyQ12 (63s)
+✔ [18592/18624] Built Odd.GullyQ11 (66s)
+✔ [18594/18624] Built Odd.GullyQ10 (69s)
+✔ [18595/18624] Built Odd.GullyQ7 (23s)
+✔ [18623/18624] Built Odd.GullyQ9 (86s)
+Build completed successfully (18624 jobs).
+status 0 wall=546.549s user=751.340s sys=236.325s rss=7668376KiB
+
+call lake build Odd.GullySound Odd.GullyPages
+✔ [18610/18640] Built Odd.GullyGeometry (17s)
+✔ [18616/18640] Built Odd.GullySlope (12s)
+✔ [18617/18644] Built Odd.GullyMove (9.5s)
+✔ [21897/21902] Built Odd.GullyPages (24s)
+✔ [21899/21902] Built Odd.GullyProjection (13s)
+✔ [21901/21902] Built Odd.GullySound (12s)
+Build completed successfully (21902 jobs).
+status 0 wall=119.368s user=81.751s sys=36.193s rss=7343232KiB
+
+call lake build Odd.GullyCertified
+✔ [21963/21964] Built Odd.GullyCertified (16s)
+Build completed successfully (21964 jobs).
+status 0 wall=70.420s user=37.584s sys=15.772s rss=5172196KiB
+
+call lake build Odd.GullyC45T8 Odd.GullyC41T9
+✔ [18647/18652] Built Odd.GullyCredit (13s)
+✖ [18649/18652] Building Odd.GullyC45T8 (201s)
+error: Lean exited with code 137
+✔ [18651/18652] Built Odd.GullyC41T9 (414s)
+error: build failed
+status 1 wall=447.404s user=498.038s sys=81.310s rss=8099848KiB
+
+call lake build Odd.GullyC45T8
+✔ [18649/18650] Built Odd.GullyC45T8 (300s)
+Build completed successfully (18650 jobs).
+status 0 wall=376.206s user=277.536s sys=71.448s rss=9088484KiB
+
+call lake build Odd.GullySegments
+✔ [21883/21886] Built Odd.GullyHull (88s)
+✔ [21885/21886] Built Odd.GullySegments (104s)
+Build completed successfully (21886 jobs).
+status 0 wall=247.274s user=88.164s sys=76.666s rss=4982224KiB
+
+call bash tools/odd/build-v23.sh
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddGully
+✔ [21976/21980] Built Odd.GullyQuery (91s)
+✔ [21978/21980] Built OddGully (36s)
+Build completed successfully (21980 jobs).
+Repeated import warnings 223720
+status 0 wall=249.093s user=100.421s sys=81.197s rss=5042264KiB
+
+call bash tools/odd/build-v23.sh
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddGully Odd.GullyFinish
+✔ [21981/21984] Built Odd.GullyWords (9.1s)
+✔ [21983/21984] Built Odd.GullyFinish (18s)
+Build completed successfully (21984 jobs).
+Repeated import warnings 223720
+status 0 wall=99.451s user=54.132s sys=29.257s rss=5211864KiB
+
+call bash tools/odd/build-v23.sh
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddGully Odd.GullyFinish Odd.GullyExample
+✔ [21984/21986] Built Odd.GullyExample (43s)
+Build completed successfully (21986 jobs).
+Repeated import warnings 223720
+status 0 wall=130.196s user=69.254s sys=34.935s rss=5139036KiB
+
+call bash tools/odd/build-v23.sh
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddGully Odd.GullyFinish Odd.GullyExample Odd.GullyRepeat
+✔ [21985/21990] Built Odd.GullyTrace (10s)
+✔ [21988/21990] Built Odd.GullyRepeat (11s)
+Build completed successfully (21990 jobs).
+Repeated import warnings 223720
+status 0 wall=94.658s user=47.881s sys=26.865s rss=5211936KiB

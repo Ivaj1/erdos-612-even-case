@@ -1,0 +1,78 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Unrelated cached diagnostics removed. The first root build preceded the separate scan examples.
+
+call lake build Odd.AnchorC33T8 Odd.AnchorC33T9
+✔ [18645/18648] Built Odd.AnchorC33T8 (90s)
+✔ [18647/18648] Built Odd.AnchorC33T9 (140s)
+Build completed successfully (18648 jobs).
+status 0 wall=150.206s user=222.041s sys=22.864s rss=5718028KiB
+
+call lake build Odd.AnchorC34T8 Odd.AnchorC34T9 Odd.AnchorC35T8 Odd.AnchorC35T9 Odd.AnchorC36T8 Odd.AnchorC37T8 Odd.AnchorC38T8 Odd.AnchorC39T8 Odd.AnchorC40T8
+✔ [18644/18654] Built Odd.AnchorC35T8 (119s)
+✔ [18646/18656] Built Odd.AnchorC35T9 (159s)
+✔ [18647/18656] Built Odd.AnchorC34T9 (151s)
+✔ [18649/18658] Built Odd.AnchorC34T8 (116s)
+✔ [18652/18660] Built Odd.AnchorC37T8 (152s)
+✔ [18655/18662] Built Odd.AnchorC36T8 (167s)
+✔ [18657/18662] Built Odd.AnchorC38T8 (183s)
+✔ [18659/18662] Built Odd.AnchorC39T8 (224s)
+✔ [18661/18662] Built Odd.AnchorC40T8 (185s)
+Build completed successfully (18662 jobs).
+status 0 wall=811.876s user=1161.651s sys=152.916s rss=6026760KiB
+
+call lake build Odd.AnchorCertified
+✔ [18600/18645] Built Odd.AnchorRidgeSpec (7.3s)
+✔ [18602/18645] Built Odd.AnchorPay (12s)
+✔ [18603/18645] Built Odd.AnchorRidge15 (85s)
+✔ [18604/18645] Built Odd.AnchorRidge14 (93s)
+✔ [18606/18645] Built Odd.AnchorRidge13 (89s)
+✔ [18607/18645] Built Odd.AnchorRidge10 (76s)
+✔ [18611/18645] Built Odd.AnchorRidge11 (84s)
+✔ [18612/18645] Built Odd.AnchorRidge12 (108s)
+✔ [18613/18645] Built Odd.AnchorRidge9 (94s)
+✔ [18614/18645] Built Odd.AnchorRidge8 (91s)
+✔ [18615/18645] Built Odd.AnchorRidge7 (103s)
+✔ [18616/18645] Built Odd.AnchorRidge5 (46s)
+✔ [18617/18645] Built Odd.AnchorRidge6 (51s)
+✔ [18618/18645] Built Odd.AnchorRidge4 (40s)
+✔ [18619/18645] Built Odd.AnchorRidge3 (52s)
+✔ [18620/18645] Built Odd.AnchorRidge2 (50s)
+✔ [18632/18645] Built Odd.AnchorBudget (10s)
+✔ [18634/18645] Built Odd.AnchorCycle (12s)
+✔ [18636/18645] Built Odd.AnchorRidge1 (54s)
+✔ [18638/18645] Built Odd.AnchorMove (11s)
+✔ [18640/18645] Built Odd.AnchorRidge0 (52s)
+✔ [18642/18645] Built Odd.AnchorRidge (18s)
+✔ [18644/18645] Built Odd.AnchorCertified (6.8s)
+Build completed successfully (18645 jobs).
+status 0 wall=462.323s user=881.852s sys=131.480s rss=6959976KiB
+
+call lake build Odd.AnchorC36T9 Odd.AnchorC37T9 Odd.AnchorC41T8
+✔ [18645/18652] Built Odd.AnchorBox (12s)
+✔ [18647/18652] Built Odd.AnchorC41T8 (136s)
+✔ [18648/18652] Built Odd.AnchorC37T9 (180s)
+✔ [18651/18652] Built Odd.AnchorC36T9 (167s)
+Build completed successfully (18652 jobs).
+status 0 wall=336.552s user=461.522s sys=56.069s rss=6259748KiB
+
+status 0 wall=336.552s user=461.522s sys=56.069s rss=6259748KiB
+call bash tools/odd/build-v21.sh
+Direct Lean inputs 58 files 1060741377 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddAnchor
+✔ [21634/21686] Built Odd.AnchorLow (7.3s)
+✔ [21682/21686] Built Odd.AnchorQuery (10s)
+✔ [21684/21686] Built OddAnchor (9.7s)
+Build completed successfully (21686 jobs).
+Repeated import warnings 223720
+status 0 wall=57.995s user=39.795s sys=16.169s rss=5390564KiB
+
+call bash tools/odd/build-v21.sh
+Direct Lean inputs 58 files 1060741377 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+$ LEAN_NUM_THREADS=1 lake build OddAnchor Odd.AnchorDemo
+✔ [21681/21690] Built Odd.AnchorScan (6.6s)
+✔ [21687/21690] Built Odd.AnchorDemo (4.8s)
+Build completed successfully (21690 jobs).
+Repeated import warnings 223720
+status 0 wall=35.623s user=26.864s sys=10.457s rss=4616100KiB

@@ -1,0 +1,166 @@
+call bash tools/odd/audit-v23.sh
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+slab 7 files 140096823 bytes
+weave 4 files 533839914 bytes
+Direct Lean inputs 68 files 1247756138 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v22 and v23 have identical answer bits, known bits and historical manifests.
+Kernel positions 6906422 + 5 = 6906427
+Remaining C11 191 checks 31122229434 original bytes 43391016399 peak 637923504
+Remaining blocks 66 dense bytes 2688864692 {'cells': 672216173, 'comparisons': 9078949694, 'fields': 327299460, 'bytes': 421071405}
+All 68 blocks accounted for, including two already proved in Lean.
+Remaining 66 full blocks, including the overlap at 456–458.
+projected_triples 203559
+padded_lanes 513906735622
+slot_rows 101746932
+slots 61825157326
+active_rows 60485824
+active 9122512652
+longest 6164
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+7 1 0 0
+8 20 458 25275
+9 21 496 36862
+10 20 457 39027
+11 16 375 35771
+12 16 346 41011
+13 16 302 39637
+14 16 323 38322
+15 16 315 41084
+16 17 311 44056
+17 16 284 40951
+18 15 258 38120
+19 13 233 34941
+20 12 209 31349
+21 10 187 27741
+22 9 160 23967
+23 7 129 19231
+24 5 100 14995
+25 5 91 13951
+26 4 68 10407
+27 3 49 7528
+28 2 34 5248
+29 1 20 3257
+30 1 11 1814
+31 1 5 888
+32 1 1 212
+33 1 0 0
+34 1 0 0
+35 1 0 0
+36 1 0 0
+'E612.Odd.Cross.Strip.Slab.Gully.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.smallSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.localXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.modDig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.appendLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.leftDig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.rightDig' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.readCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.readTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.readPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.pageGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.gridXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.priceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.flagAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.shallow_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.shallow_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.deep_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.deep_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.compareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.refund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.zeroAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Stream.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Edges.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Corners.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Tilt.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Covers.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.unitCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.segmented_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.geometry196' depends on axioms: [propext, Classical.choice]
+'E612.Odd.Cross.Strip.Slab.Gully.complete196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.block196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.joinRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked45_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Table.Broad.checked41_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.first8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.first9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.kernel_iff' depends on axioms: [propext, Quot.sound]
+'E612.Odd.Gully.kernel_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.individual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.pending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.segmented_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.complete_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.tail_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.complete_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.complete_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.other_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.through_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.conditional_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.block_inventory' does not depend on any axioms
+'E612.Odd.Gully.reduced_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.formula_of_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.paid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.unitWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.coded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Coded.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.sampleBounds' does not depend on any axioms
+'E612.Odd.Cross.Strip.Slab.Gully.sampleWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.sampleZeroFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.samplePayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.Valid.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.Valid.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.tilt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.pairValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.sampleReuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.sampleExtrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slab.Gully.Trace.sampleViaTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.coded_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Gully.formula_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+106 transitive axiom reports checked.
+46 kernel examples checked.
+Exit status 0
+status 0 wall=61.384s user=49.957s sys=12.807s rss=5303372KiB

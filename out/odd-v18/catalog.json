@@ -1,0 +1,98 @@
+{
+  "base": "606228b1d12bca3c0dd5613a1e758d991c987a1d",
+  "by_source": {
+    "Block": 1407,
+    "C11": 642,
+    "Cross": 108221,
+    "Prism": 1619653,
+    "Rim": 5923,
+    "Strip": 1400,
+    "Vary": 31325,
+    "Weave": 5138276,
+    "kernel": 28,
+    "unknown": 0
+  },
+  "by_t": {
+    "6": {
+      "external": 49,
+      "kernel": 13,
+      "unknown": 0
+    },
+    "7": {
+      "external": 255,
+      "kernel": 5,
+      "unknown": 0
+    },
+    "8": {
+      "external": 11409,
+      "kernel": 451444,
+      "unknown": 0
+    },
+    "9": {
+      "external": 99957,
+      "kernel": 6343743,
+      "unknown": 0
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 111670,
+    "kernel": 6795205,
+    "unknown": 0
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "Block": "external integer lattice prices on 175 rank blocks",
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "Cross": "external integer surface check, conditional Lean theorem",
+    "Prism": "kernel-checked uniform interval proof using the two ranges",
+    "Rim": "kernel-checked interval with an exterior correction",
+    "Strip": "new external integer surface valid from rank 1600",
+    "Vary": "kernel-checked interval with per-excess costs",
+    "Weave": "kernel-checked R12 evidence using the v13 witnesses",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "blocks.csv": "1cc9a90c5d7c7aa8f6e6cf4bdcae47f944341e5197eecaa308ea5d5885c929fb",
+    "certificates.csv": "8cff20cbe7040807af9c98ec45143bff3f4fbcb063d84081df191d5108b8da0f",
+    "intervals.csv": "1ae8acc4fefa40de9a0a4d5932e0ce1b5913846c5658969f9a050e98381cd42f",
+    "kernel.bits": "b7390f65df3cd9641ea03e7fb158a978171a9e48615d8d1583966b8adb01ae0e",
+    "known.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "positive.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "surface8.json": "470a3e72c55b4b73d8ab1aa9e05360f0a63d332602384173ee4fe134d3e10a8b",
+    "surface9.json": "52066896fecffd243d5b521b492beb7ed8ec4f06b51de18740602eb23783cadf",
+    "u1600.json": "d1d39e61aa5b477b1468720794277986b6296e166a49051ac73e9fda85183de8"
+  },
+  "total": 6906875,
+  "version": 18
+}

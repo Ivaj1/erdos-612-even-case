@@ -1,0 +1,30 @@
+$ python3 tools/odd/weave/prepare.py
+8 cached 0d01c1efbb134f4c326785c34a2d71d7ae2b20defdae7c22cf6bf26b52a6ab59
+9 cached ce4aee8674f69dac70b40fb7d522a85a83991c95986ab9e666e14816fe0167c7
+extra8 cached dfe22b21d47a8ef4121be25f59b3b9fad9d1cdf8deac1f54539eef7d03d0a608
+warp9 cached 6593259db2102bd330f5675466b9e33f86c23ef4deb703a56f889c7941442391
+$ LEAN_NUM_THREADS=1 lake build
+Build completed successfully (20363 jobs).
+Repeated import warnings 223722
+$ LEAN_NUM_THREADS=1 lake build OddPort
+✔ [21299/21325] Built Odd.PortCode (7.4s)
+✔ [21301/21325] Built Odd.PortSide (5.5s)
+✔ [21303/21325] Built Odd.PortGraph (6.2s)
+✔ [21305/21325] Built Odd.PortDual (5.9s)
+✔ [21307/21325] Built Odd.PortFrame (6.3s)
+✔ [21309/21325] Built Odd.PortSector (8.1s)
+✔ [21310/21325] Built Odd.PortPrice (5.1s)
+✔ [21313/21325] Built Odd.PortPassage (6.0s)
+✔ [21314/21325] Built Odd.PortWalk (6.4s)
+✔ [21317/21325] Built Odd.PortData9 (6.3s)
+✔ [21318/21325] Built Odd.PortData8 (5.8s)
+✔ [21321/21325] Built Odd.PortInterval (5.4s)
+✔ [21323/21325] Built OddPort (7.4s)
+Build completed successfully (21325 jobs).
+Repeated import warnings 223720
+Exit status 0
+$ LEAN_NUM_THREADS=1 lake build Odd.PortResidue
+✔ [18524/18525] Built Odd.PortResidue (7.4s)
+Build completed successfully (18525 jobs).
+Repeated import warnings 208
+Exit status 0

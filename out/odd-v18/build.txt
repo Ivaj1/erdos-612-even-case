@@ -1,0 +1,30 @@
+Incremental build, cached dependencies. Selected lines from the final run.
+$ python3 tools/odd/weave/prepare.py
+8 cached 0d01c1efbb134f4c326785c34a2d71d7ae2b20defdae7c22cf6bf26b52a6ab59
+9 cached ce4aee8674f69dac70b40fb7d522a85a83991c95986ab9e666e14816fe0167c7
+extra8 cached dfe22b21d47a8ef4121be25f59b3b9fad9d1cdf8deac1f54539eef7d03d0a608
+warp9 cached 6593259db2102bd330f5675466b9e33f86c23ef4deb703a56f889c7941442391
+$ LEAN_NUM_THREADS=1 lake build
+Build completed successfully (20363 jobs).
+Repeated import warnings 223722
+$ LEAN_NUM_THREADS=1 lake build OddStrip
+✔ [18538/18546] Built Odd.StripFaces (6.2s)
+✔ [18540/18546] Built Odd.StripDataMiddle (14s)
+✔ [18541/18546] Built Odd.StripDataNine (11s)
+✔ [18542/18639] Built Odd.StripDataEight (9.4s)
+✔ [21373/21390] Built Odd.StripEnd (14s)
+✔ [21376/21390] Built Odd.StripSlope (13s)
+✔ [21379/21401] Built Odd.StripLocal (5.1s)
+✔ [21381/21401] Built Odd.StripCycle (6.3s)
+✔ [21382/21401] Built Odd.StripRange (9.9s)
+✔ [21385/21401] Built Odd.StripGate (8.9s)
+✔ [21386/21401] Built Odd.StripFront (11s)
+✔ [21389/21401] Built Odd.StripTrace (7.1s)
+✔ [21390/21401] Built Odd.StripBlock (8.9s)
+✔ [21393/21401] Built Odd.StripSurface (12s)
+✔ [21394/21401] Built Odd.StripIntervals (10s)
+✔ [21397/21401] Built Odd.StripQuery (10s)
+✔ [21399/21401] Built OddStrip (9.7s)
+Build completed successfully (21401 jobs).
+Repeated import warnings 223720
+Exit status 0

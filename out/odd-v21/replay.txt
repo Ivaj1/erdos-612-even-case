@@ -1,0 +1,98 @@
+Incremental stages. Times are per command. Some stages overlapped. RSS is the largest child process in KiB.
+Only v21 modules. All 43 modules were replayed exactly once.
+
+lake env leanchecker --verbose Odd.AnchorC33T8 Odd.AnchorC33T9
+call lake env leanchecker --verbose Odd.AnchorC33T8 Odd.AnchorC33T9
+replaying Odd.AnchorC33T9
+replaying Odd.AnchorC33T8
+status 0 wall=119.229s user=92.486s sys=24.574s rss=4602116KiB
+lake env leanchecker --verbose Odd.AnchorC34T8 Odd.AnchorC34T9
+call lake env leanchecker --verbose Odd.AnchorC34T8 Odd.AnchorC34T9
+replaying Odd.AnchorC34T9
+replaying Odd.AnchorC34T8
+status 0 wall=215.212s user=127.279s sys=28.373s rss=4672240KiB
+lake env leanchecker --verbose Odd.AnchorC35T8 Odd.AnchorC35T9
+call lake env leanchecker --verbose Odd.AnchorC35T8 Odd.AnchorC35T9
+replaying Odd.AnchorC35T9
+replaying Odd.AnchorC35T8
+status 0 wall=226.849s user=140.203s sys=29.193s rss=4741088KiB
+lake env leanchecker --verbose Odd.AnchorC36T8
+call lake env leanchecker --verbose Odd.AnchorC36T8
+replaying Odd.AnchorC36T8
+status 0 wall=56.154s user=41.694s sys=14.304s rss=4413308KiB
+lake env leanchecker --verbose Odd.AnchorC37T8
+call lake env leanchecker --verbose Odd.AnchorC37T8
+replaying Odd.AnchorC37T8
+status 0 wall=114.683s user=60.447s sys=24.913s rss=4458692KiB
+lake env leanchecker --verbose Odd.AnchorC38T8
+call lake env leanchecker --verbose Odd.AnchorC38T8
+replaying Odd.AnchorC38T8
+status 0 wall=112.787s user=58.837s sys=15.158s rss=4551280KiB
+lake env leanchecker --verbose Odd.AnchorC39T8
+call lake env leanchecker --verbose Odd.AnchorC39T8
+replaying Odd.AnchorC39T8
+status 0 wall=100.602s user=62.865s sys=16.098s rss=4618556KiB
+lake env leanchecker --verbose Odd.AnchorC40T8
+call lake env leanchecker --verbose Odd.AnchorC40T8
+replaying Odd.AnchorC40T8
+status 0 wall=74.326s user=56.671s sys=13.799s rss=4657604KiB
+
+call lake env leanchecker --verbose Odd.AnchorRidge12 Odd.AnchorRidge13 Odd.AnchorRidge14 Odd.AnchorRidge15
+replaying Odd.AnchorRidge15
+replaying Odd.AnchorRidge14
+replaying Odd.AnchorRidge13
+replaying Odd.AnchorRidge12
+status 0 wall=194.959s user=152.568s sys=39.019s rss=5466820KiB
+call lake env leanchecker --verbose Odd.AnchorRidge8 Odd.AnchorRidge9 Odd.AnchorRidge10 Odd.AnchorRidge11
+replaying Odd.AnchorRidge11
+replaying Odd.AnchorRidge10
+replaying Odd.AnchorRidge9
+replaying Odd.AnchorRidge8
+status 0 wall=224.142s user=176.613s sys=41.771s rss=5682344KiB
+call lake env leanchecker --verbose Odd.AnchorRidge4 Odd.AnchorRidge5 Odd.AnchorRidge6 Odd.AnchorRidge7
+replaying Odd.AnchorRidge7
+replaying Odd.AnchorRidge6
+replaying Odd.AnchorRidge5
+replaying Odd.AnchorRidge4
+status 0 wall=229.091s user=179.965s sys=42.311s rss=5679112KiB
+call lake env leanchecker --verbose Odd.AnchorRidge0 Odd.AnchorRidge1 Odd.AnchorRidge2 Odd.AnchorRidge3
+replaying Odd.AnchorRidge3
+replaying Odd.AnchorRidge2
+replaying Odd.AnchorRidge1
+replaying Odd.AnchorRidge0
+status 0 wall=206.178s user=166.913s sys=38.101s rss=5828208KiB
+
+call lake env leanchecker --verbose Odd.AnchorBox
+replaying Odd.AnchorBox
+status 0 wall=19.779s user=9.075s sys=10.570s rss=3473836KiB
+call lake env leanchecker --verbose Odd.AnchorC37T9
+replaying Odd.AnchorC37T9
+status 0 wall=95.393s user=75.799s sys=15.352s rss=4917016KiB
+call lake env leanchecker --verbose Odd.AnchorC41T8
+replaying Odd.AnchorC41T8
+status 0 wall=71.095s user=55.915s sys=14.167s rss=4717488KiB
+call lake env leanchecker --verbose Odd.AnchorC36T9
+replaying Odd.AnchorC36T9
+status 0 wall=101.932s user=78.809s sys=17.049s rss=4850088KiB
+
+call bash tools/odd/replay-v21.sh bridge
+lake env leanchecker --verbose Odd.AnchorPay Odd.AnchorBudget Odd.AnchorCycle Odd.AnchorMove Odd.AnchorRidgeSpec Odd.AnchorRidge Odd.AnchorCertified Odd.AnchorLow Odd.AnchorQuery OddAnchor
+replaying OddAnchor
+replaying Odd.AnchorQuery
+replaying Odd.AnchorLow
+replaying Odd.AnchorCertified
+replaying Odd.AnchorRidge
+replaying Odd.AnchorRidgeSpec
+replaying Odd.AnchorMove
+replaying Odd.AnchorCycle
+replaying Odd.AnchorBudget
+replaying Odd.AnchorPay
+Exit status 0
+status 0 wall=152.291s user=53.790s sys=92.151s rss=4883416KiB
+
+call bash tools/odd/replay-v21.sh scan
+lake env leanchecker --verbose Odd.AnchorScan Odd.AnchorDemo
+replaying Odd.AnchorDemo
+replaying Odd.AnchorScan
+Exit status 0
+status 0 wall=30.307s user=9.380s sys=20.426s rss=3461900KiB

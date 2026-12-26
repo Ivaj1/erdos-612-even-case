@@ -1,0 +1,42 @@
+Staged build excerpts. Historical imported messages omitted.
+
+call lake build Odd.Chamber
+✔ [18548/18549] Built Odd.Chamber (7.9s)
+Build completed successfully (18549 jobs).
+status 0 wall=23.400s user=14.860s sys=10.747s rss=4634528KiB
+
+call lake build Odd.ChamberStep
+✔ [18550/18551] Built Odd.ChamberStep (8.7s)
+Build completed successfully (18551 jobs).
+status 0 wall=24.084s user=17.079s sys=11.444s rss=4645496KiB
+
+Polynomial stage from an earlier combined build. The following Nine module needed a Boolean rewrite fix and is rebuilt separately below.
+✔ [18552/18555] Built Odd.ChamberPolynomial (6.6s)
+
+call lake build Odd.ChamberNine
+✔ [18554/18555] Built Odd.ChamberNine (39s)
+Build completed successfully (18555 jobs).
+status 0 wall=53.803s user=41.909s sys=9.673s rss=5015712KiB
+
+call lake build Odd.ChamberEight
+✔ [18554/18555] Built Odd.ChamberEight (59s)
+Build completed successfully (18555 jobs).
+status 0 wall=73.364s user=63.347s sys=10.943s rss=5347192KiB
+
+call lake build Odd.ChamberChord
+✔ [18550/18551] Built Odd.ChamberChord (10s)
+Build completed successfully (18551 jobs).
+status 0 wall=25.582s user=16.417s sys=10.485s rss=4609824KiB
+
+call lake build Odd.ChamberFinish
+✔ [22076/22077] Built Odd.ChamberFinish (8.1s)
+Build completed successfully (22077 jobs).
+status 0 wall=33.234s user=19.385s sys=15.398s rss=5256968KiB
+
+Final incremental invocation on prepared data
+call bash tools/odd/build-v27.sh
+$ LEAN_NUM_THREADS=1 lake build Odd.ChamberFinish
+Build completed successfully (22077 jobs).
+Repeated import warnings 223720
+Exit status 0
+status 0 wall=32.963s user=24.264s sys=9.567s rss=930192KiB

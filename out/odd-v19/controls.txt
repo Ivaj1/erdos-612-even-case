@@ -1,0 +1,23 @@
+v18 and v19 have identical answer bits, known bits and external manifests.
+Kernel positions 6795205 + 110003 = 6905208
+Remaining C11 260 checks 34574598461 dense bytes 48176489712 peak 637923504
+Blocks 175 prices 10719366161 dense bytes 42877464644 comparisons 145522630103
+193..195 diagonal rows 5253 cells 3680728 nonzero 3559694 nonzero first differences 2934066 nonzero second differences 2744411
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+{"r": 193, "t": 8, "d": 4624, "index": 496, "value": true, "evidence": "kernel", "source": "Cross"}
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": true, "evidence": "external", "source": "Block"}
+{"r": 1599, "t": 9, "d": 43164, "index": 464755, "value": true, "evidence": "external", "source": "Block"}
+{"r": 1600, "t": 9, "d": 43191, "index": 464756, "value": true, "evidence": "kernel", "source": "Strip"}
+{"r": 32, "t": 6, "d": 570, "index": 13, "value": true, "evidence": "kernel", "source": "Short"}
+{"r": 33, "t": 7, "d": 686, "index": 76, "value": true, "evidence": "kernel", "source": "Credit7"}
+{"r": 34, "t": 7, "d": 707, "index": 77, "value": true, "evidence": "kernel", "source": "Short"}
+{"r": 114, "t": 8, "d": 2728, "index": 417, "value": true, "evidence": "external", "source": "C11"}
+{"r": 115, "t": 8, "d": 2752, "index": 418, "value": true, "evidence": "kernel", "source": "Short"}
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 11, "t": 11, "d": 352, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 12, "t": 10, "d": 350, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 15, "t": 11, "d": 484, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 16, "t": 11, "d": 517, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 3000, "t": 9, "d": 80991, "index": 466156, "value": true, "evidence": "kernel", "source": "Cross"}
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+Exit status 0

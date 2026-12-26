@@ -1,0 +1,18 @@
+lake env leanchecker --verbose Odd.PortCode Odd.PortData8 Odd.PortData9 Odd.PortDual Odd.PortFrame Odd.PortGraph Odd.PortInterval Odd.PortPassage Odd.PortPrice Odd.PortSector Odd.PortSide Odd.PortWalk OddPort
+replaying OddPort
+replaying Odd.PortWalk
+replaying Odd.PortSide
+replaying Odd.PortSector
+replaying Odd.PortPrice
+replaying Odd.PortPassage
+replaying Odd.PortInterval
+replaying Odd.PortGraph
+replaying Odd.PortFrame
+replaying Odd.PortDual
+replaying Odd.PortData9
+replaying Odd.PortData8
+replaying Odd.PortCode
+Exit status 0
+lake env leanchecker --verbose Odd.PortResidue
+replaying Odd.PortResidue
+Exit status 0

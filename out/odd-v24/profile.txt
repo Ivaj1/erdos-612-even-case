@@ -1,0 +1,30 @@
+Single-grid runs. Timings include generation, integer checks and census. RSS is peak child RSS.
+call python3 tools/odd/jump/study.py --record
+status 0 wall=131.738s user=119.609s sys=11.605s rss=99840KiB
+
+call python3 tools/odd/jump/tiles.py
+first,last,rows,words,cells,queries,pieces,extra_joins,nodes,bytes,sha256
+199,201,54331,1144786,10696291,2289572,2206329,1452181,1069714,1295179,99fe68e05e3c6fc1816ebdaf0b00dc56445ed7872188e9c23fc43d0364b990c9
+208,210,167293,1791768,28899083,3583536,4670743,3209829,2343695,2108683,44733c6d9460f2fdf91320864928a0c4c901c04b5c74b5af95713ddd0d50d8d0
+453,458,125713,6645916,56307188,13291832,9496604,6615014,3630266,7337498,6fef34829a93bdb1f86156ebb548beba4f4c8f398ad9ffa17605b8b53b689b47
+status 0 wall=139.491s user=134.433s sys=4.918s rss=319100KiB
+
+python3 tools/odd/jump/resources.py
+C11 8 count 40 checks 1782866920 sample 20551536 bytes 2475583920 largest 100403892
+C11 9 count 151 checks 29339362514 sample 21239598 bytes 40915432479 largest 637923504
+Linear C11 projection from small samples, hours 166.1 build 97.7 replay
+Scaled stripe projections from 196-198, ignoring implementation limits
+odd-v23/widths.csv 513906735622 lanes, hours 50.0 build 153.3 replay
+odd-v24/half.csv 43900742186 lanes, hours 4.3 build 13.1 replay
+Number of blocks by gradient triple Counter({('51', '12', '8'): 64, ('85', '43', '23'): 1, ('53', '15', '12'): 1})
+Active price cells 672216173 read-only direct tests 3689408603
+
+Initial and final disk samples
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31664054272 371376128  99% /workspace
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31750291456 285138944 100% /workspace
+CPU quota and period
+400000 100000
+Memory limit in bytes
+17179869184

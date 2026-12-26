@@ -1,0 +1,113 @@
+{
+  "base": "4d22e9fbacb5a6e115d38a2d65d09793dc5e2f2f",
+  "by_source": {
+    "Beam": 1076,
+    "Block": 357,
+    "C11": 216,
+    "Credit7": 10,
+    "Cross": 108221,
+    "Flex": 18,
+    "Prism": 1619653,
+    "Rim": 5923,
+    "Short": 372,
+    "Strip": 1400,
+    "Vary": 31325,
+    "Weave": 5138276,
+    "kernel": 28,
+    "unknown": 0
+  },
+  "by_t": {
+    "6": {
+      "external": 0,
+      "kernel": 62,
+      "unknown": 0
+    },
+    "7": {
+      "external": 0,
+      "kernel": 260,
+      "unknown": 0
+    },
+    "8": {
+      "external": 56,
+      "kernel": 462797,
+      "unknown": 0
+    },
+    "9": {
+      "external": 517,
+      "kernel": 6443183,
+      "unknown": 0
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 573,
+    "kernel": 6906302,
+    "unknown": 0
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "Beam": "kernel-checked v20 uniform surface with adjustable exterior budget",
+    "Block": "external integer lattice prices on the first 83 rank blocks",
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "Credit7": "kernel-checked C11 data on 24..33 for t=7",
+    "Cross": "kernel-checked v17 surfaces and graph proof",
+    "Flex": "kernel-checked v20 C11 with pointwise boundary checks",
+    "Prism": "kernel-checked uniform interval proof using the two ranges",
+    "Rim": "kernel-checked interval with an exterior correction",
+    "Short": "kernel-checked v20 surface with endpoint reserve 16",
+    "Strip": "kernel-checked v18 surface and graph proof from rank 1600",
+    "Vary": "kernel-checked interval with per-excess costs",
+    "Weave": "kernel-checked R12 evidence using the v13 witnesses",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "blocks.csv": "1cc9a90c5d7c7aa8f6e6cf4bdcae47f944341e5197eecaa308ea5d5885c929fb",
+    "certificates.csv": "8cff20cbe7040807af9c98ec45143bff3f4fbcb063d84081df191d5108b8da0f",
+    "inputs.sha256": "1b7ba28c0ce2a58df4a2c854f00bfb9c5d95fa23833d504580b54a52a318b8ed",
+    "intervals.csv": "f509bf07ac05c160abadffef864b5505ce74864d3c6201b1400b7d292f8cfd96",
+    "kernel.bits": "f70a0b14e787f4d43daf7aa4cd534772f4a4d88c4e83a27fd408ae5f1f56ab59",
+    "known.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "large.json": "ab14d86cfe1c761ac821775ed349334ee6865d14888802cf5f56ea87a32a6a3b",
+    "oct.json": "2a66500440ae3142bd8d44412457709cda4c5e71d2ad18297fd7fb50864491a9",
+    "positive.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "seven.json": "8c143a902cf682d54f509c8690f9210659711667c5ebbcdacb065165058667f4",
+    "six.json": "429f394806b6f80f4727b13447e936b86652f5d113585460b931edcc2277fcad",
+    "small.json": "6a3d575f63af1fd0d483bca4f8e1cfd1d29cf3f426825857be52f70393c03a6c",
+    "surface8.json": "470a3e72c55b4b73d8ab1aa9e05360f0a63d332602384173ee4fe134d3e10a8b",
+    "surface9.json": "52066896fecffd243d5b521b492beb7ed8ec4f06b51de18740602eb23783cadf",
+    "tapes.csv": "a20e1a8e9cb7cc2adef1d49868c5a9b12c23eebb7987c423c68a6980ab13abb1",
+    "u1600.json": "d1d39e61aa5b477b1468720794277986b6296e166a49051ac73e9fda85183de8"
+  },
+  "total": 6906875,
+  "version": 20
+}

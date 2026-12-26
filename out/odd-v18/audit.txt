@@ -1,0 +1,259 @@
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+All interval endpoints and encoded triangles match the input files.
+175 blocks, 1407 ranks, 10719366161 prices, 145522630103 explicit comparisons
+193..195 affine bounds only
+196..198 affine bounds only
+199..201 affine bounds only
+202..204 affine bounds only
+205..207 affine bounds only
+208..210 affine bounds only
+211..213 affine bounds only
+214..216 affine bounds only
+217..219 affine bounds only
+220..222 affine bounds only
+223..225 affine bounds only
+226..228 affine bounds only
+229..231 affine bounds only
+232..234 affine bounds only
+235..237 affine bounds only
+238..240 affine bounds only
+241..243 affine bounds only
+244..246 affine bounds only
+247..249 affine bounds only
+250..252 affine bounds only
+253..255 affine bounds only
+256..258 affine bounds only
+259..261 affine bounds only
+262..264 affine bounds only
+265..267 affine bounds only
+268..270 affine bounds only
+271..274 affine bounds only
+275..278 affine bounds only
+279..282 affine bounds only
+283..286 affine bounds only
+287..290 affine bounds only
+291..294 affine bounds only
+295..298 affine bounds only
+299..302 affine bounds only
+303..306 affine bounds only
+307..310 affine bounds only
+311..314 affine bounds only
+315..318 affine bounds only
+319..322 affine bounds only
+323..326 affine bounds only
+327..330 affine bounds only
+331..334 affine bounds only
+335..338 affine bounds only
+339..342 affine bounds only
+343..346 affine bounds only
+347..350 affine bounds only
+351..354 affine bounds only
+355..358 affine bounds only
+359..362 affine bounds only
+363..367 affine bounds only
+368..372 affine bounds only
+373..377 affine bounds only
+378..382 affine bounds only
+383..387 affine bounds only
+388..392 affine bounds only
+393..397 affine bounds only
+398..402 affine bounds only
+403..407 affine bounds only
+408..412 affine bounds only
+413..417 affine bounds only
+418..422 affine bounds only
+423..427 affine bounds only
+428..432 affine bounds only
+433..437 affine bounds only
+438..442 affine bounds only
+443..447 affine bounds only
+448..452 affine bounds only
+453..458 affine bounds only
+459..464 affine bounds only
+465..470 affine bounds only
+471..476 affine bounds only
+477..482 affine bounds only
+483..488 affine bounds only
+489..494 affine bounds only
+495..500 affine bounds only
+501..506 affine bounds only
+507..512 affine bounds only
+513..518 affine bounds only
+519..524 affine bounds only
+525..530 affine bounds only
+531..536 affine bounds only
+537..542 affine bounds only
+543..549 affine bounds only
+550..556 affine bounds only
+557..563 affine bounds only
+564..570 affine bounds only
+571..577 affine bounds only
+578..584 affine bounds only
+585..591 affine bounds only
+592..598 affine bounds only
+599..605 affine bounds only
+606..612 affine bounds only
+613..619 affine bounds only
+620..626 affine bounds only
+627..633 affine bounds only
+634..641 affine bounds only
+642..649 affine bounds only
+650..657 affine bounds only
+658..665 affine bounds only
+666..673 affine bounds only
+674..681 affine bounds only
+682..689 affine bounds only
+690..697 affine bounds only
+698..705 affine bounds only
+706..713 affine bounds only
+714..721 affine bounds only
+722..730 affine bounds only
+731..739 affine bounds only
+740..748 affine bounds only
+749..757 affine bounds only
+758..766 affine bounds only
+767..775 affine bounds only
+776..784 affine bounds only
+785..793 affine bounds only
+794..802 affine bounds only
+803..811 affine bounds only
+812..821 affine bounds only
+822..831 affine bounds only
+832..841 affine bounds only
+842..851 affine bounds only
+852..861 affine bounds only
+862..871 affine bounds only
+872..881 affine bounds only
+882..891 affine bounds only
+892..901 affine bounds only
+902..912 affine bounds only
+913..923 affine bounds only
+924..934 affine bounds only
+935..945 affine bounds only
+946..956 affine bounds only
+957..967 affine bounds only
+968..978 affine bounds only
+979..989 affine bounds only
+990..1001 affine bounds only
+1002..1013 affine bounds only
+1014..1025 affine bounds only
+1026..1037 affine bounds only
+1038..1049 affine bounds only
+1050..1061 affine bounds only
+1062..1073 affine bounds only
+1074..1085 affine bounds only
+1086..1098 affine bounds only
+1099..1111 affine bounds only
+1112..1124 affine bounds only
+1125..1137 affine bounds only
+1138..1150 affine bounds only
+1151..1163 affine bounds only
+1164..1176 affine bounds only
+1177..1190 affine bounds only
+1191..1204 affine bounds only
+1205..1218 affine bounds only
+1219..1232 affine bounds only
+1233..1246 affine bounds only
+1247..1259 affine bounds only
+1260..1274 affine bounds only
+1275..1289 affine bounds only
+1290..1304 affine bounds only
+1305..1319 affine bounds only
+1320..1334 affine bounds only
+1335..1349 affine bounds only
+1350..1365 affine bounds only
+1366..1381 affine bounds only
+1382..1397 affine bounds only
+1398..1413 affine bounds only
+1414..1429 affine bounds only
+1430..1445 affine bounds only
+1446..1462 affine bounds only
+1463..1479 affine bounds only
+1480..1496 affine bounds only
+1497..1513 affine bounds only
+1514..1530 affine bounds only
+1531..1548 affine bounds only
+1549..1566 affine bounds only
+1567..1584 affine bounds only
+1585..1599 affine bounds only
+All interval guards passed.
+u1600.json
+1333 vertices, 2608 positive triangles, boundary and height checks passed
+Violating slope candidates 3512555 including 18 full intersection tests
+All closed contacts and tail bounds passed.
+Column 9
+Straight-line embedding checked, 3940 segments
+Checked 490236192 triple/face combinations and all tails.
+Strict slope violations 3512555 before the gates, 18 polygons clipped, no survivors.
+'E612.Odd.Cross.Strip.Block.sizeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Block.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Block.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.eightChecked' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.middleChecked' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.Mesh.nineChecked' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.End.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Mesh.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.least_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.least_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Block.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.move_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.chain_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.exact_chain' does not depend on any axioms
+'E612.Odd.Cross.Strip.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Valid.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.strip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.kernel_iff' depends on axioms: [propext]
+'E612.Odd.Cross.Strip.kernel_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.external_iff' depends on axioms: [propext, Quot.sound]
+'E612.Odd.Cross.Strip.external_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.basics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.omit_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.slant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Smooth.autoPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Slope.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.Path.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Strip.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.kernel_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Rim.kernel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Progress.necessary_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.Nine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Cross.c11_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+69 transitive axiom reports checked.
+28 kernel examples checked.
+Exit status 0

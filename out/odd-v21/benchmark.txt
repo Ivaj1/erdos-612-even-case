@@ -1,0 +1,7 @@
+call python3 tools/odd/anchor/benchmark.py
+ranks 193 195 4096 batches 227383 actual comparisons 2813 padding
+ranks 471 476 4096 batches 560179 actual comparisons 2753 padding
+temporary Lean bytes 5234689 b87a057876ed3ef4df9d6028ae3293d2cbecb88c8bf382cd5b09333d634239d6
+ImportOnly wall seconds 6.005 cumulative child max RSS KiB 4515416
+Bench wall seconds 36.946 cumulative child max RSS KiB 4755924
+status 0 wall=53.942s user=45.190s sys=8.882s rss=4755924KiB

@@ -1,0 +1,134 @@
+{
+  "base": "def16e70e795e93124d935e432467f9fc50d2249",
+  "by_source": {
+    "Beam": 1076,
+    "Block": 260,
+    "Box": 3,
+    "Broad": 6,
+    "C11": 193,
+    "Credit7": 10,
+    "Crest": 19,
+    "Cross": 108221,
+    "Extra": 11,
+    "Flex": 18,
+    "Octagon": 3,
+    "Prism": 1619653,
+    "Ridge": 75,
+    "Rim": 5923,
+    "Short": 372,
+    "Slab": 3,
+    "Strip": 1400,
+    "Vary": 31325,
+    "Weave": 5138276,
+    "kernel": 28,
+    "unknown": 0
+  },
+  "by_t": {
+    "6": {
+      "external": 0,
+      "kernel": 62,
+      "unknown": 0
+    },
+    "7": {
+      "external": 0,
+      "kernel": 260,
+      "unknown": 0
+    },
+    "8": {
+      "external": 41,
+      "kernel": 462812,
+      "unknown": 0
+    },
+    "9": {
+      "external": 412,
+      "kernel": 6443288,
+      "unknown": 0
+    }
+  },
+  "bytes_per_plane": 863360,
+  "columns": [
+    {
+      "offset": 0,
+      "r_max": 80,
+      "r_min": 19,
+      "t": 6
+    },
+    {
+      "offset": 62,
+      "r_max": 278,
+      "r_min": 19,
+      "t": 7
+    },
+    {
+      "offset": 322,
+      "r_max": 462871,
+      "r_min": 19,
+      "t": 8
+    },
+    {
+      "offset": 463175,
+      "r_max": 6443718,
+      "r_min": 19,
+      "t": 9
+    }
+  ],
+  "counts": {
+    "external": 453,
+    "kernel": 6906422,
+    "unknown": 0
+  },
+  "order": "by increasing t then r, bit i%8 of byte i//8, unused high bits zero",
+  "outside": "Use query.py rule only outside the v10 universe for r>=2 and t>=1.",
+  "part": "612(ii)",
+  "semantics": {
+    "Beam": "kernel-checked v20 uniform surface with adjustable exterior budget",
+    "Block": "external integer lattice prices on 67 rank blocks restricted to 196<=r<=455",
+    "Box": "kernel-checked v21 C11 with the actual radius",
+    "Broad": "kernel-checked v22 C11 with 12-bit coordinates",
+    "C11": "external integer check for one pair, excluding kernel overlap",
+    "Credit7": "kernel-checked C11 data on 24..33 for t=7",
+    "Crest": "kernel-checked v22 surface with improved endpoint payments",
+    "Cross": "kernel-checked v17 surfaces and graph proof",
+    "Extra": "kernel-checked v21 C11 using the v20 checker",
+    "Flex": "kernel-checked v20 C11 with pointwise boundary checks",
+    "Octagon": "kernel-checked v22 short-case surface at multiplier eight",
+    "Prism": "kernel-checked uniform interval proof using the two ranges",
+    "Ridge": "kernel-checked v21 uniform surface using both endpoint squares",
+    "Rim": "kernel-checked interval with an exterior correction",
+    "Short": "kernel-checked v19 surface with endpoint reserve 16",
+    "Slab": "kernel-checked v22 shared lattice and interval guards",
+    "Strip": "kernel-checked v18 surface and graph proof from rank 1600",
+    "Vary": "kernel-checked interval with per-excess costs",
+    "Weave": "kernel-checked R12 evidence using the v13 witnesses",
+    "kernel": "one only for unconditional Lean proofs in this universe",
+    "known": "read before positive, zero means unknown",
+    "positive": "true iff known and positive"
+  },
+  "sha256": {
+    "anchor.inputs.sha256": "1d7f49cf9b68b880c9b5f05f58341952a17703c167510c86e04b21186e4d8980",
+    "beam.inputs.sha256": "1b7ba28c0ce2a58df4a2c854f00bfb9c5d95fa23833d504580b54a52a318b8ed",
+    "binary-inputs.csv": "2be8062cfd0de7ffd782a13bb09dd4fa0f85766d65d16ecb795bc43f3bb37f0d",
+    "blocks.csv": "1cc9a90c5d7c7aa8f6e6cf4bdcae47f944341e5197eecaa308ea5d5885c929fb",
+    "certificates.csv": "8cff20cbe7040807af9c98ec45143bff3f4fbcb063d84081df191d5108b8da0f",
+    "crest.json": "c41f0a09bc5c9703f2246f84b053ced8631aaa42695b559840c31ba88e0d9940",
+    "inputs.sha256": "01c2c2ff4df3aeb067e596ebcb975b75683705f50c782c544cf62389bd7166aa",
+    "intervals.csv": "b7d4da7c009bfe12ab3789d83dc5de0c7280948a841daea6d474a46c47af01fe",
+    "kernel.bits": "51709eb366f2a9c8dfd0915cca206296d0058eae60aae83705dbe3c27e8a3eee",
+    "known.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "large.json": "ab14d86cfe1c761ac821775ed349334ee6865d14888802cf5f56ea87a32a6a3b",
+    "oct.json": "2a66500440ae3142bd8d44412457709cda4c5e71d2ad18297fd7fb50864491a9",
+    "octagon.json": "d4600158cb69ec5562590c3def212979283af9850e0150f8c3b8af5cef5dad01",
+    "positive.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "ridge.json": "3f02512c415f32283c4b9443157bc6e611ee06342bca3f81e0e726bac2cc95df",
+    "seven.json": "8c143a902cf682d54f509c8690f9210659711667c5ebbcdacb065165058667f4",
+    "six.json": "429f394806b6f80f4727b13447e936b86652f5d113585460b931edcc2277fcad",
+    "small.json": "6a3d575f63af1fd0d483bca4f8e1cfd1d29cf3f426825857be52f70393c03a6c",
+    "small.sha256": "53576af02c8fba90ad9276c220ef8a846b49999b3ed372badacb49b040151798",
+    "surface8.json": "470a3e72c55b4b73d8ab1aa9e05360f0a63d332602384173ee4fe134d3e10a8b",
+    "surface9.json": "52066896fecffd243d5b521b492beb7ed8ec4f06b51de18740602eb23783cadf",
+    "tapes.csv": "a20e1a8e9cb7cc2adef1d49868c5a9b12c23eebb7987c423c68a6980ab13abb1",
+    "u1600.json": "d1d39e61aa5b477b1468720794277986b6296e166a49051ac73e9fda85183de8"
+  },
+  "total": 6906875,
+  "version": 22
+}

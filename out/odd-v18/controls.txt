@@ -1,0 +1,35 @@
+$ bash tools/odd/strip/control.sh
+193,195,3680728,887991,49570756,-1
+193..195 scalar checks passed on 3680728 prices and 101637497 front inequalities.
+Corrupted price rejected.
+$ python3 tools/odd/strip/blocks.py --rank 1599
+1 blocks, 15 ranks, 249069040 prices, 3386136842 explicit comparisons
+1585,1599,249069040,7404063,3386136842,25
+All requested integer checks passed.
+$ node tools/odd/strip/check_ui.mjs
+Offline JS matches the CSV on all 6,906,875 positions. Degree and exception tests passed.
+$ python3 tools/odd/strip/query.py 193 9
+{"r": 193, "t": 9, "d": 5202, "index": 463349, "value": true, "evidence": "external", "source": "Block"}
+$ python3 tools/odd/strip/query.py 1599 9
+{"r": 1599, "t": 9, "d": 43164, "index": 464755, "value": true, "evidence": "external", "source": "Block"}
+$ python3 tools/odd/strip/query.py 1600 9
+{"r": 1600, "t": 9, "d": 43191, "index": 464756, "value": true, "evidence": "external", "source": "Strip"}
+$ python3 tools/odd/strip/query.py 2999 9
+{"r": 2999, "t": 9, "d": 80964, "index": 466155, "value": true, "evidence": "external", "source": "Strip"}
+$ python3 tools/odd/strip/query.py 3000 --d 80991
+{"r": 3000, "t": 9, "d": 80991, "index": 466156, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/strip/query.py 99980 9
+{"r": 99980, "t": 9, "d": 2699451, "index": 563136, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/strip/query.py 99981 9
+{"r": 99981, "t": 9, "d": 2699478, "index": 563137, "value": true, "evidence": "kernel", "source": "Rim"}
+$ python3 tools/odd/strip/query.py 192 8
+{"r": 192, "t": 8, "d": 4600, "index": 495, "value": true, "evidence": "external", "source": "C11"}
+$ python3 tools/odd/strip/query.py 193 8
+{"r": 193, "t": 8, "d": 4624, "index": 496, "value": true, "evidence": "external", "source": "Cross"}
+$ python3 tools/odd/strip/query.py 10 10
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/strip/query.py 11 11
+{"r": 11, "t": 11, "d": 352, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+$ python3 tools/odd/strip/query.py 12 10
+{"r": 12, "t": 10, "d": 350, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+Exit status 0

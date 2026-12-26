@@ -1,0 +1,35 @@
+{
+  "base": "05b7d82c3f8d6e073fd00696ed8dcd19e20593ec",
+  "previous": "out/odd-v26/intervals.csv",
+  "intervals_sha256": "2878b71e9c1294069f2adee86bf0dce3ec8701eb7cf080db3cbbcfc075b0515e",
+  "catalog_sha256": "4cbe57535ed526c25f3bf7b30f2d233b90ae6c00c88f95b53e76615205008d6b",
+  "inputs_sha256": "3cadc42ca6dfbcd62b4ca33731317f4407a932445df6c75170304403fcb2712b",
+  "counts": {
+    "kernel": 6906436,
+    "external": 439,
+    "unknown": 0
+  },
+  "residual": [
+    [
+      8,
+      46,
+      85,
+      "C11"
+    ],
+    [
+      9,
+      42,
+      192,
+      "C11"
+    ],
+    [
+      9,
+      208,
+      455,
+      "Block"
+    ]
+  ],
+  "promoted": 0,
+  "graph_theorem": "E612.Odd.Wide.original",
+  "method_obstruction": "E612.Odd.Chamber.all_remaining"
+}
