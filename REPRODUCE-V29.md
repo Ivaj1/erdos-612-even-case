@@ -2,23 +2,20 @@
 
 ## Checkouts and inputs
 
-Use Bash, Python 3.10+ with assertions enabled, C++17, Lean 4.37.1, and the pinned Mathlib tree. In the following commands let `ART` be an absolute path to the private delivery files. The bundle contains the commits after public v27. It includes a content reconstruction of the v28 additions and the v29 history. The original v28 commit was `5b54d9cdf003e3c4e81c28d6308b4afb6de5196d`. The reconstructed base is `5ddc1b5d4fd3fa4424fbff7c05399e8edab9b170`. These hashes differ because the latter applies the saved changes on the public v27 parent.
+Use Bash, Python 3.10+ with assertions enabled, C++17, Lean 4.37.1 and the pinned Mathlib tree. The public tag has the exact tree `e0d90ee8ecef022b3ab0b62217834245eb6d174a` of Astra Max snapshot `9973159dbddc01d0f09394cfd8b76c8b3705d686`. The bundle used Codex as author. The public commit records the combined additions under Ivaj on the unchanged v27 history. No bundle is required.
 
 ~~~sh
-git clone https://github.com/Ivaj1/erdos-612-even-case.git
+git clone --branch erdos-612-v29 --single-branch https://github.com/Ivaj1/erdos-612-even-case.git
 cd erdos-612-even-case
-git switch --detach a4310f4e8b5a209ae6aafdbbe091818156447e54
-sha256sum -c SHA256SUMS-v27
-# Only the full historical build needs the following download.
+test "$(git rev-parse HEAD^{tree})" = e0d90ee8ecef022b3ab0b62217834245eb6d174a
+sha256sum --quiet -c SHA256SUMS-v27
+# Only for full integration, omit for the isolated 333 cases
 python3 fetch-v27.py --install
-git bundle verify "$ART/erdos-612-ii-v29.bundle"
-git fetch "$ART/erdos-612-ii-v29.bundle" refs/heads/research/612-ii-v29-recovery
-git switch --detach FETCH_HEAD
 cd lean
 lake exe cache get
 ~~~
 
-The single combined patch `gzip -dc "$ART/erdos-612-ii-v29-desde-v27.patch.gz" | git apply --index` at the repository root after the v27 checks gives the same files as the three bundle commands. For the existing private v28 source, apply only `gzip -dc "$ART/erdos-612-ii-v29.patch.gz" | git apply --index`. No existing tracked file changes in v29. The v28 patch recovered from Library has SHA-256 `a3bfa093eccbe87009e0a695e3a1726c3be637c187fbb2891d351a6f46adae39`. The v27 checksums apply to the original public tree.
+The v27 manifest checks inherited files only. The [v29 SHA-256 list](SHA256SUMS-v29) in the documentation commit covers all 255 additions in the tag. Run it from the tagged root with `sha256sum -c /path/to/SHA256SUMS-v29`. Use a clean checkout after changing binary inputs because Lake can reuse stale elaboration results. The tagged README is the original v27 document. Follow these public checkout commands instead of the bundle instructions in the tag.
 
 ### Full integration
 

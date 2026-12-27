@@ -3,15 +3,28 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii)](PART-II-V27.md)** has a complete computational classification by exact certificates. **439 affirmative cases still depend on external checks.** No human review of v27 is claimed.
+* **[Part (ii), v29](PART-II-V29.md)** has kernel proofs covering every entry of the finite inventory. **The combined global theorem still needs a joint Lean build and axiom audit.**
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
-### V27 classification
+### V29 evidence and integration status
 
-The [v10 inventory](out/odd-v10/pending.csv) contains 6,906,875 pairs. All have affirmative answers by the recorded evidence. **6,906,436** have Lean kernel proofs, **439** have only external integer certificates and **zero** are unevaluated. The classification by certificates is as follows.
+The [v10 inventory](out/odd-v10/pending.csv) contains **6,906,875** pairs. All are positive with kernel evidence, zero rely solely on external checks and zero are unevaluated. These counts refer to the finite inventory only.
+
+Astra Max reports that Lean accepted [Keel.completed](lean/Odd/KeelProof.lean) and that `leanchecker` replayed its proof module. The [audit of 598 declarations](out/odd-v29/axioms.txt) found only standard axioms. The 143 data modules used kernel reduction during compilation. The [replay](out/odd-v29/replay.txt) did not repeat those reductions.
+
+The [v28 reduction](lean/Odd/FanFinish.lean) and v29 graph proofs were checked in separate runs. The last 333 pairs have multiplier 9 and ranks 42–80, 117–192 and 238–455. The [interface test](out/odd-v29/interface.txt) type-checked the composition given the earlier theorem. [Keel.original](lean/Odd/KeelFinish.lean) is written, but its joint compilation with all historical modules and its global axiom audit are outstanding.
+
+See the [release](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v29), [reproduction instructions](REPRODUCE-V29.md), [table](out/odd-v29/intervals.csv), [catalog](out/odd-v29/catalog.json) and [v28 report](PART-II-V28.md). From the repository root run
+
+```sh
+python3 lean/tools/odd/keel/query.py --check
+python3 lean/tools/odd/keel/query.py 42 9
+```
+
+### Classification stated in the source
 
 | Rank $r$ | All affirmative multipliers $t$ |
 |---|---|
@@ -24,24 +37,7 @@ The [v10 inventory](out/odd-v10/pending.csv) contains 6,906,875 pairs. All have 
 | 10, 11, 13, 14, 15 | 1–9 and 11 |
 | 16 and above | 1–9 |
 
-[Wide.original](lean/Odd/WideFinish.lean) proves the equivalence in Lean outside the three inclusive ranges below. `Wide.exact_reduction` identifies exactly the remaining proof obligation for the global equivalence. In particular, for $r\ge456$ Lean proves the bound holds exactly when $1\le t\le9$.
-
-| $t$ | Ranks with external evidence only | Count | Evidence |
-|---|---|---:|---|
-| 8 | 46–85 | 40 | C11 |
-| 9 | 42–192 | 151 | C11 |
-| 9 | 208–455 | 248 | 63 integer certificate blocks |
-
-[Chamber.all_remaining](lean/Odd/ChamberFinish.lean) rules out a particular family of affine price models for these cases. This obstruction concerns the method. It leaves the graph classification and evidence levels from [v26](PART-II-V26.md) unchanged.
-
-Download the [Spanish offline reader](out/odd-v26/consulta.html) or inspect the [CSV](out/odd-v26/intervals.csv) and [v27 inventory](out/odd-v27/inventory.json). From the repository root, the examples below return an external positive and a kernel positive respectively.
-
-```sh
-python3 lean/tools/odd/wide/query.py 42 --d 1125
-python3 lean/tools/odd/wide/query.py 456 9
-```
-
-**Reproduction** · Follow the [input and cache instructions](REPRODUCE-V27.md) before building `Odd.ChamberFinish`. The default build omits this target. See the [input bundle](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v27-inputs) and [SHA-256 manifest](lean/tools/odd/wide/binary-inputs.csv).
+The [v27 report](PART-II-V27.md) and [earlier input guide](REPRODUCE-V27.md) preserve the earlier evidence levels. Historical readers, including the v26 HTML page, do not include the v28 and v29 proofs.
 
 Astra Max generated the v15–v27 work and reports an incremental v27 build, replay of seven new modules, 52 axiom reports and 11 examples. Astra Medium checked the source packages, inventory, inherited archives and reader. The numbered reports below describe earlier snapshots. Their base identifiers refer to the original working snapshots.
 
@@ -59,7 +55,7 @@ The [v9 report](PART-II-V9.md) and [graph statements](lean/OddShear.lean) establ
 
 ### Hexagonal averaging and rank 17
 
-The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v27 inventory for current evidence.
+The [v8 report](PART-II-V8.md) and [Lean entry point](lean/OddHex.lean) establish **4,523,790 additional positive cases**. Five certificates complete rank 17. Hexagonal averaging proves the bound for $t=8$ from rank 633,137 and for $t=9$ from rank 8,424,353. Of the 150 other successful exploratory scans still pending in v8, the v10 proofs covered 27. See the v29 inventory for current evidence.
 
 ### Compensation across residue classes
 
@@ -119,7 +115,7 @@ See [PROOF.md](PROOF.md) for the part (i) argument and earlier results.
 
 ## Lean verification for both parts
 
-**For v27 use the [reproduction guide](REPRODUCE-V27.md).** The following commands document the earlier v14 target. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
+**For v29 use the [reproduction guide](REPRODUCE-V29.md).** The following commands document the earlier v14 target. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
 
 ```sh
 bash tools/odd/build-v14.sh
