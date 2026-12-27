@@ -1,0 +1,136 @@
+call lake build Odd.Fan208
+✔ [21927/21928] Built Odd.Fan208 (172s)
+Build completed successfully (21928 jobs).
+status 0 wall=205.185s user=123.067s sys=36.220s rss=8142624KiB
+
+call lake build Odd.Fan210 Odd.Fan212
+✔ [21927/21930] Built Odd.Fan212 (129s)
+✔ [21928/21930] Built Odd.Fan210 (121s)
+Build completed successfully (21930 jobs).
+status 0 wall=277.510s user=227.501s sys=35.411s rss=8648984KiB
+
+call lake build Odd.FrostCode
+✔ [21927/21930] Built Odd.FrostBoard (5.9s)
+✔ [21929/21930] Built Odd.FrostCode (4.5s)
+Build completed successfully (21930 jobs).
+status 0 wall=24.884s user=18.412s sys=8.554s rss=5333092KiB
+
+call lake build Odd.FrostCycle
+✔ [18536/18537] Built Odd.FrostCycle (5.6s)
+Build completed successfully (18537 jobs).
+status 0 wall=12.182s user=9.009s sys=4.085s rss=4656740KiB
+
+call lake build Odd.FrostRange
+✔ [21931/21932] Built Odd.FrostRange (6.0s)
+Build completed successfully (21932 jobs).
+status 0 wall=18.898s user=16.716s sys=5.446s rss=5431780KiB
+
+call lake build Odd.FrostSound
+✔ [21935/21936] Built Odd.FrostSound (7.2s)
+Build completed successfully (21936 jobs).
+status 0 wall=19.203s user=16.056s sys=6.152s rss=5350396KiB
+
+call lake build Odd.FrostData0 Odd.FrostData1 Odd.FrostData2 Odd.FrostData3
+✔ [21931/21938] Built Odd.FrostData3 (92s)
+✔ [21932/21938] Built Odd.FrostData2 (72s)
+✔ [21933/21938] Built Odd.FrostData1 (59s)
+✔ [21934/21938] Built Odd.FrostData0 (54s)
+Build completed successfully (21938 jobs).
+status 0 wall=290.762s user=231.971s sys=58.437s rss=6944344KiB
+
+call lake build Odd.FrostFinish
+✔ [22096/22097] Built Odd.FrostFinish (4.6s)
+Build completed successfully (22097 jobs).
+status 0 wall=15.701s user=11.510s sys=5.054s rss=5281380KiB
+
+call lake build Odd.Fan214 Odd.Fan217 Odd.Fan220
+✔ [21927/21932] Built Odd.Fan220 (120s)
+✔ [21928/21932] Built Odd.Fan217 (129s)
+✔ [21929/21932] Built Odd.Fan214 (128s)
+Build completed successfully (21932 jobs).
+status 0 wall=389.822s user=342.489s sys=46.339s rss=8979112KiB
+
+call lake build Odd.RimeCycle
+✔ [18538/18541] Built Odd.RimeEnd (7.7s)
+✔ [18540/18541] Built Odd.RimeCycle (4.4s)
+Build completed successfully (18541 jobs).
+status 0 wall=19.516s user=18.794s sys=5.571s rss=4711548KiB
+
+call lake build Odd.RimeCode
+✔ [21927/21930] Built Odd.RimeBoard (6.7s)
+✔ [21929/21930] Built Odd.RimeCode (4.8s)
+Build completed successfully (21930 jobs).
+status 0 wall=23.772s user=19.618s sys=7.346s rss=5354528KiB
+
+call lake build Odd.RimeSound
+✔ [21935/21938] Built Odd.RimeRange (9.6s)
+✔ [21937/21938] Built Odd.RimeSound (6.0s)
+Build completed successfully (21938 jobs).
+status 0 wall=28.154s user=26.746s sys=6.804s rss=5431804KiB
+
+call lake build Odd.RimePaths
+✔ [18546/18549] Built Odd.RimeBarrier (6.5s)
+✔ [18548/18549] Built Odd.RimePaths (10s)
+Build completed successfully (18549 jobs).
+status 0 wall=26.793s user=15.451s sys=5.695s rss=4671052KiB
+
+call lake build Odd.RimeData86 Odd.RimeData81
+✔ [21931/21934] Built Odd.RimeData81 (160s)
+✔ [21932/21934] Built Odd.RimeData86 (138s)
+Build completed successfully (21934 jobs).
+status 0 wall=312.182s user=268.220s sys=34.778s rss=6510412KiB
+
+call lake build Odd.RimeData89 Odd.RimeData85
+✔ [21939/21944] Built Odd.RimeExtra (10s)
+✔ [21941/21944] Built Odd.RimeData85 (102s)
+✔ [21942/21944] Built Odd.RimeData89 (127s)
+Build completed successfully (21944 jobs).
+status 0 wall=253.675s user=222.842s sys=22.149s rss=6540720KiB
+
+call lake build Odd.RimeData98 Odd.RimeData94 Odd.RimeData90
+✔ [21931/21936] Built Odd.RimeData90 (168s)
+✔ [21932/21936] Built Odd.RimeData94 (190s)
+✔ [21933/21936] Built Odd.RimeData98 (201s)
+Build completed successfully (21936 jobs).
+status 0 wall=573.240s user=521.793s sys=40.806s rss=6741336KiB
+
+call lake build Odd.RimeData113 Odd.RimeData110 Odd.RimeData106 Odd.RimeData102
+✔ [21931/21938] Built Odd.RimeData102 (214s)
+✔ [21932/21938] Built Odd.RimeData106 (230s)
+✔ [21933/21938] Built Odd.RimeData110 (173s)
+✔ [21934/21938] Built Odd.RimeData113 (210s)
+Build completed successfully (21938 jobs).
+status 0 wall=840.952s user=749.939s sys=75.619s rss=6912684KiB
+
+call lake build Odd.Fan229 Odd.Fan226 Odd.Fan223
+✔ [21927/21932] Built Odd.Fan223 (159s)
+✔ [21928/21932] Built Odd.Fan226 (151s)
+✔ [21929/21932] Built Odd.Fan229 (172s)
+Build completed successfully (21932 jobs).
+status 0 wall=506.475s user=432.178s sys=61.487s rss=7996724KiB
+
+call lake build Odd.Fan235 Odd.Fan232
+✔ [21927/21930] Built Odd.Fan232 (150s)
+✔ [21928/21930] Built Odd.Fan235 (194s)
+Build completed successfully (21930 jobs).
+status 0 wall=361.518s user=305.722s sys=50.848s rss=7801332KiB
+
+call python3 tools/odd/rime/next.py --verify 116
+✔ [21941/21942] Built Odd.Next116 (223s)
+Build completed successfully (21942 jobs).
+'E612.Odd.Cross.Strip.Slab.Gully.Tile.Wide.North.Relaxed.claim116' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+status 0 wall=269.168s user=211.412s sys=34.165s rss=6578176KiB
+
+call bash tools/odd/build-v28.sh
+Direct Lean inputs 134 files 1412535478 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v28 promotions, interval boundaries, exception tests and all evidence bits checked.
+✔ [22147/22165] Built Odd.RimeFinish (6.3s)
+✔ [22164/22165] Built Odd.FanFinish (4.4s)
+Build completed successfully (22165 jobs).
+Repeated import warnings 223720
+Exit status 0
+status 0 wall=43.550s user=29.924s sys=13.910s rss=5154424KiB

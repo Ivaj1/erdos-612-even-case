@@ -1,0 +1,9 @@
+{"r": 46, "t": 8, "d": 1096, "index": 349, "value": true, "evidence": "kernel", "source": "Frost"}
+{"r": 85, "t": 8, "d": 2032, "index": 388, "value": true, "evidence": "kernel", "source": "Frost"}
+{"r": 42, "t": 9, "d": 1125, "index": 463198, "value": true, "evidence": "kernel", "source": "KeelLow"}
+{"r": 192, "t": 9, "d": 5175, "index": 463348, "value": true, "evidence": "kernel", "source": "KeelMiddle"}
+{"r": 208, "t": 9, "d": 5607, "index": 463364, "value": true, "evidence": "kernel", "source": "Fan"}
+{"r": 455, "t": 9, "d": 12276, "index": 463611, "value": true, "evidence": "kernel", "source": "KeelHigh"}
+{"r": 10, "t": 10, "d": 290, "index": null, "value": false, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 10, "t": 11, "d": 319, "index": null, "value": true, "evidence": "kernel", "source": "kernel-v10"}
+{"r": 455, "t": 9, "d": 12276, "index": 463611, "value": true, "evidence": "kernel", "source": "KeelHigh"}

@@ -1,0 +1,27 @@
+Isolated replay, Lean 4.37.1. All three commands exited successfully.
+The project search path is .lake/keel-slim/obj, followed by the Lake
+dependency search paths. See tools/odd/replay-v29.sh --isolated.
+
+leanchecker --verbose Odd.KeelCode Odd.KeelLow Odd.KeelBoxCode
+replaying Odd.KeelBoxCode
+replaying Odd.KeelLow
+replaying Odd.KeelCode
+Exit status 0
+
+bash tools/odd/replay-v29.sh --interfaces
+replaying Odd.KeelBridge
+replaying Odd.KeelLowBridge
+replaying Odd.KeelLowGraph
+replaying Odd.KeelTerminal
+replaying Odd.KeelScale
+replaying Odd.KeelBoxSound
+replaying Odd.KeelBoxes
+Exit status 0
+
+bash tools/odd/replay-v29.sh --proof
+replaying Odd.KeelProof
+Exit status 0
+
+The replay covers the new proof interfaces and the graph join. The 143
+data modules used kernel reduction at compilation. Replaying their heavy
+reductions a second time was outside this check.

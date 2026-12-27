@@ -1,0 +1,87 @@
+Four cores by quota, 16 GiB memory limit, 32 GiB filesystem.
+Elapsed seconds and maximum RSS in KiB for each invocation, measured with getrusage.
+Several independent invocations overlapped. RSS includes shared pages. Cached jobs are included in Lake job totals.
+Individual builds used LEAN_NUM_THREADS=1. The release wrapper can run all modules sequentially.
+
+2622 2617 public-only 5 private-only 0 diff 43
+Public commit a4310f4e8b5a209ae6aafdbbe091818156447e54
+Private parent 9c39f1ce3deb9873f789c3a29e087860561bdb81
+Lean sources checked 1851
+
+Regeneration and manifest
+
+call bash tools/odd/build-v28.sh --regenerate
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+fan 11 files 105550190 bytes
+frost 16 files 4895084 bytes
+gully 3 files 46917938 bytes
+reserve 2 files 19474408 bytes
+rime 36 files 34047288 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+wide 1 files 8304642 bytes
+Direct Lean inputs 134 files 1412535478 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v26 evidence, all nine promoted positions, all interval boundaries and exceptions checked.
+v28 promotions, interval boundaries, exception tests and all evidence bits checked.
+status 0 wall=49.307s user=42.644s sys=6.200s rss=84164KiB
+
+Additional strip interval study
+
+52 candidate blocks for 77 ranks, 1 with relaxed slopes
+910701e4a098267a3b05627e59b544b5cc7c993f6c35d10b72f06fd5c9412682 next-rime.csv
+status 0 wall=41.225s user=38.602s sys=1.862s rss=84308KiB
+
+call lake build Odd.Fan208
+status 0 wall=205.185s user=123.067s sys=36.220s rss=8142624KiB
+call lake build Odd.Fan210 Odd.Fan212
+status 0 wall=277.510s user=227.501s sys=35.411s rss=8648984KiB
+call lake build Odd.FrostCode
+status 0 wall=24.884s user=18.412s sys=8.554s rss=5333092KiB
+call lake build Odd.FrostCycle
+status 0 wall=12.182s user=9.009s sys=4.085s rss=4656740KiB
+call lake build Odd.FrostRange
+status 0 wall=18.898s user=16.716s sys=5.446s rss=5431780KiB
+call lake build Odd.FrostSound
+status 0 wall=19.203s user=16.056s sys=6.152s rss=5350396KiB
+call lake build Odd.FrostData0 Odd.FrostData1 Odd.FrostData2 Odd.FrostData3
+status 0 wall=290.762s user=231.971s sys=58.437s rss=6944344KiB
+call lake build Odd.FrostFinish
+status 0 wall=15.701s user=11.510s sys=5.054s rss=5281380KiB
+call lake build Odd.Fan214 Odd.Fan217 Odd.Fan220
+status 0 wall=389.822s user=342.489s sys=46.339s rss=8979112KiB
+call lake build Odd.RimeCycle
+status 0 wall=19.516s user=18.794s sys=5.571s rss=4711548KiB
+call lake build Odd.RimeCode
+status 0 wall=23.772s user=19.618s sys=7.346s rss=5354528KiB
+call lake build Odd.RimeSound
+status 0 wall=28.154s user=26.746s sys=6.804s rss=5431804KiB
+call lake build Odd.RimePaths
+status 0 wall=26.793s user=15.451s sys=5.695s rss=4671052KiB
+call lake build Odd.RimeData86 Odd.RimeData81
+status 0 wall=312.182s user=268.220s sys=34.778s rss=6510412KiB
+call lake build Odd.RimeData89 Odd.RimeData85
+status 0 wall=253.675s user=222.842s sys=22.149s rss=6540720KiB
+call lake build Odd.RimeData98 Odd.RimeData94 Odd.RimeData90
+status 0 wall=573.240s user=521.793s sys=40.806s rss=6741336KiB
+call lake build Odd.RimeData113 Odd.RimeData110 Odd.RimeData106 Odd.RimeData102
+status 0 wall=840.952s user=749.939s sys=75.619s rss=6912684KiB
+call lake build Odd.Fan229 Odd.Fan226 Odd.Fan223
+status 0 wall=506.475s user=432.178s sys=61.487s rss=7996724KiB
+call lake build Odd.Fan235 Odd.Fan232
+status 0 wall=361.518s user=305.722s sys=50.848s rss=7801332KiB
+call python3 tools/odd/rime/next.py --verify 116
+status 0 wall=269.168s user=211.412s sys=34.165s rss=6578176KiB
+call bash tools/odd/build-v28.sh
+status 0 wall=43.550s user=29.924s sys=13.910s rss=5154424KiB
+
+Sources and compiled modules from this update only
+Frost   10 modules   99577 source bytes   26529336 olean bytes
+Rime   21 modules   364853 source bytes   137859016 olean bytes
+Fan   12 modules   158746 source bytes   186882240 olean bytes
+Next   1 modules   23072 source bytes   5019952 olean bytes

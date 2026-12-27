@@ -1,0 +1,11 @@
+call lake env leanchecker --verbose Odd.FrostSound Odd.FrostFinish Odd.RimeEnd Odd.RimeSound Odd.RimePaths
+replaying Odd.RimePaths
+replaying Odd.RimeSound
+replaying Odd.RimeEnd
+replaying Odd.FrostFinish
+replaying Odd.FrostSound
+status 0 wall=66.801s user=24.509s sys=40.760s rss=3868032KiB
+call lake env leanchecker --verbose Odd.RimeFinish Odd.FanFinish
+replaying Odd.FanFinish
+replaying Odd.RimeFinish
+status 0 wall=20.720s user=5.940s sys=14.646s rss=3916528KiB

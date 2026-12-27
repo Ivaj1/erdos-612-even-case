@@ -1,0 +1,11 @@
+$ LEAN_NUM_THREADS=1 lake build Odd.KeelLow Odd.KeelTerminal
+✔ [2/8] Built Odd.WideWords (1.6s)
+✔ [4/14] Built Odd.KeelCode (93s)
+✔ [6/14] Built Odd.KeelLow (7.1s)
+✔ [8/14] Built Odd.KeelBoxCode (1.6s)
+✔ [12/78] Built Odd.KeelBoxes (4.5s)
+✔ [2015/2020] Built Odd.KeelBoxSound (18s)
+✔ [2017/2020] Built Odd.KeelScale (28s)
+✔ [2019/2020] Built Odd.KeelTerminal (63s)
+Build completed successfully (2020 jobs).
+Exit status 0

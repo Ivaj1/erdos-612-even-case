@@ -1,0 +1,57 @@
+{
+  "base": "9c39f1ce3deb9873f789c3a29e087860561bdb81",
+  "complete_eight": "E612.Odd.Fan.original_eight",
+  "counts": {
+    "external": 333,
+    "kernel": 6906542,
+    "unknown": 0
+  },
+  "derived_kernel_sha256": "c5b39b54abd85174ed2b9099b41b192b551f9d11017d44e24ce290854f67bda8",
+  "graph_theorem": "E612.Odd.Fan.original",
+  "planes": "Use v23 known and positive unchanged. XOR the v23 kernel plane at each zero-based offset with length consecutive one bits, least significant bit first.",
+  "promoted": 106,
+  "public_base": "a4310f4e8b5a209ae6aafdbbe091818156447e54",
+  "reduction": "E612.Odd.Fan.exact_reduction",
+  "residual": [
+    [
+      9,
+      42,
+      80,
+      "C11"
+    ],
+    [
+      9,
+      117,
+      192,
+      "C11"
+    ],
+    [
+      9,
+      238,
+      455,
+      "Block"
+    ]
+  ],
+  "sha256": {
+    "../../lean/tools/odd/fan/binary-inputs.csv": "8cdd8f747d009586245f33802d33915785be8262ec3865ad0005045a5c32e049",
+    "../odd-v23/kernel.bits": "85c0b5f3f2fed2ee981c86191ad243a566707675b67c2a40b21a4c4e5e546b23",
+    "../odd-v23/known.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "../odd-v23/positive.bits": "8620e86a836c20523aa73779ac7db91faf70e41990f1a6f54231ba10f6d42e03",
+    "intervals.csv": "8905c9bdbaaf78936e077201bdc1874b8f3749eeb2227f2044971bf5c85e1d4e"
+  },
+  "version": 28,
+  "xor": [
+    {
+      "length": 40,
+      "offset": 349
+    },
+    {
+      "length": 36,
+      "offset": 463237
+    },
+    {
+      "length": 39,
+      "offset": 463355
+    }
+  ]
+}

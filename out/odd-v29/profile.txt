@@ -1,0 +1,43 @@
+Private recovery check, Lean 4.37.1, single-threaded Lean sessions.
+Host disk 19,987 MiB usable, RAM 9,967 MiB, 9 visible CPUs.
+Initial Work machine before disconnection: 32 GiB volume, 58 MiB available,
+16 GiB RAM, quota 4 cores. Its previous v28 build products were unavailable
+on the replacement host. No repeat build of the historical catalog.
+
+Recovered v28 sources plus public v27 on a private local branch.
+The targeted Lake check of Odd.KeelLow and Odd.KeelTerminal completed in
+2,020 jobs including dependencies. See lake.txt. Generic graph dependencies
+were compiled with lean -o in the isolated import tree.
+
+Independent data checks, 143 modules. Elapsed times below are durations of
+successful child processes. They overlap and include resource contention.
+The per-stream values in lean/tools/odd/keel/verified.csv include wall time,
+maximum RSS in KiB, olean length and source and data SHA-256.
+Group                         Number   Sum elapsed s    Largest RSS KiB
+42..80                            39         2354.23            2015360
+117..192                          51         4344.52            3168208
+238..455                          53        15062.15            3358388
+Total                            143        21760.90            3358388
+
+Approximately 5,336 seconds elapsed between the start of the first
+successful data module and the last one finishing on the recovery host.
+This excludes setup, the first machine and the final joins. Peak wall
+duration of a single successful data check was 561.01 seconds for 448.
+The recovery used up to six concurrent data workers. The first processes
+for 418 and 179 were killed by signal 9 under memory pressure. Retrying
+with reduced concurrency completed both. Use the serial path to reproduce.
+Data: 1,351,402,605 bytes. Data oleans: 2,764,953,568 bytes.
+Remaining disk after the checks was approximately 1.6 GiB.
+
+Isolated Lean compilation            exit    elapsed s  max RSS KiB
+Odd.KeelGeneric                         0       294.72       2618964
+Odd.KeelBridge                          0       160.35       2305840
+Odd.KeelLowGraph                        0       271.99       1611040
+Odd.KeelLowBridge                       0       279.19       1741836
+Odd.KeelProof                           0        52.85       3610064
+Odd.KeelLinkTest                        0        40.88       3656828
+
+See build.txt, axioms.txt, replay.txt and interface.txt. These figures
+cover the isolated verification. The ordinary Lake Odd.KeelFinish import
+of both the complete v28 catalog and v29 remains a separate integration
+step. Its runtime and resource requirements have not been measured.

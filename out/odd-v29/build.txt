@@ -1,0 +1,26 @@
+anchor 14 files 207123233 bytes
+atlas 10 files 64757660 bytes
+beam 18 files 170738946 bytes
+credit 12 files 84281624 bytes
+fan 11 files 105550190 bytes
+frost 16 files 4895084 bytes
+gully 3 files 46917938 bytes
+keel 143 files 1351402605 bytes
+reserve 2 files 19474408 bytes
+rime 36 files 34047288 bytes
+slab 7 files 140096823 bytes
+tile 2 files 11982136 bytes
+weave 4 files 533839914 bytes
+wide 1 files 8304642 bytes
+Direct Lean inputs 277 files 2763938083 bytes
+All v29 binary inputs verified. Earlier rows matched to v28 manifest only.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v26 evidence, all nine promoted positions, all interval boundaries and exceptions checked.
+v28 promotions, interval boundaries, exception tests and all evidence bits checked.
+v29 promotions, interval boundaries, exception tests and all evidence bits checked.
+false 544
+true 1583
+Checked 143 streams, graph interfaces and all 333 ranks against the certificate sources.
+Odd.KeelProof 0 52.85 3610064
+3 graph intervals audited
+598 distinct declarations audited. All dependencies in ['Classical.choice', 'Quot.sound', 'propext']
