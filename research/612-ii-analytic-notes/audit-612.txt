@@ -1,0 +1,37 @@
+$ lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+
+$ lean Bilinear.lean
+'Bilinear.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bilinear.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bilinear.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bilinear.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bilinear.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean NineArc.lean
+'NineArc.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.side_of_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.smallArcs' depends on axioms: [propext, Classical.choice]
+'NineArc.match_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.no_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean Radial.lean
+'Radial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 check_612_arcs.py
+period 10 length 101 surplus -1 arcs (x, f, C, J) [(63, 63, 37, -12), (69, 69, 42, -2)]
+period 11 length 217 surplus -1 arcs (x, f, C, J) [(92, 104, 62, -2), (100, 100, 63, -8), (202, 63, 87, 3), (99, 98, 62, -7)]
+period 13 length 189 surplus -1 arcs (x, f, C, J) [(102, 102, 63, -8), (106, 103, 65, -5), (119, 120, 76, -1)]
+period 16 length 79 surplus -1 arcs (x, f, C, J) [(121, 121, 74, -14)]
+arc at11 J -8 failed contacts at (position, excess demand) []
+arc at12 J 2 failed contacts at (position, excess demand) []
+arc pair12 J -3 failed contacts at (position, excess demand) [(10, 3), (16, 6), (19, 1), (21, 1)]
+arc at13 J -8 failed contacts at (position, excess demand) []
+
+SHA-256
+8f3ff6631943d28a1bdafaec4e225830348e54ba61999f91e21a33a16ed19345  Erdos612-ii-nota-analitica.md
+85f423f682a75af32617a8e599228d14415b11c4c7cbacbde12fe466d9ec3956  Bilinear.lean
+c2869c3321b7fb482bc72a881ab9ff02f05d4e5a5e612dd7a6b40f0824f4ffc6  NineArc.lean
+d6246961bcf01b144454c0902b0446614423cc5fcfb6b0264da833a8e1b2e0cf  Radial.lean
+1ac73f4a67d771ce528d9ee75761b377e7fbdf5660598f5a63bf67517cf5b59a  check_612_arcs.py
