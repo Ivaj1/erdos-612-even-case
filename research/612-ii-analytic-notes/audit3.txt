@@ -1,0 +1,78 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Endpoint
+Seams
+ContactRuns
+Obstruction
+Directional
+Mixed
+Bands
+Envelope
+Charges
+Ledger
+Cycle
+Adaptive
+Insert
+NoFixed
+'E612.Obstruction.real17' does not depend on any axioms
+'E612.Obstruction.real20' does not depend on any axioms
+'E612.Obstruction.no17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.no20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Endpoint.directionalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mixed.compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bands.catchStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bands.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bands.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Envelope.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Charges.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ledger.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ledger.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ledger.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ledger.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Adaptive.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Adaptive.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Insert.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Insert.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fixed.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fixed.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def E612.Ledger.Light : Int → E612.Ledger.Seq → E612.Ledger.Seq → Prop :=
+fun r a u =>
+  ∀ (i : Nat),
+    E612.Ledger.mark r a i →
+      E612.Ledger.mark r a (i + 3) → 27 ≤ u (i + 1) + u (i + 2) + u (i + 3) ∨ 10 * a (i + 2) ≤ 189 * r - 90
+structure E612.Ledger.Word (r : Int) (a u : E612.Ledger.Seq) : Prop
+number of parameters: 3
+fields:
+  E612.Ledger.Word.hr : 16 ≤ r
+  E612.Ledger.Word.ha : ∀ (i : Nat), 1 ≤ a i
+  E612.Ledger.Word.hu : ∀ (i : Nat), 1 ≤ u (i + 1)
+  E612.Ledger.Word.triple : ∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 27 * r - 9 + u (i + 1)
+  E612.Ledger.Word.contacts : ∀ (i : Nat),
+      ∃ k,
+        E612.Contacts.Count (a (i + 1)) (u (i + 1)) k ∧
+          E612.Contacts.test r (a i) (a (i + 1)) (a (i + 2)) (u i) (u (i + 1)) (u (i + 2)) k
+constructor:
+  E612.Ledger.Word.mk {r : Int} {a u : E612.Ledger.Seq} (hr : 16 ≤ r) (ha : ∀ (i : Nat), 1 ≤ a i)
+    (hu : ∀ (i : Nat), 1 ≤ u (i + 1)) (triple : ∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 27 * r - 9 + u (i + 1))
+    (contacts :
+      ∀ (i : Nat),
+        ∃ k,
+          E612.Contacts.Count (a (i + 1)) (u (i + 1)) k ∧
+            E612.Contacts.test r (a i) (a (i + 1)) (a (i + 2)) (u i) (u (i + 1)) (u (i + 2)) k) :
+    E612.Ledger.Word r a u
+E612.Cycle.forced {n : Nat} {r : Int} {a u : E612.Ledger.Seq} (s : E612.Ledger.Word r a u) (d : E612.Cycle.Period n a)
+  (c : E612.Cycle.Period n u) (bad : E612.Cycle.sum n (E612.Cycle.widths a) < ↑n * 9 * ↑r) :
+  ∃ i,
+    E612.Ledger.mark r a i ∧
+      E612.Ledger.mark r a (i + 3) ∧
+        u (i + 1) + u (i + 2) + u (i + 3) < 27 ∧ 189 * r - 90 < 10 * a (i + 2) ∧ 56 * r + 56 ≤ 3 * a (i + 2)
+E612.Insert.required {r : Int} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Ledger.Word r a u) (hr : 119 ≤ r)
+  (d : E612.Cycle.Period n a) (c : E612.Cycle.Period n u) (bad : E612.Cycle.sum n (E612.Cycle.widths a) < ↑n * 9 * ↑r)
+  (l : List E612.Insert.Request) (t : E612.Insert.enough r a u l) :
+  6 * (↑r - 6) * (↑r + 43) / 7 < 54 * ↑r + 2 * (3 * ↑r - 1) * (E612.Insert.bill r + E612.Insert.charge l)
+E612.Fixed.no_fixed {r : Int} {f : Int → Rat} {C : Rat} (g : E612.Adaptive.Profile r f C) :
+  ∃ x,
+    E612.Fixed.valid r x ∧
+      12 * ↑(E612.Seams.cost r 8 16 2) < E612.Adaptive.priceR r f (x - 14) 9 - E612.Adaptive.priceR r f x 1
