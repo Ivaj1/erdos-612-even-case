@@ -1,0 +1,57 @@
+Manifests agree on 136 inherited and 143 new rows.
+Checked 279 files by size and SHA-256. Absent generated files: 0.
+Checked 143 data module source hashes. Recorded isolated object bytes: 2764953568.
+Local source closures: Fan 1847, Keel 1894, shared 1735, total 2007.
+Compile in order: Odd.KeelFinish
+Missing historical project objects: 0 of 1847
+Missing additional objects: 0 of 159
+Fresh output: /root/erdos612-v30-final/src/repo/lean/.lake/keel-integration-v_mositt
+$ lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+$ lean -R . -o /root/erdos612-v30-final/src/repo/lean/.lake/keel-integration-v_mositt/Odd/KeelFinish.olean Odd/KeelFinish.lean
+$ lean -R . -o /root/erdos612-v30-final/src/repo/lean/.lake/keel-integration-v_mositt/OddKeelTests.olean OddKeelTests.lean
+classification : ∀ (r t d : ℕ), 2 ≤ r → 1 ≤ t → d = t * (3 * r - 1) → (Eventual r d ↔ Progress.rule r t)
+@original : ∀ {r t d : ℕ},
+  2 ≤ r →
+    1 ≤ t →
+      d = t * (3 * r - 1) →
+        ((∃ C N,
+            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+              N ≤ Fintype.card V →
+                G.Connected →
+                  G.CliqueFree (2 * r + 1) →
+                    G.minDegree = d → ↑G.diam ≤ (3 * ↑r - 1) / (↑r * ↑d) * ↑(Fintype.card V) + C) ↔
+          r = 2 ∨
+            t ≤ 9 ∨
+              t = 10 ∧ (r ≤ 9 ∨ r = 12) ∨
+                t = 11 ∧ r ≤ 15 ∨ r ≤ 7 ∧ t ≤ 13 ∨ r ≤ 6 ∧ t ≤ 14 ∨ r ≤ 4 ∧ t ≤ 16 ∨ r ≤ 3 ∧ t ≤ 21)
+'E612.Odd.Fan.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.remaining_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.rank_count' does not depend on any axioms
+'E612.Odd.Keel.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test46_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test85_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test42_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test192_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test208_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test455_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test11_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test193_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test237_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test238_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test456_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Odd.Keel.test2_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ /usr/bin/python3 /root/erdos612-v30-final/src/repo/lean/tools/odd/keel/validate.py --global-audit /root/erdos612-v30-final/src/repo/lean/.lake/keel-integration-v_mositt/audit.log
+24 distinct declarations audited. All dependencies in ['Classical.choice', 'Quot.sound', 'propext']
+$ leanchecker --verbose Odd.KeelFinish OddKeelTests
+replaying OddKeelTests
+replaying Odd.KeelFinish
+Completed real graph integration and replay.

@@ -3,28 +3,26 @@
 This repository studies both parts of the [1989 conjecture, pp. 78–79](https://users.renyi.hu/~p_erdos/1989-28.pdf#page=6) for connected graphs of fixed minimum degree exactly $d$. The additive constant may depend on $r,d$ and is uniform in the order of the graph.
 
 * **Part (i)** has a complete explicit classification with twelve true pairs. See the table below.
-* **[Part (ii), v29](PART-II-V29.md)** has kernel proofs covering every entry of the finite inventory. **The combined global theorem still needs a joint Lean build and axiom audit.**
+* **[Part (ii), v30](PART-II-V30.md)** has a joint Lean proof of the classification for every admissible pair. The proof uses computer-checked certificates.
 
 ## Part (ii) · Odd forbidden clique
 
 For $K_{2r+1}$-free graphs, put $d=t(3r-1)$ with $r\ge 2$ and $t\ge 1$. The question is whether $D\le n/(rt)+O(1)$ as $n$ grows. [OddAsymptotic.lean](lean/OddAsymptotic.lean) proves that the answer equals the Boolean computed in [OddClassification.lean](lean/OddClassification.lean), including an explicit order threshold.
 
-### V29 evidence and integration status
+### V30 joint proof
 
-The [v10 inventory](out/odd-v10/pending.csv) contains **6,906,875** pairs. All are positive with kernel evidence, zero rely solely on external checks and zero are unevaluated. These counts refer to the finite inventory only.
+[Keel.original](lean/Odd/KeelFinish.lean) proves the equivalence in the graph variables with the constants chosen before the graph. The [joint run](out/odd-v30-wsl/integration.txt) compiled 2,006 prerequisite modules, the joining module and its tests. The [audit](out/odd-v30-wsl/axioms.txt) covers 24 declarations including 17 examples with only standard Lean axioms. The additional [leanchecker replay](out/odd-v30-wsl/replay.txt) covered the two final modules. This supersedes the v29 integration caveat.
 
-Astra Max reports that Lean accepted [Keel.completed](lean/Odd/KeelProof.lean) and that `leanchecker` replayed its proof module. The [audit of 598 declarations](out/odd-v29/axioms.txt) found only standard axioms. The 143 data modules used kernel reduction during compilation. The [replay](out/odd-v29/replay.txt) did not repeat those reductions.
+All 6,906,875 pairs in the [v10 window](out/odd-v10/pending.csv) are affirmative with kernel evidence. The [table](out/odd-v29/intervals.csv) covers that finite window. The theorem also covers all other admissible pairs. This proof retains the certificates. The [analytic notes](https://github.com/Ivaj1/erdos-612-even-case/tree/research/612-ii-analytic-notes/research/612-ii-analytic-notes) concern a separate partial approach.
 
-The [v28 reduction](lean/Odd/FanFinish.lean) and v29 graph proofs were checked in separate runs. The last 333 pairs have multiplier 9 and ranks 42–80, 117–192 and 238–455. The [interface test](out/odd-v29/interface.txt) type-checked the composition given the earlier theorem. [Keel.original](lean/Odd/KeelFinish.lean) is written, but its joint compilation with all historical modules and its global axiom audit are outstanding.
-
-See the [release](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v29), [reproduction instructions](REPRODUCE-V29.md), [table](out/odd-v29/intervals.csv), [catalog](out/odd-v29/catalog.json) and [v28 report](PART-II-V28.md). From the repository root run
+See the [v30 release](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v30), [evidence and reproduction commands](PART-II-V30.md#reproduction) and [historical v29 report](PART-II-V29.md). From the repository root run
 
 ```sh
 python3 lean/tools/odd/keel/query.py --check
 python3 lean/tools/odd/keel/query.py 42 9
 ```
 
-### Classification stated in the source
+### Classification proved in Lean
 
 | Rank $r$ | All affirmative multipliers $t$ |
 |---|---|
@@ -115,7 +113,7 @@ See [PROOF.md](PROOF.md) for the part (i) argument and earlier results.
 
 ## Lean verification for both parts
 
-**For v29 use the [reproduction guide](REPRODUCE-V29.md).** The following commands document the earlier v14 target. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
+**For v30 use the [joint proof guide](PART-II-V30.md#reproduction).** The following commands document the earlier v14 target. From `lean/`, after `lake exe cache get`, run the following to prepare the four generated inputs, build `OddWeave` and check v14. The generated inputs require about 510 MiB in addition to the build cache. See the [v14 instructions](PART-II-V14.md#reproduction) before rebuilding modified certificate data.
 
 ```sh
 bash tools/odd/build-v14.sh

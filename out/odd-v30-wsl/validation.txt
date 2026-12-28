@@ -1,0 +1,1 @@
+24 distinct declarations audited. All dependencies in ['Classical.choice', 'Quot.sound', 'propext']

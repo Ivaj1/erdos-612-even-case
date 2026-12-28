@@ -1,0 +1,24 @@
+{
+  "source": "b8ba05871c379ce3e0a1283d93b1163fd02bbcf0",
+  "integration_fix": "4b50e877a7a6e4fc51dccab5631fda95ef26b6e7",
+  "direct_input_bytes": 2763938083,
+  "public_lean_sources": "71baed5e799acf8ef8b99dbde0dd730934a16f93",
+  "theorem": "E612.Odd.Keel.original",
+  "required_project_modules": 2007,
+  "ordinary_object_bytes_before_link": 15195433304,
+  "examples": 17,
+  "decls_audited": 24,
+  "replayed": [
+    "OddKeelTests",
+    "Odd.KeelFinish"
+  ],
+  "window_pairs": 6906875,
+  "external": 0,
+  "undecided": 0,
+  "min_sampled_host_free_MiB": 5410,
+  "peak_sampled_build_group_MiB": 16377,
+  "largest_child_kib": 12864268,
+  "cpu_s_successful_children": 133686.919,
+  "first_module_start": "2026-12-27T21:45:42+00:00",
+  "joint_audit_complete": "2026-12-28T08:40:24+00:00"
+}

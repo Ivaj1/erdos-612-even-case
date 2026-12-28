@@ -1,0 +1,10 @@
+Direct Lean inputs 277 files 2763938083 bytes
+All paths, consumers, lengths and SHA-256 digests match.
+false 544
+true 1583
+Checked 143 streams, graph interfaces and all 333 ranks against the certificate sources.
+Checked all 6906875 bits in each plane, padding, intervals, manifest and rule regressions.
+v26 evidence, all nine promoted positions, all interval boundaries and exceptions checked.
+v28 promotions, interval boundaries, exception tests and all evidence bits checked.
+v29 promotions, interval boundaries, exception tests and all evidence bits checked.
+Sun Dec 27 21:45:35 UTC 2026
