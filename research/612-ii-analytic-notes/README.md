@@ -1,4 +1,4 @@
-# Erdős #612(ii) · Ten analytic notes and an addendum
+# Erdős #612(ii) · Twenty analytic notes and an addendum
 
 **Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
 
@@ -81,6 +81,38 @@ sh reproduce11.sh
 ```
 
 The three scripts correspond to notes 8, 9 and 10 respectively. A clean build of the 74 distinct proof modules with shared dependencies built once reproduced all three audits (216 queries using at most propext, Classical.choice and Quot.sound) and all three Python outputs. These local checks use the earlier graph reduction as a separate result.
+
+## Notes XI–XX
+
+[Spanish index and reproduction guide](notes-11-20/Erdos612-ii-XI-XX.md) · [Download all ten notes and proof packages](notes-11-20/Erdos612-ii-XI-XX.zip) · [File hashes](notes-11-20/SHA256SUMS)
+
+These are partial analytic arguments. The [v30 computer-assisted classification](https://github.com/Ivaj1/erdos-612-even-case/blob/erdos-612-v30/PART-II-V30.md) is separate. The new Lean files work with periodic positive integer widths and excesses, with both neighboring contributions counted even in short periods. The graph interpretation uses the earlier scalar equivalence and contact test cited above. For connected finite simple graphs excluding a clique of order 2r+1, the minimum degree is exactly t(3r−1).
+
+* **Multipliers 1–4.** [XII](notes-11-20/Erdos612-ii-tres.md) and [XIII](notes-11-20/Erdos612-ii-cuatro.md) prove that every admissible word of length n has mass at least rtn for all r ≥ 2 (`E612.Quartet.joined`).
+* **Multiplier 10.** [XVII](notes-11-20/Erdos612-ii-diez.md) gives an explicit deficient cycle for every r ≥ 500. `E612.Ten.cyclic` proves periodicity, the contact conditions and strict deficit. This construction does not explain the rank-12 exception.
+* **Multiplier 9.** For r ≥ 16, [XI](notes-11-20/Erdos612-ii-circulacion.md), [XVIII](notes-11-20/Erdos612-ii-presupuesto.md), [XIX](notes-11-20/Erdos612-ii-extremos.md) and [XX](notes-11-20/Erdos612-ii-niveles.md) give necessary conditions for a deficient cycle. In particular `E612.Pass.transport` forces at least one link with a gap between successive red steps. If b counts such links, L is total red loss and Z counts marked steps of sum 27 in those links, then
+  $$L+\frac{24}{25}Z\ge\frac{34r-427}{42}b+3.$$
+  This leaves open how to compensate all losses jointly. [XV](notes-11-20/Erdos612-ii-flancos.md) and [XVI](notes-11-20/Erdos612-ii-oblicuo.md) constrain individual steps from ranks 500 and 1,500 respectively. The two necessary witnesses need not be the same step.
+
+[XIV](notes-11-20/Erdos612-ii-interaccion.md) rules out two restricted pricing schemes with the specified reserve for r ≥ 105. Lean verifies the rational version. The extension to real prices is in the manuscript. The family of length 5022M−2 in XIX and the interpretation of the three long examples in XX rely on written arguments with exact Python checks. These examples are separate from the general cyclic inequalities proved in Lean. The notes do not replace the lower-range certificates or give a complete analytic proof for multipliers 5–8.
+
+### Reproducing XI–XX
+
+Use Lean 4.37.1 with Std, Python 3 and a POSIX shell. Start inside `notes-11-20` or the unpacked download. Extract each proof archive separately. The script numbers run one ahead of the note numbers.
+
+```sh
+set -e
+sha256sum --quiet -c SHA256SUMS
+i=12
+for name in circulacion tres cuatro interaccion flancos oblicuo diez presupuesto extremos niveles
+do
+  python3 -m zipfile -e "Erdos612-ii-$name-Lean.zip" "check-$i"
+  (cd "check-$i" && sha256sum --quiet -c SHA256SUMS && sh "reproduce$i.sh")
+  i=$((i+1))
+done
+```
+
+The ten scripts compile 480 modules counting repeated dependencies, then check 402 axiom queries and ten Python outputs against the records. Note XX alone accounts for 103 modules and 49 queries. All ten scripts reproduced the supplied outputs in separate clean builds with Lean 4.37.1. Seven declarations used no axioms. The others used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The public index updates the draft label. All ten manuscripts and their individual proof archives retain the supplied bytes.
 
 ## Reproduction for notes 1–7
 
