@@ -1,0 +1,37 @@
+'E612.Center.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.entrance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.costAtEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Center.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.splitAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moving.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.Center.interior {r A B C H k i j t u v : Int} {f : Int → Rat} (a : E612.Drift.Segment r A B C H k i j t)
+  (b : E612.Center.Panel r u v f) (l : u ≤ E612.Drift.J r A B - i) (d : v ≤ E612.Drift.J r H C - j)
+  (c : E612.Center.safe r A B (f (A - B) - ↑i / 122)) (e : E612.Center.safe r H C (-f (C - H) - ↑j / 122)) :
+  8 * (3 * ↑r - 1) * E612.Center.gain r ≤ ↑r * ↑(E612.Bands.slack r A B) + 12 * ↑k + ↑r * ↑(E612.Bands.slack r C H)
+E612.Center.compulsory {r A B C H E F I M k l s t n j v : Int} (hr : 71 ≤ r) (a : E612.Center.Side r A B C H k t n)
+  (b : E612.Center.Side r M I F E l s j)
+  (center :
+    8 * (3 * ↑r - 1) * E612.Center.gain r ≤ ↑r * ↑(E612.Bands.slack r C H) + 12 * ↑v + ↑r * ↑(E612.Bands.slack r E F))
+  (bad : r * E612.Bands.slack r A B + 12 * (k + v + l) + r * E612.Bands.slack r I M < 0) :
+  8 * (3 * ↑r - 1) * E612.Center.gain r < ↑t + ↑s ∧ ↑t + ↑s ≤ (24 * ↑r + 192) * (↑n + ↑j)
+E612.Center.far {r L x y z R p q w m : Int} (a : E612.Seams.Step r L x y z R p q w) (s : m = p + q + w - 27)
+  (hr : 500 ≤ r) (f : E612.Center.exceptional q m w) :
+  12 * r < x + L ∧ 12 * r < R + z ∧ 9 * r - 12 ≤ x - L ∧ 9 * r - 12 ≤ R - z
+E612.Moving.hit {u J J' Jsharp d d' mass g e : Rat} {F : Rat → Rat} (c : E612.Moving.Chart u F)
+  (h : E612.Moving.Valid u J mass) (f : mass ≤ F d) (a : E612.Moving.earned J J' e) (s : E612.Moving.earned J Jsharp e)
+  (inc : g ≤ e) (lo : 0 ≤ d') (order : d' ≤ d) (localBound : u + E612.Moving.gamma * F d' ≤ Jsharp → g ≤ F d' - F d) :
+  E612.Moving.Valid u J' (mass + g) ∧ mass + g ≤ F d'

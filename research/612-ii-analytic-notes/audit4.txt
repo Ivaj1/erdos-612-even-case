@@ -1,0 +1,45 @@
+'E612.Plateau.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Plateau.exactTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Plateau.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Plateau.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Plateau.no_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.innerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.move14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pressure.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tall.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tall.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.Pressure.mean {r : Int} {f : Int → Rat} {C : Rat} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Ledger.Word r a u)
+  (g : E612.Pressure.Profile r f C) (j : E612.Adaptive.covers r a u f) (d : E612.Cycle.Period n a)
+  (c : E612.Cycle.Period n u) : ↑n * 9 * ↑r ≤ E612.Cycle.sum n (E612.Cycle.widths a)
+E612.Tall.forced {r : Int} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Ledger.Word r a u) (hr : 320 ≤ r)
+  (d : E612.Cycle.Period n a) (c : E612.Cycle.Period n u) (bad : E612.Cycle.sum n (E612.Cycle.widths a) < ↑n * 9 * ↑r) :
+  ∃ i,
+    E612.Ledger.mark r a i ∧
+      E612.Ledger.mark r a (i + 3) ∧ u (i + 1) + u (i + 2) + u (i + 3) < 27 ∧ 19 * r - 32 < a (i + 2)
+'E612.Drift.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.outerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.tallSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.shortSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Drift.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.Drift.paid {r A B C H k i j t u v : Int} {f : Int → Rat} (a : E612.Drift.Segment r A B C H k i j t)
+  (b : E612.Drift.Axis r u v f) (l : u ≤ E612.Drift.J r A B - i) (d : v ≤ E612.Drift.J r H C - j)
+  (c : E612.Drift.room r A B (f (A - B) - ↑i / 52) ≤ 0) (e : E612.Drift.room r H C (-f (C - H) - ↑j / 52) ≤ 0) :
+  (3 * ↑r - 1) * (104 * E612.Drift.marginR r - ↑t) ≤
+    13 * (↑r * ↑(E612.Bands.slack r A B) + 12 * ↑k + ↑r * ↑(E612.Bands.slack r C H))
+E612.Drift.count {r t : Int} (hr : 231 ≤ r) {n l h : Int} (hn : 0 ≤ n) (hl : 0 ≤ l) (ht : t ≤ 278 * n)
+  (hh : h ≤ 17 * r * l) (b : (3 * ↑r - 1) * (104 * E612.Drift.marginR r - ↑t) < 13 * ↑h) :
+  104 * E612.Drift.marginR r < 278 * ↑n + 74 * ↑l ∧ 0 < n + l
