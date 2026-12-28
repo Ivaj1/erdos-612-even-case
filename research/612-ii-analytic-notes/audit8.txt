@@ -1,0 +1,115 @@
+NineArc.cycleBound : ∀ (x f k : Nat → Nat) (n : Nat),
+  (∀ (j : Nat), j < n → NineArc.Arc (x j) (f j)) →
+    (∀ (j : Nat), j < n → f j + x (j + 1) + 14 * (k j + 1) = 360) → x n = x 0 → ↑n ≤ 2 * NineArc.surplus k 0 n
+@E612.Discharge.external : ∀ {r d t : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  2 ≤ r →
+    d = t * (3 * r - 1) →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = d + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  ∃ M g,
+                    0 < M ∧
+                      (∀ (j : Nat), u (j + 1) * g j = M * E612.HalfCore.bal r a u (j + 1)) ∧
+                        (∀ (j : Nat),
+                            0 ≤
+                              E612.Discharge.keep (E612.Discharge.shift u)
+                                (E612.Discharge.shift (E612.HalfCore.bal r a u)) g j) ∧
+                          (∀ (j : Nat),
+                              E612.Discharge.free (E612.Discharge.shift (E612.HalfCore.bal r a u))
+                                  (E612.Discharge.shift u) j →
+                                -g (j + 2) ≤
+                                  E612.Discharge.keep (E612.Discharge.shift u)
+                                    (E612.Discharge.shift (E612.HalfCore.bal r a u)) g j) ∧
+                            2 * M * ((3 * r - 1) * (r * t * ↑n - E612.HalfCore.total a 0 n)) +
+                                E612.HalfCore.total
+                                  (E612.Discharge.keep (E612.Discharge.shift u)
+                                    (E612.Discharge.shift (E612.HalfCore.bal r a u)) g)
+                                  0 n ≤
+                              2 * M * E612.HalfCore.total (E612.HalfCore.charge r a u) 0 n
+@E612.Discharge.memory : ∀ {r d : Int} {H L A X : E612.HalfCore.Seq} {k i : Nat},
+  E612.Discharge.Exact r d H L A X k →
+    i + 2 ≤ k →
+      E612.HalfCore.carry (E612.Discharge.req H L) (E612.Discharge.avail k H L) (i + 2) =
+        E612.Discharge.lastTwo (E612.Discharge.req H L) (E612.Discharge.avail k H L) i
+@E612.Excursion.necessary : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        E612.HalfCore.total a 0 n < 9 * r * ↑n →
+          (29 * r + 67 ≤ 8 * ↑n ∧ 297 * r - 157 ≤ 80 * ↑n) ∧
+            (∃ i t,
+                t ≤ n ∧
+                  E612.Excursion.small r a i ∧
+                    E612.Excursion.small r a (i + t) ∧
+                      E612.Excursion.G r a i t < 0 ∧
+                        84 * r + 305 < 52 * ↑t ∧
+                          47502 * r - 292942 < 27040 * ↑t ∧
+                            ∀ (m : Nat), i < m → m < i + t → ¬E612.Excursion.small r a m) ∧
+              ∃ M g,
+                0 < M ∧
+                  (∀ (j : Nat), u (j + 1) * g j = M * E612.HalfCore.bal r a u (j + 1)) ∧
+                    2 * M * (3 * r - 1) +
+                        E612.HalfCore.total
+                          (E612.Discharge.keep (E612.Discharge.shift u) (E612.Discharge.shift (E612.HalfCore.bal r a u))
+                            g)
+                          0 n ≤
+                      2 * M * E612.HalfCore.total (E612.HalfCore.charge r a u) 0 n
+@E612.Connectors.noSlope : ∀ {r b k B C : Int},
+  16 ≤ r →
+    k = (15 * r + 16) / 13 →
+      b = 13 * k - 15 * r + 9 →
+        B = 6 * r - b / 2 →
+          C = 6 * r - (b - b / 2) →
+            ∀ (P Q : Int), 0 < Q → 26 * P ≤ 7 * Q → (5 * k + 1 - 9 * r) * Q + (B + C - 2) * P < 0
+'E612.Discharge.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.twoSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.strictDoor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.guardL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.guardR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.cyclePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.billCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.shortAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.cyclicService' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.phaseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.phaseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.phaseTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.noSpike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.widthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.flank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.joinPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.tightHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Connectors.noSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.orderedRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.arcToll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineArc.cycleBound' depends on axioms: [propext, Classical.choice, Quot.sound]

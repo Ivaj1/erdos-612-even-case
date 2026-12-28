@@ -1,4 +1,4 @@
-# Erdős #612(ii) · Six analytic notes and an addendum
+# Erdős #612(ii) · Seven analytic notes and an addendum
 
 **Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
 
@@ -48,12 +48,30 @@ The [seven new Lean modules](reproduce6.sh) prove local estimates and the cyclic
 
 The [audit](Audit7.lean) covers the scalar results. All [30 axiom queries](audit7.txt) report only Lean's standard axioms. The sharpness and obstruction families have written proofs and [exact checks](controls7.py) of selected [examples](examples7.txt). The graph equivalence comes from earlier work. The standalone build does not test the integrated graph project.
 
+## Seventh note
+
+[Exterior reserve, phase changes and period length](Erdos612-ii-reserva-exterior.md) (Spanish) studies positive periodic width words satisfying the integer contact conditions. The [standalone package](Erdos612-ii-reserva-exterior-Lean.zip) includes the manuscript, proofs, controls and recorded outputs.
+
+* For every $r\ge2$ and $t\ge1$, [external](External.lean) strengthens the sixth note's signed inequality by including a symmetric reserve at free low positions. The allocation leaves half a unit of excess capacity at each such position simultaneously. It uses no quadratic upper bound on the degree. The half unit is sharp for these demands and this choice of triples.
+* For $t=9$ and $r\ge16$, [necessary](Joint.lean) proves that a deficient word of period $N$ would satisfy **both** $8N\ge29r+67$ and $80N\ge297r-157$. The same word must contain a negative-cost interval of length $n$ between consecutive small cuts as defined in (6), with $52n>84r+305$ and $27040n>47502r-292942$. Its selected contributions must also exceed the symmetric reserve by at least $3r-1$.
+* For $(r,t)=(12,10)$, [cycleBound](Pattern12.lean) gives width surplus at least $\lceil m/2\rceil$ for $m$ arcs satisfying the specific nine-triple pattern and connector equations in section 7. It reuses six earlier local exclusions.
+
+Lean verifies the scalar inequality, joint necessary conditions and conditional arc bound. The exact oriented reserve identity on the whole word, the assembly of the connector families and the extension of the slope obstruction to all real slopes use written arguments. The examples rule out a single constant slope for the local payment rule at each rank in section 6. Both example families have positive width surplus. Compensation across long intervals remains open in this approach. The previous classification still uses certificates, including at lower ranks. The graph equivalence is cited from the earlier project.
+
 ## Reproduction
 
 Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
 
 ```sh
 sha256sum -c SHA256SUMS
+sh reproduce8.sh
+```
+
+[reproduce8.sh](reproduce8.sh) compiles 25 proof modules in a clean temporary directory, including ten earlier dependencies. It compares [49 axiom queries and the theorem signatures](audit8.txt) and [exact controls](examples8.txt) against the recorded outputs. Keep Python assertions enabled. The ZIP has its own manifest. The ten shared sources in this checkout retain an extra trailing newline from their original publication.
+
+For the sixth note, run
+
+```sh
 sh reproduce7.sh
 ```
 
