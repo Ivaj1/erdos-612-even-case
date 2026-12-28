@@ -1,5 +1,7 @@
 # Erdős 612(ii) · checking the last 333 ranks
 
+> **Historical v29 record.** The [v30 joint proof and audit](PART-II-V30.md) supersede all pending integration statements below. See the [tested entry point](PART-II-V30.md#reproduction) and [public release](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v30).
+
 ## Scope and status
 
 Lean 4.37.1 accepted the graph theorem [`E612.Odd.Keel.completed`](lean/Odd/KeelProof.lean). This is precisely the right-hand side of [`E612.Odd.Fan.exact_reduction`](lean/Odd/FanFinish.lean) from [v28](PART-II-V28.md). The last 333 pairs are all positive. The source of the unconditional theorem [`E612.Odd.Keel.original`](lean/Odd/KeelFinish.lean) uses those two theorems by modus ponens. The public base for reconstructing this snapshot is [a4310f4](https://github.com/Ivaj1/erdos-612-even-case/commit/a4310f4e8b5a209ae6aafdbbe091818156447e54), followed by the verified additions from private v28 (`5b54d9cdf003e3c4e81c28d6308b4afb6de5196d`).

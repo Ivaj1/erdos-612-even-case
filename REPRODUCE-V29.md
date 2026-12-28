@@ -1,5 +1,7 @@
 # Reproducing the v29 proof for Erdős 612(ii)
 
+> **Historical v29 record.** The [v30 joint proof and audit](PART-II-V30.md) supersede all pending integration statements below. See the [tested entry point](PART-II-V30.md#reproduction) and [public release](https://github.com/Ivaj1/erdos-612-even-case/releases/tag/erdos-612-v30).
+
 ## Checkouts and inputs
 
 Use Bash, Python 3.10+ with assertions enabled, C++17, Lean 4.37.1 and the pinned Mathlib tree. The public tag has the exact tree `e0d90ee8ecef022b3ab0b62217834245eb6d174a` of Astra Max snapshot `9973159dbddc01d0f09394cfd8b76c8b3705d686`. The bundle used Codex as author. The public commit records the combined additions under Ivaj on the unchanged v27 history. No bundle is required.

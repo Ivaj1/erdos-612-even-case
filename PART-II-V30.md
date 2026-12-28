@@ -15,6 +15,8 @@ For a fixed admissible pair, let $P(r,t)$ mean that there exist $C\in\mathbb R$ 
 | 17 through 21 | $r\le3$ |
 | 22 and above | $r=2$ |
 
+To evaluate a pair, read the row for its multiplier and test the rank directly. No search or inventory download is needed for lookup. The proof of the rule uses certificates.
+
 This includes all 6,906,875 entries of the historical finite window and the remaining infinitely many admissible pairs. No case is left conditional on external certificate verification. The last 333 cases at $t=9$ cover $42$–$80$, $117$–$192$ and $238$–$455$. All 143 Keel data modules were compiled in the ordinary project tree. Their object lengths match the old isolated record. Lengths and hashes support reproducibility. The Lean proofs check the mathematical predicates.
 
 ## Scope of verification
