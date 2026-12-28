@@ -1,4 +1,4 @@
-# Erdős #612(ii) · Four analytic notes and an addendum
+# Erdős #612(ii) · Five analytic notes and an addendum
 
 **Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
 
@@ -29,13 +29,31 @@ The [fourth note on transport](Erdos612-ii-transporte.md) and its [addendum on t
 
 **Verification.** The cyclic application in the second note is a paper argument. The third note verifies the cyclic deduction from scalar contacts in [Cycle.lean](Cycle.lean). The fourth note also verifies the cyclic height bound in Lean. The transport and central segment estimates combine Lean lemmas, exact rational area checks in Python and written arguments constructing the profiles and applying them to paths. The graph reduction is cited from the earlier work. This research is independent of the global integration build.
 
+## Fifth note
+
+[Endpoint reserves and a fixed potential for multiplier nine](Erdos612-ii-potencial.md) (Spanish) gives two bounds for $t=9$. [Download the verification package](Erdos612-ii-potencial-Lean.zip) for the note, its dependencies, the rational data, both Python verifiers and the Lean sources.
+
+* **All ranks $r\ge700$.** A single [rational potential](compact700.json) on 150 vertices and 274 triangles covers both outer segments and every mixture of marked steps. The proof is hybrid. The triangulation and the 48,563 separations use external exact arithmetic in [check_field.py](check_field.py) and [dual.py](dual.py). The earlier [v18 surface](../../PART-II-V18.md) covered $r\ge1600$ using a different reserve.
+* **All ranks $r\ge71$.** The transport argument covers any segment whose first and last steps each have sum at most 27. If payment for a whole path fails, at least one end oriented toward the center has a nonempty outer segment of positive steps with $A>9r$ and $B<2r$. The [area check](sector.py) uses 286 labels and 62 rational intervals. The criterion covers the 8,524-layer example. In a new [2,446-layer example](examples6.py) at $r=500$, the sufficient condition fails at both selected cuts even though the word has positive surplus.
+
+The [seven new Lean modules](reproduce6.sh) prove local estimates and the cyclic implication *given* the field hypotheses. The concrete field uses the geometric argument and the external checks above. See the [19 axiom checks](audit6.txt) and [numerical outputs](controls6.txt). The fifth note leaves $16\le r<700$ outside its uniform proof for $t=9$. A complete analytic proof of the classification across multipliers remains open.
+
 ## Reproduction
 
-Use Lean 4.37.1 with its standard library, Python 3 and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
 
 ```sh
 sha256sum -c SHA256SUMS
-sh reproduce5.sh
+sh reproduce6.sh
+```
+
+[reproduce6.sh](reproduce6.sh) runs the checks for the earlier transport notes, compiles the seven new modules, runs [Audit6.lean](Audit6.lean) and executes the four new Python checks. To run just the new exact arithmetic checks, use the following commands with assertions enabled.
+
+```sh
+python3 check_field.py
+python3 dual.py
+python3 sector.py
+python3 examples6.py
 ```
 
 [reproduce5.sh](reproduce5.sh) calls [reproduce4.sh](reproduce4.sh), builds 25 modules including shared dependencies and runs two audits. The recorded outputs [audit4.txt](audit4.txt) and [audit5.txt](audit5.txt) report 29 and 20 axiom checks respectively. [transport.py](transport.py) and [moving.py](moving.py) check the rational inequalities. [junction.py](junction.py) checks the 8,524 cyclic contacts and the signed costs. Keep Python assertions enabled. No historical certificate build is required.

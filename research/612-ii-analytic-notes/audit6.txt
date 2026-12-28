@@ -1,0 +1,26 @@
+'E612.Sector.localCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sector.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.addChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.noOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Planar.subsegments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sector.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sector.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sector.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.Planar.whole {r : Int} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Ledger.Word r a u) {V : E612.Charges.Price}
+  (f : E612.Planar.Field r V) (d : E612.Cycle.Period n a) (c : E612.Cycle.Period n u) :
+  ↑n * 9 * ↑r ≤ E612.Cycle.sum n (E612.Cycle.widths a)
+E612.Sector.available {r L x y z R p q w M u v : Int} (hr : 71 ≤ r) (hx : 1 ≤ x) (hb : 1 ≤ L) (s : E612.Seams.lit r x L)
+  (fl : E612.Sector.Flank r x L u v M) (a : E612.Seams.Step r v u y z R p q w) (b : p + q + w ≤ 27)
+  (pay : 0 ≤ E612.Sector.balance r x L) :
+  4 * (3 * r - 1) * E612.Sector.gap r u v + 1480 * (x - L) ≤ 370 * r * E612.Bands.slack r x L + 1480 * (3 * r - 1) * M

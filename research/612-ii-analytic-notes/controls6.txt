@@ -1,0 +1,11 @@
+OK 700 vertices 150 triangles 274 controls 1144 separations 48563
+Dual audit 4634 labels, 48563 separations, double area 195/2
+286 local controls, 62 exact intervals
+Margins for the 8524-layer word 459213/740 222383167/55500
+Layers, excess, margin at each end 2446 40526 -174248/13875
+Contrast at r=16, t=10, path cost -5
+r, layers, surplus: 4000 8524 315492
+Initial, first negative and final cuts: (42800, 3200) (28460, 2380) (8488, 16524)
+Total deficit, available width, minimum y: 1296 64743603/83993 77160
+Signed loss, guaranteed central margin: 153547/120 1634633/1600
+Path cost, with reserves: -2999/25 1991237/300
