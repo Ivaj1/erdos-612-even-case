@@ -1,4 +1,4 @@
-# Erdős #612(ii) · Seven analytic notes and an addendum
+# Erdős #612(ii) · Ten analytic notes and an addendum
 
 **Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
 
@@ -58,7 +58,31 @@ The [audit](Audit7.lean) covers the scalar results. All [30 axiom queries](audit
 
 Lean verifies the scalar inequality, joint necessary conditions and conditional arc bound. The exact oriented reserve identity on the whole word, the assembly of the connector families and the extension of the slope obstruction to all real slopes use written arguments. The examples rule out a single constant slope for the local payment rule at each rank in section 6. Both example families have positive width surplus. Compensation across long intervals remains open in this approach. The previous classification still uses certificates, including at lower ranks. The graph equivalence is cited from the earlier project.
 
-## Reproduction
+## Eighth to tenth notes
+
+These [three manuscripts and their Lean sources](notes-08-10/) use the scalar word reduction cited above for connected finite simple graphs with no clique of order 2r+1 and minimum degree exactly t(3r−1). The main estimates below concern t = 9 and r ≥ 16.
+
+8. [Interval compensation](notes-08-10/Erdos612-ii-compensacion.md). The required average follows if every marked step with excess triple p+q+w ≤ 30 has p,w ≥ 4. The note also proves the oriented reserve identity for general t and scalar bounds for t = 1,2 from r = 2 and t = 3 from r = 16. The obstruction at r = 200 and r ≥ 19,801 concerns separate payments using F(A)−F(B) for the specified triples and connectors. The manuscript supplies the padding argument and extension from scaled integer inequalities to real prices.
+9. [Rational transfer](notes-08-10/Erdos612-ii-transferencia.md). One piecewise rational potential covers every marked step (`Spine.transfer`). It pays for closed marked orbits and, with endpoint reserves, paths with max(A,B) ≤ 8r−14 and A+B ≤ 10r−20 at both ends. Arbitrary open ends may lack credit.
+10. [Runs and physical gaps](notes-08-10/Erdos612-ii-huecos.md). In units of excess minus nine per layer, every marked run has balance at least −7(r−1)/4 and every gap at least −8. For 3k+1 layers with all k+1 separator widths bounded by H ≤ 2r, the gap balance is at least max(k−8, 12k−max(H−r,0)−40). Only the local separator lemma extends here to odd t ≥ 5 with r ≥ 2t−2.
+
+Lean proves sufficient conditions for spacing and periodic credit allocation (`Spacing.generous`, `Spacing.funded`). The manuscript explains how to combine the finite checks and apply the allocation to the 1,388-layer example at r = 200. Its successive balances are −35, −6, −35 and +4,765. The first three blocks cannot pay for themselves, yet the word has positive total balance. This rules out requiring each gap and its two immediate neighbors to suffice. **A universal credit allocation remains unproved.** These partial results retain the lower-range certificates in the earlier classification.
+
+### Reproducing notes 8–10
+
+Use Lean 4.37.1 with Std, Python 3 and a POSIX shell. Run the following from this directory, or skip the first line in the extracted [standalone ZIP](Erdos612-ii-huecos-Lean.zip). The separate directory preserves both versions of `Reach.lean`. Each script builds in a fresh temporary directory and compares axiom queries and example outputs against the included records.
+
+```sh
+cd notes-08-10
+sha256sum -c SHA256SUMS
+sh reproduce9.sh
+sh reproduce10.sh
+sh reproduce11.sh
+```
+
+The three scripts correspond to notes 8, 9 and 10 respectively. A clean build of the 74 distinct proof modules with shared dependencies built once reproduced all three audits (216 queries using at most propext, Classical.choice and Quot.sound) and all three Python outputs. These local checks use the earlier graph reduction as a separate result.
+
+## Reproduction for notes 1–7
 
 Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
 

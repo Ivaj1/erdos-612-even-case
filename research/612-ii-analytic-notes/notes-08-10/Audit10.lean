@@ -1,0 +1,79 @@
+import Witness
+#check @E612.Spine.transfer
+#check @E612.Spine.paired
+#check @E612.Spine.extract
+#check @E612.Spine.fault
+#check @E612.Spine.fromChecks
+#check @E612.Spine.enough
+#print axioms E612.Spine.backward
+#print axioms E612.Spine.anyJump
+#print axioms E612.Spine.high
+#print axioms E612.Spine.lowSum
+#print axioms E612.Spine.far
+#print axioms E612.Spine.splitHigh
+#print axioms E612.Spine.splitLow
+#print axioms E612.Spine.transfer
+#print axioms E612.Spine.ceiling
+#print axioms E612.Spine.floor
+#print axioms E612.Spine.shelf
+#print axioms E612.Spine.firstCorner
+#print axioms E612.Spine.budget
+#print axioms E612.Spine.product
+#print axioms E612.Spine.scaleExists
+#print axioms E612.Spine.oddT
+#print axioms E612.Spine.bound
+#print axioms E612.Spine.one
+#print axioms E612.Spine.seedBand
+#print axioms E612.Spine.bottom
+#print axioms E612.Spine.account
+#print axioms E612.Spine.badSum
+#print axioms E612.Spine.empty
+#print axioms E612.Spine.more
+#print axioms E612.Spine.join
+#print axioms E612.Spine.head
+#print axioms E612.Spine.sweep
+#print axioms E612.Spine.orbit
+#print axioms E612.Spine.shift
+#print axioms E612.Spine.short
+#print axioms E612.Spine.cut
+#print axioms E612.Spine.peel
+#print axioms E612.Spine.concat
+#print axioms E612.Spine.travel
+#print axioms E612.Spine.made
+#print axioms E612.Spine.plain
+#print axioms E612.Spine.plainPaid
+#print axioms E612.Spine.paired
+#print axioms E612.Spine.move3
+#print axioms E612.Spine.closed
+#print axioms E612.Spine.acts
+#print axioms E612.Spine.debitNeg
+#print axioms E612.Spine.extract
+#print axioms E612.Spine.segment
+#print axioms E612.Spine.force
+#print axioms E612.Spine.firstLast
+#print axioms E612.Spine.split
+#print axioms E612.Spine.whole
+#print axioms E612.Spine.nonneg
+#print axioms E612.Spine.outsideL
+#print axioms E612.Spine.outsideR
+#print axioms E612.Spine.onwards
+#print axioms E612.Spine.append
+#print axioms E612.Spine.reflect
+#print axioms E612.Spine.anchor
+#print axioms E612.Spine.smallF
+#print axioms E612.Spine.magnitude
+#print axioms E612.Spine.angle
+#print axioms E612.Spine.shortSide
+#print axioms E612.Spine.moment
+#print axioms E612.Spine.speed
+#print axioms E612.Spine.lengthL
+#print axioms E612.Spine.lengthR
+#print axioms E612.Spine.fault
+#print axioms E612.Spine.fromChecks
+#print axioms E612.Spine.enough
+#print axioms E612.Spine.Examples.halves
+#print axioms E612.Spine.Examples.fees
+#print axioms E612.Spine.Examples.singleFee
+#print axioms E612.Spine.Examples.bothFail
+#print axioms E612.Spine.Examples.eachSeparate
+#print axioms E612.Spine.Examples.obstruction

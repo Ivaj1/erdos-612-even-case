@@ -1,0 +1,141 @@
+@E612.Balance.residualCase : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        E612.HalfCore.total a 0 n < 9 * r * ↑n →
+          (∃ j,
+              E612.Ledger.mark r a j ∧
+                E612.Ledger.mark r a (j + 3) ∧
+                  (u (j + 1) ≤ 3 ∨ u (j + 3) ≤ 3) ∧ u (j + 1) + u (j + 2) + u (j + 3) ≤ 30) ∧
+            (∃ i,
+                E612.Balance.seed u i ∧
+                  E612.Balance.ready r a i ∧ E612.Balance.ready r a (i + 3) ∧ E612.Balance.inner r a u i) ∧
+              ∀ {i : Nat} {b : Int}, E612.Balance.Parts r a u i n b → b ≤ -624
+@E612.Balance.fourFromChecks : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.HalfCore.per n a →
+              E612.HalfCore.per n u → E612.Fours.admissible r a u → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Balance.closed : ∀ {r : Int} {a u : E612.HalfCore.Seq} {j n : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per n a →
+      0 < n → ∀ {b : Int}, E612.Balance.Parts r a u j n b → b ≤ 624 * (E612.HalfCore.total a 0 n - 9 * r * ↑n)
+@E612.Obstruction.large : ∀ {r M : Int} {F : Int → Int},
+  19801 ≤ r →
+    0 < M →
+      E612.Obstruction.InnerLaw F r M → ∃ t k b, E612.Obstruction.Params r t k b ∧ ¬E612.Obstruction.OuterLaw F M t k b
+@E612.Discharge.physicalAccount : ∀ {r d : Int} {a u : E612.HalfCore.Seq} {n : Nat} {t : Int},
+  2 ≤ r →
+    d = t * (3 * r - 1) →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = d + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  ∃ M g,
+                    0 < M ∧
+                      (∀ (j : Nat), u (j + 1) * g j = M * E612.HalfCore.bal r a u (j + 1)) ∧
+                        (∀ (j : Nat),
+                            E612.Discharge.keep (E612.Discharge.shift u)
+                                (E612.Discharge.shift (E612.HalfCore.bal r a u)) g (j + 4) ≤
+                              E612.Discharge.oriented M (E612.Discharge.shift u)
+                                (E612.Discharge.shift (E612.HalfCore.bal r a u)) g j) ∧
+                          2 * M * ((3 * r - 1) * (r * t * ↑n - E612.HalfCore.total a 0 n)) +
+                              E612.HalfCore.total
+                                (E612.Discharge.oriented M (E612.Discharge.shift u)
+                                  (E612.Discharge.shift (E612.HalfCore.bal r a u)) g)
+                                0 n =
+                            2 * M * E612.HalfCore.total (E612.HalfCore.charge r a u) 0 n
+@E612.Three.firstThree : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat} {t : Int},
+  2 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              1 ≤ t →
+                t ≤ 2 ∨ t = 3 ∧ 16 ≤ r →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * t * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Balance.ridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.seeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.insideNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.gammaAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.payBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.feesNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.totalPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.arbitraryLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.fromPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.fourFromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.allAtLeastFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Balance.residualCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Obstruction.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.subpath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.oneSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.twoSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.chosenApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.fluxInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Discharge.physicalAccount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twos.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twos.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twos.rent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twos.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twos.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Three.firstThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.innerGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.oneLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.twoLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.threeLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.oneDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fours.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cycle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ledger.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.critical' depends on axioms: [propext, Classical.choice, Quot.sound]

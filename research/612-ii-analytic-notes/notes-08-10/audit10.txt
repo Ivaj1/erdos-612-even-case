@@ -1,0 +1,127 @@
+@E612.Spine.transfer : ∀ {M x z r L y R p q w i j c d : Int},
+  E612.Seams.Step r L x y z R p q w →
+    0 < M →
+      E612.Balance.den (r - 1) x * i = M →
+        E612.Balance.den (r - 1) R * j = M →
+          E612.Balance.den (r - 1) z * c = M →
+            E612.Balance.den (r - 1) L * d = M →
+              0 ≤
+                16 * M * (p + q + w - 27) + (E612.Spine.f (r - 1) M x i - E612.Spine.f (r - 1) M R j) +
+                  (E612.Spine.f (r - 1) M z c - E612.Spine.f (r - 1) M L d)
+@E612.Spine.paired : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat},
+  E612.Ledger.Word r a u →
+    ∀ (s : E612.Spine.Scale r),
+      E612.Spine.chain r a i k →
+        E612.Spine.band r (a (i + 1)) (a i) →
+          E612.Spine.band r (a (i + 3 * k + 1)) (a (i + 3 * k)) → 0 ≤ E612.Spine.debit r a u i k
+@E612.Spine.extract : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    ∀ (s : E612.Spine.Scale r),
+      E612.Cycle.Period n a →
+        E612.Cycle.Period n u →
+          E612.Cycle.sum n (E612.Cycle.widths a) < ↑n * 9 * ↑r →
+            ∃ i k,
+              k + 2 ≤ n ∧
+                E612.Spine.Island r a i k ∧
+                  E612.Spine.walk (E612.Spine.claim r a u) i (k + 2) < 0 ∧ E612.Spine.debit r a u (i + 3) k < 0
+@E612.Spine.fault : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    ∀ (s : E612.Spine.Scale r),
+      E612.Cycle.Period n a →
+        E612.Cycle.Period n u →
+          E612.Cycle.sum n (E612.Cycle.widths a) < ↑n * 9 * ↑r → ∃ i l m t, E612.Spine.Fault s a u n i l m t
+@E612.Spine.fromChecks : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Spine.Scale r),
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.Cycle.Period n a →
+              E612.Cycle.Period n u →
+                E612.HalfCore.total a 0 n < 9 * r * ↑n → ∃ i l m t, E612.Spine.Fault s a u n i l m t
+@E612.Spine.enough : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} (s : E612.Spine.Scale r),
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.Cycle.Period n a →
+              E612.Cycle.Period n u →
+                (∀ (i l m t : Nat),
+                    l + m + t + 2 ≤ n →
+                      E612.Spine.Island r a i (l + m + t) →
+                        E612.Spine.Span r a u (i + 3) l m t →
+                          0 ≤ E612.Spine.lossL s a u (i + 3) l + E612.Spine.lossR s a u (i + 3 + 3 * l + 3 * m) t) →
+                  9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Spine.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.anyJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.lowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.splitHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.splitLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.shelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.firstCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.scaleExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.oddT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.seedBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.badSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.plainPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.move3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.debitNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.firstLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.outsideL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.outsideR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.onwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.append' depends on axioms: [propext]
+'E612.Spine.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.smallF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.shortSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.lengthL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.lengthR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.Examples.halves' does not depend on any axioms
+'E612.Spine.Examples.fees' does not depend on any axioms
+'E612.Spine.Examples.singleFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.Examples.bothFail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.Examples.eachSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spine.Examples.obstruction' does not depend on any axioms

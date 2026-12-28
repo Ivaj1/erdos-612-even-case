@@ -1,0 +1,85 @@
+import Combination
+#check @E612.Balance.residualCase
+#check @E612.Balance.fourFromChecks
+#check @E612.Balance.closed
+#check @E612.Obstruction.large
+#check @E612.Discharge.physicalAccount
+#check @E612.Three.firstThree
+#print axioms E612.Balance.ridge
+#print axioms E612.Balance.secant
+#print axioms E612.Balance.side
+#print axioms E612.Balance.four
+#print axioms E612.Balance.low
+#print axioms E612.Balance.inside
+#print axioms E612.Balance.outer
+#print axioms E612.Balance.margin
+#print axioms E612.Balance.window
+#print axioms E612.Balance.seeded
+#print axioms E612.Balance.insideNet
+#print axioms E612.Balance.gammaAll
+#print axioms E612.Balance.payBridge
+#print axioms E612.Balance.discount
+#print axioms E612.Balance.stationary
+#print axioms E612.Balance.feesNonneg
+#print axioms E612.Balance.totalPay
+#print axioms E612.Balance.closed
+#print axioms E612.Balance.paid
+#print axioms E612.Balance.arbitraryLength
+#print axioms E612.Balance.missing
+#print axioms E612.Balance.fromPhysical
+#print axioms E612.Balance.fourFromChecks
+#print axioms E612.Balance.allAtLeastFour
+#print axioms E612.Balance.residualCase
+#print axioms E612.Obstruction.run
+#print axioms E612.Obstruction.lanes
+#print axioms E612.Obstruction.choose
+#print axioms E612.Obstruction.sizes
+#print axioms E612.Obstruction.ends
+#print axioms E612.Obstruction.links
+#print axioms E612.Obstruction.outside
+#print axioms E612.Obstruction.conflict
+#print axioms E612.Obstruction.large
+#print axioms E612.Discharge.subpath
+#print axioms E612.Discharge.oneSupply
+#print axioms E612.Discharge.twoSupply
+#print axioms E612.Discharge.fits
+#print axioms E612.Discharge.recurrence
+#print axioms E612.Discharge.chosenApart
+#print axioms E612.Discharge.isolate
+#print axioms E612.Discharge.divergence
+#print axioms E612.Discharge.retained
+#print axioms E612.Discharge.fluxInterval
+#print axioms E612.Discharge.physicalAccount
+#print axioms E612.Twos.guard
+#print axioms E612.Twos.twin
+#print axioms E612.Twos.rent
+#print axioms E612.Twos.combine
+#print axioms E612.Twos.small
+#print axioms E612.Three.safe
+#print axioms E612.Three.rough
+#print axioms E612.Three.idle
+#print axioms E612.Three.under
+#print axioms E612.Three.allSteps
+#print axioms E612.Three.cover
+#print axioms E612.Three.multiples
+#print axioms E612.Three.lifted
+#print axioms E612.Three.three
+#print axioms E612.Three.firstThree
+#print axioms E612.Fours.gate
+#print axioms E612.Fours.innerGate
+#print axioms E612.Fours.deep
+#print axioms E612.Fours.safe
+#print axioms E612.Fours.oneLess
+#print axioms E612.Fours.twoLess
+#print axioms E612.Fours.threeLess
+#print axioms E612.Fours.neutral
+#print axioms E612.Fours.oneDown
+#print axioms E612.Fours.down
+#print axioms E612.Fours.upper
+#print axioms E612.Fours.allSteps
+#print axioms E612.Fours.cover
+#print axioms E612.Fours.four
+#print axioms E612.Cycle.from_price
+#print axioms E612.Cycle.forced
+#print axioms E612.Ledger.pair
+#print axioms E612.Excursion.critical

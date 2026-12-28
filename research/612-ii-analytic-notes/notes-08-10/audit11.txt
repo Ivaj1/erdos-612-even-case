@@ -1,0 +1,132 @@
+@E612.OddGap.allOdd : ∀ {r L x y z v p q w t h : Int},
+  E612.OddGap.Pair r t h L x y z v p q w →
+    3 * t - 1 ≤ p + q ∧ (L ≤ r → z ≤ r → 3 * t ≤ p + q) ∧ 3 * t + 1 ≤ p + q + min v w
+@E612.Spacing.component : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat},
+  E612.Ledger.Word r a u → E612.Spine.chain r a i k → -7 * (r - 1) ≤ 4 * E612.Spacing.rent u i (3 * k)
+@E612.Spacing.exactGap : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat},
+  E612.Ledger.Word r a u →
+    E612.Spacing.Hole r a i k →
+      E612.Spacing.costAll r a u i (k + 4) =
+        E612.Spine.claim r a u i + E612.Spine.claim r a u (i + k + 1) +
+          (E612.Spacing.sumAt (E612.Ledger.E r a u) (i + 1) k + E612.Spacing.sumAt (E612.Ledger.E r a u) (i + 2) k) / 2
+@E612.Spacing.findBlock : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat},
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.HalfCore.per n a →
+              E612.HalfCore.per n u →
+                ∀ (F : E612.Ledger.Seq),
+                  E612.HalfCore.per n F →
+                    E612.HalfCore.total a 0 n < 9 * r * ↑n →
+                      ∃ j k m,
+                        E612.Spacing.span k m ≤ n ∧
+                          E612.Spacing.Block r a j k m ∧
+                            E612.Spacing.fresh r a j ∧
+                              4 * E612.Spacing.rent u j (E612.Spacing.span k m) < F (j + E612.Spacing.span k m) - F j
+@E612.Spacing.generous : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat},
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.HalfCore.per n a →
+              E612.HalfCore.per n u →
+                (∀ (i m : Nat),
+                    m + 4 ≤ n →
+                      E612.Spacing.Hole r a i m →
+                        ∃ H l,
+                          m + 4 = 3 * l + 1 ∧
+                            H ≤ 2 * r ∧
+                              E612.Spacing.Stretch r a i l H ∧
+                                (7 * r + 153 + 4 * E612.Spacing.offset r H ≤ 48 * ↑l ∨ H ≤ r ∧ 7 * r + 165 ≤ 54 * ↑l)) →
+                  9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Spacing.funded : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat},
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.HalfCore.per n a →
+              E612.HalfCore.per n u →
+                ∀ (F : E612.Ledger.Seq),
+                  E612.HalfCore.per n F →
+                    (∀ (i k m : Nat),
+                        E612.Spacing.span k m ≤ n →
+                          E612.Spacing.Block r a i k m →
+                            E612.Spacing.fresh r a i →
+                              ∃ b e,
+                                E612.Spacing.Plan r a u i k b ∧
+                                  E612.Spacing.credit r a (i + 3 * k) m e ∧
+                                    F (i + E612.Spacing.span k m) - F i ≤ b + e) →
+                      9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Spacing.strong : ∀ {L x y z p q w : Int},
+  E612.Endpoint.Window 16 L x y 3 z p q w →
+    186 ≤ z ∧ z ≤ 187 → E612.Charges.rate 16 * 553 ≤ E612.Charges.single 16 x y 3 p q w
+'E612.Spacing.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.noSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.tripleAmount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.endAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.gross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.exactGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.unspent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.rotateSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.findBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.adjustable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.gapPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.generous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.Twins.first' does not depend on any axioms
+'E612.Spacing.Twins.cheap' does not depend on any axioms
+'E612.Spacing.Twins.second' does not depend on any axioms
+'E612.Spacing.Twins.rich' does not depend on any axioms
+'E612.Spacing.Twins.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.SmallPair.observed' does not depend on any axioms
+'E612.Spacing.SmallPair.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spacing.SmallPair.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.smallQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.boundUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.boundHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.OddGap.allOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
