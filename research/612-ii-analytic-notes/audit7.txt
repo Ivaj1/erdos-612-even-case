@@ -1,0 +1,81 @@
+def E612.Alternating.charge : Int → E612.Alternating.Seq → E612.Alternating.Seq → Nat → Int :=
+fun r a u i =>
+  if r * u (i + 1) < a (i + 1) ∧ u i + u (i + 2) ≤ u (i + 1) then bal r a u i + bal r a u (i + 1) + bal r a u (i + 2)
+  else 0
+@signedContacts : ∀ {r d t : Int} {a u : E612.Alternating.Seq} {n : Nat},
+  2 ≤ r →
+    d ≤ 2 * r * r + 3 * r →
+      d = t * (3 * r - 1) →
+        0 < n →
+          per n a →
+            per n u →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = d + u (i + 1)) →
+                  Checks r a u → (3 * r - 1) * (r * t * ↑n - total a 0 n) ≤ total (charge r a u) 0 n
+@stripGap : ∀ {r : Int} {a u : E612.Alternating.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      per n a →
+        per n u →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 27 * r - 9 + u (i + 1)) →
+                Checks r a u →
+                  ∀ (i m : Nat),
+                    1 ≤ i →
+                      1 ≤ m →
+                        (∀ (j : Nat), i < j → j < i + m → charge r a u j ≤ 0) →
+                          (0 < bal r a u (i + 1) → a i + a (i + 1) ≤ 14 * r + 17) →
+                            (0 < bal r a u (i + m + 1) → a (i + m + 1) + a (i + m + 2) ≤ 14 * r + 17) →
+                              total (bal r a u) (i + 1) (m + 1) ≤ 0
+@angular : ∀ {r d t m x y z p q w F G S : Int},
+  2 ≤ r →
+    1 ≤ x →
+      1 ≤ z →
+        1 ≤ p →
+          1 ≤ q →
+            y < r * q →
+              x + y + z = d + q →
+                Contact r x y z p q w m →
+                  r * p < x →
+                    d = t * (3 * r - 1) →
+                      d ≤ (2 * r - 1) * (F + 1) + r →
+                        F < t + r →
+                          4 * t < 3 * (G + 1) →
+                            d + p - y = S → S ≤ d - (r - 2) * F → S ≤ d - (r - 1) * G → localNet r x y z p q w ≤ 0
+@length9 : ∀ {r : Int} {H L A X : E612.Alternating.Seq} {k i n : Nat},
+  Chain r (27 * r - 9) H L A X k → (∀ (j : Nat), j ≤ k → 1 ≤ X j) → i + n ≤ k → 0 < gain H L i n → n ≤ 31
+@highLevel : ∀ {r d : Int} {H L A X : E612.Alternating.Seq} {k i n : Nat},
+  Chain r d H L A X k →
+    (∀ (j : Nat), j < k → 4 * r * H j ≤ 3 * A j) →
+      (∀ (j : Nat), j ≤ k → 3 * X j ≤ 2 * r * L j) → i + n ≤ k → 0 < gain H L i n → n = 1
+'E612.Alternating.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.guardThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.apart2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.lengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.length9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.highLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.openGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.wideGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.exactWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.cutNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.oriented9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.oriented10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.oriented11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.twoCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.positiveCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.signedContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.stripGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alternating.critical' depends on axioms: [propext, Classical.choice, Quot.sound]

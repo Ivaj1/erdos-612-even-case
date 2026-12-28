@@ -1,0 +1,17 @@
+n, width excess, sum(b), strict sum, weak count, weak sum, omitted reserve
+10,16 (79, -1, 47, 234, 10, 234, 187)
+Six 16 (6, 423, -19881, 23, 1, 23, 19904)
+Six 699 (6, 18864, -39538944, 706, 1, 706, 39539650)
+Six 700 (6, 18891, -39652209, 707, 1, 707, 39652916)
+9,500 (2446, 40526, -60748474, 164052, 776, -55728, 60692746)
+Sharpness 9 8 130 124
+Sharpness 9 14 214 214
+Sharpness 9 16 242 244
+Sharpness 9 699 9804 10489
+Sharpness 10 10 179 174
+Sharpness 10 12 211 208
+Sharpness 10 15 259 259
+Sharpness 10 16 275 276
+Sharpness 11 8 158 156
+Sharpness 11 9 175 175
+Sharpness 11 15 277 289

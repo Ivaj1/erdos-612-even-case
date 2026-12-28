@@ -1,4 +1,4 @@
-# Erdős #612(ii) · Five analytic notes and an addendum
+# Erdős #612(ii) · Six analytic notes and an addendum
 
 **Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
 
@@ -38,16 +38,32 @@ The [fourth note on transport](Erdos612-ii-transporte.md) and its [addendum on t
 
 The [seven new Lean modules](reproduce6.sh) prove local estimates and the cyclic implication *given* the field hypotheses. The concrete field uses the geometric argument and the external checks above. See the [19 axiom checks](audit6.txt) and [numerical outputs](controls6.txt). The fifth note leaves $16\le r<700$ outside its uniform proof for $t=9$. A complete analytic proof of the classification across multipliers remains open.
 
+## Sixth note
+
+[Dominant triples and open cuts](Erdos612-ii-ternas-y-cortes.md) (Spanish) gives a partial algebraic reduction. [Download the standalone package](Erdos612-ii-ternas-y-cortes-Lean.zip) for the note, source files, checks and their recorded outputs.
+
+* For a positive periodic width word satisfying the centered contact conditions (1), let $u_i=a_{i-1}+a_i+a_{i+1}-d>0$ and $b_i=a_i-ru_i$. When $d=t(3r-1)\le 2r^2+3r$, [signedContacts](Bridge.lean) bounds $(3r-1)(rtN-\sum_i a_i)$ above by the sum of $b_{i-1}+b_i+b_{i+1}$ over centers with $b_i>0$ and $u_i\ge u_{i-1}+u_{i+1}$. This includes $t=9$ from $r=12$.
+* For $t=9$ and $r\ge16$, a [positive contribution](Critical.lean) occurs exactly when $u_i\ge14$ and $u_{i-1}+u_i+u_{i+1}\le27$. A gap of at least two positions with no such interior center has nonpositive total balance if, at each endpoint with positive balance, its width plus the adjacent exterior width is at most $14r+17$. The threshold is sharp for this local implication.
+* The signed upper bound can be positive even for a word with surplus. Global compensation remains open in this approach. The fifth note's hybrid result for $t=9$ from $r=700$ still stands. This note gives no uniform proof for $16\le r<700$ and does not change the classification.
+
+The [audit](Audit7.lean) covers the scalar results. All [30 axiom queries](audit7.txt) report only Lean's standard axioms. The sharpness and obstruction families have written proofs and [exact checks](controls7.py) of selected [examples](examples7.txt). The graph equivalence comes from earlier work. The standalone build does not test the integrated graph project.
+
 ## Reproduction
 
 Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
 
 ```sh
 sha256sum -c SHA256SUMS
+sh reproduce7.sh
+```
+
+[reproduce7.sh](reproduce7.sh) builds the sixth note alone in a fresh temporary directory, using 13 modules and Lean’s standard library. It compares both the audit and the Python controls against their recorded outputs. Keep Python assertions enabled. To reproduce the fifth note separately, run
+
+```sh
 sh reproduce6.sh
 ```
 
-[reproduce6.sh](reproduce6.sh) runs the checks for the earlier transport notes, compiles the seven new modules, runs [Audit6.lean](Audit6.lean) and executes the four new Python checks. To run just the new exact arithmetic checks, use the following commands with assertions enabled.
+[reproduce6.sh](reproduce6.sh) runs the checks for the earlier transport notes, compiles the seven fifth-note modules, runs [Audit6.lean](Audit6.lean) and executes the four fifth-note Python checks. To run just the new exact arithmetic checks, use the following commands with assertions enabled.
 
 ```sh
 python3 check_field.py
