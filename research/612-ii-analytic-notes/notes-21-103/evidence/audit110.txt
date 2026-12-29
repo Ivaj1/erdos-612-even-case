@@ -1,0 +1,102 @@
+@E612.Quoin.universal : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    (¬E612.Large.Counter r t ↔
+      ∀ (L x z R b : Int), E612.Quoin.arc r t L x z R b → t - E612.Quoin.refund r t (E612.Quoin.ceilT r t) L x z R ≤ b)
+@E612.Quoin.criterion : ∀ {r t : Int},
+  E612.Quoin.Range r t → (¬E612.Large.Counter r t ↔ ∃ P, E612.Quoin.alternating r t P)
+@E612.Quoin.sharp : ∀ {r t T j : Int},
+  E612.Quoin.Clock r t T j →
+    (¬E612.Large.Counter r t ↔
+      ∃ P,
+        E612.Quoin.alternating r t P ∧
+          ∀ (L x : Int), t - E612.Quoin.bound T j L x ≤ P L x ∧ P L x ≤ E612.Quoin.bound T j x L)
+@E612.Quoin.envelope : ∀ {r t T j : Int},
+  E612.Quoin.Clock r t T j →
+    ¬E612.Large.Counter r t → ∃ P, E612.Quoin.correct r t T j P ∧ ∀ (L x : Int), E612.Quoin.values r t T j L x (P L x)
+@E612.Quoin.separate : ∀ {r t : Int} {X Z A B : E612.Large.Pt} {xs : List E612.Large.Pt},
+  E612.Large.Scan r t A X xs Z B → xs ≠ [] → X.k ≤ r → Z.k ≤ r → E612.Quoin.Alt r xs ∨ E612.Quoin.divided r t A X xs Z B
+@E612.Quoin.deep : ∀ {r t : Int},
+  E612.Quoin.Range r t → E612.Large.Counter r t → ∀ (b : Int), 0 ≤ b → ∃ c, E612.Quoin.arc r t 1 1 1 1 c ∧ c ≤ -b
+@E612.Cant.variation : ∀ {r : Int} {P : E612.Cant.Price},
+  288 ≤ r →
+    E612.Cant.viable r P →
+      ∃ L d,
+        1 ≤ L ∧
+          144 * (L - 1) ≤ 10 * r ∧
+            14 ≤ d ∧ d + 2 * L ≤ 8 * r + 2 ∧ 1000 * r < 3 * (E612.Cant.H P L d - E612.Cant.H P 1 d)
+@E612.Cant.necessary : ∀ {r : Int} {P : E612.Cant.Price},
+  288 ≤ r →
+    E612.Quoin.alternating r 9 P →
+      ∃ L d,
+        1 < L ∧
+          144 * (L - 1) ≤ 10 * r ∧ 14 ≤ d ∧ d + 2 * L ≤ 8 * r + 2 ∧ r < 3000 * (E612.Cant.H P L d - E612.Cant.H P 1 d)
+@E612.Cant.nine : ∀ {r j T : Int},
+  288 ≤ r →
+    E612.Quoin.Clock r 9 T j →
+      (¬E612.Large.Counter r 9 ↔
+        ∃ P,
+          E612.Quoin.alternating r 9 P ∧
+            (∀ (L x : Int), 9 - E612.Quoin.bound T j L x ≤ P L x ∧ P L x ≤ E612.Quoin.bound T j x L) ∧
+              ∃ L d,
+                1 < L ∧
+                  144 * (L - 1) ≤ 10 * r ∧
+                    14 ≤ d ∧ d + 2 * L ≤ 8 * r + 2 ∧ r < 3000 * (E612.Cant.H P L d - E612.Cant.H P 1 d))
+'E612.Quoin.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.modify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.reLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.reRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.noClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.seat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.returnCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.minInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.fromWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.closeArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.nextLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.consume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.dualFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.allEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.batchCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.ramp6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.junction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cant.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Scan.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.fill' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,164 @@
+@E612.Analytic.throughFive : ∀ {r t : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  2 ≤ r →
+    1 ≤ t →
+      t ≤ 5 →
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * t * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Analytic.five : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  2 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 5 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 5 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Penta.mean : ∀ {n : Nat} {r : Int} {a u : E612.Penta.Seq},
+  E612.Penta.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 5 * ↑r ≤ E612.Cycle.sum n (E612.Penta.widths a)
+@E612.Mini.mean : ∀ {n : Nat} {r : Int} {a u : E612.Mini.Seq},
+  E612.Mini.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 5 * ↑r ≤ E612.Cycle.sum n (E612.Mini.widths a)
+@E612.TriCase.mean : ∀ {n : Nat} {r : Int} {a u : E612.TriCase.Seq},
+  E612.TriCase.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 5 * ↑r ≤ E612.Cycle.sum n (E612.TriCase.widths a)
+@E612.SmallFive.lowRank : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.HalfCore.Scalar r (5 * (3 * r - 1)) n a u →
+    r ≤ 2 → (∀ (i : Nat), 1 ≤ a i) → E612.HalfCore.Checks r a u → r * 5 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Penta.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.sumWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.nonposSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.highSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.lowSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.splitInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Penta.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mini.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.kick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.sqInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.TriCase.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.SmallFive.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.SmallFive.noCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.SmallFive.lowRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Analytic.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Analytic.throughFive' depends on axioms: [propext, Classical.choice, Quot.sound]

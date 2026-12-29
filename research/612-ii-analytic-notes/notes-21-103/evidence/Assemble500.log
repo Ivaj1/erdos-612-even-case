@@ -1,0 +1,5 @@
+@E612.Chords.allFromTen : ∀ {r t : Int}, 500 ≤ r → 10 ≤ t → E612.Large.Counter r t
+@E612.Chords.largeRanks : ∀ {r t : Int}, 500 ≤ r → 1 ≤ t → t ≠ 8 → t ≠ 9 → (¬E612.Large.Counter r t ↔ t ≤ 7)
+'E612.Chords.useSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.allFromTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.largeRanks' depends on axioms: [propext, Classical.choice, Quot.sound]

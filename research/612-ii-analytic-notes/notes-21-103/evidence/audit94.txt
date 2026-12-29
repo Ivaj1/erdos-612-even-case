@@ -1,0 +1,103 @@
+@E612.Strait.select : ∀ {n m : Nat} {a b : E612.Strait.Mat} {v w : E612.Strait.Vec} {x : E612.Strait.Mat},
+  E612.Strait.Feasible n m a b v w x →
+    ∃ y,
+      E612.Strait.Best n m a b v w y ∧ E612.Strait.total n m E612.Strait.one y = E612.Strait.total n m E612.Strait.one x
+@E612.Strait.saturate : ∀ {n m : Nat} {a b : E612.Strait.Mat} {v w : E612.Strait.Vec} {x : E612.Strait.Mat},
+  E612.Strait.Feasible n m a b v w x →
+    E612.Strait.Positive n m a →
+      E612.Strait.Positive m n b →
+        E612.Strait.Rising n m a →
+          E612.Strait.Rising m n b →
+            ∃ z,
+              E612.Strait.Shot n m a b v w z ∧
+                E612.Strait.total n m E612.Strait.one z = E612.Strait.total n m E612.Strait.one x
+@E612.Strait.walkShot : ∀ {n m : Nat} {a b : E612.Strait.Mat} {d u : E612.Strait.Vec} {D U T : Rat},
+  E612.Strait.Wide n d →
+    E612.Strait.Wide m u →
+      E612.Strait.Positive n m a →
+        E612.Strait.Positive m n b →
+          E612.Strait.Rising n m a →
+            E612.Strait.Rising m n b →
+              E612.Strait.Walk n m a b d u D U T →
+                ∃ x,
+                  E612.Strait.Shot n m a b (E612.Strait.span d) (E612.Strait.span u) x ∧
+                    E612.Strait.total n m E612.Strait.one x = T
+E612.Strait.arrival : ∀ (k : Int),
+  100 ≤ k →
+    E612.Lake.Below (2000 * k) (26321 * k - 12) (1358 * k - 1) (14067 * k) (1222 * k) (740 * k - 1) 0 (740 * k - 1) ∧
+      E612.Bank.Window (2000 * k) (1222 * k) (14067 * k) (38711 * k + 1) (1222 * k + 5) (14067 * k - 14) 10 15 1
+E612.Strait.amount : ∀ (k : Int),
+  100 ≤ k →
+    have b := 2 * (740 * k - 1) - E612.Reef.tag (2000 * k) (26321 * k - 12) (1358 * k - 1);
+    1480 * k - 9 ≤ b ∧
+      b ≤ 1480 * k - 2 ∧
+        5 * b < 4 * (2000 * k) ∧
+          E612.Crest.H (2000 * k) (14067 * k) (1222 * k) = 576 * 24010 * k ∧
+            ¬E612.Crest.ready (2000 * k) (14067 * k) (1222 * k) b
+E612.Strait.gap : ∀ (k : Int),
+  100 ≤ k →
+    have b := 2 * (740 * k - 1) - E612.Reef.tag (2000 * k) (26321 * k - 12) (1358 * k - 1);
+    ¬E612.Quay.tested (2000 * k) (14067 * k) (1222 * k) b ∧ ¬E612.Sound.shielded (2000 * k) (14067 * k) (1222 * k) b
+E612.Strait.obstruction : E612.Strait.trace 6422500000 12005000000 E612.Strait.sample = true ∧
+  E612.Strait.sample.length = 19 ∧
+    E612.Strait.duration E612.Strait.sample = 3704753 ∧ 3700000 < E612.Strait.duration E612.Strait.sample
+E612.Strait.blocked : ∀ (k : Int),
+  100 ≤ k →
+    ∀ (P : Int → Int → Rat),
+      E612.Strait.Prices P →
+        have b := 2 * (740 * k - 1) - E612.Reef.tag (2000 * k) (26321 * k - 12) (1358 * k - 1);
+        10000000 * ↑b < 4000 * ↑k * P 6422500000 12005000000
+'E612.Strait.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.finiteBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.zeroFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.extendFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.bestFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.trAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.affine_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.affine_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.affine_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.incr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.rowAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.totalAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.chainShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.boundShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.boxShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.exchangeAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.turnBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.canSlide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.rowMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.columnMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.strictMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.topRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.zeroRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.zeroTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.walkShot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.costTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Strait.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+Roof and bridge 68 14
+Roof
+Position exclusions 669
+Bridge
+Position exclusions 245
+Interior
+Position exclusions 37
+Minimum reserve difference 460283/38192000 ((Fraction(80, 11), Fraction(7, 11)), 15, 1)
+Exterior complete
+processed 400 937
+processed 800 2038
+processed 1200 3345
+processed 1600 4900
+processed 2000 6883
+2257 8841 (Fraction(-33, 130), Fraction(-11, 26), Fraction(11, 26))
+final linear segments 83
+Bridge gap times 10^6, rounded down 309
+direct roof margin (Fraction(5874712989564897917, 324020844601203750000), Fraction(4, 1), Fraction(1025321944181, 558536254430))
+All rational checks passed

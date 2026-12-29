@@ -1,0 +1,75 @@
+@E612.Shift.seven : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    p + q + w < 27 → E612.Shift.Position r x L p q w k A B → 6 ≤ A → E612.Shift.hard p q w ∧ A < 15 / 2
+@E612.Shift.strictEnds : ∀ {r L x y z R p q w : Int},
+  E612.Mid.Jump r L x y z R p q w → p + q + w ≤ 27 → E612.Shift.Along p q r x L (-1) ∧ E612.Shift.Along p q r R z (-1)
+@E612.Shift.spill : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Shift.Position r x L p q w k A B →
+      4600 ≤ r → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 27) + ↑(E612.Shift.error p q w) / 4600
+@E612.Shift.unrestricted : ∀ {r L x y z R p q w : Int} {c d : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Shift.Rates c d → E612.Shift.Checked p q w c d → E612.Shift.rate p q w c d ≤ E612.Shift.cost p q w
+@E612.Shift.starter : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    p + q + w ≤ 27 → E612.Shift.Position r x L p q w k A B → B ≤ A → 3 ≤ A → 2 * (27 - p - q - w) ≤ q - w
+@E612.Shift.followed : ∀ {p q w : Int} {c d A h X e u : Rat},
+  h - c * A ≤ u - e * A →
+    A < X →
+      e < c →
+        (h < u + (c - e) * X → (↑q - ↑w) * c - E612.Shift.cost p q w ≤ (↑q - ↑p) * d) →
+          E612.Shift.rate p q w c d ≤ E612.Shift.cost p q w
+@E612.Shift.keep : ∀ {a b h : Rat}, 4600 ≤ a → 0 < h → (b ≤ 184 → h ≤ (b + 134) / 22 - 2 * (a + 4) / 625) → 184 ≤ b
+@E612.Shift.bank : ∀ {r L x : Int} {P : E612.Shift.Price},
+  4600 ≤ r →
+    E612.Shift.computed r P →
+      1 ≤ x → 1 ≤ L → E612.Mid.full r x L → P x L ≤ ↑(E612.Loop.arm r x L) ∧ -P x L ≤ ↑(E612.Loop.arm r L x)
+@E612.Shift.interval : ∀ {r L x y z R p q w : Int} {a b : Rat},
+  E612.Mid.Jump r L x y z R p q w → 4600 ≤ r → E612.Shift.Split r p q w a b → b ≤ a * E612.Shift.target r p q w
+@E612.Shift.amortize : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat} {P : E612.Shift.Price},
+  4600 ≤ r →
+    E612.Shift.computed r P →
+      E612.Shift.divided r P → E612.Ledger.Word r a u → E612.Spine.chain r a i k → 0 ≤ E612.Sweep.paid r a u i k
+@E612.Shift.lower : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} {P : E612.Shift.Price},
+  4600 ≤ r →
+    E612.Shift.computed r P →
+      E612.Shift.divided r P →
+        (∀ (i : Nat), 1 ≤ a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+              E612.HalfCore.Checks r a u →
+                E612.HalfCore.per n a → E612.HalfCore.per n u → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Shift.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.strictEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.edgeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.allHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.allFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.cheapWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.starter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.amortize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.redReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.supportGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.followed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.reduceRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.firstLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shift.reset' depends on axioms: [propext, Classical.choice, Quot.sound]

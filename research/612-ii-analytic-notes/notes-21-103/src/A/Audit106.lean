@@ -1,0 +1,61 @@
+import TarnNine
+#check @E612.Tarn.demand
+#check @E612.Tarn.allSlices
+#check @E612.Tarn.verified
+#check @E612.Tarn.nineWords
+#print axioms E612.Tarn.tileStep
+#print axioms E612.Tarn.tilePay
+#print axioms E612.Tarn.exactDiff
+#print axioms E612.Tarn.listStep
+#print axioms E612.Tarn.listPay
+#print axioms E612.Tarn.length
+#print axioms E612.Tarn.Box.map
+#print axioms E612.Tarn.mono
+#print axioms E612.Tarn.positive
+#print axioms E612.Tarn.protect
+#print axioms E612.Tarn.bottom
+#print axioms E612.Tarn.payUp
+#print axioms E612.Tarn.claim
+#print axioms E612.Tarn.bounds
+#print axioms E612.Tarn.localPay
+#print axioms E612.Tarn.make
+#print axioms E612.Tarn.descend
+#print axioms E612.Tarn.eliminate
+#print axioms E612.Tarn.vertical
+#print axioms E612.Tarn.widenLo
+#print axioms E612.Tarn.widenHi
+#print axioms E612.Tarn.divLower
+#print axioms E612.Tarn.Mix.pos
+#print axioms E612.Tarn.addOk
+#print axioms E612.Tarn.feasible
+#print axioms E612.Tarn.initial
+#print axioms E612.Tarn.upperOk
+#print axioms E612.Tarn.floorOk
+#print axioms E612.Tarn.pairOk
+#print axioms E612.Tarn.sidesOk
+#print axioms E612.Tarn.hullOk
+#print axioms E612.Tarn.basic
+#print axioms E612.Tarn.tiltOk
+#print axioms E612.Tarn.farOk
+#print axioms E612.Tarn.cornerOk
+#print axioms E612.Tarn.request
+#print axioms E612.Tarn.wantOk
+#print axioms E612.Tarn.rowOK
+#print axioms E612.Tarn.demand
+#print axioms E612.Tarn.readyGuard
+#print axioms E612.Tarn.sufficient
+#print axioms E612.Tarn.span
+#print axioms E612.Tarn.horizon
+#print axioms E612.Tarn.allSlices
+#print axioms E612.Tarn.cost0
+#print axioms E612.Tarn.cost1
+#print axioms E612.Tarn.cost2
+#print axioms E612.Tarn.cost3
+#print axioms E612.Tarn.cost4
+#print axioms E612.Tarn.cost5
+#print axioms E612.Tarn.cost6
+#print axioms E612.Tarn.cost7
+#print axioms E612.Tarn.cost8
+#print axioms E612.Tarn.verified
+#print axioms E612.Tarn.nineWords
+#print axioms E612.Headland.nineWords

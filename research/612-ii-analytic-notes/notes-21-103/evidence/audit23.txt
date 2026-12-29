@@ -1,0 +1,65 @@
+@E612.Quint.five : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  27 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 5 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 5 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Quint.mean : ∀ {n : Nat} {r : Int} {a u : E612.Quint.Seq},
+  E612.Quint.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 5 * ↑r ≤ E612.Cycle.sum n (E612.Quint.widths a)
+@E612.Quint.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Quint.Step r L x y z R p q w → E612.Quint.tent r R z - E612.Quint.tent r x L ≤ 96 * E612.Quint.cost r p q w
+@E612.Quint.spare : ∀ {r L x y z R p q w : Int},
+  E612.Quint.Window r L x y z R p q w →
+    E612.Quint.rate r * ↑(E612.Quint.reserve r R z) ≤ E612.Quint.single r x y z p q w
+@E612.Quint.cover : ∀ {r : Int} {a u : E612.Quint.Seq},
+  E612.Quint.Word r a u →
+    ∀ (n : Nat),
+      E612.Quint.left r a u (n + 3) + E612.Quint.near r a u (n + 2) + E612.Quint.far r a u (n + 1) +
+          E612.Quint.right r a u n ≤
+        E612.Quint.E r a u (n + 2)
+'E612.Quint.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quint.five' depends on axioms: [propext, Classical.choice, Quot.sound]

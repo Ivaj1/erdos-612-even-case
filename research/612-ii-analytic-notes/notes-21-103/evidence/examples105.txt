@@ -1,0 +1,21 @@
+price 51 active candidates 36
+-5/4 1 strict bound below target by 15747/100000
+1 3 strict bound below target by 15393/100000
+price 37 active candidates 180
+3 6 strict bound below target by 22697/100000
+6 8 strict bound below target by 14939/100000
+8 12 strict bound below target by 9689/50000
+12 17 strict bound below target by 429/1250
+17 24 strict bound below target by 2878/3125
+24 35 strict bound below target by 25707/50000
+tail strictly below 33
+left*4, right*4, retained, integer cost, margin
+-5 4 29 399372710 1627290
+4 12 36 399403854 1596146
+12 24 53 353685817 2314183
+24 32 59 354444138 1555862
+32 48 73 353988530 2011470
+48 68 90 352477486 3522514
+68 96 120 346727470 9272530
+96 140 180 350779878 5220122
+140 140 302 329127900 26872100

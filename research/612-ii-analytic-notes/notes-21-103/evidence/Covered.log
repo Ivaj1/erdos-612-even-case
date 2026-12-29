@@ -1,0 +1,11 @@
+@E612.Cover.onRegion : ∀ {r t : Int},
+  2 ≤ r →
+    1 ≤ t → t ≤ E612.Analytic.upper r ∨ E612.Cover.down r t → (¬E612.Large.Counter r t ↔ t ≤ E612.Analytic.upper r)
+@E612.Cover.fails : ∀ {r t : Int}, E612.Cover.down r t → E612.Large.Counter r t
+'E612.Cover.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.onRegion' depends on axioms: [propext, Classical.choice, Quot.sound]

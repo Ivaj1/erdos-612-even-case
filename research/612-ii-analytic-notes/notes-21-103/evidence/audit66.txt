@@ -1,0 +1,120 @@
+@E612.Water.deepRaw : ∀ {p q w Y Z h e J t : Rat},
+  7 ≤ t →
+    0 ≤ e →
+      16 * e ≤ 1 →
+        0 < q →
+          1 ≤ w →
+            Y = q * (1 + h) →
+              3 * t - t * e ≤ 2 * Y →
+                Y ≤ 3 * t - t * e + (w - 1) * e →
+                  -1 ≤ h →
+                    Z ≤ w * (1 - h) →
+                      p + q - 3 * t - (q - t) * e + (3 * t - 2 * q - (q + t) * e) * h + 4 * w * (1 + e) -
+                            (3 + 3 * h + 4 * e) * Z ≤
+                          2 * J →
+                        p + 4 / 5 * (w - 1) + 1 - 9 * t / 5 + 4 * e ≤ 2 * J
+@E612.Water.fromNew : ∀ {r T : Int} {a u : E612.Harbor.Seq} {n : Nat} {φ : E612.Harbor.Price},
+  E612.Harbor.Word T r a u →
+    E612.Water.Valid T r a u φ →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Tide.red : ∀ {r L x y z R p q w : Int},
+  E612.Tide.Step r L x y z R p q w →
+    p + q + w < 27 → E612.Tide.tent r R z - E612.Tide.tent r x L ≤ 18000 * E612.Tide.cost r p q w
+@E612.Tide.white : ∀ {r L x y z R p q w : Int},
+  E612.Tide.Step r L x y z R p q w →
+    p + q + w = 27 → E612.Tide.tent r R z - E612.Tide.tent r x L ≤ 18000 * E612.Tide.cost r p q w
+@E612.Tide.up : ∀ {r L x y z R p q w : Int},
+  E612.Tide.Step r L x y z R p q w →
+    28 ≤ p + q + w →
+      E612.Tide.pass r p q w → E612.Tide.tent r R z - E612.Tide.tent r x L ≤ 18000 * E612.Tide.cost r p q w
+@E612.Tide.nine : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Tide.Focus r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Tide.obstruction : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    E612.Harbor.Word 9 r a u →
+      E612.Cycle.Period n a →
+        E612.Cycle.Period n u →
+          E612.Cycle.sum n (E612.Harbor.widths a) < ↑n * 9 * ↑r →
+            ∃ i,
+              E612.Harbor.mark 9 r a i ∧
+                E612.Harbor.mark 9 r a (i + 3) ∧
+                  E612.Tide.rare (u (i + 1)) (u (i + 2)) (u (i + 3)) ∧
+                    ¬E612.Tide.pass r (u (i + 1)) (u (i + 2)) (u (i + 3))
+@E612.Tide.witness : ∀ {r : Int},
+  16 ≤ r →
+    E612.HalfCore.per 7 (E612.Tide.sevenA r) ∧
+      E612.HalfCore.per 7 (E612.Tide.sevenU r) ∧
+        (∀ (i : Nat),
+            1 ≤ E612.Tide.sevenA r i ∧
+              E612.Tide.sevenA r i ≤ 2 * (27 * r - 9) ∧
+                0 < E612.Tide.sevenU r i ∧
+                  E612.Tide.sevenA r i + E612.Tide.sevenA r (i + 1) + E612.Tide.sevenA r (i + 2) =
+                    9 * (3 * r - 1) + E612.Tide.sevenU r (i + 1)) ∧
+          E612.HalfCore.Checks r (E612.Tide.sevenA r) (E612.Tide.sevenU r) ∧
+            E612.HalfCore.total (E612.Tide.sevenA r) 0 7 = 94 * r + r / 3 - 41
+@E612.Tide.failure : ∀ {r : Int},
+  16 ≤ r →
+    E612.Harbor.mark 9 r (E612.Tide.sevenA r) 0 ∧
+      E612.Harbor.mark 9 r (E612.Tide.sevenA r) 3 ∧
+        E612.Tide.sevenU r 1 = 13 ∧
+          E612.Tide.sevenU r 2 = 14 ∧
+            E612.Tide.sevenU r 3 = 1 ∧
+              E612.Tide.extra r = 450 * (80 * r + 80 + (r - 1) * min 0 (5 * r - 37 - 10 * (r / 3))) ∧
+                0 < E612.Tide.extra r ∧ (22 ≤ r → E612.Tide.extra r = 18000 * (2 * r + 2))
+'E612.Water.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.rootPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.rootAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.deepRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.liquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.allPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Water.fromNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.lowTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.redArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.trough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.wheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.exactK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.failure' depends on axioms: [propext, Classical.choice, Quot.sound]

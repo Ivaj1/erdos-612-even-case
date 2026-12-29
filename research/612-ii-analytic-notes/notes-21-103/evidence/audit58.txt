@@ -1,0 +1,93 @@
+@E612.Chords.positiveF : ∀ {r : Int} {l : List Int},
+  500 ≤ r → ∀ {a : E612.Chords.Form}, E612.Chords.okayF l a = true → 0 ≤ E612.Chords.val r (E612.Chords.rounds r l) a
+@E612.Chords.segment : ∀ {i n a b c : Int}, 0 ≤ i → i ≤ n → 0 < n → 0 ≤ a → 0 ≤ b → n * c = (n - i) * a + i * b → 0 ≤ c
+@E612.Chords.even : ∀ {r s : Int} {l : List Int} {K : Int} {L U t P : E612.Chords.Aff} {us : List E612.Chords.Block},
+  500 ≤ r →
+    0 ≤ s →
+      s ≤ K →
+        0 < K →
+          1 ≤ E612.Chords.atS s t →
+            2 ≤ E612.Chords.atS s P →
+              E612.Chords.atS s P = 3 * E612.Chords.atS s L →
+                E612.Chords.atS s U = E612.Chords.atS s L + E612.Chords.atS s P - 2 →
+                  us ≠ [] →
+                    (E612.Chords.duties t P (List.map E612.Chords.make us)).all (E612.Chords.good l K L U) = true →
+                      E612.Large.Counter r (E612.Chords.atS s t)
+@E612.Chords.odd : ∀ {r s : Int} {l : List Int} {K : Int} {L U t P : E612.Chords.Aff} {us : List E612.Chords.Block},
+  500 ≤ r →
+    0 ≤ s →
+      s ≤ K →
+        0 < K →
+          1 ≤ E612.Chords.atS s t →
+            2 ≤ E612.Chords.atS s P →
+              E612.Chords.atS s L = 1 →
+                E612.Chords.atS s U = E612.Chords.atS s P - 1 →
+                  (E612.Chords.duties t P (E612.Chords.lead P :: List.map E612.Chords.make us)).all
+                        (E612.Chords.good l K L U) =
+                      true →
+                    E612.Large.Counter r (E612.Chords.atS s t)
+E612.Chords.check13 : E612.Chords.fees13.all
+    (E612.Chords.good [3424, 3911, 5069, 5182, 5750, 5937, 6184, 6336, 6677, 6727, 7085, 7447, 7655, 7776, 7877] 1
+      { a := 1, b := 0 } { a := 19, b := 0 }) =
+  true
+@E612.Chords.lines : ∀ {r t : Int}, 500 ≤ r → 12 ≤ t → E612.Large.Counter r t
+'E612.Chords.dotAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.dotScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.addVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.multVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.constVal' depends on axioms: [propext, Classical.choice]
+'E612.Chords.positiveF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.affAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.affSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.affConst' depends on axioms: [propext]
+'E612.Chords.evAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.evScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.evSc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.evTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.evSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.eAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.eSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.eTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.eCast' depends on axioms: [propext, Classical.choice]
+'E612.Chords.eLit' depends on axioms: [propext, Classical.choice]
+'E612.Chords.eH' depends on axioms: [propext, Classical.choice]
+'E612.Chords.eR' depends on axioms: [propext, Classical.choice]
+'E612.Chords.eSubst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.implies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.partPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.same' depends on axioms: [propext, Classical.choice]
+'E612.Chords.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.evenLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.oddLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.check12' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check13' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check14' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check15' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check17' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check19' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check21' depends on axioms: [propext, Classical.choice]
+'E612.Chords.check23' depends on axioms: [propext, Classical.choice]
+'E612.Chords.line12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.line23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.lines' depends on axioms: [propext, Classical.choice, Quot.sound]

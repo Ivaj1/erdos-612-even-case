@@ -1,0 +1,12 @@
+affine bounds 423 slope and margin minima scaled by 5000000 0 1699950
+rank 500 H 2 D 7954 G 37 k 36 length 2581 balance -4 full
+rank 501 H 5 D 7974 G 36 k 35 length 2584 balance -4 full
+rank 573 H 3 D 9133 G 40 k 39 length 2956 balance -4 full
+rank 999 H 1 D 15917 G 74 k 70 length 5167 balance -6 full
+rank 1000 H 6 D 15942 G 72 k 68 length 5167 balance -6 full
+rank 1057 H 1 D 16842 G 78 k 74 length 5467 balance -6 full
+rank 10007 H 5 D 159487 G 790 k 702 length 51841 balance -62 full
+rank 20177 H 5 D 321580 G 1600 k 1416 length 104533 balance -126 full
+rank 10000007 H 5 D 159383207 G 796196 k 702112 length 51813961 balance -62726 endpoints
+rank 1000000000000013 H 1 D 15938310000000200 G 79619999999996 k 70211250000001 length 5181393750000058 balance -6272500000000 endpoints
+direct controls passed

@@ -1,0 +1,120 @@
+@E612.Shoal.available : ∀ {r y z R p q w A B h X Y N : Int},
+  80 ≤ r →
+    1 ≤ B →
+      E612.Bridge.sector r A B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Bank.Window r Y X y z R p q w →
+            p + q + w ≤ 26 → 1 ≤ 2 * h - E612.Reef.tag r A B ∧ r - 85 ≤ 7 * (2 * h - E612.Reef.tag r A B)
+E612.Shoal.determinant : ∀ (q w : Int),
+  15 ≤ q → 1 ≤ w → 0 < E612.Shoal.a0 q w * E612.Shoal.d0 q w - E612.Shoal.b0 q w * E612.Shoal.c0 q w
+@E612.Shoal.terrain : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    z ≤ R → L ≤ x → E612.Shoal.potential r x L ≤ E612.Shoal.potential r R z + E612.Shoal.tax r x * (p + q + w - 27)
+@E612.Shoal.hold : ∀ {r A B h X Y M N : Int},
+  E612.Lake.Below r A B X Y M N h → E612.Shoal.account r A B h + 624 * (M + 2 * N) ≤ E612.Shoal.account r X Y (h - M)
+@E612.Shoal.arrival : ∀ {r A B h X Y N : Int},
+  E612.Lake.Below r A B X Y h N h →
+    12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤ 12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h
+@E612.Shoal.narrow : ∀ {r L x y z R p q w a b n : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 →
+      E612.Shoal.limit n a b → 2 * q - p - w < n * (27 - p - q - w) → b * (x + L + 27 - p - q - w + 2) ≤ a * (r - 1)
+@E612.Shoal.anglePay : ∀ {r A B a b c n : Int},
+  E612.Shoal.limit n a c → E612.Shoal.safe r a c A B b → 2 * (A - B) ≤ n * b → E612.Sea.funded r A B b
+@E612.Shoal.unlimited : ∀ {r A B b : Int}, E612.Shoal.safe r 25 3 A B b → 0 ≤ b → E612.Sea.funded r A B b
+@E612.Breaker.rigid : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    L ≤ x → p + q + w ≤ 26 → 300 ≤ r → E612.Breaker.height r x L → p = 6 ∧ q = 15 ∧ w = 5 ∨ p = 5 ∧ q = 16 ∧ w = 5
+@E612.Breaker.lowBudget : ∀ {r y z R p q w A B h X Y N : Int},
+  300 ≤ r →
+    E612.Bridge.sector r A B →
+      1 ≤ B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Bank.Window r Y X y z R p q w →
+            p + q + w ≤ 26 →
+              100 * (2 * h - E612.Reef.tag r A B) ≤ 19 * r - 900 → E612.Sea.funded r X Y (2 * h - E612.Reef.tag r A B)
+@E612.Breaker.remaining : ∀ {r : Int},
+  80 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u → E612.HalfCore.total a 0 n < r * 9 * ↑n → E612.Breaker.pending r
+'E612.Shoal.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.firstCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.sqr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.rhs0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.halfLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.middleLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.upperLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.bandPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.outsideRhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.coreHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.outerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.terrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.moveCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.stepFund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.sevenRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.tenRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.nineteenRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.twentyTwoRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.anyRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.widthAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.allWidths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.absoluteCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.floorDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.innerForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.safeDebt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.plainPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.anglePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.gainAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.item' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.nextCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.overRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.atPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.finalCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.lowBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.relay' depends on axioms: [propext, Classical.choice, Quot.sound]

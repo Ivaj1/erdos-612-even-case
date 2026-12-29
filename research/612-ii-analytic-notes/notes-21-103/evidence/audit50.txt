@@ -1,0 +1,112 @@
+@E612.Reach.cushion : ∀ {r L x y z R p q w : Int},
+  E612.Mid.Jump r L x y z R p q w → p + q + w ≤ 27 → E612.Reach.error p q w ≤ 11
+@E612.Reach.spill : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Reach.Position r x L p q w k A B →
+      500 ≤ r → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 27) + ↑(E612.Reach.error p q w) / 500
+@E612.Reach.bounds : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Reach.Position r x L p q w k A B →
+      500 ≤ r → p + q + w ≤ 27 → A + B ≤ 261 / 20 ∧ (p + q + w < 27 → A + B ≤ 17 / 2 ∧ A ≤ 38 / 5)
+@E612.Reach.dominates : ∀ {p q w : Int} {c d : Rat} {p' w' : Int},
+  p ≤ p' →
+    w ≤ w' →
+      E612.Reach.balanced c d →
+        E612.Reach.rate p q w c d ≤ E612.Reach.cost p q w → E612.Reach.rate p' q w' c d ≤ E612.Reach.cost p' q w'
+@E612.Reach.lowStop : ∀ {p q w : Int} {c : Rat},
+  E612.Reach.Red p q w → E612.Reach.stop p q w c → -9 / 26 ≤ c ∧ (c < -3 / 10 → q = 14 ∧ w = 1 ∧ p ≤ 2)
+@E612.Reach.smallStop : ∀ {p q w : Int} {c A B : Rat},
+  E612.Reach.Red p q w →
+    E612.Reach.stop p q w c →
+      (↑q - ↑p - ↑w) * A ≤ ↑p * (2 * ↑q - 27) + 22 / 500 →
+        0 ≤ B ∧ B ≤ A → c < -3 / 10 → 5 * A < 1 ∧ 14 * A < 3 * (A + B + 1) ∧ 14 * B < 3 * (A + B + 1)
+@E612.Reach.stopEdge : ∀ {p q w : Int} {c d : Rat},
+  E612.Reach.Red p q w →
+    E612.Reach.stop p q w c →
+      0 ≤ d → (c < -3 / 10 → E612.Reach.rate 3 14 3 c d ≤ E612.Reach.cost 3 14 3) → -3 ≤ 10 * c + 4 * d
+@E612.Reach.scaleLine : ∀ {p q w : Int} {c h : Rat},
+  E612.Reach.Red p q w → E612.Reach.stop p q w h → c ≤ h → E612.Reach.rate p q w c (1 / 2) ≤ E612.Reach.cost p q w
+@E612.Reach.exitLeft : ∀ {p q w : Int} {a b c d : Rat},
+  E612.Reach.Red p q w →
+    E612.Reach.balanced a b →
+      E612.Reach.rate p q w a b = E612.Reach.cost p q w →
+        d ≤ b → 0 ≤ d → ↑p * (c - a) = (↑q - ↑p) * (b - d) → -3 ≤ 10 * c + 4 * d
+@E612.Reach.enterRight : ∀ {p q w : Int} {a b c d : Rat},
+  E612.Reach.Red p q w →
+    w < p →
+      E612.Reach.balanced a b →
+        E612.Reach.rate p q w c d = E612.Reach.cost p q w →
+          b ≤ d → (↑q - ↑w) * (c - a) = ↑w * (b - d) → -3 ≤ 10 * c + 4 * d
+@E612.Reach.edgeFromRight : ∀ {p q w : Int} {c d h : Rat},
+  E612.Reach.Red p q w → E612.Reach.stop p q w h → c ≤ h → E612.Reach.rate p q w c d = E612.Reach.cost p q w → d ≤ 1 / 2
+@E612.Reach.interposed : ∀ {a b c d h k : Rat},
+  E612.Reach.balanced a b → E612.Reach.balanced h k → a ≤ c → c ≤ h → b ≤ d → d ≤ k → c ≤ d → E612.Reach.balanced c d
+@E612.Reach.vertex : ∀ {a b c d h k : Rat},
+  0 ≤ a → 0 ≤ b → 0 < a + b → a * c + b * d ≤ a * h + b * k → (h < c → k ≤ d) → (a = 0 → k < d ∨ c ≤ h) → c ≤ h
+@E612.Reach.localCone : ∀ {p q w : Int} {a b c d A B k : Rat},
+  E612.Reach.Red p q w →
+    E612.Reach.rate p q w c d ≤ E612.Reach.cost p q w →
+      0 ≤ k → A = a - k * (↑q - ↑w) → B = b + k * (↑q - ↑p) → c * (a - A) + d * (b - B) ≤ k * E612.Reach.cost p q w
+@E612.Reach.chosen : ∀ {r L x : Int},
+  E612.Mid.full r x L → 12 * r + 9 < x - L → E612.Seams.room2 r x L = 27 * r - 9 - 2 * x - L ∨ r < 0
+@E612.Reach.scaling : ∀ {a b d h j : Rat},
+  500 ≤ a → 2 * d ≤ 27 * a → E612.Reach.Bound a b d h → 0 ≤ j → b - 30 ≤ j → 4 * (d + (3 * a - 1) * h) ≤ a * j
+@E612.Reach.bank : ∀ {r L x : Int} {P : E612.Reach.Price},
+  500 ≤ r →
+    E612.Reach.computed r P →
+      1 ≤ x → 1 ≤ L → E612.Mid.full r x L → P x L ≤ ↑(E612.Loop.arm r x L) ∧ -P x L ≤ ↑(E612.Loop.arm r L x)
+@E612.Reach.interval : ∀ {r L x y z R p q w : Int} {a b : Rat},
+  E612.Mid.Jump r L x y z R p q w → 500 ≤ r → E612.Reach.Split r p q w a b → b ≤ a * E612.Reach.target r p q w
+@E612.Reach.amortize : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat} {P : E612.Reach.Price},
+  500 ≤ r →
+    E612.Reach.computed r P →
+      E612.Reach.divided r P → E612.Ledger.Word r a u → E612.Spine.chain r a i k → 0 ≤ E612.Sweep.paid r a u i k
+@E612.Reach.lower : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} {P : E612.Reach.Price},
+  500 ≤ r →
+    E612.Reach.computed r P →
+      E612.Reach.divided r P →
+        (∀ (i : Nat), 1 ≤ a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+              E612.HalfCore.Checks r a u →
+                E612.HalfCore.per n a → E612.HalfCore.per n u → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Reach.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.cushion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.edgeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.allHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.allFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.cheapWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.amortize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.lowStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.smallStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.stopEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.scaleLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.exitLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.enterRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.edgeFromRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.interposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reach.localCone' depends on axioms: [propext, Classical.choice, Quot.sound]

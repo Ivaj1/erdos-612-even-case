@@ -1,0 +1,11 @@
+period 5013229 E 38422 red face 5209206 1034828 loss 652442
+old, new rounded, exact new before rounding, 120 J + price change
+-79143 1698 45725187/26962 -49686230
+period 5493241 E 6498456 red face 5209206 1034828 loss 652442
+old, new rounded, exact new before rounding, 120 J + price change
+-79143 1698 45725187/26962 -49686230
+period 5007229 E 52422 red face 5365206 962828 loss 676442
+old, new rounded, exact new before rounding, 120 J + price change
+-82683 -12375 -333666813/26962 -47382010
+test period 13 J 2 excess over shear 0
+test period 7 J -1 excess over shear 96

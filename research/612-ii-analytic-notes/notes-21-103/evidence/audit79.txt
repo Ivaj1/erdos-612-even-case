@@ -1,0 +1,146 @@
+@E612.Basin.flow : ∀ {r A B C D M N : Int},
+  E612.Bank.Road r E612.Bank.upper A B C D M N → E612.Basin.pool r A B - E612.Basin.pool r C D ≤ 40040 * 37 * M
+@E612.Basin.refined : ∀ {r A B h k X Y M N : Int},
+  E612.Lake.Below r A B X Y M N h →
+    E612.Basin.threshold r k < 2 * A + B - 25 * h →
+      2 * A + B - 25 * h ≤ 2 * X + Y ∧ N = 0 ∨
+        E612.Basin.tile r k (2 * A + B - 25 * h) ≤ 25 * (E612.Basin.pool r X Y - 40040 * 37 * (h - M))
+@E612.Basin.enoughShare : ∀ {r A B h k m u v X Y N : Int},
+  80 ≤ r →
+    1 ≤ B →
+      E612.Bridge.sector r A B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Basin.test r X Y (E612.Basin.effective k u v m) →
+            E612.Bank.share u v m (2 * (h - k) - E612.Reef.tag r A B)
+@E612.Basin.intervalShare : ∀ {r A B h k m u v X Y M N : Int},
+  80 ≤ r →
+    1 ≤ B →
+      E612.Bridge.sector r A B →
+        E612.Lake.Below r A B X Y M N h →
+          E612.Basin.excludes r X Y (E612.Basin.effective k u v m) (h - M) →
+            E612.Bank.share u v m (2 * (h - k) - E612.Reef.tag r A B)
+@E612.Basin.area : ∀ {r k X Y : Int},
+  80 ≤ r →
+    2 * X + Y ≤ 20 * r → E612.Basin.pool r X Y ≤ 10010 * 111 * r → 50 * (k + 3) ≤ 11 * r → E612.Basin.test r X Y k
+@E612.Basin.atStart : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N → 6 * r < 5 * B → 6 * r < 5 * D ∧ 2 ≤ w
+@E612.Basin.necessary : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  80 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                    ∃ A B X Y C D h k y z R p q w N I j,
+                      E612.Basin.Fail r A B X Y C D h k y z R p q w ∧
+                        E612.Lake.Below r A B X Y h N h ∧ E612.Lake.Descent r X Y C D k I j
+E612.Basin.limitAtPeak : E612.Lake.Descent 80 436 130 262 257 13 13 15 ∧
+  E612.Bank.Window 80 257 262 1637 268 251 5 16 5 ∧ ¬E612.Basin.test 80 436 130 (E612.Basin.effective 13 5 17 (-1))
+'E612.Basin.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.tollRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.topPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.liftRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.exampleGone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.sl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.flag13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.good13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.follow13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.sameLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.broad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.slopeMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.floor13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.openFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.firstTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.exact80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.mask9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.strongLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.maskLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.warmLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.warmMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.backMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.frontMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.payGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.payLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.poolStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.nextEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.shieldWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.poolOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.firstPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.not11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.contactPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.delay11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.tiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.budgetFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.limit80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.floorPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.start80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.belowZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.rule80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.paid80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.nearPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.farPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.enoughShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.passes' does not depend on any axioms
+'E612.Basin.prices80' does not depend on any axioms
+'E612.Basin.rankFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.reachTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.sectorShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.intervalShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.highStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.reach4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.feeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.lowSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.smallPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.lastPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.rightContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.atStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.nextCut' does not depend on any axioms
+'E612.Basin.nextShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.price436' does not depend on any axioms
+'E612.Basin.suffix80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.limitAtPeak' depends on axioms: [propext, Classical.choice, Quot.sound]

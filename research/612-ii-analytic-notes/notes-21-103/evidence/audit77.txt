@@ -1,0 +1,82 @@
+@E612.Gulf.step : ∀ {r t p w b K x q : Int},
+  1 ≤ p →
+    1 ≤ q →
+      1 ≤ w →
+        1 ≤ K →
+          K ≤ r →
+            1 ≤ x ∧ x ≤ K * p ∧ x ≤ 2 * (t * (3 * r - 1)) →
+              1 ≤ b + q - p ∧ b + q - p ≤ K * w ∧ b + q - p ≤ 2 * (t * (3 * r - 1)) →
+                1 ≤ t * (3 * r - 1) + p - x - b ∧
+                    t * (3 * r - 1) + p - x - b ≤ (2 * r - K) * q ∧
+                      t * (3 * r - 1) + p - x - b ≤ 2 * (t * (3 * r - 1)) →
+                  E612.Large.Walk r t x b (x + w - q) (b + q - p) (p + q + w - 3 * t)
+@E612.Gulf.pairGap : ∀ {r t n P b H X Z A B : Int},
+  E612.Seat.Setup r t P H b →
+    0 ≤ n →
+      X + Z + (P - 1) * n = b →
+        b - X ≤ (2 * r - H) * P →
+          b - Z ≤ (2 * r - H) * P →
+            2 * (1 - t + (2 * P + 1 - 3 * t) * n) + A + B < 0 →
+              E612.Large.Walk r t X H H X A → E612.Large.Walk r t Z H H Z B → E612.Large.Counter r t
+@E612.Gulf.short : ∀ {r t j J : Int}, 4 ≤ r → 1 ≤ t → E612.Gulf.option r t j J → E612.Large.Counter r t
+@E612.Gulf.small : ∀ {r t : Int}, 4 ≤ r → r ≤ 15 → 103 ≤ t → E612.Large.Counter r t
+@E612.Gulf.cycle : ∀ {r t n P p w b H C j K A k : Int},
+  E612.Gulf.Ramp r t n P p w b H C j K →
+    E612.Seat.Setup r t P H A →
+      0 ≤ k →
+        2 * (2 * n * P + C + H) + (P - 1) * k = A →
+          A - (2 * n * P + C + H) ≤ (2 * r - H) * P →
+            1 - t + (2 * P + 1 - 3 * t) * k + 2 * n * (3 * b - 3 * t) + 2 * n * P + C < 0 → E612.Large.Counter r t
+@E612.Gulf.finish : ∀ {r t n P p w b H e C j K F : Int},
+  E612.Gulf.Data r t n P p w b H C e F →
+    1 ≤ K →
+      K ≤ r →
+        -3 ≤ j →
+          2 * n * j ≤ C →
+            H + 2 * n * P + C ≤ K * p ∧ 2 * H + 2 * n * P + C - 2 * n * (p - b) ≤ 2 * K * w →
+              t * (3 * r - 1) + p - 2 * H - 2 * n * P - C + 2 * (n - 1) * (p - b) ≤ (2 * r - K) * (b + P + j) →
+                E612.Large.Counter r t
+@E612.Gulf.wide : ∀ {r t n P p w b H e C F : Int},
+  E612.Gulf.Data r t n P p w b H C e F → r ≤ 14 * n ∨ r ≤ 43 → 11 * n ≤ r → E612.Large.Counter r t
+@E612.Gulf.long : ∀ {r t : Int}, 22 ≤ r → r ≤ 30 ∨ 33 ≤ r → 103 ≤ t → E612.Large.Counter r t
+@E612.Gulf.gap : ∀ {r t : Int}, 16 ≤ r → r ≤ 21 ∨ r = 31 ∨ r = 32 → 103 ≤ t → E612.Large.Counter r t
+@E612.Gulf.allLarge : ∀ {r t : Int}, 3 ≤ r → 103 ≤ t → E612.Large.Counter r t
+'E612.Gulf.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.pairGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.r32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Gulf.allLarge' depends on axioms: [propext, Classical.choice, Quot.sound]

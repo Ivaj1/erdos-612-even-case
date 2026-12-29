@@ -1,0 +1,4 @@
+r 120 short directed arcs 87 link length 304 D 958 upper 568 lower 574 contradiction margin 6 negative gaps for new price (length, scaled cost) [(298, -61296)]
+r 193 short directed arcs 137 link length 493 D 1534 upper 906 lower 916 contradiction margin 10 negative gaps for new price (length, scaled cost) [(481, -96910)]
+r 500 short directed arcs 355 link length 1276 D 3982 upper 2346 lower 2374 contradiction margin 28 negative gaps for new price (length, scaled cost) [(1246, -248120)]
+r 2000 short directed arcs 1425 link length 5086 D 15977 upper 9406 lower 9524 contradiction margin 118 negative gaps for new price (length, scaled cost) [(4984, -986864)]

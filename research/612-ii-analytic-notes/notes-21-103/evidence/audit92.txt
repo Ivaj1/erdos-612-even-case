@@ -1,0 +1,76 @@
+@E612.Crest.fast : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 →
+      L ≤ x →
+        E612.Crest.zone r x L →
+          10 * (27 - p - q - w) ≤ 2 * q - p - w ∧
+            (2 * q - p - w < 19 * (27 - p - q - w) → q = 14 ∧ p + w = 12 ∨ 15 ≤ q ∧ q ≤ 19 ∧ p + w = 25 - q)
+@E612.Crest.transport : ∀ {r A B b M : Int}, E612.Crest.start r A B b M → E612.Sea.funded r A B b
+@E612.Crest.top : ∀ {r A B b : Int}, E612.Crest.bright r A B → 2 * (A - B) ≤ 19 * b → E612.Sea.funded r A B b
+E612.Crest.arrival : ∀ (k : Int),
+  4 ≤ k →
+    E612.Lake.Below (1000 * k) (13094 * k - 12) (812 * k - 1) (6700 * k) (1475 * k) (347 * k - 1) 0 (347 * k - 1) ∧
+      E612.Bank.Window (1000 * k) (1475 * k) (6700 * k) (18825 * k) (1475 * k + 6) (6700 * k - 13) 9 15 2
+E612.Crest.compareTests : ∀ (k : Int),
+  4 ≤ k →
+    have b := 2 * (347 * k - 1) - E612.Reef.tag (1000 * k) (13094 * k - 12) (812 * k - 1);
+    ¬E612.Quay.tested (1000 * k) (6700 * k) (1475 * k) b ∧ E612.Sea.ticket3 (1000 * k) (6700 * k) (1475 * k) b
+E612.Crest.examplePay : ∀ (k : Int),
+  4 ≤ k →
+    have b := 2 * (347 * k - 1) - E612.Reef.tag (1000 * k) (13094 * k - 12) (812 * k - 1);
+    694 * k - 9 ≤ b ∧
+      b ≤ 694 * k - 2 ∧
+        5 * b < 4 * (1000 * k) ∧
+          E612.Crest.ready (1000 * k) (6700 * k) (1475 * k) b ∧ E612.Sea.funded (1000 * k) (6700 * k) (1475 * k) b
+@E612.Crest.residual : ∀ {r : Int},
+  300 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      b < 2 * r ∧
+                                        33 * r - 1000 < 100 * b ∧
+                                          E612.Port.region r X Y b ∧
+                                            12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                              ¬E612.Shoal.safe r 25 3 X Y b ∧
+                                                ⋯ ∧
+                                                  ¬E612.Quay.tested r X Y b ∧
+                                                    ¬E612.Crest.ready r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Crest.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.finish10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.continueStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.rush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.compareTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.finance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.examplePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.relay' depends on axioms: [propext, Classical.choice, Quot.sound]

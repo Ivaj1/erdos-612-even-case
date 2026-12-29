@@ -1,0 +1,154 @@
+@E612.Mid.centralThird : ∀ {t r L x y z R p q w u : Int},
+  E612.Mid.Window t r L x y z R p q w → p + q + w ≤ 3 * t → u = 1 ∨ u = 2 → E612.Mid.good t r L x z R p q w 3 0 3 u
+@E612.Mid.middle : ∀ {t r L x y z R p q w : Int},
+  E612.Mid.Window t r L x y z R p q w → p + q + w ≤ 3 * t + 1 → E612.Mid.good t r L x z R p q w 6 9 8 3
+@E612.Mid.wings : ∀ {r L x y z R p q w u : Int},
+  E612.Mid.Window 9 r L x y z R p q w →
+    p + q + w ≤ 28 → u = 2758 ∨ u = 2796 → E612.Mid.good 9 r L x z R p q w 5554 8312 7608 u
+E612.Mid.contacts : E612.Mid.word 484 33 636 495 36 1 12 15 = true ∧
+  E612.Mid.word 1 2 1150 14 1 1 14 13 = true ∧
+    E612.Mid.word 1 430 731 8 414 10 17 1 = true ∧ E612.Mid.word 517 31 605 527 37 1 11 17 = true
+@E612.Mid.allSharp : ∀ {k d h u : Int},
+  (∀ {L x y z R p q w : Int},
+      E612.Mid.Window 9 43 L x y z R p q w →
+        p + q + w ≤ 28 → E612.Mid.good 9 43 L x z R p q w d h k u ∧ E612.Mid.good 9 43 L x z R p q w d h k (d - u)) →
+    2758 * d ≤ 5554 * u ∧ (2758 * d = 5554 * u → 5554 * h = 8312 * d ∧ 5554 * k = 7608 * d)
+@E612.Mid.noAll : ∀ {k d h u : Int},
+  0 < d →
+    2 * u = d →
+      (∀ {L x y z R p q w : Int},
+          E612.Mid.Window 9 43 L x y z R p q w → p + q + w ≤ 29 → E612.Mid.good 9 43 L x z R p q w d h k u) →
+        False
+E612.Mid.hinge : ∀ (a b c e : Int),
+  0 ≤ e → 3 * a ≤ 11 * b → 3 * b ≤ 11 * a → E612.Mid.sound (E612.Mid.spline a b c e) (E612.Mid.splinePay a b c e)
+@E612.Mid.polytope : ∀ {r L x y z R p q w : Int},
+  E612.Mid.Jump r L x y z R p q w → 29 ≤ p + q + w → E612.Mid.hull (p - w) (2 * q - p - w) (p + q + w - 27)
+E612.Mid.corners : E612.Mid.big 974 1000 268018 1000 974 1 27 1 = true ∧
+  E612.Mid.big 7150 121448 141410 7144 121438 17 11 1 = true ∧
+    E612.Mid.big 6374 127280 136357 6364 127271 20 10 1 = true ∧
+      E612.Mid.big 5017 130000 135000 5000 129992 26 9 1 = true ∧
+        E612.Mid.big 7127 131313 131588 7098 131307 37 8 2 = true ∧
+          E612.Mid.big 11028 128345 130653 11001 128340 35 8 3 = true
+@E612.Mid.optimal : ∀ {a b K : Int},
+  (∀ {r L x y z R p q w : Int},
+      E612.Mid.Jump r L x y z R p q w → 29 ≤ p + q + w → a * (p - w) + b * (2 * q - p - w) ≤ K * (p + q + w - 27)) ↔
+    E612.Mid.faces a b K ∧ E612.Mid.faces (-a) b K
+@E612.Mid.telescope : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k' : Nat} {P : E612.Mid.Price} {K : Int},
+  E612.Mid.small r K P →
+    E612.Mid.lips r K P →
+      E612.Ledger.Word r a u →
+        E612.Spine.chain r a i k' →
+          P (a (i + 3 * k' + 1)) (a (i + 3 * k')) - P (a (i + 1)) (a i) ≤ K * E612.Spacing.rent u i (3 * k')
+@E612.Mid.criterion : ∀ {r : Int} {a u : E612.Ledger.Seq} {n' : Nat} {P : E612.Mid.Price} {K : Int},
+  0 < K →
+    E612.Mid.bank r K P →
+      E612.Mid.small r K P →
+        E612.Mid.lips r K P →
+          16 ≤ r →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.per n' a → E612.HalfCore.per n' u → 9 * r * ↑n' ≤ E612.HalfCore.total a 0 n'
+@E612.Mid.byMidpoint : ∀ {r : Int} {a u : E612.Ledger.Seq} {n' : Nat} {F : E612.Mid.Price} {g : E612.Mid.Charge}
+  {K : Int},
+  0 < K →
+    E612.Mid.bank r K (E612.Mid.price F) →
+      E612.Mid.sound F g →
+        E612.Mid.budget r K g →
+          E612.Mid.lips r K (E612.Mid.price F) →
+            16 ≤ r →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u →
+                      E612.HalfCore.per n' a → E612.HalfCore.per n' u → 9 * r * ↑n' ≤ E612.HalfCore.total a 0 n'
+@E612.Mid.falling : ∀ {r k : Int} {P : E612.Mid.Price} {K c : Int},
+  E612.Mid.zone r k c →
+    0 < K →
+      E612.Mid.bank r K P →
+        E612.Mid.small r K P →
+          10 * E612.Mid.skew P (45984 * k - 5) (13702 * k - 3) <
+            (32282 * k - 2) * E612.Mid.skew P (29843 * k + 1) (29843 * k - 9)
+@E612.Mid.excludeEventually : ∀ {r : Int} {P : E612.Mid.Price} {K : Int},
+  1730000 ≤ r → 0 < K → E612.Mid.bank r K P → E612.Mid.small r K P → E612.Mid.radialConvex r P → False
+@E612.Mid.cubicShape : ∀ {r : Int} (a b c d : Int),
+  0 ≤ d → E612.Mid.radialConvex r (E612.Mid.price (E612.Mid.poly a b c d))
+@E612.Mid.hingeShape : ∀ {r : Int} (a b c e : Int),
+  0 ≤ e → 0 ≤ a + b → E612.Mid.radialConvex r (E612.Mid.price (E612.Mid.spline a b c e))
+'E612.Mid.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.easier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.middleSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.sharpSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.wings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.centralThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.contacts' does not depend on any axioms
+'E612.Mid.windows' does not depend on any axioms
+'E612.Mid.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.allSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.noAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.polytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.corners' does not depend on any axioms
+'E612.Mid.actual' does not depend on any axioms
+'E612.Mid.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.largePayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.byMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.oddBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.existsZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.link12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.redCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.excludeEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.sumShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.cubicShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.sqpMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.effMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mid.hingeShape' depends on axioms: [propext, Classical.choice, Quot.sound]

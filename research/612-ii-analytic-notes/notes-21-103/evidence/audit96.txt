@@ -1,0 +1,98 @@
+@E612.Rung.width : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w → L ≤ x → E612.Crest.zone r x L → p + q + w ≤ 26 → 4 * (x - L) ≤ 21 * r
+@E612.Rung.change : ∀ {r L x y z R p q w b : Int},
+  E612.Hill.Step r L x y z R p q w →
+    L ≤ x →
+      p + q + w ≤ 26 →
+        E612.Rung.high r x L b →
+          2 * q - p - w < 19 * (27 - p - q - w) →
+            E612.Rung.middle r x L b ∨ 4 * (x - L + 19 * (27 - p - q - w) - (2 * q - p - w)) + 3 * r ≤ 38 * b
+@E612.Rung.highPay : ∀ {r A B b : Int}, E612.Rung.high r A B b → E612.Sea.funded r A B b
+@E612.Rung.full : ∀ {r A B b : Int}, E612.Crest.zone r A B → 12 * r ≤ 19 * b → E612.Sea.funded r A B b
+@E612.Rung.price : ∀ {r A B : Int},
+  16 ≤ r → E612.Bridge.sector r A B → B + 6 ≤ 2 * r → 27 * r - 32 ≤ 2 * A + B → E612.Reef.tag r A B = 7
+E612.Rung.arrival : ∀ (k : Int),
+  100 ≤ k →
+    E612.Lake.Below (1000 * k) (13133 * k - 12) (734 * k - 1) (6309 * k) (1300 * k) (314 * k - 1) 0 (314 * k - 1) ∧
+      E612.Bank.Window (1000 * k) (1300 * k) (6309 * k) (19391 * k) (1300 * k + 6) (6309 * k - 13) 9 15 2
+E612.Rung.compare : ∀ (k : Int),
+  100 ≤ k →
+    have b := 2 * (314 * k - 1) - E612.Reef.tag (1000 * k) (13133 * k - 12) (734 * k - 1);
+    ¬E612.Stair.zone (1000 * k) (6309 * k) (1300 * k) b ∧
+      19 * b < 12 * (1000 * k) ∧
+        E612.Rung.high (1000 * k) (6309 * k) (1300 * k) b ∧ E612.Sea.funded (1000 * k) (6309 * k) (1300 * k) b
+@E612.Rung.remained : ∀ {r : Int},
+  26 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      ¬E612.Crest.ready r X Y b ∧ ¬E612.Rung.test r X Y b ∧ ¬E612.Sea.funded r X Y b
+@E612.Rung.residual : ∀ {r : Int},
+  300 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      b < 2 * r ∧
+                                        33 * r - 1000 < 100 * b ∧
+                                          E612.Port.region r X Y b ∧
+                                            12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                              ¬E612.Shoal.safe r 25 3 X Y b ∧
+                                                ⋯ ∧
+                                                  ¬E612.Quay.tested r X Y b ∧
+                                                    ¬E612.Crest.ready r X Y b ∧
+                                                      ¬E612.Rung.test r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Rung.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.midPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.highPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

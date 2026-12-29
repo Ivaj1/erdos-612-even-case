@@ -1,0 +1,23 @@
+CliffBase.lean:18:56: warning: The syntax is now `structure S : Type extends P` rather than `structure S extends P : Type`
+
+Note: The purpose of this change is to accommodate `structure S extends toP : P` syntax for naming parent projections.
+
+CliffCross.lean:55:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+
+LagoonSheets.lean:135:50: warning: This simp argument is unused:
+  area
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pay7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+PortPrice.lean:36:30: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

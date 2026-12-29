@@ -1,0 +1,52 @@
+E612.Lane.Cascade.choose : ∀ (r : Int),
+  ∃ c H a,
+    E612.Lane.Cascade.Near r c ∧ 1 ≤ H ∧ H ≤ 6 ∧ 16 * a = 11 * (3 * r - 1) + 1 - 3 * H - 2 * E612.Lane.Cascade.D c
+@E612.Lane.Cascade.checks : ∀ {r n H : Int} {c : E612.Lane.Cascade.Cuts},
+  500 ≤ r →
+    E612.Lane.Cascade.Near r c →
+      1 ≤ H →
+        H ≤ 6 →
+          16 * n = 11 * (3 * r - 1) + 1 - 3 * H - 2 * E612.Lane.Cascade.D c →
+            0 ≤ n ∧
+              11 * (3 * r - 1) + 1 - H - (E612.Lane.Cascade.D c + H) ≤ (2 * r - H) * 17 ∧
+                1 - 11 + (2 * 17 + 1 - 3 * 11) * n - 2 * E612.Lane.Cascade.gain c < 0
+@E612.Lane.Cascade.row1 : ∀ {r H : Int} {c : E612.Lane.Cascade.Cuts},
+  500 ≤ r →
+    E612.Lane.Cascade.Near r c →
+      1 ≤ H →
+        H ≤ 6 →
+          E612.Large.Walk r 11 (E612.Lane.Cascade.X0 c H) (E612.Lane.Cascade.B0 c H) (E612.Lane.Cascade.X1 c H)
+            (E612.Lane.Cascade.B1 c H) (c.c1 * (16 + 18 + 1 - 3 * 11))
+@E612.Lane.Cascade.row20 : ∀ {r H : Int} {c : E612.Lane.Cascade.Cuts},
+  500 ≤ r →
+    E612.Lane.Cascade.Near r c →
+      1 ≤ H →
+        H ≤ 6 →
+          E612.Large.Walk r 11 (E612.Lane.Cascade.X19 c H) (E612.Lane.Cascade.B19 c H) (E612.Lane.Cascade.X20 c H)
+            (E612.Lane.Cascade.B20 c H) ((c.c20 - c.c19) * (5 + 20 + 5 - 3 * 11))
+@E612.Lane.Cascade.eleven : ∀ {r : Int}, 500 ≤ r → E612.Large.Counter r 11
+'E612.Lane.Cascade.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.row20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lane.Cascade.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

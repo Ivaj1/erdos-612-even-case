@@ -1,0 +1,131 @@
+@E612.Lagoon.all : ∀ {r L x A B M N : Int}, E612.Lake.Below r x L A B M N 0 → 2 * (x - A) - 17 * (B - L) ≤ 17 * M
+@E612.Lagoon.sharp : ∀ {k : Int},
+  1 ≤ k → E612.Lake.Below (1000 * k) (4500 * k) (250 * k) (4449 * k) (256 * k) 0 (3 * k) 0
+@E612.Lagoon.bound : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N → 2 * (A - C) + 17 * k ≤ 17 * (D - B)
+@E612.Lagoon.residual : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    (17 * (q - p) - 2 * (q - w)) * k ≤ (17 * (D - B) - 2 * (A - C)) * (27 - p - q - w)
+@E612.Lagoon.estimate : ∀ {r L x A B M N : Int},
+  16 ≤ r →
+    E612.Lake.Below r x L A B M N 0 →
+      2 * x ≤ 15 * r → 576 * (x - A) - 2016 * M ≤ E612.Lagoon.g7 r B - E612.Lagoon.g7 r L
+@E612.Lagoon.charged : ∀ {r p q w A B C D k N v : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    2 * A ≤ 15 * r →
+      v = 27 - p - q - w →
+        576 * (v * A - k * (q - w)) + E612.Lagoon.g7 (v * r) (v * B + k * (q - p)) ≤ v * (576 * C + E612.Lagoon.g7 r D)
+@E612.Lagoon.reduce : ∀ {r A B C D k N : Int} {o : Nat},
+  E612.Lake.Descent r A B C D k N o → 2 * A ≤ 15 * r → E612.Lagoon.Sweep r A B C D k
+@E612.Lagoon.criterion : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Lagoon.arrivals r → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Lagoon.orderFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.upperSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lowQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.unusual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.clear' depends on axioms: [propext]
+'E612.Lagoon.stepArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.prepaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.append' depends on axioms: [propext]
+'E612.Lagoon.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.nextOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.payPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.areaMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.areaBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift1c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift2c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift4c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift5a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift5b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift5c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift6a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift6b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift7a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.lift7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.safe7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.change7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.ok7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.zeroNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.freeEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bank.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.low' depends on axioms: [propext, Classical.choice, Quot.sound]

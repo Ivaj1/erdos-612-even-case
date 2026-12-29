@@ -1,0 +1,47 @@
+@E612.Twin.choose : ∀ {r t : Int},
+  500 ≤ r →
+    t ≤ 143 → 50 ≤ t ∧ t % 2 = 0 ∨ 67 ≤ t ∧ t % 2 = 1 → ∃ n P p w b H e C j, E612.Twin.Params r t n P p w b H e C j
+@E612.Twin.exterior : ∀ {r t n P p w b H e C j : Int},
+  E612.Twin.Params r t n P p w b H e C j →
+    (2 * r - 1) * P = t * (3 * r - 1) + e ∧
+      2 * (2 * n * P + C + H) + (P - 1) * (2 * r - 1 - 4 * n) = t * (3 * r - 1) + 1 - H ∧
+        1 - t + (2 * P + 1 - 3 * t) * (2 * r - 1 - 4 * n) + 2 * n * (3 * b - 3 * t) + 2 * n * P + C < 0
+@E612.Twin.support : ∀ {r t n P p w b H e C j : Int},
+  E612.Twin.Params r t n P p w b H e C j →
+    2 * (2 * n * P + C + H) ≤ 13 * n * p ∧ 2 * H + 2 * n * P + C - 2 * n * (p - b) ≤ 13 * n * w
+@E612.Twin.central : ∀ {r t n P p w b H e C j K : Int},
+  E612.Twin.Params r t n P p w b H e C j →
+    2 * K ≤ 13 * n + 3 → t * (3 * r - 1) + p - 2 * H - (2 * n * P + C) + 2 * n * (p - b) ≤ (2 * r - K) * (P + b + j)
+@E612.Twin.enter : ∀ {r t n P p w b H e C D j x y m u v : Int},
+  E612.Twin.Params r t n P p w b H e C j →
+    2 * D = 2 * n * P + C →
+      1 ≤ m →
+        m ≤ n →
+          m * (P + j) ≤ u →
+            u ≤ D →
+              (n - m) * (P + j) ≤ D - u →
+                P + j ≤ v →
+                  (m - 1) * (P + j) ≤ u - v →
+                    x = H + D + u - (n - m) * (p - b) →
+                      y = H + D - u - (n - m) * (p - b) → E612.Lane.tests r t p (b + v) w x y
+@E612.Twin.arm : ∀ {r t n P p w b H e C D j m u : Int},
+  E612.Twin.Params r t n P p w b H e C j →
+    2 * D = 2 * n * P + C →
+      1 ≤ m →
+        m ≤ n →
+          m * (P + j) ≤ u →
+            u ≤ D →
+              (n - m) * (P + j) ≤ D - u →
+                E612.Large.Walk r t (H + D + u - (n - m) * (p - b)) (H + D - u - (n - m) * (p - b))
+                  (H + D - n * (p - b)) (H + D - n * (p - b)) (m * (3 * b - 3 * t) + u)
+@E612.Twin.negative : ∀ {r t : Int},
+  500 ≤ r → t ≤ 143 → 50 ≤ t ∧ t % 2 = 0 ∨ 67 ≤ t ∧ t % 2 = 1 → E612.Large.Counter r t
+'E612.Twin.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Twin.negative' depends on axioms: [propext, Classical.choice, Quot.sound]

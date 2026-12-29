@@ -1,0 +1,6 @@
+@E612.Chords.withNinth : ∀ {r t : Int},
+  500 ≤ r → 1 ≤ t → E612.Chords.priceNinth r → ¬E612.Large.Counter r 9 → (¬E612.Large.Counter r t ↔ t ≤ 9)
+def E612.Chords.priceNinth : Int → Prop :=
+fun r => ∃ f, E612.Ninth.limit r f ∧ E612.Ninth.splitAll r f
+'E612.Chords.useNinth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Chords.withNinth' depends on axioms: [propext, Classical.choice, Quot.sound]

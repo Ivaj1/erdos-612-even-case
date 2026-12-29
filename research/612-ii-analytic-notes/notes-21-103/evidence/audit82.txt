@@ -1,0 +1,83 @@
+@E612.Sound.reach : ∀ {r y z R p q w A B C D b k N : Int} {o : Nat},
+  E612.Lake.Descent r A B C D k N o →
+    E612.Bank.Window r D C y z R p q w →
+      R ≤ z →
+        ↑(b - 2 * k) < E612.Sea.bill (C - D) (z - R) (p + q + w - 27) →
+          ∃ ξ κ, E612.Sound.Track r (E612.Sound.W A B) (E612.Sound.diff A B) ξ 0 κ ∧ ↑b < 2 * κ
+@E612.Sound.improve : ∀ {r : Int} {ξ η κ μ ν : Rat} {G T P Q : Rat → Rat},
+  E612.Sound.Estimate r ξ η μ ν κ G T →
+    E612.Sound.Improve r κ G T P Q → P 0 ≤ ξ → Q κ ≤ ν → E612.Sound.Estimate r ξ η μ ν κ P Q
+@E612.Sound.limitBase : ∀ {r p q w : Int} {θ ξ α β κ φ : Rat},
+  E612.Sea.Kind p q w →
+    E612.Sound.Base r ξ κ θ → 0 ≤ α → 0 ≤ β → 0 ≤ φ → E612.Sound.link r ξ κ p q w α β φ → E612.Sound.room p q w α β φ
+@E612.Sound.startBound : ∀ {r : Int} {θ ξ η κ μ : Rat} {P : E612.Sound.Profile},
+  E612.Sound.Track r ξ η μ 0 κ → E612.Sound.Base r ξ κ θ → E612.Sound.Iteration P → κ * P.T 0 ≤ η
+@E612.Sound.upper : ∀ {r A B b : Int} {θ : Rat},
+  E612.Sound.checkpoint2 →
+    16 ≤ r →
+      2 * A ≤ 15 * r →
+        0 ≤ θ → θ ≤ 1 → 80 * θ ≤ ↑r → 12 * ↑r + 41 * θ ≤ E612.Sound.W A B → ↑r - 9 * θ ≤ ↑b → E612.Sea.funded r A B b
+@E612.Sound.near : ∀ {r A B b : Int},
+  E612.Sound.checkpoint2 →
+    16 ≤ r →
+      2 * A ≤ 15 * r →
+        r - 9 ≤ b →
+          71 * r ≤ 80 * b → 12 * r ≤ A + 10 * B → 41 * (r - b) ≤ 9 * (A + 10 * B - 12 * r) → E612.Sea.funded r A B b
+@E612.Sound.family : ∀ {k : Int},
+  40 ≤ k →
+    E612.Sound.checkpoint →
+      E612.Sea.funded (2 * k) (14 * k + 1) (k + 4) (2 * (k - 1) - E612.Reef.tag (2 * k) (26 * k - 9) (2 * k - 1))
+E612.Sound.partOne : E612.Sound.checkpoint2 → E612.Sound.checkpoint
+@E612.Sound.outside : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  E612.Sound.checkpoint2 → E612.HalfCore.total a 0 n < r * 9 * ↑n → E612.Sound.escape r
+'E612.Sound.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.castTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.ratioZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.ratioOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.limitBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.flex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.startBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.partOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.protectedPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.coverAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sound.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.wideStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.surge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.widePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.midPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.surface83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]

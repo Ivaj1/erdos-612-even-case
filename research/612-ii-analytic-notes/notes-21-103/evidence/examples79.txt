@@ -1,0 +1,3 @@
+X=465 Y=112 k=15 Z=8863/4 G=11527/4 d=94 t=1617 b=50 lower=28869/13 paid=True
+X=451 Y=120 k=14 Z=9085/4 G=11601/4 d=95 t=1641 b=54 lower=2289 paid=True
+X=436 Y=130 k=13 Z=2370 G=2962 d=101 t=1660 b=54 lower=2332 paid=False

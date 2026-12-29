@@ -1,0 +1,70 @@
+import MoorJoin
+#check @E612.Moor.select
+#check @E612.Moor.choose
+#check @E612.Moor.below
+#check @E612.Moor.reduce
+#check @E612.Moor.nineWords
+#print axioms E612.Moor.view
+#print axioms E612.Moor.enlarge
+#print axioms E612.Moor.clear
+#print axioms E612.Moor.loss15
+#print axioms E612.Moor.loss16
+#print axioms E612.Moor.loss17
+#print axioms E612.Moor.loss18
+#print axioms E612.Moor.payment
+#print axioms E612.Moor.endBound
+#print axioms E612.Moor.atLeft
+#print axioms E612.Moor.atRight
+#print axioms E612.Moor.rate
+#print axioms E612.Moor.front
+#print axioms E612.Moor.convex
+#print axioms E612.Moor.margin
+#print axioms E612.Moor.shallowWorks
+#print axioms E612.Moor.shallowLeaves
+#print axioms E612.Moor.deepWorks
+#print axioms E612.Moor.deepLeaves
+#print axioms E612.Moor.deepMass
+#print axioms E612.Moor.plan
+#print axioms E612.Moor.point
+#print axioms E612.Moor.peak
+#print axioms E612.Moor.ceiling
+#print axioms E612.Moor.origin
+#print axioms E612.Moor.units
+#print axioms E612.Moor.limits
+#print axioms E612.Moor.mix
+#print axioms E612.Moor.between
+#print axioms E612.Moor.transit
+#print axioms E612.Moor.realize
+#print axioms E612.Moor.flat
+#print axioms E612.Moor.level
+#print axioms E612.Moor.valid
+#print axioms E612.Moor.move
+#print axioms E612.Moor.sliceStep
+#print axioms E612.Moor.cat
+#print axioms E612.Moor.follow
+#print axioms E612.Moor.ticket
+#print axioms E612.Moor.collect
+#print axioms E612.Moor.finalStep
+#print axioms E612.Moor.toBill
+#print axioms E612.Moor.covered
+#print axioms E612.Moor.relabel
+#print axioms E612.Moor.choose
+#print axioms E612.Moor.finalChoice
+#print axioms E612.Moor.coords
+#print axioms E612.Moor.coordsD
+#print axioms E612.Moor.coordsH
+#print axioms E612.Moor.coordsZ
+#print axioms E612.Moor.centralFit
+#print axioms E612.Moor.centralHit
+#print axioms E612.Moor.centralLane
+#print axioms E612.Moor.centralEnd
+#print axioms E612.Moor.lowerFit
+#print axioms E612.Moor.lowerHit
+#print axioms E612.Moor.lowerLane
+#print axioms E612.Moor.lowerEnd
+#print axioms E612.Moor.select
+#print axioms E612.Moor.below
+#print axioms E612.Moor.reduce
+#print axioms E612.Moor.nineWords
+#print axioms E612.Cliff.covered
+#print axioms E612.Flint.nine

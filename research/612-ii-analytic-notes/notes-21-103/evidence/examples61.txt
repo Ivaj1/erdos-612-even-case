@@ -1,0 +1,8 @@
+Lowest coefficient at each degree 34226159/2500 -364116/625 19232459/2500 10730101/2500 7067671/10000 8471/300 -1/4
+rank 6 step (3, 13, 3) cost -1 margin 17/3
+rank 8 step (10, 8, 1) cost 6 margin 153/40
+rank 12 step (7, 10, 1) cost -4 margin 0
+rank 6 step (3, 11, 3) cost -11 margin 3859/450
+rank 5 step (3, 12, 4) cost -1 margin -2/5
+rank 4 step (4, 11, 4) cost -1 margin -1
+rank 3 step (4, 11, 4) cost -2 margin -7/5

@@ -1,0 +1,108 @@
+@E612.Wave.seven : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    p + q + w < 27 → E612.Wave.Position r x L p q w k A B → 6 ≤ A → E612.Wave.hard p q w ∧ A < 15 / 2
+@E612.Wave.spill : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Wave.Position r x L p q w k A B →
+      1000 ≤ r → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 27) + ↑(E612.Wave.error p q w) / 1000
+@E612.Wave.dominates : ∀ {p q w : Int} {c d : Rat} {p' w' : Int},
+  p ≤ p' →
+    w ≤ w' →
+      E612.Wave.balanced c d →
+        E612.Wave.rate p q w c d ≤ E612.Wave.cost p q w → E612.Wave.rate p' q w' c d ≤ E612.Wave.cost p' q w'
+@E612.Wave.lowStop : ∀ {p q w : Int} {c : Rat},
+  E612.Wave.Red p q w → E612.Wave.stop p q w c → -9 / 26 ≤ c ∧ (c < -3 / 10 → q = 14 ∧ w = 1 ∧ p ≤ 2)
+@E612.Wave.smallStop : ∀ {p q w : Int} {c A B : Rat},
+  E612.Wave.Red p q w →
+    E612.Wave.stop p q w c →
+      (↑q - ↑p - ↑w) * A < ↑p * (2 * ↑q - 27) →
+        0 ≤ B ∧ B ≤ A → c < -3 / 10 → 11 * A < 2 ∧ 14 * A < 3 * (A + B + 1) ∧ 14 * B < 3 * (A + B + 1)
+@E612.Wave.stopEdge : ∀ {p q w : Int} {c d : Rat},
+  E612.Wave.Red p q w →
+    E612.Wave.stop p q w c →
+      0 ≤ d → (c < -3 / 10 → E612.Wave.rate 3 14 3 c d ≤ E612.Wave.cost 3 14 3) → -3 ≤ 10 * c + 4 * d
+@E612.Wave.scaleLine : ∀ {p q w : Int} {c h : Rat},
+  E612.Wave.Red p q w → E612.Wave.stop p q w h → c ≤ h → E612.Wave.rate p q w c (1 / 2) ≤ E612.Wave.cost p q w
+@E612.Wave.exitLeft : ∀ {p q w : Int} {a b c d : Rat},
+  E612.Wave.Red p q w →
+    E612.Wave.balanced a b →
+      E612.Wave.rate p q w a b = E612.Wave.cost p q w →
+        d ≤ b → 0 ≤ d → ↑p * (c - a) = (↑q - ↑p) * (b - d) → -3 ≤ 10 * c + 4 * d
+@E612.Wave.enterRight : ∀ {p q w : Int} {a b c d : Rat},
+  E612.Wave.Red p q w →
+    w < p →
+      E612.Wave.balanced a b →
+        E612.Wave.rate p q w c d = E612.Wave.cost p q w →
+          b ≤ d → (↑q - ↑w) * (c - a) = ↑w * (b - d) → -3 ≤ 10 * c + 4 * d
+@E612.Wave.edgeFromRight : ∀ {p q w : Int} {c d h : Rat},
+  E612.Wave.Red p q w → E612.Wave.stop p q w h → c ≤ h → E612.Wave.rate p q w c d = E612.Wave.cost p q w → d ≤ 1 / 2
+@E612.Wave.interposed : ∀ {a b c d h k : Rat},
+  E612.Wave.balanced a b → E612.Wave.balanced h k → a ≤ c → c ≤ h → b ≤ d → d ≤ k → c ≤ d → E612.Wave.balanced c d
+@E612.Wave.vertex : ∀ {a b c d h k : Rat},
+  0 ≤ a → 0 ≤ b → 0 < a + b → a * c + b * d ≤ a * h + b * k → (h < c → k ≤ d) → (a = 0 → k < d ∨ c ≤ h) → c ≤ h
+@E612.Wave.localCone : ∀ {p q w : Int} {a b c d A B k : Rat},
+  E612.Wave.Red p q w →
+    E612.Wave.rate p q w c d ≤ E612.Wave.cost p q w →
+      0 ≤ k → A = a - k * (↑q - ↑w) → B = b + k * (↑q - ↑p) → c * (a - A) + d * (b - B) ≤ k * E612.Wave.cost p q w
+@E612.Wave.scaling : ∀ {a b d h j : Rat},
+  1000 ≤ a → 2 * d ≤ 27 * a → E612.Wave.Bound a b h → 0 ≤ j → b - 30 ≤ j → 4 * (d + (3 * a - 1) * h) ≤ a * j
+@E612.Wave.bank : ∀ {r L x : Int} {P : E612.Wave.Price},
+  1000 ≤ r →
+    E612.Wave.computed r P →
+      1 ≤ x → 1 ≤ L → E612.Mid.full r x L → P x L ≤ ↑(E612.Loop.arm r x L) ∧ -P x L ≤ ↑(E612.Loop.arm r L x)
+@E612.Wave.interval : ∀ {r L x y z R p q w : Int} {a b : Rat},
+  E612.Mid.Jump r L x y z R p q w → 1000 ≤ r → E612.Wave.Split r p q w a b → b ≤ a * E612.Wave.target r p q w
+@E612.Wave.amortize : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat} {P : E612.Wave.Price},
+  1000 ≤ r →
+    E612.Wave.computed r P →
+      E612.Wave.divided r P → E612.Ledger.Word r a u → E612.Spine.chain r a i k → 0 ≤ E612.Sweep.paid r a u i k
+@E612.Wave.lower : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} {P : E612.Wave.Price},
+  1000 ≤ r →
+    E612.Wave.computed r P →
+      E612.Wave.divided r P →
+        (∀ (i : Nat), 1 ≤ a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+              E612.HalfCore.Checks r a u →
+                E612.HalfCore.per n a → E612.HalfCore.per n u → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Wave.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.strictEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.edgeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.allHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.allFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.cheapWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.starter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.amortize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.lowStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.smallStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.stopEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.scaleLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.exitLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.enterRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.edgeFromRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.interposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wave.localCone' depends on axioms: [propext, Classical.choice, Quot.sound]

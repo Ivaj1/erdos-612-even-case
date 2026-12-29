@@ -1,0 +1,19 @@
+40 short affine tests passed
+affine bounds 255 slope and margin minima scaled by 1000 0 10
+rank 240 H 15 D 1620 G 138 k 279 length 1264 balance -2 full
+rank 241 H 15 D 1621 G 139 k 281 length 1270 balance -2 full
+rank 242 H 13 D 1625 G 140 k 283 length 1276 balance -2 full
+rank 250 H 13 D 1689 G 144 k 291 length 1318 balance -2 full
+rank 267 H 13 D 1804 G 154 k 311 length 1408 balance -2 full
+rank 305 H 9 D 2072 G 176 k 355 length 1612 balance -2 full
+rank 500 H 11 D 3426 G 291 k 579 length 2638 balance -4 full
+rank 501 H 9 D 3430 G 292 k 581 length 2644 balance -4 full
+rank 573 H 7 D 3925 G 334 k 665 length 3028 balance -4 full
+rank 999 H 5 D 6881 G 584 k 1156 length 5281 balance -7 full
+rank 1000 H 17 D 6885 G 585 k 1155 length 5278 balance -8 full
+rank 1057 H 11 D 7273 G 619 k 1223 length 5584 balance -8 full
+rank 10007 H 17 D 69281 G 5882 k 11542 length 52867 balance -77 full
+rank 20177 H 13 D 139727 G 11861 k 23272 length 106609 balance -153 full
+rank 10000007 H 9 D 69270011 G 5880002 k 11532868 length 52838605 balance -75715 endpoints
+rank 1000000000000013 H 7 D 6927000000000049 G 588000000000004 k 1153285714285733 length 5283857142857212 balance -7571428571428 endpoints
+direct controls passed

@@ -1,0 +1,4 @@
+def E612.Rays.priceShift : Int → Prop :=
+fun r => ∃ f, E612.Shift.computed r f ∧ E612.Shift.divided r f
+@E612.Rays.useShift : ∀ {r : Int}, 4600 ≤ r → E612.Rays.priceShift r → ¬E612.Large.Counter r 9
+'E612.Rays.useShift' depends on axioms: [propext, Classical.choice, Quot.sound]

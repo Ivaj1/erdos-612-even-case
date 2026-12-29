@@ -1,0 +1,113 @@
+@E612.Port.limit : ∀ {r A B c : Int},
+  16 ≤ r → 2 * (A - B) + 2 * E612.Beam.tunnel r A B ≤ (3 * r - 1) * c → E612.Reef.tag r A B + E612.Beam.tunnel r A B ≤ c
+E612.Port.sampleFunded : ∀ (k : Int),
+  2 ≤ k →
+    E612.Lake.Below (200 * k) (2560 * k) (160 * k) (1401 * k) (122 * k) (76 * k) 0 (76 * k) ∧
+      E612.Bank.Window (200 * k) (122 * k) (1401 * k) (3877 * k + 1) (122 * k + 5) (1401 * k - 14) 10 15 1 ∧
+        E612.Sea.funded (200 * k) (1401 * k) (122 * k) (152 * k - E612.Reef.tag (200 * k) (2560 * k) (160 * k))
+@E612.Port.before : ∀ {r y z R p q w A B h X Y N : Int},
+  E612.Lake.Below r A B X Y h N h →
+    E612.Bank.Window r Y X y z R p q w →
+      p + q + w ≤ 26 →
+        ∃ x L I,
+          E612.Port.Gains r A B x L I ∧
+            E612.Port.launch r x L X Y (h - I) N ∧
+              0 ≤ I ∧
+                I ≤ h ∧
+                  2 * A + B ≤ 2 * x + L + 25 * I ∧
+                    24 * E612.Port.rail r A B + 67 * (2 * A + B - 25 * I) ≤ 79 * (2 * x + L) + 324 * L
+@E612.Port.neutralOnly : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    80 ≤ r → p + q + w ≤ 27 → 0 < E612.Port.over r x L → p + q + w = 27 ∧ 15 ≤ q ∧ 7 ≤ p ∧ x ≤ 11 * (r - 1)
+@E612.Port.sloping : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    80 ≤ r →
+      L ≤ x → 0 < E612.Port.over r x L → E612.Port.ramp r x L - E612.Port.ramp r R z ≤ 40040 * 812 * (p + q + w - 27)
+@E612.Port.universal : ∀ {r y z R p q w A B h X Y N : Int},
+  E612.Bridge.sector r A B →
+    80 ≤ r →
+      1 ≤ B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Bank.Window r Y X y z R p q w →
+            p + q + w ≤ 26 →
+              40040 * (3678 * r - 28000) ≤ 100 * E612.Basin.pool r X Y + 40040 * 2030 * (2 * h - E612.Reef.tag r A B)
+E612.Port.corner : ∀ (k : Int),
+  2 ≤ k →
+    E612.Lake.Below (1000 * k) (13088 * k - 12) (824 * k - 1) (7005 * k) (610 * k) (404 * k - 1) 0 (404 * k - 1) ∧
+      E612.Bank.Window (1000 * k) (610 * k) (7005 * k) (19385 * k + 1) (610 * k + 5) (7005 * k - 14) 10 15 1
+E612.Port.gap : ∀ (k : Int),
+  2 ≤ k →
+    have b := 2 * (404 * k - 1) - E612.Reef.tag (1000 * k) (13088 * k - 12) (824 * k - 1);
+    ¬E612.Quay.tested (1000 * k) (7005 * k) (610 * k) b ∧ ¬E612.Sound.shielded (1000 * k) (7005 * k) (610 * k) b
+@E612.Port.limitRegion : ∀ {r : Int},
+  80 ≤ r →
+    E612.Bank.Window r (3 * r - 76) (3 * r - 60) (21 * r + 133) (3 * r - 68) (3 * r - 68) 6 14 6 ∧
+      E612.Port.region r (3 * r - 60) (3 * r - 76) 0 ∧ ¬E612.Sea.funded r (3 * r - 60) (3 * r - 76) 0
+@E612.Port.witness : ∀ {r : Int},
+  80 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ X Y y z R p q w b,
+                        Y ≤ X ∧
+                          E612.Bank.Window r Y X y z R p q w ∧
+                            p + q + w ≤ 26 ∧
+                              -7 ≤ b ∧
+                                b < 2 * r ∧
+                                  E612.Port.region r X Y b ∧ ¬E612.Quay.tested r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Port.entitled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.sampleFunded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.paidStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.firstTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.neutralOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.checkGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.checkFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.sloping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.onContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.firstPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.limitRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.reachGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.bonusRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.money' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reef.holePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reef.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.tag30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

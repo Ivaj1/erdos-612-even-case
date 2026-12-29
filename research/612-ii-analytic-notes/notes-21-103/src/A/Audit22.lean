@@ -1,0 +1,80 @@
+import SweepFinish
+#check @E612.Sweep.joint
+#check @E612.Sweep.recover
+#check @E612.Corridor.exactTriple
+#check @E612.Corridor.physical
+#check @E612.Corridor.surgery
+#check @E612.Corridor.improve
+#print axioms E612.Sweep.falls
+#print axioms E612.Sweep.back
+#print axioms E612.Sweep.signs
+#print axioms E612.Sweep.ordered
+#print axioms E612.Sweep.outside
+#print axioms E612.Sweep.returns
+#print axioms E612.Sweep.wing
+#print axioms E612.Sweep.join
+#print axioms E612.Sweep.drift
+#print axioms E612.Sweep.same
+#print axioms E612.Sweep.noReturn
+#print axioms E612.Sweep.transfer
+#print axioms E612.Sweep.excursion
+#print axioms E612.Sweep.interior
+#print axioms E612.Sweep.bright
+#print axioms E612.Sweep.dark
+#print axioms E612.Sweep.shear
+#print axioms E612.Sweep.incline
+#print axioms E612.Sweep.firm
+#print axioms E612.Sweep.nonred
+#print axioms E612.Sweep.reserve
+#print axioms E612.Sweep.steep
+#print axioms E612.Sweep.decline
+#print axioms E612.Sweep.rim
+#print axioms E612.Sweep.exactCost
+#print axioms E612.Sweep.negative
+#print axioms E612.Sweep.negativeBody
+#print axioms E612.Sweep.debt
+#print axioms E612.Sweep.sidePay
+#print axioms E612.Sweep.screen
+#print axioms E612.Sweep.locate
+#print axioms E612.Sweep.obstruction
+#print axioms E612.Corridor.ease
+#print axioms E612.Corridor.move
+#print axioms E612.Corridor.door
+#print axioms E612.Corridor.both
+#print axioms E612.Corridor.forced
+#print axioms E612.Corridor.exactTriple
+#print axioms E612.Corridor.free
+#print axioms E612.Corridor.nine
+#print axioms E612.Corridor.subsub
+#print axioms E612.Corridor.total
+#print axioms E612.Corridor.splitX
+#print axioms E612.Corridor.splitZ
+#print axioms E612.Corridor.splitFee
+#print axioms E612.Corridor.nonneg
+#print axioms E612.Corridor.rectangle
+#print axioms E612.Corridor.permutation
+#print axioms E612.Corridor.fuse
+#print axioms E612.Corridor.exposed
+#print axioms E612.Corridor.divide
+#print axioms E612.Corridor.march
+#print axioms E612.Corridor.trading
+#print axioms E612.Corridor.surgery
+#print axioms E612.Corridor.exchange
+#print axioms E612.Corridor.det
+#print axioms E612.Corridor.kernel
+#print axioms E612.Corridor.improve
+#print axioms E612.Corridor.monotone
+#print axioms E612.Corridor.physical
+#print axioms E612.Sweep.closed
+#print axioms E612.Sweep.corner
+#print axioms E612.Sweep.costOne
+#print axioms E612.Sweep.carry
+#print axioms E612.Sweep.covered
+#print axioms E612.Sweep.through
+#print axioms E612.Sweep.frontSide
+#print axioms E612.Sweep.backSide
+#print axioms E612.Sweep.strict
+#print axioms E612.Sweep.tight
+#print axioms E612.Sweep.joint
+#print axioms E612.Sweep.accumulate
+#print axioms E612.Sweep.recover

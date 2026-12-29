@@ -1,0 +1,10 @@
+T 7 least spare in 2J at low q (Fraction(3, 160), 9)
+T 8 least spare in 2J at low q (Fraction(2647, 28160), 11)
+T 9 least spare in 2J at low q (Fraction(25, 1024), 12)
+Red slope sums for 120 ordered triples agree
+Rank 150 rational sample transfers 18
+Rank 151 rational sample transfers 18
+Rank 200 rational sample transfers 18
+Rank 500 rational sample transfers 18
+Rank 1000 rational sample transfers 18
+Rank 5000 rational sample transfers 18

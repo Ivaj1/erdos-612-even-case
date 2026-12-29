@@ -1,0 +1,114 @@
+@E612.Bend.seven : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  250 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 7 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 7 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Bend.mean : ∀ {n : Nat} {r : Int} {a u : E612.Bend.Seq},
+  E612.Bend.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 7 * ↑r ≤ E612.Cycle.sum n (E612.Bend.widths a)
+@E612.Bend.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Bend.Step r L x y z R p q w → E612.Bend.tent r R z - E612.Bend.tent r x L ≤ 471240000 * E612.Bend.cost r p q w
+@E612.Bend.exceptional : ∀ {r L x y z R : Int},
+  E612.Bend.Step r L x y z R 12 9 1 →
+    r ≤ 2 * z ∧ 39 * r ≤ 4 * (R + z) + 6 ∧ 39 * r ≤ 4 * (x + L) ∧ E612.Bend.bank r x L ≤ 3 * E612.Bend.roof r x L
+@E612.Bend.bound : ∀ {p q w X Y g h B v e : Rat},
+  1 ≤ p →
+    6 ≤ q →
+      1 ≤ w →
+        0 < e →
+          250 * e ≤ 1 →
+            p * g = p - X →
+              Y = q * (1 + h) →
+                0 ≤ X →
+                  -1 ≤ h →
+                    h ≤ 1 →
+                      h ≤ g →
+                        h ≤ B →
+                          X + Y ≤ 21 + (q - 8) * e →
+                            v = Y - 21 / 2 + 7 * e / 2 →
+                              w * e ≤ v →
+                                v ≤ p * e →
+                                  X + Y + w * (1 - B) = 21 + (q - 7) * e →
+                                    q ≤ 10 ∨ 11 ≤ q →
+                                      0 ≤ E612.Endpoint.price p q w X g h B v e ∧
+                                        (p - 13) / 5 ≤ E612.Endpoint.price p q w X g h B v e
+@E612.Bend.allocation : ∀ {r : Int} {a u : E612.Bend.Seq},
+  E612.Bend.Word r a u →
+    ∀ (n : Nat),
+      E612.Bend.left r a u (n + 3) + E612.Bend.near r a u (n + 2) + E612.Bend.distant r a u (n + 1) +
+          E612.Bend.right r a u n ≤
+        E612.Bend.E r a u (n + 2)
+@E612.Bend.far : ∀ {r L x y z R p q w : Int},
+  E612.Bend.Step r L x y z R p q w →
+    p + q + w ≤ 21 →
+      7 * r < 2 * (x - L) →
+        140000 * (21 - p - q - w) + 2660 * (2 * q - p - w) ≤ E612.Bend.curve r z - E612.Bend.curve r L
+@E612.Bend.fair : ∀ {r L x y z R p q w : Int},
+  E612.Bend.Step r L x y z R p q w →
+    p + q + w ≤ 21 → 140000 * (21 - p - q - w) ≤ E612.Bend.lining r x L - E612.Bend.lining r R z
+@E612.Bend.paid : ∀ {r L x y z R p q w : Int},
+  E612.Bend.Step r L x y z R p q w →
+    p + q + w < 21 → 140000 * (21 - p - q - w) ≤ E612.Bend.bend r x L + E612.Bend.bend r z R
+@E612.Bend.special : ∀ {r L x y z R : Int},
+  E612.Bend.Step r L x y z R 12 9 1 → E612.Bend.bank r x L ≤ 3 * E612.Bend.shade r x L
+'E612.Bend.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.advancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.curveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.roofUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.reserveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bend.seven' depends on axioms: [propext, Classical.choice, Quot.sound]

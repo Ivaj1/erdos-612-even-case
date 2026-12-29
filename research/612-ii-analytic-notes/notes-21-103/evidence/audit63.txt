@@ -1,0 +1,113 @@
+@E612.Channel.localRate : ∀ {t r L x y z R p q w : Int} {c b A B : Rat},
+  E612.Mid.Window t r L x y z R p q w →
+    E612.Channel.At x L R z A B →
+      1 ≤ p + q + w - 3 * t →
+        E612.Channel.Loss t r A B →
+          E612.Channel.Room (E612.Channel.span t) c b →
+            (t = 9 → 188 ≤ r → E612.Channel.narrow r A B → 12 * c + b ≤ 1) →
+              (↑q - ↑w) * c + (↑p - ↑q) * b ≤ ↑p + ↑q + ↑w - 3 * ↑t
+@E612.Channel.sharp : ∀ {r k : Int}, 0 ≤ k → (E612.Channel.ExistsTrace r k ↔ E612.Channel.Coin (r - 674 - 336 * k))
+@E612.Channel.touchSharp : ∀ {r : Int}, E612.Channel.ExistsTouch r ↔ E612.Channel.Coin (r - 188)
+@E612.Channel.parts : ∀ {r : Int} {n : Nat} (s : E612.Channel.Line r n),
+  r < 1010 →
+    ∃ l d,
+      l ≤ d ∧
+        d ≤ n ∧
+          E612.Channel.Left s l ∧
+            E612.Channel.Right s d ∧
+              (∀ (j : Nat), j ≤ l → s.T j ≤ s.T l) ∧
+                (∀ (j : Nat), d ≤ j → j ≤ n → s.T d ≤ s.T j) ∧ E612.Channel.Quiet s l d
+@E612.Channel.assembleBill : ∀ {r : Int} {n : Nat} (s : E612.Channel.Line r n),
+  r < 1010 →
+    ∀ (P : Nat → Rat) (start stop : Rat),
+      (∀ (l : Nat),
+          l ≤ n → E612.Channel.Left s l → (∀ (j : Nat), j ≤ l → s.T j ≤ s.T l) → P l ≤ start + ↑(s.T l - s.T 0)) →
+        (∀ (d : Nat),
+            d ≤ n →
+              E612.Channel.Right s d → (∀ (j : Nat), d ≤ j → j ≤ n → s.T d ≤ s.T j) → -P d ≤ stop + ↑(s.T n - s.T d)) →
+          E612.Channel.Green s P → E612.Channel.Low s P → 0 ≤ start + stop + ↑(s.T n - s.T 0)
+'E612.Channel.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.clearQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.nearSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.roomAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.localRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.nilCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.exactSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.splitLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.floorCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.evenPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.payStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.coins336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.litStart' does not depend on any axioms
+'E612.Channel.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.touchNeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.unfoldRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.index3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.limb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.dropJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.liftJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.lay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.repeatWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.markRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.markRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.labelRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.smallCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.touchSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.finalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.redGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.highGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.appendEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.reflectEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.cutDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.frontDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.endDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.fromHere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.lastHot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.firstHot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.middleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Channel.assembleBill' depends on axioms: [propext, Classical.choice, Quot.sound]

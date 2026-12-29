@@ -1,0 +1,115 @@
+@E612.Fold.compressed : ∀ {r t : Int},
+  E612.Large.Counter r t ↔ ∃ n W, E612.Fold.core r t n W ∧ E612.HalfCore.total (E612.Fold.expenses r t W) 0 n < 0
+@E612.Fold.labels : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → (¬E612.Large.Counter r t ↔ ∃ H, E612.Fold.priceRule r t (E612.Fold.uses r t H))
+@E612.Fold.classificationTest : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → (¬E612.Large.Counter r t ↔ ∃ F, E612.Fold.Odd F ∧ E612.Fold.Lip F ∧ E612.Fold.Menu r t F)
+@E612.Fold.nine : ∀ {r : Int} {T : E612.Fold.Tile},
+  16 ≤ r →
+    E612.Fold.tight r (9 * (3 * r - 1)) T →
+      0 ≤ E612.Fold.compress r (9 * (3 * r - 1)) T ∧ E612.Fold.compress r (9 * (3 * r - 1)) T < 25
+@E612.Fold.twelve : ∀ {T : E612.Fold.Tile},
+  E612.Fold.tight 12 (10 * (3 * 12 - 1)) T →
+    0 ≤ E612.Fold.compress 12 (10 * (3 * 12 - 1)) T ∧ E612.Fold.compress 12 (10 * (3 * 12 - 1)) T < 29
+@E612.Fold.inject : ∀ {r d : Int} {T V : E612.Fold.Tile},
+  2 ≤ r →
+    E612.Fold.tight r d T →
+      E612.Fold.tight r d V →
+        T.b = V.b → T.c = V.c → T.e = V.e → E612.Fold.compress r d T = E612.Fold.compress r d V → T = V
+@E612.Fold.sharp : ∀ {r x : Int},
+  141 ≤ r →
+    0 ≤ x → x < 25 → ∃ p w, E612.Fold.special r p w ∧ E612.Fold.code r (9 * (3 * r - 1)) (r + 16) (r + 16) 13 p w = x
+@E612.Fold.wings : ∀ {r d b c e l p q w : Int},
+  2 ≤ r →
+    E612.Fold.valid d b c e q →
+      l = E612.Fold.light r d q →
+        0 < l →
+          E612.Fold.tip r d b c e q p w →
+            p < q →
+              ∃ j, 1 ≤ j ∧ j ≤ E612.Fold.lastJ l b e q p ∧ E612.Fold.options l b e q p j ∧ w = E612.Fold.value l b q p j
+@E612.Fold.width : ∀ {b e l q N : Int},
+  0 < N → N = E612.Fold.limit l b e q → 1 ≤ q → 0 < E612.Fold.radius l b e q N → E612.Fold.count l b e q N ≤ q
+'E612.Fold.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.loopPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.loopIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.revNeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.antisym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.blade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.oneUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.sameFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.upRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.upIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.downIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.remap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.endDip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.fullLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.leastTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.highTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.slotTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.labelRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.labelUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.nineSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.twelveSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.flipTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.wingTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.middleTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.trueLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.classificationTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.firstSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.valIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.sideWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.wings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.zeroFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.boundPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.aroundCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.priceIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fold.labels' depends on axioms: [propext, Classical.choice, Quot.sound]

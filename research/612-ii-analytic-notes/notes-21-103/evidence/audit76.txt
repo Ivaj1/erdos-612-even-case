@@ -1,0 +1,176 @@
+@E612.Jetty.cut : ∀ {r q A B C D : Int},
+  E612.Shore.pivot r q A B C D →
+    118 ≤ q →
+      ∃ P T u v,
+        63 ≤ u ∧
+          63 ≤ v ∧
+            u < q ∧
+              v < q ∧
+                u + v = q + 9 ∧ (B ≤ A → D ≤ C → T ≤ P) ∧ E612.Shore.pivot r u A B P T ∧ E612.Shore.pivot r v P T C D
+@E612.Jetty.compress : ∀ {r A B C D M N : Int} {P : E612.Bank.Region},
+  E612.Jetty.convex P → E612.Bank.Road r P A B C D M N → E612.Jetty.Track r P A B C D M N
+@E612.Jetty.nine : ∀ {r : Int} {n : Nat} {a u : E612.Shore.Series},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Jetty.allSafe r → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Jetty.equivalent : ∀ {r : Int}, 16 ≤ r → (E612.Jetty.allSafe r ↔ ¬∃ n a b t, E612.Jetty.Core r n a b t)
+@E612.Jetty.bestPart : ∀ {r I J : Int} {n i j : Nat} {a b t : E612.Shore.Series},
+  E612.Jetty.Core r n a b t →
+    i ≤ j →
+      j ≤ n →
+        E612.Bank.Road r E612.Bank.upper (a i) (b i) (a j) (b j) I J →
+          E612.Shore.mass a b t j - E612.Shore.mass a b t i ≤ I
+@E612.Jetty.budgets : ∀ {r H h k' l : Int},
+  16 ≤ r →
+    0 ≤ h →
+      0 ≤ k' →
+        0 ≤ l →
+          1 ≤ h + k' + l →
+            5 * h + 6 * k' + 54 * l ≤ H → E612.Jetty.route r H (H + 2 * h + 2 * k' + 4 * l) (H - 5 * h - 4 * k' + l)
+@E612.Jetty.trade : ∀ {r : Int} {n i j : Nat} {a b t : E612.Shore.Series},
+  16 ≤ r → E612.Jetty.Core r n a b t → i ≤ j → j ≤ n → E612.Jetty.ruleOn a b t i j
+@E612.Jetty.payoffs : ∀ {i j : Nat} {a b t : E612.Shore.Series},
+  E612.Jetty.ruleOn a b t i j →
+    E612.Jetty.reduced a b t i j ≤ 5 ∧
+      (7 ≤ E612.Jetty.centers t i j → E612.Jetty.rightSum a t i j ≤ -2 ∨ E612.Jetty.leftSum b t i j ≤ 4) ∧
+        (55 ≤ E612.Jetty.centers t i j →
+          E612.Jetty.rightSum a t i j ≤ -4 * ((E612.Jetty.centers t i j - 1) / 54) ∨
+            E612.Jetty.leftSum b t i j ≤ -((E612.Jetty.centers t i j - 1) / 54))
+@E612.Jetty.witness : ∀ {r : Int} {n : Nat} {a : E612.Shore.Series},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        ∀ {u : E612.Shore.Series},
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ k x y t,
+                        E612.Jetty.Core r k x y t ∧
+                          (∃ Z C R p q w N,
+                              7 ≤ q ∧
+                                q < 118 ∧
+                                  E612.Bank.problem r (x 0) (y 0) (y k) (x k) Z C R p q w (E612.Shore.mass x y t k) N) ∧
+                            (∀ (i : Nat), i < k → 7 ≤ t i ∧ t i < 118) ∧
+                              ∀ (i j : Nat), i < j → j ≤ k → (x i ≠ x j ∨ y i ≠ y j) ∧ E612.Jetty.ruleOn x y t i j
+@E612.Cove.allHigh : ∀ {r : Int} {n i j : Nat} {a b t : E612.Shore.Series},
+  16 ≤ r →
+    E612.Jetty.Core r n a b t →
+      i ≤ j → j < n → (∀ (k : Nat), i ≤ k → k ≤ j → 14 ≤ t k) → E612.Cove.changeRun r a b t i j 220694
+@E612.Cove.witness : ∀ {r : Int} {n : Nat} {a : E612.Shore.Series},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        ∀ {u : E612.Shore.Series},
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ k x y t,
+                        E612.Jetty.Core r k x y t ∧
+                          (∃ Z C R p q w N,
+                              7 ≤ q ∧
+                                q < 118 ∧
+                                  E612.Bank.problem r (x 0) (y 0) (y k) (x k) Z C R p q w (E612.Shore.mass x y t k) N) ∧
+                            (∀ (i : Nat), i < k → 7 ≤ t i ∧ t i < 118) ∧
+                              (∀ (i j : Nat), i < j → j ≤ k → (x i ≠ x j ∨ y i ≠ y j) ∧ E612.Jetty.ruleOn x y t i j) ∧
+                                ∀ (i j : Nat),
+                                  i ≤ j →
+                                    j < k →
+                                      (∀ (l : Nat), i ≤ l → l ≤ j → 14 ≤ t l) → E612.Cove.changeRun r x y t i j 220694
+'E612.Jetty.loadAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.indirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.chain' depends on axioms: [propext]
+'E612.Jetty.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.road' does not depend on any axioms
+'E612.Jetty.always' does not depend on any axioms
+'E612.Jetty.topHalf' does not depend on any axioms
+'E612.Jetty.reprice' does not depend on any axioms
+'E612.Jetty.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.splitRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.barrierUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.obtainCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.costLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.bills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.bestPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.lowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.showCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.payoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Jetty.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.keyLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.keymem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.countBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.Move.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.sumPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.sumDirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.road' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.ride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.buffered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.blockBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.put' does not depend on any axioms
+'E612.Cove.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.rowJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.singlePiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.allHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

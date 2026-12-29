@@ -1,0 +1,6 @@
+r=80, 17 steps, net cost -15, crossing 5 to -17 with cost -1
+B 100 H 10 endpoint slack 0 wing slack -108240
+B 105 H 12 endpoint slack 384 wing slack -104280
+B 100 H 18 endpoint slack 3936 wing slack 22000
+B 99 H 18 endpoint slack 4056 wing slack 27720
+partial refund [(110, 8, 0), (95, 19, -5), (88, 25, -3)]

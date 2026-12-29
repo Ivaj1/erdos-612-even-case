@@ -1,0 +1,28 @@
+@E612.Pairing.explicit : ∀ {t : Int}, 22 ≤ t → ∃ P H A B p q u v z w, E612.Pairing.Params t P H A B p q u v z w
+@E612.Pairing.roundV : ∀ {t P H A B p q u v z w : Int},
+  E612.Pairing.Params t P H A B p q u v z w →
+    260 * (H + 6 * P + p + A + 2 * v - 15 * t) ≤ -12 * t + 145 * H - 351 * (8 * t - 5 * P) + 795 ∨
+      390 * (H + 6 * P + p + A + 2 * v - 15 * t) ≤ -106 * t + 2050 * H - 78 * (8 * t - 5 * P) + 1265
+@E612.Pairing.deficit : ∀ {t P H A B p q u v z w : Int},
+  E612.Pairing.Params t P H A B p q u v z w → 74 ≤ t ∨ t % 5 = 2 → H + 6 * P + p + A + 2 * v - 15 * t < 0
+@E612.Pairing.period : ∀ {t P H A B p q u v z w : Int},
+  E612.Pairing.Params t P H A B p q u v z w → H + 6 * P + p + A + 2 * v - 15 * t < 0 → E612.Large.Counter 3 t
+@E612.Pairing.rankThree : ∀ {t : Int}, 22 ≤ t → 74 ≤ t ∨ t % 5 = 2 → E612.Large.Counter 3 t
+@E612.Pairing.combined : ∀ {t r : Int}, 3 ≤ r → 216 ≤ t → E612.Large.Counter r t
+'E612.Pairing.explicit' does not depend on any axioms
+'E612.Pairing.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.outerRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.roundP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.roundV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.combined' depends on axioms: [propext, Classical.choice, Quot.sound]

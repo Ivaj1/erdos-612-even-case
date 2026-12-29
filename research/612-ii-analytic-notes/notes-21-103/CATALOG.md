@@ -1,0 +1,91 @@
+# Catálogo XXI–CIII
+
+Cada fila enlaza la nota, la salida exacta de Lean y, cuando procede, los controles de Python. La columna Lean incluye dependencias y el fichero de consultas. Los módulos compartidos cuentan en cada fila. Para XXX, XL, XLVII y LIII se indican los registros del ensamblaje. Las consultas cuentan invocaciones de `#print axioms`, con repeticiones.
+
+[Alcance y reproducción](README.md) · [Fuentes por nota](inventory.json) · [XI–XX](../notes-11-20/Erdos612-ii-XI-XX.md)
+
+| Nota | Texto | Lean | Consultas | Salida de Lean | Python |
+|---|---|---:|---:|---|---|
+| XXI | [Excursiones, reserva de los flancos y cirugía de las cadenas centrales](notes/021-excursiones.md) | 104 | 73 | [audit22](evidence/audit22.txt) | [código](checks/controls22.py) · [salida](evidence/examples22.txt) |
+| XXII | [Una fórmula para $t=5$ desde $r=27$](notes/022-cinco.md) | 13 | 42 | [audit23](evidence/audit23.txt) | [código](checks/controls23.py) · [salida](evidence/examples23.txt) |
+| XXIII | [Los cinco primeros multiplicadores en todos los rangos](notes/023-primeros-cinco.md) | 66 | 132 | [audit27](evidence/audit27.txt) | [código](checks/controls27.py) · [salida](evidence/examples27.txt) |
+| XXIV | [El sexto multiplicador desde el rango 64](notes/024-seis.md) | 13 | 44 | [audit28](evidence/audit28.txt) | [código](checks/controls28.py) · [salida](evidence/examples28.txt) |
+| XXV | [El séptimo multiplicador y los cambios de dirección](notes/025-siete.md) | 15 | 52 | [audit29](evidence/audit29.txt) | [código](checks/controls29.py) · [salida](evidence/examples29.txt) |
+| XXVI | [El sexto multiplicador desde el rango 16](notes/026-seis-desde-16.md) | 18 | 47 | [audit30](evidence/audit30.txt) | [código](checks/controls30.py) · [salida](evidence/examples30.txt) |
+| XXVII | [Punto medio, polígono exacto de transporte y caída del precio angular](notes/027-punto-medio.md) | 109 | 76 | [audit31](evidence/audit31.txt) | [código](checks/controls31.py) · [salida](evidence/examples31.txt) |
+| XXVIII | [Una familia explícita para los multiplicadores grandes](notes/028-multiplicadores-grandes.md) | 12 | 40 | [audit33](evidence/audit33.txt) | [código](checks/controls33.py) · [salida](evidence/examples33.txt) |
+| XXIX | [Dos centros y un periodo de 29 capas para el rango tres](notes/029-veintinueve.md) | 19 | 17 | [audit34](evidence/audit34.txt) | [código](checks/controls34.py) · [salida](evidence/examples34.txt) |
+| XXX | [Alcance de las demostraciones uniformes XI–XXX](notes/030-enlaces-XXX.md) | 122 | 14 | [Covered](evidence/Covered.log) · [InitialRange](evidence/InitialRange.log) · [Regions](evidence/Regions.log) | — |
+| XXXI | [El coste de trasladar una dirección fuera de su región](notes/031-precio-y-posicion.md) | 120 | 63 | [audit36](evidence/audit36.txt) | [código](checks/controls36.py) · [salida](evidence/examples36.txt) |
+| XXXII | [Cuatro desigualdades lineales, déficit unitario y cirugía por residuos](notes/032-perfiles-y-enlaces.md) | 19 | 85 | [audit37](evidence/audit37.txt) | [código](checks/controls37.py) · [salida](evidence/examples37.txt) |
+| XXXIII | [Extremos prescritos en un solo arco](notes/033-anclaje.md) | 23 | 15 | [audit38](evidence/audit38.txt) | [código](checks/controls38.py) · [salida](evidence/examples38.txt) |
+| XXXIV | [Transporte exacto entre ventanas y veinticinco posibilidades por terna](notes/034-transporte-exacto.md) | 21 | 84 | [audit39](evidence/audit39.txt) | [código](checks/controls39.py) · [salida](evidence/examples39.txt) |
+| XXXV | [Un periodo explícito para once en rangos grandes](notes/035-once.md) | 25 | 24 | [audit40](evidence/audit40.txt) | [código](checks/controls40.py) · [salida](evidence/examples40.txt) |
+| XXXVI | [Cinco familias afines de periodos deficitarios](notes/036-familias-afines.md) | 29 | 54 | [audit41](evidence/audit41.txt) | [código](checks/controls41.py) · [salida](evidence/examples41.txt) |
+| XXXVII | [Ocho mediante ocho funciones de una variable](notes/037-ocho.md) | 21 | 67 | [audit42](evidence/audit42.txt) | [código](checks/controls42.py) · [salida](evidence/examples42.txt) |
+| XXXVIII | [Nueve mediante transporte en siete direcciones exteriores](notes/038-nueve.md) | 112 | 33 | [audit43](evidence/audit43.txt) | [código](checks/controls43.py) · [salida](evidence/examples43.txt) |
+| XXXIX | [Nueve desde el rango 4600 por traslación de coordenadas](notes/039-desde-4600.md) | 112 | 34 | [audit45](evidence/audit45.txt) | [código](checks/controls45.py) · [salida](evidence/examples45.txt) |
+| XL | [Alcance conjunto de las notas XI–XL](notes/040-enlaces-XL.md) | 285 | 21 | [NineFit](evidence/NineFit.log) · [Price4600](evidence/Price4600.log) · [PriceUnion](evidence/PriceUnion.log) · [RayUnion](evidence/RayUnion.log) · [ShiftFit](evidence/ShiftFit.log) · [InitialRange](evidence/InitialRange.log) · [Covered](evidence/Covered.log) · [Regions](evidence/Regions.log) | — |
+| XLI | [Nueve desde el rango mil por propagación en las rectas de contacto](notes/041-frentes.md) | 113 | 41 | [audit47](evidence/audit47.txt) | [código](checks/controls47.py) · [salida](evidence/examples47.txt) |
+| XLII | [Ocho desde el rango mil](notes/042-ocho-mil.md) | 21 | 68 | [audit48](evidence/audit48.txt) | [código](checks/controls48.py) · [salida](evidence/examples48.txt) |
+| XLIII | [Nueve desde el rango 500 por propagación en las rectas de contacto](notes/043-nueve-500.md) | 113 | 40 | [audit50](evidence/audit50.txt) | [código](checks/controls50.py) · [salida](evidence/examples50.txt) |
+| XLIV | [Once desde el rango mil](notes/044-once-mil.md) | 26 | 23 | [audit51](evidence/audit51.txt) | [código](checks/controls51.py) · [salida](evidence/examples51.txt) |
+| XLV | [Dos flancos y un centro para $t\ge142$](notes/045-grandes142.md) | 10 | 17 | [audit52](evidence/audit52.txt) | [código](checks/controls52.py) · [salida](evidence/examples52.txt) |
+| XLVI | [Periodos afines a partir del rango mil](notes/046-afines-mil.md) | 29 | 60 | [audit53](evidence/audit53.txt) | [código](checks/controls53.py) · [salida](evidence/examples53.txt) |
+| XLVII | [Alcance conjunto de las notas XI–XLVII](notes/047-enlaces-XLVII.md) | 284 | 20 | [BowUnion](evidence/BowUnion.log) · [JoinThousand](evidence/JoinThousand.log) · [OctetFit](evidence/OctetFit.log) · [ReachFit](evidence/ReachFit.log) · [InitialRange](evidence/InitialRange.log) · [Covered](evidence/Covered.log) · [Regions](evidence/Regions.log) | — |
+| XLVIII | [Siete desde el rango 250 con una corrección de las anchuras](notes/048-siete-250.md) | 16 | 57 | [audit55](evidence/audit55.txt) | [código](checks/controls55.py) · [salida](evidence/examples55.txt) |
+| XLIX | [Ocho desde el rango 400](notes/049-ocho-400.md) | 21 | 68 | [audit56](evidence/audit56.txt) | [código](checks/controls56.py) · [salida](evidence/examples56.txt) |
+| L | [Un periodo de dos tramos y su reflexión](notes/050-dos-tramos.md) | 23 | 9 | [audit57](evidence/audit57.txt) | [código](checks/controls57.py) · [salida](evidence/examples57.txt) |
+| LI | [Periodos afines a partir del rango 500](notes/051-doce-500.md) | 38 | 60 | [audit58](evidence/audit58.txt) | [código](checks/controls58.py) · [salida](evidence/examples58.txt) |
+| LII | [Once desde el rango 500 con redondeo compensado](notes/052-once-500.md) | 28 | 25 | [audit59](evidence/audit59.txt) | [código](checks/controls59.py) · [salida](evidence/examples59.txt) |
+| LIII | [Alcance conjunto de las notas XI–LIII](notes/053-enlaces-LIII.md) | 303 | 21 | [Assemble500](evidence/Assemble500.log) · [JoinFive](evidence/JoinFive.log) · [NinthFit](evidence/NinthFit.log) · [InitialRange](evidence/InitialRange.log) · [Covered](evidence/Covered.log) · [Regions](evidence/Regions.log) · [ReachFit](evidence/ReachFit.log) | — |
+| LIV | [Seis a partir del rango seis](notes/054-seis-6.md) | 19 | 51 | [audit61](evidence/audit61.txt) | [código](checks/controls61.py) · [salida](evidence/examples61.txt) |
+| LV | [Seis en todos los rangos](notes/055-seis-todos.md) | 114 | 50 | [audit62](evidence/audit62.txt) | [código](checks/controls62.py) · [salida](evidence/examples62.txt) |
+| LVI | [Cuándo puede terminar con pérdida una excursión marcada](notes/056-excursiones-nueve.md) | 23 | 85 | [audit63](evidence/audit63.txt) | [código](checks/controls63.py) · [salida](evidence/examples63.txt) |
+| LVII | [Una reserva de entrada para siete, ocho y nueve. El caso de siete desde 150](notes/057-siete-150.md) | 18 | 65 | [audit64](evidence/audit64.txt) | [código](checks/controls64.py) · [salida](evidence/examples64.txt) |
+| LVIII | [Una reserva que distingue los dos lados del corte](notes/058-reserva-dirigida.md) | 14 | 16 | [audit65](evidence/audit65.txt) | [código](checks/controls65.py) · [salida](evidence/examples65.txt) |
+| LIX | [Un precio para todas las pérdidas de nueve desde el rango dieciséis](notes/059-nueve-perdidas.md) | 29 | 50 | [audit66](evidence/audit66.txt) | [código](checks/controls66.py) · [salida](evidence/examples66.txt) |
+| LX | [Un criterio por excursiones maximales y una reserva óptima en una frontera crítica](notes/060-fronteras.md) | 62 | 152 | [audit67](evidence/audit67.txt) | [código](checks/controls67.py) · [salida](evidence/examples67.txt) |
+| LXI | [Una reserva común para dos excursiones que compiten por la misma arista](notes/061-reparto-variable.md) | 75 | 43 | [audit68](evidence/audit68.txt) | [código](checks/controls68.py) · [salida](evidence/examples68.txt) |
+| LXII | [Transporte a través de todas las sumas 27 y 28](notes/062-sumas-neutras.md) | 88 | 51 | [audit69](evidence/audit69.txt) | [código](checks/controls69.py) · [salida](evidence/examples69.txt) |
+| LXIII | [El multiplicador siete desde el rango 100](notes/063-siete-100.md) | 48 | 48 | [audit70](evidence/audit70.txt) | [código](checks/controls70.py) · [salida](evidence/examples70.txt) |
+| LXIV | [Redondeo de las reservas en el ciclo](notes/064-redondeo-ciclico.md) | 96 | 40 | [audit71](evidence/audit71.txt) | [código](checks/controls71.py) · [salida](evidence/examples71.txt) |
+| LXV | [Una fórmula para diez desde el rango 240](notes/065-diez-240.md) | 24 | 18 | [audit72](evidence/audit72.txt) | [código](checks/controls72.py) · [salida](evidence/examples72.txt) |
+| LXVI | [El orden de las anchuras y el primer cruce](notes/066-orden-y-cruces.md) | 107 | 46 | [audit73](evidence/audit73.txt) | [código](checks/controls73.py) · [salida](evidence/examples73.txt) |
+| LXVII | [Contactos enteros y mínimos simultáneos](notes/067-contactos-y-minimos.md) | 122 | 75 | [audit74](evidence/audit74.txt) | [código](checks/controls74.py) · [salida](evidence/examples74.txt) |
+| LXVIII | [Regímenes de contacto en una excursión](notes/068-regimenes-de-contacto.md) | 131 | 35 | [audit75](evidence/audit75.txt) | [código](checks/controls75.py) · [salida](evidence/examples75.txt) |
+| LXIX | [Cirugía de ventanas y transporte por intervalos](notes/069-cirugia-y-transporte.md) | 155 | 87 | [audit76](evidence/audit76.txt) | [código](checks/controls76.py) · [salida](evidence/examples76.txt) |
+| LXX | [Una construcción uniforme desde 103](notes/070-multiplicadores-103.md) | 36 | 39 | [audit77](evidence/audit77.txt) | [código](checks/controls77.py) · [salida](evidence/examples77.txt) |
+| LXXI | [Transporte por máximos y 67 intervalos de contacto](notes/071-descenso-67.md) | 161 | 83 | [audit78](evidence/audit78.txt) | [código](checks/controls78.py) · [salida](evidence/examples78.txt) |
+| LXXII | [Precio de entrada al máximo y contactos enteros](notes/072-entrada-al-maximo.md) | 183 | 105 | [audit79](evidence/audit79.txt) | [código](checks/controls79.py) · [salida](evidence/examples79.txt) |
+| LXXIII | [Precio cuadrático del descenso y obstrucción para precios separados](notes/073-precio-cuadratico.md) | 195 | 74 | [audit80](evidence/audit80.txt) | [código](checks/controls80.py) · [salida](evidence/examples80.txt) |
+| LXXIV | [Flujo ordenado y fórmula exacta en la franja de cuatro direcciones](notes/074-flujo-y-cuatro-direcciones.md) | 227 | 120 | [audit81](evidence/audit81.txt) | [código](checks/controls81.py) · [salida](evidence/examples81.txt) |
+| LXXV | [Presión desde ambos extremos del descenso](notes/075-presion-desde-ambos-extremos.md) | 241 | 43 | [audit82](evidence/audit82.txt) | [código](checks/controls82.py) · [salida](evidence/examples82.txt) |
+| LXXVI | [Dos correcciones para los contactos de catorce y quince](notes/076-dos-correcciones.md) | 254 | 45 | [audit83](evidence/audit83.txt) | [código](checks/controls83.py) · [salida](evidence/examples83.txt) |
+| LXXVII | [Pago algebraico de la familia de LXXIII](notes/077-pago-algebraico.md) | 269 | 56 | [audit84](evidence/audit84.txt) | [código](checks/controls84.py) · [salida](evidence/examples84.txt) |
+| LXXVIII | [Una reserva adicional y un precio de entrada válido para todas las llegadas](notes/078-reserva-y-precio-de-entrada.md) | 282 | 50 | [audit85](evidence/audit85.txt) | [código](checks/controls85.py) · [salida](evidence/examples85.txt) |
+| LXXIX | [Cuatro planos de contacto y compensación de los presupuestos pequeños](notes/079-cuatro-planos-y-presupuesto-bajo.md) | 304 | 75 | [audit86](evidence/audit86.txt) | [código](checks/controls86.py) · [salida](evidence/examples86.txt) |
+| LXXX | [Transporte por cuatro intervalos de pérdida](notes/080-intervalos-de-perdida.md) | 315 | 30 | [audit87](evidence/audit87.txt) | [código](checks/controls87.py) · [salida](evidence/examples87.txt) |
+| LXXXI | [Una construcción uniforme desde 58](notes/081-multiplicadores-58.md) | 50 | 51 | [audit88](evidence/audit88.txt) | [código](checks/controls88.py) · [salida](evidence/examples88.txt) |
+| LXXXII | [Tres proyecciones y reordenamiento con contactos exactos](notes/082-tres-proyecciones.md) | 129 | 130 | [audit89](evidence/audit89.txt) | [código](checks/controls89.py) · [salida](evidence/examples89.txt) |
+| LXXXIII | [Transporte de una deuda con ocho pendientes](notes/083-transporte-ocho-pendientes.md) | 275 | 103 | [audit90](evidence/audit90.txt) | [código](checks/controls90.py) · [salida](evidence/examples90.txt) |
+| LXXXIV | [Cortes simultáneos de tiempo en un descenso](notes/084-cortes-de-tiempo.md) | 373 | 59 | [audit91](evidence/audit91.txt) | [código](checks/controls91.py) · [salida](evidence/examples91.txt) |
+| LXXXV | [Cambio de velocidad en el descenso](notes/085-cambio-de-velocidad.md) | 369 | 24 | [audit92](evidence/audit92.txt) | [código](checks/controls92.py) · [salida](evidence/examples92.txt) |
+| LXXXVI | [El multiplicador siete desde el rango 65](notes/086-siete-65.md) | 49 | 54 | [audit93](evidence/audit93.txt) | [código](checks/controls93.py) · [salida](evidence/examples93.txt) |
+| LXXXVII | [Saturación de los recorridos y pérdida al proyectar](notes/087-saturacion-y-proyecciones.md) | 346 | 54 | [audit94](evidence/audit94.txt) | [código](checks/controls94.py) · [salida](evidence/examples94.txt) |
+| LXXXVIII | [Una terna común para las dos velocidades](notes/088-pendientes-conjuntas.md) | 392 | 45 | [audit95](evidence/audit95.txt) | [código](checks/controls95.py) · [salida](evidence/examples95.txt) |
+| LXXXIX | [Tres pendientes para la diferencia de anchuras](notes/089-tres-pendientes.md) | 401 | 26 | [audit96](evidence/audit96.txt) | [código](checks/controls96.py) · [salida](evidence/examples96.txt) |
+| XC | [Transporte por cuatro bandas y dos reservas](notes/090-cuatro-bandas.md) | 414 | 48 | [audit97](evidence/audit97.txt) | [código](checks/controls97.py) · [salida](evidence/examples97.txt) |
+| XCI | [Transporte por la desviación máxima](notes/091-desviacion-maxima.md) | 421 | 29 | [audit98](evidence/audit98.txt) | [código](checks/controls98.py) · [salida](evidence/examples98.txt) |
+| XCII | [Una desigualdad de entrada asintóticamente óptima para el precio de LXXII](notes/092-entrada-asintoticamente-optima.md) | 434 | 29 | [audit99](evidence/audit99.txt) | [código](checks/controls99.py) · [salida](evidence/examples99.txt) |
+| XCIII | [Transporte global con dos precios para el multiplicador nueve](notes/093-transporte-global-nueve.md) | 446 | 38 | [audit100](evidence/audit100.txt) | [código](checks/controls100.py) · [salida](evidence/examples100.txt) |
+| XCIV | [Una familia de periodo 29 para el rango tres](notes/094-tres-desde-26.md) | 23 | 25 | [audit101](evidence/audit101.txt) | [código](checks/controls101.py) · [salida](evidence/examples101.txt) |
+| XCV | [Centros consecutivos y el lado negativo del rango tres](notes/095-centros-y-enlaces.md) | 33 | 23 | [audit102](evidence/audit102.txt) | [código](checks/controls102.py) · [salida](evidence/examples102.txt) |
+| XCVI | [Transporte analítico en la franja de menor margen de XCIII](notes/096-franja-critica.md) | 460 | 52 | [audit103](evidence/audit103.txt) | [código](checks/controls103.py) · [salida](evidence/examples103.txt) |
+| XCVII | [Interpolación de precios y elección del corte en el multiplicador nueve](notes/097-interpolacion-y-corte.md) | 476 | 64 | [audit104](evidence/audit104.txt) | [código](checks/controls104.py) · [salida](evidence/examples104.txt) |
+| XCVIII | [Tres rectas y superniveles de los precios de transporte](notes/098-tres-rectas-y-niveles.md) | 487 | 33 | [audit105](evidence/audit105.txt) | [código](checks/controls105.py) · [salida](evidence/examples105.txt) |
+| XCIX | [Transporte de precios verificado en el núcleo de Lean](notes/099-transporte-verificado.md) | 508 | 56 | [audit106](evidence/audit106.txt) | [código](checks/controls106.py) · [salida](evidence/examples106.txt) |
+| C | [El multiplicador nueve desde el rango 2000](notes/100-nueve-desde-2000.md) | 483 | 132 | [audit107](evidence/audit107.txt) | [código](checks/controls107.py) · [salida](evidence/examples107.txt) |
+| CI | [Tres precios de frontera para el rango doce](notes/101-tres-precios-en-doce.md) | 34 | 84 | [audit108](evidence/audit108.txt) | [código](checks/controls108.py) · [salida](evidence/examples108.txt) |
+| CII | [Transporte por la diferencia de anchuras y su límite](notes/102-precio-y-diferencia.md) | 43 | 83 | [audit109](evidence/audit109.txt) | [código](checks/controls109.py) · [salida](evidence/examples109.txt) |
+| CIII | [Criterio alternante y variación necesaria del precio](notes/103-criterio-alternante.md) | 59 | 59 | [audit110](evidence/audit110.txt) | [código](checks/controls110.py) · [salida](evidence/examples110.txt) |

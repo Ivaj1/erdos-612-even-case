@@ -1,0 +1,96 @@
+E612.Large.Counter : Int → Int → Prop
+@E612.Large.choose : ∀ {r τ : Int}, 4 ≤ r → 216 ≤ τ → ∃ n P p H C e, E612.Large.Data r τ n P p H C e
+@E612.Large.balance : ∀ {r τ n P p H C e : Int},
+  E612.Large.Data r τ n P p H C e →
+    1 - τ + (2 * r - 1 - 2 * n) * (2 * P + 1 - 3 * τ) + (3 * p - 3 * τ) * n + (n * P + C) < 0
+@E612.Large.clearance : ∀ {r τ n P p H C e D : Int},
+  7 ≤ r →
+    E612.Large.Data r τ n P p H C e →
+      P - 3 ≤ D →
+        1 ≤ E612.Large.middle r τ n P p H C ∧
+          E612.Large.middle r τ n P p H C ≤ 2 * (τ * (3 * r - 1)) ∧
+            E612.Large.middle r τ n P p H C ≤ (2 * r - 4 * n) * (p + D)
+@E612.Large.core : ∀ {r τ n P p H C e w D : Int},
+  7 ≤ r →
+    E612.Large.Data r τ n P p H C e →
+      P - 3 ≤ D →
+        D ≤ w →
+          w ≤ n * P + C →
+            E612.Large.Walk r τ (H + w) (H + (n * P + C) - w) (H + (w - D)) (H + (n * P + C) - (w - D))
+              (3 * p - 3 * τ + D)
+@E612.Large.outerRun : ∀ {r τ n P p H C e m : Int},
+  E612.Large.Data r τ n P p H C e →
+    1 ≤ m →
+      H + n * P + C + m * (P - 1) ≤ r * P →
+        E612.Large.Walk r τ (H + n * P + C + m * (P - 1)) H (H + n * P + C) H (m * (2 * P + 1 - 3 * τ))
+@E612.Large.interior : ∀ {r τ n P p H C e m w : Int},
+  7 ≤ r →
+    E612.Large.Data r τ n P p H C e →
+      1 ≤ m →
+        m * (P - 3) ≤ w →
+          w ≤ m * (P + 13) →
+            w ≤ n * P + C →
+              E612.Large.Walk r τ (H + w) (H + (n * P + C) - w) H (H + (n * P + C)) ((3 * p - 3 * τ) * m + w)
+@E612.Large.short : ∀ {r τ n P p H C e j U D : Int},
+  E612.Large.Data r τ n P p H C e →
+    r ≤ 6 →
+      U = E612.Large.lateral r τ P H C →
+        D = P + C →
+          (j = if r = 6 then 4 else 3) →
+            n = 1 ∧
+              1 ≤ U ∧
+                1 ≤ H + D ∧
+                  1 ≤ U + D ∧
+                    1 ≤ τ * (3 * r - 1) + U - 2 * H - D ∧
+                      H + D ≤ 2 * (τ * (3 * r - 1)) ∧
+                        τ * (3 * r - 1) + U - 2 * H - D ≤ 2 * (τ * (3 * r - 1)) ∧
+                          j ≤ r ∧
+                            H + D ≤ j * U ∧
+                              τ * (3 * r - 1) + U - 2 * H - D ≤ (2 * r - j) * (U + D) ∧
+                                1 - τ + (r - 2) * (2 * P + 1 - 3 * τ) + (3 * U - 3 * τ + D) +
+                                    (r - 1) * (2 * P + 1 - 3 * τ) <
+                                  0
+@E612.Large.single : ∀ {r τ n P p H C e U D : Int},
+  E612.Large.Data r τ n P p H C e →
+    r ≤ 6 → U = E612.Large.lateral r τ P H C → D = P + C → E612.Large.Walk r τ (H + D) H H (H + D) (3 * U - 3 * τ + D)
+@E612.Large.allLarge : ∀ {r τ : Int}, 4 ≤ r → 216 ≤ τ → E612.Large.Counter r τ
+'E612.Large.Check.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Scan.cat' does not depend on any axioms
+'E612.Large.Scan.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Scan.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.shift' does not depend on any axioms
+'E612.Large.Scan.matches' depends on axioms: [propext, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Good.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Good.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Port.bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Port.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Walk.join' does not depend on any axioms
+'E612.Large.Walk.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.ceil_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.exactEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.largeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.capPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.edgeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.outerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.allLarge' depends on axioms: [propext, Classical.choice, Quot.sound]

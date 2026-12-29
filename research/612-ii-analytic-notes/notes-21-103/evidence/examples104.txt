@@ -1,0 +1,4 @@
+deep, c, peak, d, total mass False 0 3939653/100000 17/2 1039653/100000
+deep, c, peak, d, total mass False 9/4 32136271/800000 17/2 7136271/800000
+deep, c, peak, d, total mass True 9/4 15759907/400000 17/2 3259907/400000
+deep, c, peak, d, total mass True 7 1590719/40000 837/1000 275049/100000

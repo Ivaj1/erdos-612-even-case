@@ -1,0 +1,9 @@
+rank 4600 H 10 D 73208 G 344 k 334 length 23851 balance -10 full
+rank 4601 H 15 D 73233 G 348 k 332 length 23851 balance -14 full
+rank 4657 H 7 D 74137 G 352 k 336 length 24145 balance -14 full
+rank 4749 H 15 D 75603 G 360 k 341 length 24616 balance -16 full
+rank 10007 H 5 D 159295 G 757 k 726 length 51889 balance -24 full
+rank 20177 H 5 D 321180 G 1524 k 1466 length 104629 balance -42 full
+rank 10000007 H 11 D 159180926 G 755003 k 727396 length 51858025 balance -18408 endpoints
+rank 1000000000000013 H 15 D 15918080000000211 G 75500000000001 k 72739999999997 length 5185800000000058 balance -1840000000006 endpoints
+direct controls passed

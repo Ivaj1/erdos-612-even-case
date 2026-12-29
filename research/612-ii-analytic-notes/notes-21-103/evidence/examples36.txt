@@ -1,0 +1,4 @@
+rank 10000 k 1 c -1 lengths [14911, 8272] required 2396 cap 2380
+rank 10010 k 1 c 10 lengths [14944, 8272] required 2385 cap 2380
+rank 20007 k 2 c 7 lengths [29845, 16540] required 4783 cap 4760
+all contact and threshold controls passed

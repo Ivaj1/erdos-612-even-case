@@ -1,0 +1,4 @@
+def E612.Bows.priceReach : Int → Prop :=
+fun r => ∃ f, E612.Reach.computed r f ∧ E612.Reach.divided r f
+@E612.Bows.useReach : ∀ {r : Int}, 500 ≤ r → E612.Bows.priceReach r → ¬E612.Large.Counter r 9
+'E612.Bows.useReach' depends on axioms: [propext, Classical.choice, Quot.sound]

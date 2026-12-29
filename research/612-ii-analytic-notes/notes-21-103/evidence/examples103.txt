@@ -1,0 +1,7 @@
+r, windows, shift, head use, available drop 10000 10 -13243/5400 19/20000 10203/200000
+r, windows, shift, head use, available drop 100000 100 -13243/5400 19/20000 10203/200000
+r, windows, shift, head use, available drop 1000000 1000 -13243/5400 19/20000 10203/200000
+shift, cut, expression, upper bound -4 153/100 3985533/100000 401/10
+shift, cut, expression, upper bound -20477/10000 5251/1000 1079750083657/27000000000 401/10
+shift, cut, expression, upper bound -1 17/2 780249/20000 401/10
+entry and target 7433/185 401/10

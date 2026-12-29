@@ -1,0 +1,23 @@
+Valid cyclic control: [96, 200, 1248, 100, 194, 1540, 1540]
+Required curve drop: 96
+old drop 64
+new drop 96
+Equality example at r = 2 with a = [10]
+Equality example at r = 3 with a = [15]
+Equality example at r = 4 with a = [20]
+Equality example at r = 5 with a = [25]
+Equality example at r = 6 with a = [30]
+Equality example at r = 7 with a = [35]
+Equality example at r = 8 with a = [40]
+Equality example at r = 9 with a = [45]
+Equality example at r = 11 with a = [55]
+Equality example at r = 12 with a = [60]
+Equality example at r = 27 with a = [135]
+Equality example at r = 103 with a = [515]
+Former face exceeds reserve by 186 in the neutral window at r = 24.
+Rational relaxation, J = -29/128
+r = 4 square remainder = 68591/1024
+r = 5 square remainder = 376544/625
+r = 6 square remainder = 1018151/576
+r = 7 square remainder = 1915511/2401
+r = 8 square remainder = 1792175/16384

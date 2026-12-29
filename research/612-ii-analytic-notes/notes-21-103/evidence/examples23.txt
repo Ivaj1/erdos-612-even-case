@@ -1,0 +1,6 @@
+Valid cyclic control: [96, 200, 1248, 100, 194, 1540, 1540]
+Required curve drop: 96
+old drop 64
+new drop 96
+Equality example at r = 27 with a = [135]
+Equality example at r = 103 with a = [515]

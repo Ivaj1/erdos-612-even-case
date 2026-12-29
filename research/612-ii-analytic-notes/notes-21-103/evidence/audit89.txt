@@ -1,0 +1,181 @@
+@E612.Coral.mix_iff : ∀ {r L x g h n : Int}, 16 ≤ r → (E612.Coral.Mix r x L h n g ↔ E612.Coral.scheme r x L h n g)
+@E612.Coral.normal : ∀ {r L x g h n : Int},
+  16 ≤ r →
+    E612.Coral.Mix r x L h n g →
+      0 < g →
+        ∃ a b c,
+          c < g ∧
+            E612.Coral.phases r x L a b c g ∧
+              E612.Coral.Sorted r (x - 13 * a - 12 * g - 13 * b) (L + a - g + 2 * b) (h - a) (n - b)
+@E612.Coral.packed_iff : ∀ {r L x A B i j : Int},
+  16 ≤ r → (E612.Bank.Road r E612.Bank.upper x L A B i j ↔ E612.Coral.Packed r x L A B i j)
+@E612.Coral.ranges : ∀ {r : Int} {P : Int → Int → Rat},
+  13530 ≤ r →
+    E612.Coral.Price r P →
+      have k := r / 165;
+      have e := r % 165;
+      ¬E612.Coral.separate P (1910 * k + 14 * e - 3) (159 * k + e - 3) (62 * k + e)
+@E612.Coral.gain : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    27 ≤ p + q + w → E612.Coral.shell r x L - E612.Coral.shell r R z ≤ 2343750 * (p + q + w - 27)
+@E612.Coral.upperRoad : ∀ {r L x A B i j : Int},
+  E612.Bank.Road r E612.Bank.upper x L A B i j →
+    E612.Coral.shell r x L - E612.Coral.shell r A B ≤ 2343750 * i + 1565700 * j
+@E612.Coral.repeated : ∀ {k n : Int},
+  20 ≤ k →
+    1 ≤ n →
+      20 * n ≤ k →
+        E612.Bank.Road (100 * k) E612.Bank.upper (534 * k) (59 * k - 6) (534 * k - 14 * n) (59 * k - 6 + 6 * n)
+            (-(2 * n)) (2 * n) ∧
+          E612.Coral.shell (100 * k) (534 * k - 14 * n) (59 * k - 6 + 6 * n) -
+              E612.Coral.shell (100 * k) (534 * k) (59 * k - 6) =
+            1556100 * n
+@E612.Coral.fit : ∀ {r L x g h n : Int},
+  16 ≤ r →
+    E612.Coral.Mix r x L h n g →
+      x + 13 * L ≤ 26 * r →
+        ∃ a b c,
+          0 ≤ a ∧
+            a ≤ h ∧
+              0 ≤ b ∧
+                b ≤ n ∧
+                  0 ≤ c ∧
+                    c ≤ g ∧
+                      E612.Coral.Weave r x L (x - 13 * h - 13 * n - 12 * g) (L + h + 2 * n - g)
+                        (E612.Coral.six h n g a b c)
+@E612.Coral.seam : ∀ {r L x y z R p q A u : Int},
+  E612.Bank.Window r L x y z R p q 1 →
+    E612.Coral.regular p q 1 →
+      z ≤ R → E612.Bank.near r L A 1 u → ((∃ i, E612.HalfCore.Contact r A L x u 1 p i) ↔ x + 13 * L ≤ 26 * r)
+@E612.Coral.joinRight : ∀ {r L x p A B u : Int} {l : List Int},
+  E612.Coral.Weave r x L A B (p :: l) → A ≤ (2 * r - B) * u → ∃ Y q i, E612.HalfCore.Contact r Y B A q 1 u i
+'E612.Coral.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.grant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.gateEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.gateMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.forget' depends on axioms: [propext]
+'E612.Coral.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.sortSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.turnNeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.turnOpens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.turnEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.turnDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.eqRegion' does not depend on any axioms
+'E612.Coral.splitMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.spanEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.blockEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.eqMix' does not depend on any axioms
+'E612.Coral.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.mix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.eqRoad' does not depend on any axioms
+'E612.Coral.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.packed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.exactPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.line7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.leftRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.rightRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.noBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.entrySign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.pathPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.someJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.hom1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.hom2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.mono1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.mono2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.drop1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.drop2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.drop3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.outer1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.outer2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.outer3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.face1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.face2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.face3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.leftMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.frontMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.quietLocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.rarePlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.rareSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.beyond1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.beyond2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.beyond3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.tough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.climb1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.climb2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.climb3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.priceWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.priceRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.pricePacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.lowSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.plain2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.plain3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.climbFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.lowEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.upperRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.singleEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.reinforce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.eqWeave' does not depend on any axioms
+'E612.Coral.sew' does not depend on any axioms
+'E612.Coral.edgeEnd' does not depend on any axioms
+'E612.Coral.node1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.headRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.spanOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.thread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coral.joinRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bank.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bank.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.low' depends on axioms: [propext, Classical.choice, Quot.sound]

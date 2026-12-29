@@ -1,0 +1,32 @@
+r,period,loss,blocks 10 101 1 [(58, 58, 5, 5, 11, 12), (64, 64, 6, 2, 11, 2)]
+r,period,loss,blocks 11 110 1 [(57, 57, 5, 6, 12, 6), (81, 81, 7, 3, 12, 8)]
+r,period,loss,blocks 12 122 0 [(97, 97, 9, 2, 13, 4), (57, 57, 5, 6, 13, -4)]
+r,period,loss,blocks 13 192 1 [(98, 101, 9, 4, 12, 5), (97, 97, 9, 5, 12, 8), (101, 100, 9, 3, 12, 1)]
+r,period,loss,blocks 14 143 1 [(98, 98, 9, 7, 15, 8), (88, 88, 8, 8, 15, 6)]
+r,period,loss,blocks 15 149 1 [(98, 108, 9, 8, 14, 6), (122, 118, 11, 6, 15, 8)]
+r,period,loss,blocks 16 79 1 [(116, 116, 10, 10, 16, 14)]
+ends,cost,length 164 170 -2 60
+ends,cost,length 170 164 2 57
+ends,cost,length 162 168 -2 60
+ends,cost,length 168 162 2 57
+ends,cost,length 173 167 2 57
+ends,cost,length 167 165 1 60
+ends,cost,length 165 173 -3 54
+ends,cost,length 160 163 -1 60
+ends,cost,length 163 166 -1 60
+ends,cost,length 166 169 -1 60
+ends,cost,length 169 172 -1 60
+ends,cost,length 172 160 4 60
+ends,cost,length 164 173 -3 54
+ends,cost,length 173 168 2 57
+ends,cost,length 168 171 -1 60
+ends,cost,length 161 164 -1 60
+ends,cost,length 171 160 4 60
+ends,cost,length 172 161 4 60
+phase,slack 0 [1, 0, 0, 0, 0, 0]
+phase,slack 1 [0, 1, 0, 0, 0, 0]
+phase,slack 2 [0, 0, 1, 0, 0, 0]
+phase,slack 3 [0, 0, 0, 0, 1, 0]
+phase,slack 4 [0, 0, 0, 0, 0, 1]
+phase,slack 5 [0, 0, 0, 1, 0, 0]
+All direct contact and phase checks passed.

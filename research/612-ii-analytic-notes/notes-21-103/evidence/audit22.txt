@@ -1,0 +1,147 @@
+@E612.Sweep.joint : ∀ {r : Int} {n : Nat} {a u : E612.Ledger.Seq},
+  16 ≤ r →
+    (∀ (i : Nat), 1 ≤ a i) →
+      (∀ (i : Nat), 0 < u i) →
+        (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+          E612.HalfCore.Checks r a u →
+            E612.HalfCore.per n a →
+              E612.HalfCore.per n u →
+                E612.HalfCore.total a 0 n < 9 * r * ↑n →
+                  ∃ s i f m g j,
+                    E612.Spine.Fault s a u n i f m g ∧
+                      E612.Sweep.paid r a u (i + 3) (f + m + g) < 0 ∧
+                        E612.Sweep.bill r a u (i + 3 + 3 * f) m < 0 ∧
+                          E612.Sweep.score r a u (i + 3 + 3 * f) m < 0 ∧
+                            E612.Sweep.account r a u (i + 3 + 3 * f) m < 0 ∧
+                              31 * ↑m ≤ 75 * r - 124 - 9 * (2 * E612.Loop.guarantee r / 42700) ∧
+                                j < m ∧
+                                  have l := i + 3 + 3 * f + 3 * j;
+                                  E612.Sweep.event r a u l ∧
+                                    E612.Loop.Red r a u l ∧
+                                      E612.Sweep.inside r (a (l + 1)) (a (l + 3)) (u (l + 1)) (u (l + 2)) (u (l + 3))
+@E612.Sweep.recover : ∀ {r A B C D n j e f : Int},
+  E612.Sweep.Path r (E612.Sweep.firstBank r) A B C D n j e f →
+    C ≤ A → D ≤ B → A - C + 8 * (B - D) ≤ 37 * j ∧ (4 * A + 20 * B ≤ 57 * r → 2 * (A - C) + 13 * (B - D) ≤ 37 * j)
+@E612.Corridor.exactTriple : ∀ {r t p q w L x y z R P W i j k : Int},
+  E612.Corridor.Cheap t p q w →
+    1 ≤ r →
+      E612.Contacts.Count x p i →
+        E612.Contacts.Count y q k →
+          E612.Contacts.Count z w j →
+            L + q = z + p →
+              R + q = x + w →
+                x + y + z = t * (3 * r - 1) + q →
+                  0 < P →
+                    0 < W →
+                      L ≤ r * P →
+                        R ≤ r * W →
+                          (E612.Contacts.test r L x y P p q i ∧
+                              E612.Contacts.test r x y z p q w k ∧ E612.Contacts.test r y z R q w W j ↔
+                            E612.Corridor.Door q p (E612.Corridor.offset r t q) x L ∧
+                              E612.Corridor.Door q w (E612.Corridor.offset r t q) z R)
+@E612.Corridor.physical : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat},
+  E612.Ledger.Word r a u →
+    E612.Spine.chain r a i k →
+      (∀ (j : Nat), j < k → E612.Corridor.eligible r a u (i + 3 * j)) →
+        E612.Corridor.Walk r 9 (a (i + 1)) (a i) (E612.Corridor.block u i k) ∧
+          a (i + 1) - E612.Corridor.dx (E612.Corridor.block u i k) = a (i + 3 * k + 1) ∧
+            a i + E612.Corridor.dz (E612.Corridor.block u i k) = a (i + 3 * k) ∧
+              E612.Corridor.fee 9 (E612.Corridor.block u i k) = E612.Spacing.rent u i (3 * k)
+@E612.Corridor.surgery : ∀ {r t L x : Int} {l m s m' : List E612.Corridor.Tile},
+  E612.Corridor.Walk r t x L (l ++ m ++ s) →
+    (∀ (h : E612.Corridor.Tile), h ∈ m → h ∈ l ∧ h ∈ s) →
+      (∀ (h : E612.Corridor.Tile), h ∈ m' → h ∈ m) →
+        E612.Corridor.dx m' = E612.Corridor.dx m →
+          E612.Corridor.dz m' = E612.Corridor.dz m →
+            E612.Corridor.fee t m' ≤ E612.Corridor.fee t m →
+              E612.Corridor.Walk r t x L (l ++ m' ++ s) ∧
+                E612.Corridor.dx (l ++ m' ++ s) = E612.Corridor.dx (l ++ m ++ s) ∧
+                  E612.Corridor.dz (l ++ m' ++ s) = E612.Corridor.dz (l ++ m ++ s) ∧
+                    E612.Corridor.fee t (l ++ m' ++ s) ≤ E612.Corridor.fee t (l ++ m ++ s)
+@E612.Corridor.improve : ∀ {p q w x y z M : Int},
+  E612.Corridor.bound M x y →
+    E612.Corridor.bound M z w →
+      E612.Corridor.bound M p q →
+        ∀ (a b c U V W : Int),
+          M * M ≤ U →
+            M * M ≤ V →
+              M * M ≤ W →
+                ∃ i j k,
+                  E612.Corridor.Zero x y z w p q i j k ∧
+                    0 ≤ U + i ∧
+                      0 ≤ V + j ∧
+                        0 ≤ W + k ∧
+                          (i * a + j * b + k * c < 0 ∨ i * a + j * b + k * c = 0 ∧ E612.Corridor.leading i j k)
+'E612.Sweep.falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.wing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.join' depends on axioms: [propext]
+'E612.Sweep.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.noReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.bright' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.firm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.nonred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.decline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.negativeBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.sidePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.ease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.exactTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.subsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.splitX' depends on axioms: [propext]
+'E612.Corridor.splitZ' depends on axioms: [propext]
+'E612.Corridor.splitFee' depends on axioms: [propext]
+'E612.Corridor.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.march' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.trading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.surgery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Corridor.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.costOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.frontSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.backSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sweep.recover' depends on axioms: [propext, Classical.choice, Quot.sound]

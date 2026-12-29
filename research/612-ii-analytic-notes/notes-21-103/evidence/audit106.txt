@@ -1,0 +1,77 @@
+@E612.Tarn.demand : ∀ {r b u v n A B : Int} (θ : Int),
+  E612.Tarn.Gap r b A B u v n → E612.Tarn.Proper r b θ u v n (E612.Tarn.sky A B θ)
+E612.Tarn.allSlices : E612.Tarn.check (-5) 4 51 = true →
+  E612.Tarn.check 4 12 51 = true →
+    E612.Tarn.check 12 24 37 = true →
+      E612.Tarn.check 24 32 37 = true →
+        E612.Tarn.check 32 48 37 = true →
+          E612.Tarn.check 48 68 37 = true →
+            E612.Tarn.check 68 96 37 = true →
+              E612.Tarn.check 96 140 37 = true → E612.Tarn.check 140 140 37 = true → E612.Tarn.universal
+E612.Tarn.verified : E612.Headland.scalar
+@E612.Tarn.nineWords : ∀ {r : Int},
+  10000 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Tarn.tileStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.tilePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.exactDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.listStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.listPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.Box.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.payUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.localPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.widenLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.widenHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.divLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.Mix.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.addOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.upperOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.floorOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.pairOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.sidesOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.hullOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.tiltOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.farOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cornerOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.wantOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.rowOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.readyGuard' depends on axioms: [propext, Quot.sound]
+'E612.Tarn.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.allSlices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.cost8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tarn.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]

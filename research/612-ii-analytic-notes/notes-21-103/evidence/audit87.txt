@@ -1,0 +1,74 @@
+@E612.Spume.inBand : ∀ {r L x y z R p q w b : Int},
+  E612.Hill.Step r L x y z R p q w →
+    L ≤ x →
+      p + q + w ≤ 26 →
+        E612.Spume.rangeOK r b →
+          E612.Spume.level5 r b ≤ 12 * (x + 2 * L) →
+            E612.Spume.band r b (x - L) (2 * q - p - w) ∧ p + q + w = 26 ∧ 19 ≤ 2 * q - p - w
+@E612.Spume.over5 : ∀ {r A B h t X Y M N : Int},
+  E612.Lake.Below r A B X Y M N h →
+    300 ≤ r → E612.Spume.core r A B t h → 126 * r - 348 ≤ t → E612.Spume.core r X Y t (h - M)
+@E612.Spume.extended : ∀ {r y z R p q w A B h X Y N : Int},
+  300 ≤ r →
+    E612.Bridge.sector r A B →
+      1 ≤ B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Bank.Window r Y X y z R p q w →
+            p + q + w ≤ 26 →
+              100 * (2 * h - E612.Reef.tag r A B) ≤ 33 * r - 1000 → E612.Sea.funded r X Y (2 * h - E612.Reef.tag r A B)
+@E612.Spume.residual5 : ∀ {r : Int},
+  300 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      b < 2 * r ∧
+                                        33 * r - 1000 < 100 * b ∧
+                                          E612.Port.region r X Y b ∧
+                                            12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                              ¬E612.Shoal.safe r 25 3 X Y b ∧
+                                                ⋯ ∧ ¬E612.Quay.tested r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Spume.view5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.zero5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.shift5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.outLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.innerLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.innerGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.launch5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.limits5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.item5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.over5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.delivered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.inBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.pieceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.costBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.countLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.countMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.countEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.bandPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.residual5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Breaker.lowBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]

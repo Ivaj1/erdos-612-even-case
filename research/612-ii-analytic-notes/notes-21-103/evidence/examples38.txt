@@ -1,0 +1,11 @@
+r 10 length 101 sum 10099 delta -1 costs [-2, -12] shift to 11 fails at (0, 2, 8, 34)
+anchored 10 143 copies 3920 length 395927 deficit 1
+r 11 length 110 sum 12099 delta -1 costs [-8, -6] shift to 11 fails at (0, 2, 8, 17)
+anchored 11 158 copies 4330 length 476307 deficit 1
+r 13 length 201 sum 26129 delta -1 costs [-3, -8, -3] shift to 11 fails at (0, 2, 9, 48)
+anchored 13 188 copies 5150 length 1035157 deficit 1
+r 14 length 143 sum 20019 delta -1 costs [-4, -10] shift to 11 fails at (0, 2, 10, 33)
+anchored 14 203 copies 5561 length 795230 deficit 1
+r 15 length 149 sum 22349 delta -1 costs [-8, -6] shift to 11 fails at (0, 2, 10, 4)
+anchored 15 218 copies 5971 length 889686 deficit 1
+seams, balances and formulas checked

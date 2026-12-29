@@ -1,0 +1,9 @@
+LXXVIII outside low budget 2000 14010 1220 807 6059540/429
+LXXVIII outside low budget 3000 21015 1830 1211 9089870/429
+LXXVIII outside low budget 7000 49035 4270 2827 148330/3
+High negative window 300 (6, 15, 5) 3531 3539
+High negative window 300 (5, 16, 5) 3633 3644
+High negative window 500 (6, 15, 5) 5885 5893
+High negative window 500 (5, 16, 5) 6055 6066
+High negative window 2000 (6, 15, 5) 23540 23548
+High negative window 2000 (5, 16, 5) 24220 24231

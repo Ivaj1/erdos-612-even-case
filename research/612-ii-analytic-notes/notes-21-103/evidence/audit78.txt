@@ -1,0 +1,135 @@
+@E612.Lake.walk : ∀ {r A B C D h M N : Int},
+  E612.Lake.Below r A B C D M N h → C + (h - M) ≤ A + h ∧ E612.Lake.credit r A B h ≤ E612.Lake.credit r C D (h - M)
+@E612.Lake.drop : ∀ {r A B C D M N : Int},
+  E612.Lake.Below r A B C D M N 0 →
+    C - M ≤ A ∧ 12 * (A + 10 * B) + E612.Lake.pay r C (-M) ≤ 12 * (C + 10 * D) ∧ A - C - 10 * M ≤ 10 * (D - B)
+@E612.Lake.priceLimit : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    p + 2 * q - 27 + k ≤ A - C ∧
+      10 * (q - p) - (q - w) - E612.Lake.rate r A * (27 - p - q - w - k) ≤ 10 * (D - B) - (A - C) ∧
+        0 ≤ 10 * (q - p) - (q - w) - E612.Lake.rate r A * (27 - p - q - w)
+@E612.Lake.ratio : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    (q - w) * k ≤ (A - C) * (27 - p - q - w) ∧ (q - p) * k ≤ (D - B) * (27 - p - q - w)
+@E612.Lake.splitPath : ∀ {r A B C D M N : Int},
+  E612.Bank.Road r E612.Bank.upper A B C D M N →
+    ∃ X Y h k u v i,
+      E612.Lake.Below r A B X Y h u h ∧
+        E612.Lake.Descent r X Y C D k v i ∧ M = h - k ∧ N = u + v ∧ (h = 0 → X = A ∧ Y = B)
+@E612.Lake.chargeStage : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N → E612.Lake.bound r A B C D k
+@E612.Lake.plot : ∀ {r A B C D k N : Int} {i : Nat},
+  E612.Lake.Descent r A B C D k N i → ∃ j, E612.Lake.Plot r A B C D k j
+@E612.Lake.count : ∀ {r A B C D k : Int} {i : Nat}, E612.Lake.Plot r A B C D k i → i + E612.Lake.index r A B ≤ 67
+@E612.Lake.noRefund : ∀ {r L x y z R p q w A B h M N : Int},
+  26 ≤ r →
+    1 ≤ B →
+      E612.Lake.Below r A B x L M N h →
+        E612.Bank.Window r L x y z R p q w →
+          R ≤ z →
+            ¬E612.Bank.share (x - L) (z - R) (p + q + w - 27) (2 * M - E612.Reef.tag r A B) →
+              E612.Hill.toll r A B ≤ 25 * h ∧ E612.Hill.spare r < 25 * (h - M + max 0 (27 - p - q - w))
+@E612.Lake.archWalk : ∀ {r A B C D h M N : Int},
+  E612.Lake.Below r A B C D M N h → E612.Lake.account r A B h ≤ E612.Lake.account r C D (h - M)
+@E612.Lake.wingRoad : ∀ {r A B C D M N : Int},
+  E612.Bank.Road r E612.Bank.upper A B C D M N →
+    E612.Lake.income r A - E612.Lake.income r C ≤ 440 * (13 * (D - B) + 37 * M)
+@E612.Lake.three : ∀ {r A B C D M N : Int},
+  E612.Bank.Road r E612.Bank.upper A B C D M N → E612.Lake.room r A B C → 22000 < E612.Lake.gap r A B C D M
+@E612.Lake.necessary : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                    ∃ A B X Y C D h k y z R p q w N I j,
+                      E612.Lake.Frame r A B X Y C D h k y z R p q w ∧
+                        E612.Lake.Below r A B X Y h N h ∧ E612.Lake.Descent r X Y C D k I j
+E612.Lake.limitOfProjection : E612.Lake.Frame 80 995 99 465 112 262 257 18 15 1637 268 251 5 16 5
+'E612.Lake.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.cliff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.localCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.zero' depends on axioms: [propext]
+'E612.Lake.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.shiftRoad' does not depend on any axioms
+'E612.Lake.forget' does not depend on any axioms
+'E612.Lake.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.prepaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.priceLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.splitPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.chargeStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.length' does not depend on any axioms
+'E612.Lake.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.firstFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.noRefund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.gateBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.move80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.single80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.example80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.falseFront' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.middleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.middleGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.archStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.chargeBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.archWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.wing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.wingRoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.coarseOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.ruledOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.sizeMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.firstMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.limitOfProjection' depends on axioms: [propext, Classical.choice, Quot.sound]

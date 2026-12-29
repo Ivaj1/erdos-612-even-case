@@ -1,0 +1,75 @@
+@E612.Rays.positive : ∀ {l : List Int} {e : E612.Rays.Args} {a : E612.Rays.Expr} {K : Int} {u v : E612.Rays.Aff},
+  E612.Rays.Region e l K u v → E612.Rays.good l K u v a = true → 0 ≤ E612.Rays.atE e a
+@E612.Rays.travel : ∀ {e : E612.Rays.Args} {t : E612.Rays.Aff} {X B : E612.Rays.Expr} {us : List E612.Rays.Part},
+  us ≠ [] →
+    E612.Rays.Valid e (E612.Rays.run t us X B) →
+      ∃ x b,
+        E612.Large.Walk e.r (E612.Rays.atS e.s t) (E612.Rays.atE e X) (E612.Rays.atE e B) x b
+            (-E612.Rays.atE e (E612.Rays.G t us)) ∧
+          x - b = E612.Rays.atE e X - E612.Rays.atE e B - E612.Rays.atE e (E612.Rays.D us)
+@E612.Rays.finish : ∀ {k : Int} {e : E612.Rays.Args} {t P : E612.Rays.Aff} {us : List E612.Rays.Part},
+  4600 ≤ e.r →
+    1 ≤ E612.Rays.atS e.s t →
+      2 ≤ E612.Rays.atS e.s P →
+        us ≠ [] →
+          E612.Rays.Valid e (E612.Rays.duties t P us) →
+            E612.Rays.atE e (E612.Rays.A t us) = (E612.Rays.atS e.s P - 1) * k →
+              E612.Large.Counter e.r (E612.Rays.atS e.s t)
+E612.Rays.evenLink : ∀ (d a m P : Int),
+  2 ≤ P → P = 3 * a → ∃ h k, a ≤ h ∧ h ≤ a + P - 2 ∧ d + 1 - 3 * h - 2 * m = (P - 1) * k
+E612.Rays.oddLink : ∀ (d m P : Int), 2 ≤ P → ∃ h k, 1 ≤ h ∧ h ≤ P - 1 ∧ d + 1 - 3 * h - 2 * (m - P * h) = (P - 1) * k
+@E612.Rays.lines : ∀ {r t : Int}, 4600 ≤ r → 12 ≤ t → t ≤ 215 → E612.Large.Counter r t
+'E612.Rays.dotAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.dotScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.addVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.multVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.constVal' depends on axioms: [propext, Classical.choice]
+'E612.Rays.positiveF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.affAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.affSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.affConst' depends on axioms: [propext]
+'E612.Rays.evAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.evScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.evSc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.evTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.evSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.eAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.eSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.eTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.eCast' depends on axioms: [propext, Classical.choice]
+'E612.Rays.eLit' depends on axioms: [propext, Classical.choice]
+'E612.Rays.eH' depends on axioms: [propext, Classical.choice]
+'E612.Rays.eR' depends on axioms: [propext, Classical.choice]
+'E612.Rays.eSubst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.implies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.partPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.same' depends on axioms: [propext, Classical.choice]
+'E612.Rays.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.evenLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.oddLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.check12' depends on axioms: [propext, Classical.choice]
+'E612.Rays.check13' depends on axioms: [propext, Classical.choice]
+'E612.Rays.check14' depends on axioms: [propext, Classical.choice]
+'E612.Rays.check15' depends on axioms: [propext, Classical.choice]
+'E612.Rays.check17' depends on axioms: [propext, Classical.choice]
+'E612.Rays.line12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.line13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.line14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.line15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.line17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rays.lines' depends on axioms: [propext, Classical.choice, Quot.sound]

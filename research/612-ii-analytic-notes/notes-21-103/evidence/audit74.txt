@@ -1,0 +1,136 @@
+@E612.Shore.rule : ∀ {r L x y z R p q w : Int},
+  16 ≤ r →
+    14 ≤ q →
+      1 ≤ x →
+        1 ≤ z →
+          1 ≤ L →
+            1 ≤ R →
+              E612.Bridge.sector r x L →
+                E612.Bridge.sector r R z →
+                  x + y + z = 27 * r - 9 + q →
+                    L + q = z + p →
+                      R + q = x + w →
+                        (E612.Bank.Window r L x y z R p q w ↔ E612.Shore.fit r q x z p ∧ E612.Shore.fit r q z x w)
+@E612.Shore.bottom : ∀ {r : Int} {a b t : E612.Shore.Series} {n : Nat},
+  E612.Shore.Trail r n a b t → ∃ u v, E612.Shore.WithFixed r n t a b u v ∧ E612.Shore.least r n t u v
+@E612.Shore.equivalent : ∀ {r : Int}, 16 ≤ r → (E612.Bank.allSafe r ↔ ¬∃ n a b t, E612.Shore.Normal r n a b t)
+@E612.Shore.witness : ∀ {r : Int} {u a : E612.Shore.Series} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                    ∃ k x y t,
+                      E612.Shore.Normal r k x y t ∧
+                        ∃ Z C R p q w N,
+                          E612.Bank.problem r (x 0) (y 0) (y k) (x k) Z C R p q w (E612.Shore.mass x y t k) N
+E612.Shore.edge13 : E612.Hill.Step 17 71 87 300 76 81 8 13 7 ∧
+  E612.Bank.near 17 87 300 8 13 ∧
+    E612.Bank.near 17 76 300 7 13 ∧
+      E612.Shore.fit 17 13 87 76 8 ∧ E612.Shore.fit 17 13 76 87 7 ∧ ¬E612.Bank.Window 17 71 87 300 76 81 8 13 7
+@E612.Shore.capExact : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    p + q + w ≤ 27 → max (E612.Shore.cl x p) (E612.Shore.cl z w) ≤ r - 1 ∧ x + z ≤ 13 * (r - 1)
+@E612.Shore.curve : ∀ {r : Int} {a b t : E612.Shore.Series} {k n : Nat},
+  E612.Shore.Trail r n a b t →
+    E612.Shore.least r n t a b →
+      k + 1 < n →
+        14 ≤ t k →
+          14 ≤ t (k + 1) →
+            b (k + 1) < a (k + 1) →
+              (t k ≤ t (k + 1) → b (k + 1) - b k ≤ b (k + 2) - b (k + 1)) ∧
+                (t (k + 1) ≤ t k → a (k + 1) - a (k + 2) ≤ a k - a (k + 1))
+@E612.Shore.reduce : ∀ {r : Int} {a b t : E612.Shore.Series} {n : Nat},
+  16 ≤ r → E612.Shore.Loss r n a b t → ∃ k u v f, E612.Shore.Normal r k u v f
+@E612.Shore.tightA : ∀ {r A : Int} {a b t : E612.Shore.Series} {k n : Nat},
+  E612.Shore.Trail r n a b t →
+    E612.Shore.least r n t a b →
+      k + 1 < n →
+        14 ≤ t k →
+          14 ≤ t (k + 1) → b (k + 1) ≤ A → E612.Shore.fit r (t k) (b (k + 1)) (a k) (A + t k - a k) → a (k + 1) ≤ A
+@E612.Shore.tightB : ∀ {r B : Int} {a b t : E612.Shore.Series} {k n : Nat},
+  E612.Shore.Trail r n a b t →
+    E612.Shore.least r n t a b →
+      k + 1 < n →
+        14 ≤ t k →
+          14 ≤ t (k + 1) →
+            1 ≤ B → E612.Shore.fit r (t (k + 1)) (a (k + 1)) (b (k + 2)) (B + t (k + 1) - b (k + 2)) → b (k + 1) ≤ B
+'E612.Shore.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.integerCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.dually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.lowerFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.lowerSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.jointly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.shift' does not depend on any axioms
+'E612.Shore.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.itself' depends on axioms: [propext]
+'E612.Shore.sameMass' does not depend on any axioms
+'E612.Shore.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.weightpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.cannot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.tightB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.tightA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.largeCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.positiveQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.byQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.alter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.minimalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.slideTotal' does not depend on any axioms
+'E612.Shore.slideMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.slideTrail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.boundsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.edge13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.capExact' depends on axioms: [propext, Classical.choice, Quot.sound]

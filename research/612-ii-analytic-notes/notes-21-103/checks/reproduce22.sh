@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run from the note's directory. No project dependencies.
+set -eu
+export LC_ALL=C
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export LEAN_PATH="$tmp"
+lean --version
+for name in ArcBlock ArcPrice2 ArcLevels ArcProfile ArcDual Seams ArcPair ArcRise ArcFloor Ridge Secant SmallJump Inner Margins ContactRuns Mixed Bands Envelope Endpoint Directional Charges Ledger Cycle HalfCore ArcPrice Residues Gaps Telescope FourGeo Elastic Arms Travel Cradle Packet Actual Strides Hinge Island Lobes Anchors Duration Reach Bridges Winding StrictBlocks Halves Allocation Credit Tariff External Memory Physical LocalFlow Oriented ExactFlow Lanes Mirror FourShape FourSteps Fours Tent Thirds Twos TripleLift Combination Crossing Panel Divider Channel Current Cores Links RoundGap Runs Aggregate Segmented Barrier Lips Port Stage Shield Spans Stops Tariffs Lap AuditTrail ArcShoulder SweepGate SweepWing SweepPath SweepFace SweepRamp SweepRim SweepBody SweepFilter SweepDoor SweepBox SweepTrade SweepMinor SweepLift SweepSurface SweepSupport SweepFinish
+do
+    lean -o "$tmp/$name.olean" "$name.lean"
+done
+lean Audit22.lean > "$tmp/axioms.txt"
+python3 controls22.py > "$tmp/examples.txt"
+diff -u audit22.txt "$tmp/axioms.txt"
+diff -u examples22.txt "$tmp/examples.txt"
+printf '%s\n' "All modules, axiom queries and exact controls agree."

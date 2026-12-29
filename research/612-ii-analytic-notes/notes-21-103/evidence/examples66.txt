@@ -1,0 +1,18 @@
+Ordered red slopes 286
+Seven 16 surplus 460 transfer fails by 251/8
+Seven 17 surplus 491 transfer fails by 176/5
+Seven 18 surplus 523 transfer fails by 1401/40
+Seven 19 surplus 554 transfer fails by 391/10
+Seven 20 surplus 585 transfer fails by 42
+Seven 21 surplus 617 transfer fails by 43
+Seven 22 surplus 648 transfer fails by 46
+Seven 23 surplus 679 transfer fails by 48
+Seven 24 surplus 711 transfer fails by 50
+Seven 25 surplus 742 transfer fails by 52
+Seven 32 surplus 961 transfer fails by 66
+Seven 64 surplus 1964 transfer fails by 130
+Seven 100 surplus 3092 transfer fails by 202
+Seven 500 surplus 15625 transfer fails by 1002
+Seven 10000 surplus 313292 transfer fails by 20002
+Seven 1000000000 surplus 31333333292 transfer fails by 2000000002
+Multiplier ten 500 (2620, 581, 3421, 292, -4)

@@ -1,0 +1,71 @@
+import PortageFinal
+#check @E612.Harbor.normalized
+#check @E612.Harbor.from_price
+#check @E612.Shore.mainStep
+#check @E612.Shore.mean
+#check @E612.Shore.seven
+#print axioms E612.Harbor.estimate
+#print axioms E612.Harbor.down
+#print axioms E612.Harbor.positive
+#print axioms E612.Harbor.upper
+#print axioms E612.Harbor.tie
+#print axioms E612.Harbor.lowerSide
+#print axioms E612.Harbor.selectTier
+#print axioms E612.Harbor.payment
+#print axioms E612.Harbor.enough
+#print axioms E612.Harbor.normalized
+#print axioms E612.Harbor.reserveCost
+#print axioms E612.Harbor.pos
+#print axioms E612.Harbor.scaling
+#print axioms E612.Harbor.gap
+#print axioms E612.Harbor.mass
+#print axioms E612.Harbor.unmarked
+#print axioms E612.Harbor.spare
+#print axioms E612.Harbor.enter
+#print axioms E612.Harbor.leave
+#print axioms E612.Harbor.double
+#print axioms E612.Harbor.pair
+#print axioms E612.Harbor.apart
+#print axioms E612.Harbor.pay
+#print axioms E612.Harbor.allocation
+#print axioms E612.Harbor.all
+#print axioms E612.Harbor.halves
+#print axioms E612.Harbor.identity
+#print axioms E612.Harbor.from_price
+#print axioms E612.Shore.flip
+#print axioms E612.Shore.low
+#print axioms E612.Shore.caps
+#print axioms E612.Shore.basic
+#print axioms E612.Shore.plate
+#print axioms E612.Shore.mirror
+#print axioms E612.Shore.gains
+#print axioms E612.Shore.lips
+#print axioms E612.Shore.steep
+#print axioms E612.Shore.plain
+#print axioms E612.Shore.far
+#print axioms E612.Shore.fair
+#print axioms E612.Shore.paid
+#print axioms E612.Shore.nonneg
+#print axioms E612.Shore.cover
+#print axioms E612.Shore.clear
+#print axioms E612.Shore.arms
+#print axioms E612.Shore.slope
+#print axioms E612.Shore.active
+#print axioms E612.Shore.loose
+#print axioms E612.Shore.first
+#print axioms E612.Shore.symm
+#print axioms E612.Shore.red
+#print axioms E612.Shore.advancing
+#print axioms E612.Shore.zero
+#print axioms E612.Shore.exceptional
+#print axioms E612.Shore.special
+#print axioms E612.Shore.curveUp
+#print axioms E612.Shore.roofUp
+#print axioms E612.Shore.reserveUp
+#print axioms E612.Shore.comp
+#print axioms E612.Shore.up
+#print axioms E612.Shore.mainStep
+#print axioms E612.Shore.bridge
+#print axioms E612.Shore.covered
+#print axioms E612.Shore.mean
+#print axioms E612.Shore.seven

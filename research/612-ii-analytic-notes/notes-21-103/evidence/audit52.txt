@@ -1,0 +1,32 @@
+@E612.Large.Broad.choose : ∀ {r τ : Int}, 87 ≤ r → 142 ≤ τ → ∃ n P p H C e, E612.Large.Broad.Data r τ n P p H C e
+@E612.Large.Broad.balance : ∀ {r τ n P p H C e : Int},
+  E612.Large.Broad.Data r τ n P p H C e →
+    1 - τ + (2 * r - 1 - 2 * n) * (2 * P + 1 - 3 * τ) + (3 * p - 3 * τ) * n + (n * P + C) < 0
+@E612.Large.Broad.core : ∀ {r τ n P p H C e w D : Int},
+  7 ≤ r →
+    E612.Large.Broad.Data r τ n P p H C e →
+      P - 2 ≤ D →
+        D ≤ w →
+          w ≤ n * P + C →
+            E612.Large.Walk r τ (H + w) (H + (n * P + C) - w) (H + (w - D)) (H + (n * P + C) - (w - D))
+              (3 * p - 3 * τ + D)
+@E612.Large.Broad.failed : ∀ {r τ n P p H C e : Int},
+  7 ≤ r → E612.Large.Broad.Data r τ n P p H C e → E612.Large.Failure r τ
+@E612.Large.Broad.negative : ∀ {r τ : Int}, 87 ≤ r → 142 ≤ τ → E612.Large.Counter r τ
+'E612.Large.Broad.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.largeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.capPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.edgeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.outerRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Broad.negative' depends on axioms: [propext, Classical.choice, Quot.sound]

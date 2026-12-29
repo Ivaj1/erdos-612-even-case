@@ -1,0 +1,6 @@
+New family 5000 36001 3154 2393 96257/2
+New family 12500 90001 7879 5984 1683977/14
+New family 25000 180001 15754 11969 240543
+Earlier family outside this test 80 5036/7
+Earlier family outside this test 200 12326/7
+Earlier family outside this test 1000 60926/7

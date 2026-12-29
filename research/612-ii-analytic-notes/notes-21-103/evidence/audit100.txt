@@ -1,0 +1,106 @@
+@E612.Flint.nineWords : ∀ {r : Int},
+  10000 ≤ r →
+    E612.Flint.scalar r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Flint.bound : ∀ {r : Int} {T : E612.Flint.Prices}, 10000 ≤ r → E612.Flint.Rule r T → E612.Flint.holds r
+@E612.Flint.cut : ∀ {r A B C D b h M N : Int},
+  10000 ≤ r →
+    E612.Lake.Below r A B C D M N h →
+      h ≤ r →
+        E612.Flint.rich r A B b →
+          E612.Flint.band r C D →
+            1 ≤ D → E612.Bank.Road r (E612.Flint.band r) A B C D M N ∨ E612.Flint.arrival r C D M N b
+@E612.Flint.initial : ∀ {r L x y z R p q w A B I : Int},
+  10000 ≤ r →
+    1 ≤ B →
+      E612.Bridge.sector r A B →
+        B ≤ A →
+          E612.Port.Gains r A B x L I →
+            E612.Bank.Window r L x y z R p q w →
+              p + q + w ≤ 27 →
+                E612.Flint.rich r x L (2 * I - E612.Reef.tag r A B) ∧
+                  E612.Flint.firstKey r x L (2 * I - E612.Reef.tag r A B)
+@E612.Flint.fronts : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    10000 ≤ r →
+      E612.Flint.band r x L →
+        E612.Flint.band r R z →
+          0 < 2 * q - p - w →
+            31 ≤ p + q + w ∧
+                E612.Flint.phi r x L - E612.Flint.phi r R z ≤ 2945 * (37 * (p + q + w - 27) - 5 * (2 * q - p - w)) ∨
+              E612.Flint.suit p q w ∧
+                (E612.Spire.adjust r x L = 0 ∧ E612.Spire.adjust r R z = 0 ∨
+                  27 ≤ p + q + w ∧
+                    E612.Flint.phi r x L - E612.Flint.phi r R z ≤ 2945 * 37 * (p + q + w - 27) ∧
+                      (11 * E612.Flint.phi r x L ≤ 2945 * (37 * (x - L) - 54 * r) ∨
+                        11 * E612.Flint.phi r R z ≤ 2945 * (37 * (R - z) - 54 * r)))
+@E612.Flint.backwards : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    E612.Flint.band r x L →
+      2 * q ≤ p + w →
+        16 * (p + w - 2 * q) ≤ 37 * (p + q + w - 27) ∧
+          E612.Flint.phi r x L - E612.Flint.phi r R z ≤ 2945 * (37 * (p + q + w - 27) + 11 * (2 * q - p - w))
+@E612.Flint.facets : ∀ {r L x y z R p q w : Int},
+  10000 ≤ r →
+    E612.Hill.Step r L x y z R p q w →
+      (E612.Flint.side r x L p q w ∧ E612.Flint.side r R z p q w) ∧
+        E612.Flint.side r L x w q p ∧ E612.Flint.side r z R w q p
+@E612.Flint.portion : ∀ {r L x y z R p q w : Int},
+  10000 ≤ r →
+    E612.Bank.Window r L x y z R p q w →
+      L ≤ x →
+        R ≤ z →
+          p + q + w ≤ 26 →
+            E612.Flint.suit p q w ∧
+              E612.Flint.plane r x L = 2 * ↑x + 13 * ↑L ∧
+                ∃ ξ,
+                  0 ≤ ξ ∧
+                    ξ ≤ 1 ∧
+                      (2 * ↑q - ↑p - ↑w) * ξ = ↑x - ↑L ∧
+                        37 * E612.Sea.bill (x - L) (z - R) (p + q + w - 27) / 2 = -37 * (↑p + ↑q + ↑w - 27) * ξ ∧
+                          E612.Flint.meet x L p q w z R = 2 * (↑x - (↑q - ↑w) * ξ) + 13 * (↑L + (↑q - ↑p) * ξ)
+'E612.Flint.widePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.priceSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.g37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.g51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.low37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.low51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.rear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.noBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.fronts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lake.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.flag13' depends on axioms: [propext, Classical.choice, Quot.sound]

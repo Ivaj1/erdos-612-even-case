@@ -1,0 +1,11 @@
+integer directions tested 286 directions meeting the region 61 polygons 128
+round 1 terminal W 344677/25000 initial distance 236677/50000
+round 2 terminal W 734241/50000 initial distance 114281/20000
+round 3 terminal W 741819/50000 initial distance 74033/12500
+round 4 terminal W 1487857/100000 initial distance 74751/12500
+round 5 terminal W 186303/12500 initial distance 302591/50000
+round 6 terminal W 1492993/100000 initial distance 19153/3125
+round 7 terminal W 750487/50000 initial distance 126537/20000
+round 8 terminal W 301613/20000 initial distance 131199/20000
+round 9 terminal W 1514231/100000 initial distance 49317/6250
+strict comparisons 900 gap 1221/3125

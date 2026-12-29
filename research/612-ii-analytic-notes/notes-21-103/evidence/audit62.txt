@@ -1,0 +1,78 @@
+@E612.Piers.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Dock.Step r L x y z R p q w →
+    r ≤ 5 →
+      E612.Piers.fits r x y p q →
+        E612.Piers.fits r z y w q → E612.Piers.tent r R z - E612.Piers.tent r x L ≤ 264 * E612.Dock.cost r p q w
+@E612.Piers.spare : ∀ {r L x y z R p q w : Int},
+  E612.Piers.Window r L x y z R p q w →
+    E612.Piers.rate r * ↑(E612.Piers.reserve r R z) ≤ E612.Piers.single r x y z p q w
+@E612.Piers.six : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  3 ≤ r ∧ r ≤ 5 →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 6 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 6 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Piers.throughSix : ∀ {r t : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  2 ≤ r →
+    1 ≤ t →
+      t ≤ 6 →
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * t * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Piers.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.cases3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.cases4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.cases5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.debit3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.debit4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.debit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.credit3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.credit4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.credit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.project3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.project4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.project5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.narrow3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.narrow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.narrow5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.paidCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Piers.throughSix' depends on axioms: [propext, Classical.choice, Quot.sound]

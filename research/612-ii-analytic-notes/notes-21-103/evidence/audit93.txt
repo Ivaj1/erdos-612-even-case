@@ -1,0 +1,82 @@
+@E612.Mesa.boostStep : ∀ {r L x y z R p q w : Int},
+  E612.Mesa.Step r L x y z R p q w →
+    22 ≤ p + q + w → E612.Mesa.boost r R z - E612.Mesa.boost r x L ≤ 157080000 * (p + q + w - 21)
+@E612.Mesa.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Mesa.Step r L x y z R p q w → E612.Mesa.tent r R z - E612.Mesa.tent r x L ≤ 471240000 * E612.Mesa.cost r p q w
+@E612.Mesa.entryPrice : ∀ {r L x y z R p q w : Int},
+  E612.Mesa.Entry r L x y z R p q w →
+    E612.Harbor.rate r * (↑(E612.Mesa.tent r R z) / 471240000) ≤ E612.Harbor.single 7 r x y z p q w
+@E612.Mesa.mean : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  65 ≤ r →
+    E612.Harbor.Word 7 r a u →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 7 * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Mesa.seven : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  65 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 7 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 7 * ↑n ≤ E612.HalfCore.total a 0 n
+E612.Mesa.correction : E612.Mesa.Step 65 1 384 981 5 373 8 12 1 ∧
+  E612.HalfCore.Contact 65 1 384 981 385 8 12 48 ∧
+    E612.HalfCore.Contact 65 384 981 5 8 12 1 82 ∧
+      E612.HalfCore.Contact 65 981 5 373 12 1 378 5 ∧
+        E612.Mesa.cost 65 8 12 1 = -5 ∧
+          E612.Mesa.tent 65 373 5 - E612.Mesa.tent 65 384 1 = -2927578500 ∧
+            E612.Mesa.bare 65 373 5 - E612.Mesa.bare 65 384 1 = 12087286822
+'E612.Mesa.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.edgeReduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.wideCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.wideBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.advancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.curveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.roofUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.wallUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.boostStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.reserveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.lowWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.chargeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.entryPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Mesa.correction' does not depend on any axioms
+'E612.Mesa.neutral' does not depend on any axioms
+'E612.Bridge.fromTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]

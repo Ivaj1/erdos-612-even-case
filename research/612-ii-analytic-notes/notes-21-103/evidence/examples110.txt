@@ -1,0 +1,10 @@
+t=10, rank, length, balance, lengths with multiplicities 10 101 -1 [(1, 2), (3, 33)]
+t=10, rank, length, balance, lengths with multiplicities 11 110 -1 [(1, 2), (3, 36)]
+t=10, rank, length, balance, lengths with multiplicities 12 122 0 [(1, 2), (3, 40)]
+t=10, rank, length, balance, lengths with multiplicities 13 192 -1 [(1, 3), (3, 63)]
+t=10, rank, length, balance, lengths with multiplicities 14 143 -1 [(1, 2), (3, 47)]
+t=10, rank, length, balance, lengths with multiplicities 15 149 -1 [(1, 5), (3, 48)]
+t=10, rank, length, balance, lengths with multiplicities 16 79 -1 [(1, 1), (3, 26)]
+t=9, rank, short steps, groups, required total variation, bound passed 288 101 53 14 True
+t=9, rank, short steps, groups, required total variation, bound passed 500 177 61 28 True
+t=9, rank, short steps, groups, required total variation, bound passed 2000 712 59 118 True

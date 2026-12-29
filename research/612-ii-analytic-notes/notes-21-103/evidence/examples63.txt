@@ -1,0 +1,10 @@
+touch rank 188 period 9 whole word surplus 1416
+[97, 1344, 3640, 96, 1332, 3648, 103, 1317, 5067]
+loss 0 rank 674 period 9 whole word surplus 5069
+[333, 4761, 13104, 340, 4746, 13117, 339, 4734, 18189]
+loss 1 rank 1010 period 12 whole word surplus 7589
+[494, 7128, 19648, 501, 7113, 19656, 508, 7098, 19669, 507, 7086, 27261]
+loss 2 rank 1346 period 15 whole word surplus 10109
+loss 10 rank 4034 period 39 whole word surplus 30269
+loss 81 rank 27890 period 252 whole word surplus 209189
+All example words have all contacts and positive whole-cycle balances.

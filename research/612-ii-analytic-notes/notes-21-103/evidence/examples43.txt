@@ -1,0 +1,24 @@
+Roof and bridge 68 14
+Roof
+Position exclusions 669
+Bridge
+Position exclusions 245
+Interior
+Position exclusions 37
+Minimum reserve difference 67183/190960000 ((Fraction(80, 11), Fraction(7, 11)), 15, 1)
+band 3 maximum rate 1/2 scaled margin floor 157529
+band 13/4 maximum rate 1/2 scaled margin floor 157372
+band 7/2 maximum rate 1/2 scaled margin floor 132056
+band 15/4 maximum rate 1/2 scaled margin floor 109225
+band 4 maximum rate 1/2 scaled margin floor 86278
+band 17/4 maximum rate 1/2 scaled margin floor 71647
+band 9/2 maximum rate 221/600 scaled margin floor 59955
+band 19/4 maximum rate 221/600 scaled margin floor 48573
+band 5 maximum rate 107/300 scaled margin floor 39330
+band 21/4 maximum rate 53/120 scaled margin floor 33041
+band 11/2 maximum rate 53/120 scaled margin floor 26926
+band 23/4 maximum rate 46/125 scaled margin floor 17972
+band 6 maximum rate 46/125 scaled margin floor 10947
+length 25360
+Bridge margin times 10^6, rounded down 1779
+All rational checks passed

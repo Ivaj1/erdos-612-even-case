@@ -1,0 +1,147 @@
+@E612.Ascent.period : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        E612.HalfCore.total a 0 n < 9 * r * ↑n →
+          29 * r + 67 ≤ 8 * ↑n ∧ 297 * r - 157 ≤ 80 * ↑n ∧ 1869 * r - 2992 ≤ 500 * ↑n
+@E612.Ascent.multiple : ∀ {r : Int} {a u : E612.HalfCore.Seq} {k : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per (3 * k) a →
+      E612.HalfCore.per (3 * k) u →
+        E612.HalfCore.total a 0 (3 * k) < 9 * r * ↑(3 * k) → 38 * r + 26 ≤ 24 * ↑k ∧ 129 * r - 189 ≤ 80 * ↑k
+@E612.Ascent.extraOne : ∀ {r : Int} {a u : E612.HalfCore.Seq} {k : Nat},
+  E612.Ledger.Word r a u →
+    45 ≤ r →
+      E612.HalfCore.per (3 * k + 1) a →
+        E612.HalfCore.per (3 * k + 1) u →
+          E612.HalfCore.total a 0 (3 * k + 1) < 9 * r * ↑(3 * k + 1) → 623 * r - 1164 ≤ 500 * ↑k
+@E612.Ascent.extraTwo : ∀ {r : Int} {a u : E612.HalfCore.Seq} {k : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per (3 * k + 2) a →
+      E612.HalfCore.per (3 * k + 2) u →
+        E612.HalfCore.total a 0 (3 * k + 2) < 9 * r * ↑(3 * k + 2) → 99 * r - 149 ≤ 72 * ↑k
+@E612.Ascent.escape : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ledger.Word r a u →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        E612.HalfCore.total a 0 n < 9 * r * ↑n →
+          ∃ i t,
+            t ≤ n ∧
+              E612.Excursion.small r a i ∧
+                E612.Excursion.small r a (i + t) ∧
+                  E612.Ascent.net r a i t < 0 ∧
+                    E612.Ascent.long r t ∧ ∀ (m : Nat), i < m → m < i + t → ¬E612.Excursion.small r a m
+@E612.Ascent.cost : ∀ {r x y z p q w L R : Int},
+  E612.Ascent.Span r L x y z R p q w →
+    E612.Ascent.energy r L x ≤ E612.Ascent.energy r z R + (27 * r - 9) * (q + 13 * (p - 1) - 13)
+@E612.Oblique.impossible : ∀ {r : Int}, 120 ≤ r → ∀ (P : Int → Int), ¬E612.Oblique.permitted r P
+@E612.Oblique.obstruction : ∀ {r : Int},
+  120 ≤ r →
+    ∀ (P : Int → Int),
+      ∃ n i t a u,
+        0 < t ∧
+          i + t ≤ n ∧
+            E612.Ledger.Word r a u ∧
+              E612.HalfCore.per n a ∧
+                E612.HalfCore.per n u ∧
+                  (∀ (j : Nat), a j ≤ 2 * (27 * r - 9)) ∧
+                    E612.Excursion.small r a i ∧
+                      E612.Excursion.small r a (i + t) ∧
+                        E612.Excursion.E r a i t < P (E612.Excursion.D a i) - P (E612.Excursion.D a (i + t)) ∧
+                          ∀ (m : Nat), i < m → m < i + t → ¬E612.Excursion.small r a m
+@E612.Oblique.limitation : ∀ {r : Int},
+  120 ≤ r →
+    ∃ n i t a u,
+      0 < t ∧
+        i + t ≤ n ∧
+          E612.Ledger.Word r a u ∧
+            E612.HalfCore.per n a ∧
+              E612.HalfCore.per n u ∧
+                (∀ (j : Nat), a j ≤ 2 * (27 * r - 9)) ∧
+                  E612.Excursion.small r a i ∧
+                    E612.Excursion.small r a (i + t) ∧
+                      E612.Ascent.net r a i t < 0 ∧
+                        E612.Ascent.long r t ∧ ∀ (m : Nat), i < m → m < i + t → ¬E612.Excursion.small r a m
+'E612.Ascent.atWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.bowl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.grade6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.grade10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.grade13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.grade16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.growToll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.extraOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.pairMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.reverseTravel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.extraTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.transitLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.openZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.openOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.openTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.priceSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.joinNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.oneGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.twoGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ascent.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.aroundScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.rimGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.lidGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.grant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.seats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.thinGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.thread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.repeatStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.level6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.joinAmount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oblique.limitation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Excursion.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Scan.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,111 @@
+@E612.Ninth.best : ∀ {A B : Rat},
+  0 ≤ B →
+    B ≤ A →
+      A + B ≤ 36 / 5 → A ≤ 32 / 5 → 3 * A ≤ 16 + 4 * B → E612.Ninth.top B - 3 * A / 100 + 1 / 50 ≤ E612.Ninth.guard A B
+@E612.Ninth.shield : ∀ {r L x y z R p q w : Int} {A B k j : Rat},
+  E612.Ninth.Step r L x y z R p q w →
+    E612.Ninth.Position r x L p q w k A B →
+      B ≤ A → p + q + w ≤ 23 → j ≤ E612.Ninth.top B → j - 3 * A / 100 + 1 / 50 ≤ E612.Ninth.guard A B
+@E612.Ninth.inLoss : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Ninth.Step r L x y z R p q w →
+    E612.Ninth.Position r x L p q w k A B →
+      p + q + w ≤ 24 → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 24) ∧ ↑q * B ≤ ↑w * (A + B + 2 * ↑q - 24)
+@E612.Ninth.nearPaid : ∀ {r L x y z R p q w : Int} {a d A B k : Rat},
+  E612.Ninth.Step r L x y z R p q w →
+    E612.Ninth.Position r x L p q w k A B →
+      1 ≤ p + q + w - 24 → E612.Ninth.tilts A B a d → a * (↑q - ↑w) - d * (↑q - ↑p) ≤ ↑p + ↑q + ↑w - 24
+@E612.Ninth.zeroOuter : ∀ {r L x y z R p q w : Int} {a d A B k : Rat},
+  E612.Ninth.Step r L x y z R p q w →
+    E612.Ninth.Position r x L p q w k A B →
+      p + q + w = 24 → E612.Ninth.tilts A B a d → B ≠ 1 → a * (↑q - ↑w) - d * (↑q - ↑p) ≤ 0
+@E612.Ninth.account : ∀ {r : Int} {A B v : Rat},
+  400 ≤ r →
+    0 ≤ B →
+      B ≤ A →
+        (↑r + 3 / 2) * (A + B) ≤ 12 * ↑r →
+          v ≤ E612.Ninth.guard A B - 1 / 50 →
+            0 ≤ E612.Ninth.value r A B v ∧
+              E612.Ninth.value r A B v ≤ ↑r / 11 * max 0 (12 * ↑r - 26 - (↑r + 3 / 2) * (A + B))
+@E612.Ninth.dominance : ∀ {r L x y z R p q w : Int} {a : Rat},
+  E612.Ninth.Step r L x y z R p q w → E612.Ninth.Facet r L x y z R p q w a → a ≤ ↑p + ↑q + ↑w - 24
+@E612.Ninth.sumBounds : ∀ {r L x y z R p q w : Int} {a d : Rat},
+  E612.Ninth.Step r L x y z R p q w → E612.Ninth.Partition r L x y z R p q w a d → d ≤ a * ↑(E612.Ninth.cost r p q w)
+@E612.Ninth.lower : ∀ {r : Int} {f : E612.Ninth.Price} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ninth.limit r f →
+    E612.Ninth.splitAll r f →
+      400 ≤ r →
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 8 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 8 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Ninth.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.oneLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.oneNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.twoLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.twoNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.payRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.neutralRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.loading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.fromSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.loEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.smallEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.inLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.nearPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.redBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.strictSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.zeroSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.zeroOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.zeroBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.earns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.sumBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ninth.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+@E612.Analytic.initialRange : ∀ {r t : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  2 ≤ r →
+    1 ≤ t →
+      t ≤ E612.Analytic.upper r →
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = t * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * t * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Analytic.initialRange' depends on axioms: [propext, Classical.choice, Quot.sound]

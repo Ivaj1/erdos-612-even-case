@@ -1,0 +1,9 @@
+@E612.Cover.tail : ∀ {r t : Int}, 2 ≤ r → 216 ≤ t → (¬E612.Large.Counter r t ↔ r = 2)
+@E612.Cover.classified : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → E612.Cover.known r t → (¬E612.Large.Counter r t ↔ r = 2 ∨ t ≤ E612.Analytic.upper r)
+'E612.Double.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Double.noCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Double.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cover.classified' depends on axioms: [propext, Classical.choice, Quot.sound]

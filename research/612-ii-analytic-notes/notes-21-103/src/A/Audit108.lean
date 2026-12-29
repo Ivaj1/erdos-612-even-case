@@ -1,0 +1,92 @@
+import SlateAll
+#check @E612.Slate.twelve
+#check @E612.Slate.obstruction
+#check @E612.Slate.six
+#check @E612.Slate.symmetric
+#check @E612.Slate.safe
+#check @E612.Slate.neighbors
+#check @E612.Slate.tie
+#print axioms E612.Slate.signs
+#print axioms E612.Slate.example10
+#print axioms E612.Slate.at10
+#print axioms E612.Slate.example11
+#print axioms E612.Slate.at11
+#print axioms E612.Slate.example13
+#print axioms E612.Slate.at13
+#print axioms E612.Slate.example14
+#print axioms E612.Slate.at14
+#print axioms E612.Slate.example15
+#print axioms E612.Slate.at15
+#print axioms E612.Slate.example16
+#print axioms E612.Slate.at16
+#print axioms E612.Slate.crossing
+#print axioms E612.Slate.roadPos
+#print axioms E612.Slate.crossSum
+#print axioms E612.Slate.addRoad
+#print axioms E612.Slate.addWay
+#print axioms E612.Slate.noLoop
+#print axioms E612.Slate.full
+#print axioms E612.Slate.anyRoad
+#print axioms E612.Slate.minInt
+#print axioms E612.Slate.dual
+#print axioms E612.Slate.done
+#print axioms E612.Slate.fromTest
+#print axioms E612.Slate.road164to170
+#print axioms E612.Slate.road170to164
+#print axioms E612.Slate.road162to168
+#print axioms E612.Slate.road168to162
+#print axioms E612.Slate.road173to167
+#print axioms E612.Slate.road167to165
+#print axioms E612.Slate.road165to173
+#print axioms E612.Slate.road160to163
+#print axioms E612.Slate.road163to166
+#print axioms E612.Slate.road166to169
+#print axioms E612.Slate.road169to172
+#print axioms E612.Slate.road172to160
+#print axioms E612.Slate.road164to173
+#print axioms E612.Slate.road173to168
+#print axioms E612.Slate.road168to171
+#print axioms E612.Slate.road161to164
+#print axioms E612.Slate.road171to160
+#print axioms E612.Slate.road172to161
+#print axioms E612.Slate.form
+#print axioms E612.Slate.six
+#print axioms E612.Slate.reflected
+#print axioms E612.Slate.turning
+#print axioms E612.Slate.revHand
+#print axioms E612.Slate.strong
+#print axioms E612.Slate.inner
+#print axioms E612.Slate.asWay
+#print axioms E612.Slate.slot
+#print axioms E612.Slate.formula
+#print axioms E612.Slate.select
+#print axioms E612.Slate.balance
+#print axioms E612.Slate.symmetric
+#print axioms E612.Slate.shrinkTax
+#print axioms E612.Slate.newLeft
+#print axioms E612.Slate.newStart
+#print axioms E612.Slate.newEnd
+#print axioms E612.Slate.enlarge
+#print axioms E612.Slate.rimEnd
+#print axioms E612.Slate.three
+#print axioms E612.Slate.fromWord
+#print axioms E612.Slate.strip
+#print axioms E612.Slate.glueOutside
+#print axioms E612.Slate.cover
+#print axioms E612.Slate.universal
+#print axioms E612.Slate.twelve
+#print axioms E612.Slate.obstruction
+#print axioms E612.Slate.one
+#print axioms E612.Slate.triple
+#print axioms E612.Slate.book
+#print axioms E612.Slate.scaled
+#print axioms E612.Slate.correct
+#print axioms E612.Slate.shift
+#print axioms E612.Slate.barrier
+#print axioms E612.Slate.paid
+#print axioms E612.Slate.safe
+#print axioms E612.Slate.tieCheck
+#print axioms E612.Slate.tie
+#print axioms E612.Slate.tenBudget
+#print axioms E612.Slate.neighbors
+#print axioms E612.Reed.direct

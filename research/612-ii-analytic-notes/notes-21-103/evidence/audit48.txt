@@ -1,0 +1,112 @@
+@E612.Octet.best : ∀ {A B : Rat},
+  0 ≤ B →
+    B ≤ A →
+      A + B ≤ 36 / 5 →
+        A ≤ 32 / 5 → 3 * A ≤ 16 + 4 * B → E612.Octet.top B - 3 * A / 100 + 41 / 5000 ≤ E612.Octet.guard A B
+@E612.Octet.shield : ∀ {r L x y z R p q w : Int} {A B k j : Rat},
+  E612.Octet.Step r L x y z R p q w →
+    E612.Octet.Position r x L p q w k A B →
+      B ≤ A → p + q + w ≤ 23 → j ≤ E612.Octet.top B → j - 3 * A / 100 + 1 / 125 ≤ E612.Octet.guard A B
+@E612.Octet.inLoss : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Octet.Step r L x y z R p q w →
+    E612.Octet.Position r x L p q w k A B →
+      p + q + w ≤ 24 → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 24) ∧ ↑q * B ≤ ↑w * (A + B + 2 * ↑q - 24)
+@E612.Octet.nearPaid : ∀ {r L x y z R p q w : Int} {a d A B k : Rat},
+  E612.Octet.Step r L x y z R p q w →
+    E612.Octet.Position r x L p q w k A B →
+      1 ≤ p + q + w - 24 → E612.Octet.tilts A B a d → a * (↑q - ↑w) - d * (↑q - ↑p) ≤ ↑p + ↑q + ↑w - 24
+@E612.Octet.zeroOuter : ∀ {r L x y z R p q w : Int} {a d A B k : Rat},
+  E612.Octet.Step r L x y z R p q w →
+    E612.Octet.Position r x L p q w k A B →
+      p + q + w = 24 → E612.Octet.tilts A B a d → B ≠ 1 → a * (↑q - ↑w) - d * (↑q - ↑p) ≤ 0
+@E612.Octet.account : ∀ {r : Int} {A B v : Rat},
+  1000 ≤ r →
+    0 ≤ B →
+      B ≤ A →
+        (↑r + 3 / 2) * (A + B) ≤ 12 * ↑r →
+          v ≤ E612.Octet.guard A B - 1 / 125 →
+            0 ≤ E612.Octet.value r A B v ∧
+              E612.Octet.value r A B v ≤ ↑r / 11 * max 0 (12 * ↑r - 26 - (↑r + 3 / 2) * (A + B))
+@E612.Octet.dominance : ∀ {r L x y z R p q w : Int} {a : Rat},
+  E612.Octet.Step r L x y z R p q w → E612.Octet.Facet r L x y z R p q w a → a ≤ ↑p + ↑q + ↑w - 24
+@E612.Octet.sumBounds : ∀ {r L x y z R p q w : Int} {a d : Rat},
+  E612.Octet.Step r L x y z R p q w → E612.Octet.Partition r L x y z R p q w a d → d ≤ a * ↑(E612.Octet.cost r p q w)
+@E612.Octet.lower : ∀ {r : Int} {f : E612.Octet.Price} {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Octet.limit r f →
+    E612.Octet.splitAll r f →
+      1000 ≤ r →
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 8 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 8 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Octet.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.oneLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.oneNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.twoLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.twoNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.payRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.neutralRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.loading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.fromSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.loEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.smallEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.inLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.nearPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.redBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.strictSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.zeroSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.zeroOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.zeroBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.earns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.sumBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Octet.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,8 @@
-# Erdős #612(ii) · Twenty analytic notes and an addendum
+# Erdős #612(ii) · Analytic notes I–CIII and an addendum
 
-**Ivaj · Partial contribution** based on [v29](../../PART-II-V29.md).
+**Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
+
+**Latest collection** · [XXI–CIII and current bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
 
 These notes study the cyclic width formulation of the diameter problem for graphs excluding a clique of order 2r+1. They build on the exact reduction in [ScalarWord](../../lean/Odd/ScalarWord.lean), the [contact test](../../lean/Odd/Contacts.lean), and the accounting in [v17](../../PART-II-V17.md) and [v18](../../PART-II-V18.md). The negative periods used for comparison come from the earlier work cited in the notes.
 
@@ -114,9 +116,25 @@ done
 
 The ten scripts compile 480 modules counting repeated dependencies, then check 402 axiom queries and ten Python outputs against the records. Note XX alone accounts for 103 modules and 49 queries. All ten scripts reproduced the supplied outputs in separate clean builds with Lean 4.37.1. Seven declarations used no axioms. The others used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The public index updates the draft label. All ten manuscripts and their individual proof archives retain the supplied bytes.
 
+## Notes XXI–CIII
+
+For every integer $r\ge2$ and $t\ge1$, [Quoin.criterion](notes-21-103/src/Q/QuoinTest.lean) characterizes absence of a deficient word by one integer price on ordered width pairs. It suffices to pay for nonempty open segments whose interior counts alternate between $\le r$ and $>r$, starting and ending low. This includes one layer and allows arbitrarily long odd segments. The [three-layer closure](notes-21-103/src/Q/QuoinClose.lean) and the [necessary variation at multiplier nine](notes-21-103/src/C/CantMain.lean) are explained in [CIII](notes-21-103/notes/103-criterio-alternante.md).
+
+The [summary](notes-21-103/README.md) distinguishes unconditional word theorems from arguments using geometry and external rational comparisons. Lean proves the positive word bounds for multipliers through six at every rank, seven from 65, and nine from 2,000. It supplies negative words for every multiplier at least ten from rank 500 and every multiplier at least 58 from rank three. The joint rule from rank 500 in [Chords.fiveHundred](notes-21-103/src/J/JoinFive.lean) assumes two price hypotheses. An analytic proof covering the full classification remains open.
+
+From this directory, with Lean 4.37.1 and Python 3.10 or later, run
+
+```sh
+cd notes-21-103
+sha256sum --quiet -c SHA256SUMS
+python3 verify.py 103
+```
+
+The [reproduction guide](notes-21-103/AUDIT.md) also covers a clean build of XI–CIII. Existing notes and proof packages are reused in place.
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers all files here except itself.
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the [manifest for XXI–CIII](notes-21-103/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

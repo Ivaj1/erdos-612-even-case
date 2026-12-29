@@ -1,0 +1,308 @@
+@E612.Spray.sharp : ∀ {p q w Y Z h e J t : Rat},
+  7 ≤ t →
+    0 ≤ e →
+      16 * e ≤ 1 →
+        0 < q →
+          1 ≤ w →
+            Y = q * (1 + h) →
+              3 * t - t * e ≤ 2 * Y →
+                Y ≤ 3 * t - t * e + (w - 1) * e →
+                  h ≤ 1 →
+                    0 ≤ Z →
+                      p + q - 3 * t - (q - t) * e + (3 * t - 2 * q - (q + t) * e) * h + 4 * w * (1 + e) -
+                            (3 + 3 * h + 4 * e) * Z ≤
+                          2 * J →
+                        p + 4 + 4 * e - 3 / 5 * (3 * t - t * e) - (6 + 4 * e) * Z ≤ 2 * J
+E612.Spray.offset : E612.Water.top 9 18 218 3 + ↑(E612.Spray.bill 26) + E612.Water.top 9 18 220 3 = -151 / 42 ∧
+  E612.Spray.top 9 18 218 3 + ↑(E612.Spray.bill 26) + E612.Spray.top 9 18 220 3 = 361 / 135
+@E612.Pilot.best : ∀ {q : Int} {K : Rat} (T P : Int),
+  6 ≤ q → K ≤ 729 → E612.Pilot.costQ T P K (E612.Pilot.optimum T P K) ≤ E612.Pilot.costQ T P K q
+E612.Pilot.offset : E612.Spray.top 9 25 301 18 + ↑(E612.Pilot.bill 36) + E612.Spray.top 9 25 301 18 = -64 / 25 ∧
+  E612.Pilot.top 9 25 301 18 + ↑(E612.Pilot.bill 36) + E612.Pilot.top 9 25 301 18 = 3236 / 625
+@E612.Pilot.fromNew : ∀ {r T : Int} {a u : E612.Harbor.Seq} {n : Nat} {φ : E612.Harbor.Price},
+  E612.Harbor.Word T r a u →
+    E612.Pilot.Valid T r a u φ →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+E612.Break.full : E612.HalfCore.per 151 E612.Break.a ∧
+  E612.HalfCore.per 151 E612.Break.u ∧
+    (∀ (i : Nat),
+        1 ≤ E612.Break.a i ∧
+          E612.Break.a i ≤ 1710 ∧
+            1 ≤ E612.Break.u i ∧
+              E612.Break.a i + E612.Break.a (i + 1) + E612.Break.a (i + 2) = 855 + E612.Break.u (i + 1)) ∧
+      E612.HalfCore.Checks 32 E612.Break.a E612.Break.u ∧ E612.HalfCore.total E612.Break.a 0 151 = 32 * 9 * 151 + 861
+E612.Break.actual : 855 ≤ 2 * (E612.Break.a 1 + E612.Break.a 0) ∧
+  855 ≤ 2 * (E612.Break.a 148 + E612.Break.a 147) ∧
+    E612.Harbor.single 9 32 (E612.Break.a 1) (E612.Break.a 2) (E612.Break.a 3) (E612.Break.u 1) (E612.Break.u 2)
+          (E612.Break.u 3) =
+        106749 / 93184 ∧
+      E612.Harbor.single 9 32 (E612.Break.a 147) (E612.Break.a 146) (E612.Break.a 145) (E612.Break.u 147)
+            (E612.Break.u 146) (E612.Break.u 145) =
+          106749 / 93184 ∧
+        E612.Harbor.rate 32 * (35583 / 2002) = 106749 / 93184 ∧
+          35583 / 2002 * 2 - 87 = -51504 / 1001 ∧ E612.Pilot.top 9 32 392 24 ≤ 35583 / 2002
+E612.Break.obstacle : ∀ (g : Nat → Rat),
+  -35583 / 2002 ≤ g 0 → g 47 ≤ 35583 / 2002 → (∀ (j : Nat), j < 47 → g j - g (j + 1) ≤ ↑(E612.Break.due j)) → False
+@E612.Bridge.fromTerms : ∀ {T r : Int} {a u : E612.Harbor.Seq} {M : Nat → Prop} {n : Nat} {g : Nat → Rat},
+  E612.Harbor.Word T r a u →
+    E612.Bridge.Apart M →
+      E612.Bridge.Covers T r a M →
+        E612.Cycle.Period n M →
+          E612.Cycle.Period n g →
+            E612.Bridge.Terms T r a u M g →
+              E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Bridge.meanFlex : ∀ {T r : Int} {a u : E612.Harbor.Seq} {M : Nat → Prop} {n : Nat} {g α β : Nat → Rat},
+  E612.Bridge.Split M α β →
+    E612.Cycle.Period n α →
+      E612.Cycle.Period n β →
+        E612.Harbor.Word T r a u →
+          E612.Bridge.Apart M →
+            E612.Bridge.Covers T r a M →
+              E612.Cycle.Period n M →
+                E612.Cycle.Period n g →
+                  E612.Bridge.Flex α β T r a u M g →
+                    E612.Cycle.Period n a →
+                      E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Bridge.safe : ∀ {r : Int} {a u : E612.Harbor.Seq},
+  E612.Harbor.Word 9 r a u →
+    E612.Bridge.Split (E612.Bridge.chooseMark r a) (E612.Bridge.before r a) (E612.Bridge.after r a)
+@E612.Bridge.offer : ∀ {r L x y z R p q w : Int},
+  16 ≤ r →
+    1 ≤ L →
+      1 ≤ R →
+        1 ≤ x →
+          1 ≤ y →
+            1 ≤ z →
+              1 ≤ p →
+                1 ≤ q →
+                  1 ≤ w →
+                    x + y + z = 27 * r - 9 + q →
+                      L + q = z + p →
+                        R + q = x + w →
+                          q * x + p * y ≤ 2 * r * p * q →
+                            q * z + w * y ≤ 2 * r * q * w →
+                              E612.Bridge.sector r R z →
+                                ¬E612.Bridge.sector r x L →
+                                  E612.Bridge.bank r R z ≤ E612.Bridge.part (E612.Bridge.lend r x) 9 r x y z p q w
+E612.Bridge.wall : E612.Bridge.bank 32 405 23 = E612.Harbor.rate 32 * (207595 / 12012) ∧
+  207595 / 12012 * 2 - 33 = 9397 / 6006
+E612.Loan.actual : ¬E612.Bridge.sector 32 (E612.Loan.a 1) (E612.Loan.a 0) ∧
+  ¬E612.Bridge.sector 32 (E612.Loan.a 154) (E612.Loan.a 153) ∧
+    E612.Harbor.single 9 32 (E612.Loan.a 1) (E612.Loan.a 2) (E612.Loan.a 3) (E612.Loan.u 1) (E612.Loan.u 2)
+          (E612.Loan.u 3) =
+        E612.Harbor.rate 32 * (10501 / 660) ∧
+      E612.Harbor.single 9 32 (E612.Loan.a 153) (E612.Loan.a 152) (E612.Loan.a 151) (E612.Loan.u 153) (E612.Loan.u 152)
+            (E612.Loan.u 151) =
+          E612.Harbor.rate 32 * (10501 / 660) ∧
+        E612.Bridge.part (E612.Bridge.lend 32 (E612.Loan.a 1)) 9 32 (E612.Loan.a 1) (E612.Loan.a 2) (E612.Loan.a 3)
+              (E612.Loan.u 1) (E612.Loan.u 2) (E612.Loan.u 3) =
+            E612.Harbor.rate 32 * (3793 / 165) ∧
+          E612.Bridge.part (E612.Bridge.lend 32 (E612.Loan.a 153)) 9 32 (E612.Loan.a 153) (E612.Loan.a 152)
+                (E612.Loan.a 151) (E612.Loan.u 153) (E612.Loan.u 152) (E612.Loan.u 151) =
+              E612.Harbor.rate 32 * (3793 / 165) ∧
+            10501 / 660 * 2 - 33 = -389 / 330 ∧ 3793 / 165 * 2 - 33 = 2141 / 165
+E612.Match.exactEntry : ¬E612.Bridge.sector 32 (E612.Match.a 1) (E612.Match.a 0) ∧
+  E612.Bridge.sector 32 (E612.Match.a 4) (E612.Match.a 3) ∧
+    E612.Bridge.part (E612.Bridge.lend 32 (E612.Match.a 1)) 9 32 (E612.Match.a 1) (E612.Match.a 2) (E612.Match.a 3)
+        (E612.Match.u 1) (E612.Match.u 2) (E612.Match.u 3) =
+      E612.Bridge.bank 32 405 23
+@E612.Link.iffPrice : ∀ {n : Nat} {M : Nat → Prop} {C V W : Nat → Rat},
+  E612.Cycle.Period n M →
+    E612.Cycle.Period n C →
+      E612.Cycle.Period n V →
+        0 < n → (E612.Link.Bal n M C V W ↔ ∃ F, E612.Cycle.Period n F ∧ E612.Link.Feasible M C V W F)
+@E612.Link.globalEquivalence : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  E612.Harbor.Word 9 r a u →
+    E612.Cycle.Period n a →
+      E612.Cycle.Period n u →
+        0 < n → (E612.Link.Balanced r a u n ↔ ∃ g, E612.Cycle.Period n g ∧ E612.Bridge.Agreement r a u g)
+@E612.Link.slope : ∀ {r x y z p q w : Int},
+  16 ≤ r →
+    1 ≤ x →
+      1 ≤ z →
+        x + y + z = 27 * r - 9 + q →
+          1 ≤ p →
+            1 ≤ q →
+              1 ≤ w →
+                13 * r < y →
+                  q * x + p * y ≤ 2 * r * p * q →
+                    q * z + w * y ≤ 2 * r * q * w → 31 ≤ 9 * (p + q + w - 27) - 5 * (p + w - 2 * q)
+@E612.Link.loop : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  E612.Harbor.Word 9 r a u →
+    E612.Cycle.Period n a →
+      ∀ (i : Nat),
+        E612.Link.segment (E612.Bridge.chooseMark r a) i n →
+          ↑(↑n * 31 * (3 * r - 1)) ≤ 27 * E612.Link.charge (E612.Link.fee r u) i n
+@E612.Link.span : ∀ {r : Int} {a u : E612.Harbor.Seq},
+  E612.Harbor.Word 9 r a u →
+    ∀ {i k : Nat},
+      E612.Bridge.chooseMark r a i →
+        E612.Link.segment (E612.Bridge.chooseMark r a) i k →
+          E612.Link.charge (E612.Link.fee r u) i k < 0 →
+            ↑k * 31 * (3 * r - 1) < (15 * r + 4) * (E612.Link.delta a i - E612.Link.delta a (i + 3 * k)) ∧
+              0 < E612.Link.delta a i - E612.Link.delta a (i + 3 * k) ∧
+                ↑k * 31 * (3 * r - 1) < (15 * r + 4) * (27 * r - 12)
+@E612.Link.nineOpen : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Link.OpenCase r a u n → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+E612.Other.optimal : ∀ (c s t : Rat),
+  c + s * -13 + t * 13 ≤ -11 →
+    c + s * 0 + t * -1 ≤ 4 → c + s * 1 + t * 0 ≤ 4 → c ≤ 31 / 9 ∧ (c = 31 / 9 → s = 5 / 9 ∧ t = -5 / 9)
+'E612.Spray.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.liquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.allPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.fromNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.frames' depends on axioms: [propext, Classical.choice]
+'E612.Spray.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.marks' depends on axioms: [propext, Classical.choice]
+'E612.Spray.priceSum' depends on axioms: [propext, Classical.choice]
+'E612.Spray.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.noOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spray.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.scissor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.qdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.qback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.applyBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.liquid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.allPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.fromNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.frames' depends on axioms: [propext, Classical.choice]
+'E612.Pilot.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.marks' depends on axioms: [propext, Classical.choice]
+'E612.Pilot.priceSum' depends on axioms: [propext, Classical.choice]
+'E612.Pilot.balance18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.noOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pilot.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Break.frames' depends on axioms: [propext, Classical.choice]
+'E612.Break.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Break.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Break.marks' depends on axioms: [propext, Classical.choice]
+'E612.Break.priceSum' depends on axioms: [propext, Classical.choice]
+'E612.Break.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Break.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Break.noOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rim.frames' depends on axioms: [propext, Classical.choice]
+'E612.Rim.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rim.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rim.marks' depends on axioms: [propext, Classical.choice]
+'E612.Rim.priceSum' depends on axioms: [propext, Classical.choice]
+'E612.Rim.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rim.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.totalPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.fromTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.fromWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.edgeReduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.deeper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.takeUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.payment9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.benefit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.payFlex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.meanFlex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loan.frames' depends on axioms: [propext, Classical.choice]
+'E612.Loan.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loan.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loan.marks' depends on axioms: [propext, Classical.choice]
+'E612.Loan.priceSum' depends on axioms: [propext, Classical.choice]
+'E612.Loan.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loan.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.baseOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.largeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.largeQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.exactValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.joinNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bridge.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Match.frames' depends on axioms: [propext, Classical.choice]
+'E612.Match.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Match.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Match.exactEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.cutOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.stabilise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.iffPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.rateOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.iffBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.globalEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.meanWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.localCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.loopPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.zeroBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.meanOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Link.nineOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Short.frames' depends on axioms: [propext, Classical.choice]
+'E612.Short.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Short.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Short.support' depends on axioms: [propext, Classical.choice]
+'E612.Long.frames' depends on axioms: [propext, Classical.choice]
+'E612.Long.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Long.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Long.support' depends on axioms: [propext, Classical.choice]
+'E612.Other.frames' depends on axioms: [propext, Classical.choice]
+'E612.Other.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Other.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Other.support' depends on axioms: [propext, Classical.choice]
+'E612.Other.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

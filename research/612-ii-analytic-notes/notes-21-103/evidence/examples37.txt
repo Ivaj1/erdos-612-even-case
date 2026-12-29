@@ -1,0 +1,9 @@
+r 10 length 101 sum 10099 delta -1 costs [-2, -12] shift to 11 fails at (0, 2, 8, 34)
+r 11 length 110 sum 12099 delta -1 costs [-8, -6] shift to 11 fails at (0, 2, 8, 17)
+r 13 length 201 sum 26129 delta -1 costs [-3, -8, -3] shift to 11 fails at (0, 2, 9, 48)
+r 14 length 143 sum 20019 delta -1 costs [-4, -10] shift to 11 fails at (0, 2, 10, 33)
+r 15 length 149 sum 22349 delta -1 costs [-8, -6] shift to 11 fails at (0, 2, 10, 4)
+seven 11 (3, 47, 7, 7, -2)
+seven 12 (3, 57, 7, 9, 1)
+seven 13 (3, 67, 7, 10, -3)
+all direct controls passed

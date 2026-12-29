@@ -1,0 +1,7 @@
+Equality at 1000 with width 7000
+Equality at 1001 with width 7007
+Equality at 6000 with width 42000
+Contact word [90, 100, 20804, 100, 90, 20993, 20993] variation -3771804960000 bound -3771804960000
+Contact word [753, 9250, 11002, 750, 9242, 20993, 20993] variation 469355040000 bound 470297520000
+Contact word [798, 7100, 13104, 800, 7090, 20993, 20993] variation -1884960000 bound -1884960000
+Contact word [396, 6560, 14045, 400, 6549, 20993, 20993] variation -9085956000 bound -2356200000

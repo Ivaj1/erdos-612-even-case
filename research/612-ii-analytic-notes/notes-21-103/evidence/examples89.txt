@@ -1,0 +1,7 @@
+rays 3300 unavailable gap 1240 net of two pieces -120
+rays 3340 unavailable gap 1280 net of two pieces -120
+rays 13694 unavailable gap 5248 net of two pieces -492
+equality 2000 1 5187/15625
+equality 10000 5 5187/15625
+equality 100000 50 5187/15625
+mixed (10010, 740, 10)

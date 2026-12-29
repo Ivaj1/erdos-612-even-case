@@ -1,0 +1,5 @@
+Equality at 64 with width 384
+Equality at 65 with width 390
+Equality at 100 with width 600
+A marked step with strict loss in the cyclic contact word [36, 240, 876, 40, 231, 1146, 1146]
+Potential variation -254592 upper bound -254592

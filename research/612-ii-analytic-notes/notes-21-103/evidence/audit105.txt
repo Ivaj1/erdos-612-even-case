@@ -1,0 +1,70 @@
+@E612.Headland.peak : ∀ {r x b h θ : Int} (Q : E612.Headland.Rule r b θ),
+  0 ≤ x →
+    x ≤ 8500 * r →
+      E612.Headland.Touch r b x h →
+        1000 * h + Q.fee x - Q.fee (8500 * r) + Q.mass x - Q.mass 0 ≤ E612.Headland.cap θ * r
+@E612.Headland.ticket : ∀ {r x b u L K θ : Int},
+  1 ≤ u →
+    ∀ (Q : E612.Headland.Rule (2945 * u * r) b θ),
+      E612.Headland.Zone r b u x L →
+        E612.Flint.openKey r x L K →
+          E612.Headland.cap θ * (2945 * u * r) + Q.fee (8500 * (2945 * u * r)) ≤
+            1000 * E612.Cliff.Ht r u x L + Q.fee (E612.Cliff.Loc u x L) + 500000 * θ * 2945 * u * K
+@E612.Headland.oneRule : ∀ {r y b p q w u k z h d s t n o A B C D R X Y K θ : Int},
+  10000 ≤ r →
+    E612.Flint.openKey r A B K →
+      R ≤ z →
+        E612.Bank.Window r D C y z R p q w →
+          1 ≤ u →
+            ∀ (Q : E612.Headland.Rule (2945 * u * r) b θ),
+              E612.Bank.Road r (E612.Headland.Lane r b u) A B X Y s n →
+                E612.Bank.Road r (E612.Headland.Lane r b u) X Y C D t o →
+                  E612.Headland.End θ r b u C D z R (p + q + w - 27) d h k →
+                    E612.Headland.Touch (2945 * u * r) b (E612.Cliff.Loc u X Y) (E612.Cliff.Ht r u X Y) ∨
+                        E612.Headland.Touch (2945 * u * r) b d h →
+                      E612.Sea.bill (C - D) (z - R) (p + q + w - 27) ≤ ↑(K + 2 * (s + t))
+@E612.Headland.reduce : ∀ {r : Int}, 10000 ≤ r → E612.Headland.scalar → E612.Flint.holds r
+@E612.Headland.nineWords : ∀ {r : Int},
+  10000 ≤ r →
+    E612.Headland.scalar →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Headland.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.bendFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.realize' does not depend on any axioms
+'E612.Headland.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.finalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.toBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.relate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.subroad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.liftEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.oneRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Headland.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.nine' depends on axioms: [propext, Classical.choice, Quot.sound]

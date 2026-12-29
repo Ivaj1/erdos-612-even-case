@@ -1,0 +1,3 @@
+@E612.Bows.thousand : ∀ {r t : Int},
+  1000 ≤ r → 1 ≤ t → E612.Bows.priceOctet r → E612.Bows.priceReach r → (¬E612.Large.Counter r t ↔ t ≤ 9)
+'E612.Bows.thousand' depends on axioms: [propext, Classical.choice, Quot.sound]

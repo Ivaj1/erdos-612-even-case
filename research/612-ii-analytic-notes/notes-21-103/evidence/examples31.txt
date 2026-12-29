@@ -1,0 +1,14 @@
+sharpness 1 contacts ok
+sharpness 2 contacts ok
+sharpness 3 contacts ok
+sharpness 4 contacts ok
+[974, 1000, 268018, 1000, 974, 1, 27, 1]
+[7150, 121448, 141410, 7144, 121438, 17, 11, 1]
+[6374, 127280, 136357, 6364, 127271, 20, 10, 1]
+[5017, 130000, 135000, 5000, 129992, 26, 9, 1]
+[7127, 131313, 131588, 7098, 131307, 37, 8, 2]
+[11028, 128345, 130653, 11001, 128340, 35, 8, 3]
+r 10000 steps 6882 cost 3068 D - 10 cost 1600 expanded True
+r 10027 steps 6911 cost 3097 D - 10 cost 1310 expanded True
+r 1739999 steps 1201384 cost 541562 D - 10 cost 169164 expanded False
+r 10050000 steps 6936000 cost 3122000 D - 10 cost 1061998 expanded False

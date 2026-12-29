@@ -1,0 +1,188 @@
+@E612.Sea.sharp : ∀ {a b : Rat},
+  (∀ (r L x y z R p q w : Int),
+      E612.Bank.Window r L x y z R p q w →
+        p + q + w ≤ 26 → L ≤ x → z ≤ R → E612.Sea.left (↑r + b) (↑x - a) (↑L - a) p q) →
+    2 ≤ b
+@E612.Sea.allStages : ∀ {r A B C D k N : Int} {o : Nat},
+  E612.Lake.Descent r A B C D k N o →
+    E612.Sea.Flow (E612.Sea.level r) (E612.Sea.reduc A) (E612.Sea.reduc B) (E612.Sea.reduc C) (E612.Sea.reduc D) ↑k
+@E612.Sea.cut : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 →
+      L ≤ x →
+        R ≤ z →
+          ∃ ξ,
+            E612.Sea.Flow (E612.Sea.level r) (E612.Sea.reduc x) (E612.Sea.reduc L) ξ ξ
+              ((27 - ↑p - ↑q - ↑w) * E612.Sea.slice (x - L) (z - R))
+@E612.Sea.criterion : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Sea.allEntries r → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Sea.extend : ∀ {e f l ρ : Rat} {P Q : Rat → Rat → Rat},
+  E612.Sea.region ρ l e P →
+    (∀ (x y : Rat), l ≤ y → y ≤ x → x ≤ e → P x y ≤ Q x y) →
+      (∀ (x y : Rat), l ≤ y → y ≤ x → e < x → x ≤ f → E612.Sea.budget ρ e x y (Q x y) P) → E612.Sea.region ρ l f Q
+@E612.Sea.affine : ∀ {ρ ξ η α β κ : Rat},
+  E612.Sea.range ρ ξ η →
+    6 * ρ ≤ α →
+      β ≤ ρ →
+        (E612.Sea.Flow ρ ξ η α β κ ↔
+          E612.Sea.hurdles (ξ - α) (10 * (β - η) - (ξ - α)) (E612.Sea.c1 ρ ξ η) (E612.Sea.c2 ρ ξ η) (E612.Sea.c3 ρ ξ η)
+            (E612.Sea.c4 ρ ξ η) κ)
+@E612.Sea.exactGate : ∀ {κ σ : Rat},
+  80 ≤ σ → (E612.Sea.Flow (σ + 2) (7 * σ - 2) (σ / 2 + 1) (6 * (σ + 2)) (σ + 2) κ ↔ 0 ≤ κ ∧ κ ≤ E612.Sea.gate σ)
+@E612.Sea.age : ∀ {r : Int}, 80 ≤ r → E612.Sea.gate ↑r = if 119 ≤ r then E612.Sea.gateB ↑r else E612.Sea.gateA ↑r
+@E612.Sea.familyCover : ∀ {k : Int},
+  40 ≤ k →
+    E612.Sea.lowerEnd (2 * ↑k) (↑k - 1 - 7 / 2) →
+      E612.Sea.limited (2 * ↑k + 2) (6 * (2 * ↑k + 2)) (2 * ↑k + 2) (↑k - 1 - 7 / 2 - (55 * (2 * ↑k) - 722) / 728) →
+        E612.Sea.okFlow (2 * k) (26 * k - 9) (2 * k - 1) (14 * k + 1) (k + 4) (k - 1)
+E612.Sea.openGap : ¬E612.Sea.boundary 30
+@E612.Sea.limit4 : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    r ≤ B →
+      2 * A ≤ 15 * r →
+        4 * (D - B) ≥ A - C + 6 * k ∧ k * (4 * (q - p) - (q - w)) ≤ (27 - p - q - w) * (4 * (D - B) - (A - C))
+@E612.Sea.ten : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 → L ≤ x → E612.Sea.wall r x L → 10 * (27 - p - q - w) ≤ 2 * q - p - w
+@E612.Sea.fast : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 →
+      L ≤ x → E612.Sea.wall r x L → 2 * q - p - w < 19 * (27 - p - q - w) → 13 * x + 12 * L ≤ E612.Sea.ceiling r
+@E612.Sea.switchPay : ∀ {r A B b : Int}, E612.Sea.ticket r A B b → E612.Sea.funded r A B b
+E612.Sea.clears30 : E612.Sea.funded 30 180 35 (2 * 11 - E612.Reef.tag 30 374 27)
+@E612.Sea.assembly : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Sea.everyPeak r → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Sea.Kind.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.leftPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sharpWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.flowCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.factRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.reverseKind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.subArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.fractionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.allStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sliceData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.billSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.billBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.twicePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.mixedPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.stopAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.cutArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.inBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.atArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.atFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.addStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.exactBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.noCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.countArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.explicitPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.explicitFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.scaledRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.exactGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.gateEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.upperBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.farArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.outerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.outerTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.connectorIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.lowNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.familyCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.make30' does not depend on any axioms
+'E612.Sea.reached30' does not depend on any axioms
+'E612.Sea.tag30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.badFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.fails30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.openGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.keepTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.strongRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.localCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.nextRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.transfer4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.smallerPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.tailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.nil4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.limit4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.portion4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.upperClip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.capR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.baseTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.finishBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.quick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.switchPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.clears30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]

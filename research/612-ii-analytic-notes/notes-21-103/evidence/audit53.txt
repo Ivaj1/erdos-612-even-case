@@ -1,0 +1,92 @@
+@E612.Bows.positiveF : ∀ {r : Int} {l : List Int},
+  1000 ≤ r → ∀ {a : E612.Bows.Form}, E612.Bows.okayF l a = true → 0 ≤ E612.Bows.val r (E612.Bows.rounds r l) a
+@E612.Bows.segment : ∀ {i n a b c : Int}, 0 ≤ i → i ≤ n → 0 < n → 0 ≤ a → 0 ≤ b → n * c = (n - i) * a + i * b → 0 ≤ c
+@E612.Bows.even : ∀ {r s : Int} {l : List Int} {K : Int} {L U t P : E612.Bows.Aff} {us : List E612.Bows.Block},
+  1000 ≤ r →
+    0 ≤ s →
+      s ≤ K →
+        0 < K →
+          1 ≤ E612.Bows.atS s t →
+            2 ≤ E612.Bows.atS s P →
+              E612.Bows.atS s P = 3 * E612.Bows.atS s L →
+                E612.Bows.atS s U = E612.Bows.atS s L + E612.Bows.atS s P - 2 →
+                  us ≠ [] →
+                    (E612.Bows.duties t P (List.map E612.Bows.make us)).all (E612.Bows.good l K L U) = true →
+                      E612.Large.Counter r (E612.Bows.atS s t)
+@E612.Bows.odd : ∀ {r s : Int} {l : List Int} {K : Int} {L U t P : E612.Bows.Aff} {us : List E612.Bows.Block},
+  1000 ≤ r →
+    0 ≤ s →
+      s ≤ K →
+        0 < K →
+          1 ≤ E612.Bows.atS s t →
+            2 ≤ E612.Bows.atS s P →
+              E612.Bows.atS s L = 1 →
+                E612.Bows.atS s U = E612.Bows.atS s P - 1 →
+                  (E612.Bows.duties t P (E612.Bows.lead P :: List.map E612.Bows.make us)).all (E612.Bows.good l K L U) =
+                      true →
+                    E612.Large.Counter r (E612.Bows.atS s t)
+E612.Bows.check13 : E612.Bows.fees13.all
+    (E612.Bows.good [4988, 5148, 6122, 6379, 6681, 6917, 7336, 7675, 7907, 8008, 8125] 1 { a := 1, b := 0 }
+      { a := 19, b := 0 }) =
+  true
+@E612.Bows.lines : ∀ {r t : Int}, 1000 ≤ r → 12 ≤ t → t ≤ 143 → E612.Large.Counter r t
+'E612.Bows.dotAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.dotScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.addVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.multVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.constVal' depends on axioms: [propext, Classical.choice]
+'E612.Bows.positiveF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.affAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.affSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.affConst' depends on axioms: [propext]
+'E612.Bows.evAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.evScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.evSc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.evTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.evSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.eAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.eSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.eTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.eCast' depends on axioms: [propext, Classical.choice]
+'E612.Bows.eLit' depends on axioms: [propext, Classical.choice]
+'E612.Bows.eH' depends on axioms: [propext, Classical.choice]
+'E612.Bows.eR' depends on axioms: [propext, Classical.choice]
+'E612.Bows.eSubst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.implies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.partPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.same' depends on axioms: [propext, Classical.choice]
+'E612.Bows.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.evenLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.oddLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.check12' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check13' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check14' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check15' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check17' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check19' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check21' depends on axioms: [propext, Classical.choice]
+'E612.Bows.check23' depends on axioms: [propext, Classical.choice]
+'E612.Bows.line12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.line23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Bows.lines' depends on axioms: [propext, Classical.choice, Quot.sound]

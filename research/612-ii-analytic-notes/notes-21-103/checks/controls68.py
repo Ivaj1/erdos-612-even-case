@@ -1,0 +1,208 @@
+from fractions import Fraction as Q
+
+def check(r,t,a):
+    n=len(a)
+    d=t*(3*r-1)
+    assert all(1<=s<=2*d for s in a)
+    u=[a[i-1]+x+a[(i+1)%n]-d for i,x in enumerate(a)]
+    assert min(u)>0
+    k=[(x+v-1)//v for x,v in zip(a,u)]
+    assert max(k)<=2*r
+    for i,v in enumerate(k):
+        assert a[i]+sum(max(0,a[j]-(2*r-v)*u[j]) for j in (i-1,(i+1)%n))<=v*u[i]
+    return u,k,sum(a)-r*t*n
+
+from pathlib import Path
+from ast import literal_eval
+
+# Only read the explicit width words. Recompute excesses, classes and prices.
+def data(name,r):
+    code=Path(name+"Word.lean").read_text().splitlines()
+    def row(prefix):
+        return literal_eval(next(v.split(":=")[1] for v in code if v.startswith("def "+prefix+" ")))
+    a=row('digits')
+    u,k,f=check(r,9,a)
+    assert u==row("loads") and k==row("draws")
+    print(name,"rank",r,"period",len(a),"surplus",f)
+    return a,u
+
+def rate(r):return Q(2*(r+1),r*r)
+def sector(r,A,B):return A+B<=14*r-9 and A+B+max(A,B)<=27*r-9
+def old(r,A,B):return 2*(A+B)<27*r-9
+
+def part(r,x,y,z,p,q,w,full):
+    def half(x,p,y):
+        h=1-Q(x,r*p)
+        return p*h*h+Q(2*x+2*y-27*r+9,r)*h
+    share=1 if full and x<=13*r else Q(1,2)
+    J=share*(half(x,p,y)+half(y,q,x))+half(y,q,z)+2*(1+Q(1,r))*(w-Q(z,r))
+    return J/rate(r)
+
+def pilot(r,A,B,P):
+    d=27*r-9
+    e=Q(1,r)
+    D,U,Z=d*e,(d+1-A-B)*e,B*e
+    K=U*(D-3*Z)
+    j=6
+    while K>(2 if j<27-P else 3)*j*(j+1):
+        j+=1
+    raw=lambda v:max(P,27-v)+3*v+K/v+4*(1+e)-2*D-(2+e)*U-4*e*Z
+    assert 6<=j<=19 and raw(j)==min(map(raw,range(6,20)))
+    return Q(r-1,4)*max(0,raw(j))
+
+def prices(r,A,B):
+    d=27*r-9
+    e=Q(1,r)
+    D,H,Z=d*e,Q(d,2)-A-B,B*e
+    values=[Q(r-1,10)*max(0,H+2-Q(27,2)+max(0,Z-2)),
+        Q(r-1,14)*max(0,H-14*Z),Q(r-1,4)*max(0,H+2-Q(81,5)+4*e),
+        Q(r-1,4)*max(0,H+5+4*e-3*D/5-(6+4*e)*Z),
+        pilot(r,A,B,(d+1)//2+1-A-B),
+        pilot(r,A,B,min(14*r-7-A-B,27*r-25-2*A-B,(27*r-A-2*B)//2))]
+    return [max(values[:j]) for j in [3,4,5,6]]
+
+def bank(r,A,B):
+    if old(r,A,B):return prices(r,A,B)[-1]
+    if B>r:return Q(0)
+    y=27*r-8-A-B
+    U=[Q(2)/rate(r),(2-Q(B,r))**2/rate(r)]
+    for q in range(7,20):
+        x=A+q-1
+        Y=2*r*q-y
+        if q*B<=Y:
+            p=(q*x-1)//Y+1
+            U.append(part(r,x,y,B,p,q,1,True))
+    return max(0,min(U))
+
+def audit(name,r,i,n,test,goal):
+    a,u=data(name,r)
+    d=27*r-9
+    j=i+3*n
+    assert all(test(r,a[h+1],a[h]) for h in range(i,j+1,3))
+    c=0
+    for h in range(i,j,3):
+        p,q,w=u[h+1:h+4]
+        m=p+q+w-27
+        diff=a[h+4]-a[h+3]-a[h+1]+a[h]
+        assert diff==p+w-2*q and 9*m-5*diff>=31
+        c+=r*m+9-q
+    assert c==goal
+    a1,b1=a[i+1],a[i]
+    a2,b2=a[j],a[j+1]
+    print("internal cost",c,"ends",(a1,b1),(a2,b2))
+    if name in ('Spray','Pilot'):
+        vals=[x+c+y for x,y in zip(prices(r,a1,b1),prices(r,a2,b2))]
+        print('previous to enlarged stocks',*(str(x) for x in vals))
+        assert (vals[:2]==[Q(-151,42),Q(361,135)] if r==18 else vals[1:3]==[Q(-64,25),Q(3236,625)])
+    else:
+        assert not test(r,a[i-2],a[i-3]) and not test(r,a[j+4],a[j+3])
+        def paid(t,step,full):
+            v=[t+k*step for k in range(3)]
+            return part(r,*[a[k] for k in v],*[u[k] for k in v],full)
+        C=[c+paid(i-2,1,f)+paid(j+3,-1,f) for f in (False,True)]
+        print('single, flex',*(str(x) for x in C))
+        if name=='Break':assert C[0]==-Q(51504,1001)
+        if name=='Rim':assert C[0]==Q(13525,3003)
+        if name=='Loan':assert C==[-Q(389,330),Q(2141,165)]
+    if test==sector:
+        D=bank(r,a1,b1)+bank(r,a2,b2)+c
+        print('guarantee for every entry',D)
+        assert D==Q(9397,6006)
+
+audit("Spray",18,0,26,old,-38)
+audit("Pilot",25,0,36,old,-16)
+audit("Break",32,3,47,old,-87)
+audit("Rim",32,3,49,sector,-33)
+audit("Loan",32,3,49,sector,-33)
+a,u=data("Match",32)
+assert part(32,*a[1:4],*u[1:4],True)==bank(32,405,23)==Q(207595,12012)
+for name in ("Short","Long","Other"):
+    a,u=data(name,203)
+    assert sector(203,a[1],a[0]) and sector(203,a[4],a[3])
+    assert 9*(sum(u[1:4])-27)-5*(a[4]-a[3]-a[1]+a[0])==31
+
+
+# Simultaneous discharging on the new example
+def budget(r,A,B):
+    solo=max(0,r-3-Q(B,2))
+    both=solo+Q(r-1,2)*max(0,27*r-9-2*A-B-23)
+    old_entry=prices(r,A,B)[-1] if old(r,A,B) else 0
+    return min(both,max(solo,old_entry))
+
+a,u=data("Beam",32)
+assert len(a)==157
+assert all(sector(32,a[j+1],a[j]) for j in range(3,151,3))
+assert not sector(32,a[1],a[0]) and not sector(32,a[154],a[153])
+assert (a[4],a[3])==(a[150],a[151])==(406,21)
+cost=sum(32*(sum(u[i+1:i+4])-27)+9-u[i+2] for i in range(3,150,3))
+assert cost==-35
+a1=part(32,*a[1:4],*u[1:4],True)
+a2=part(32,*a[153:150:-1],*u[153:150:-1],True)
+assert a1==a2==Q(377,22)
+assert a1+cost+a2==-Q(8,11)
+assert 2*bank(32,406,21)+cost==-Q(11447,2048)
+assert 2*budget(32,406,21)+cost==2
+print("Fork",cost,2*bank(32,406,21)+cost,a1+cost+a2,2*budget(32,406,21)+cost)
+
+# The five affine lower bounds on Z in the exceptional family
+for q,A,B,D in [(12,3,17,9),(13,1,97,27),(14,1,123,28),(15,3,45,10),(16,25,159,32)]:
+    p=27-q
+    def endpoint(e):
+        Z=(A+B*e)/D
+        V=Q(27,2)+(q-Q(9,2))*e-Z
+        return p*(1+e)*(p*(1-e)+2*(q+1)-29+15*e-Z)-V*V
+    f0=endpoint(Q(0))
+    f1=endpoint(Q(1,16))
+    fm=endpoint(Q(1,32))
+    assert min(f0,f1)>0 and 2*fm>=f0+f1
+    print("central excess",q,"endpoint gaps",f0,f1)
+# Regression check on the family of note XVII with multiplier ten.
+types=[[11,17,1],[12,16,1],[9,18,1],[9,17,2],[7,18,2],[8,17,3],[7,17,3],[6,18,3],[5,19,3],[5,18,4],[5,17,5]]
+slopes=[36,97,114,166,180,207,220,239,254,284,292]
+
+def params(r):
+    U=[(v*r+500)//1000 for v in slopes]
+    n=[h-g for g,h in zip([0]+U,U)]
+    v=[2*q-p-w for p,q,w in types]
+    D=sum(i*j for i,j in zip(n,v))
+    t=(5*(r+2-D)+3)%7-3
+    n[0]+=t
+    n[1]-=t
+    D+=3*t
+    assert (15*r-12-D)%7==0
+    a=(15*r-12-D)//7
+    gain=sum((30-p-q-w)*h for (p,q,w),h in zip(types,n))
+    assert min(n)>=1 and a>=2 and a-2*gain<=6
+    return n,D,a,gain
+def example(r):
+    repeats,D,a,gain=params(r)
+    arm=[tuple(t) for t,m in zip(types,repeats) for _ in range(m)]
+    out=(15,15,1)
+    left=a//2
+    steps=[out]*left+arm+[(w,q,p) for p,q,w in arm[::-1]]+[(1,15,15)]*(a-left)
+    X=5+D+14*left
+    B=5
+    d=30*r-10
+    vals=[B]
+    for p,q,w in steps:
+        y=d+p-X-B
+        z=B+q-p
+        vals.extend([X,y,z])
+        X+=w-q
+        B=z
+    N=len(vals)
+    assert X==5 and B+vals[1]==30*r-14
+    val=lambda i: vals[i%N]
+    u=lambda i: val(i-1)+val(i)+val(i+1)-d
+    k=lambda i: (val(i)-1)//u(i)+1
+    for i in range(N):
+        assert 1<=val(i)<=2*d and u(i)>=1 and 1<=k(i)<=2*r
+        assert val(i)+sum(max(0,val(j)-(2*r-k(i))*u(j)) for j in (i-1,i+1))<=k(i)*u(i)
+    for j,t in enumerate(steps):
+        assert tuple(u(3*j+l) for l in (1,2,3))==t
+    assert u(0)==1
+    excess=sum(vals)-10*r*N
+    assert 3*excess==a-2*gain-9 and excess<=-1
+    return N,a,D,gain,excess
+
+print('Multiplier ten',500,example(500))

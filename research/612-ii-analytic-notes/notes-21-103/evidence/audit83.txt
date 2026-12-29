@@ -1,0 +1,76 @@
+@E612.Cove.price : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w ≤ 26 → L ≤ x → E612.Cove.door r x L → 9 * (27 - p - q - w) ≤ 4 * (q - p) - (q - w)
+@E612.Cove.pass : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N → E612.Cove.door r A B → E612.Cove.door r C D ∧ 0 ≤ C + 4 * D - (A + 4 * B)
+@E612.Cove.tenPay : ∀ {r A B b : Int}, E612.Cove.ten r A B b → E612.Sea.funded r A B b
+@E612.Cove.highPay : ∀ {r A B b : Int}, E612.Cove.high r A B b → E612.Sea.funded r A B b
+@E612.Cove.arrive : ∀ {r A B C D h M N : Int},
+  16 ≤ r →
+    E612.Cove.live r A B h →
+      E612.Lake.Below r A B C D M N h → M = h → E612.Cove.score r A B - 154 * h ≤ E612.Cove.score r C D
+@E612.Cove.cover : ∀ {r A B b : Int}, E612.Cove.target r A B b → E612.Sea.funded r A B b
+E612.Cove.sample : ∀ (k : Int),
+  2 ≤ k →
+    E612.Lake.Below (2500 * k) (32500 * k - 9) (2500 * k - 1) (18000 * k + 1) (1575 * k + 4) (1197 * k - 1) 0
+        (1197 * k - 1) ∧
+      E612.Bank.Window (2500 * k) (1575 * k + 4) (18000 * k + 1) (47925 * k - 4) (1575 * k + 9) (18000 * k - 13) 10 15 1
+E612.Cove.better : ∀ (k : Int),
+  2 ≤ k →
+    have b := 2 * (1197 * k - 1) - E612.Reef.tag (2500 * k) (32500 * k - 9) (2500 * k - 1);
+    ¬E612.Sound.shielded (2500 * k) (18000 * k + 1) (1575 * k + 4) b ∧
+      E612.Sea.funded (2500 * k) (18000 * k + 1) (1575 * k + 4) b
+@E612.Cove.residual : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.HalfCore.total a 0 n < r * 9 * ↑n → E612.Cove.escape r
+'E612.Cove.latch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.lit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.coreSlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.tailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.raiseBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.surge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.tenPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.laneBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.onward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.highPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.paidOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.moveCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.upperSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.nonplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.passHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.lowPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.endRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.topRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.coverAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cove.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,140 @@
+@E612.Sill.payV : ∀ {r p q w : Int} {ξ η α β τ : Rat},
+  E612.Dune.Paid r ξ η α β τ p q w →
+    8064 * ↑r ≤ E612.Dune.W r ξ η → E612.Sill.V12 r ξ η + 132 * (E612.Dune.weight p q w * τ) ≤ E612.Sill.V12 r α β
+@E612.Sill.limits : ∀ {r p q w : Int} {ξ η : Rat},
+  16 ≤ r →
+    E612.Sea.Kind p q w →
+      E612.Sill.slow p q w →
+        E612.Dune.cell r p q w ξ η →
+          (↑r ≤ 6 * (ξ - η) → 2 * (ξ - η) ≤ ↑r → 90 * ξ + 176 * η ≤ 790 * ↑r) ∧
+            (9 * ↑r ≤ 10 * (ξ - η) → 90 * ξ + 176 * η ≤ 780 * ↑r) ∧
+              (↑r ≤ 2 * (ξ - η) → 2 * q - p - w < 11 * (27 - p - q - w) → 90 * ξ + 176 * η ≤ 780 * ↑r)
+@E612.Sill.speedAt : ∀ {r p q w : Int} {ξ η α β τ ι : Rat},
+  16 ≤ r →
+    E612.Dune.Paid r ξ η α β τ p q w →
+      8064 * ↑r ≤ E612.Dune.W r ξ η →
+        867 * ↑r ≤ 5 * E612.Sill.V12 r α β + 660 * ι →
+          (↑r ≤ 6 * (α - β) →
+              2 * (α - β) ≤ ↑r → 4180 * ι < 220 * (α - β) + 33 * ↑r → 19 * (27 - p - q - w) ≤ 2 * q - p - w) ∧
+            (↑r ≤ 2 * (α - β) → 4180 * ι < 220 * (α - β) + 97 * ↑r → 11 * (27 - p - q - w) ≤ 2 * q - p - w) ∧
+              (9 * ↑r ≤ 10 * (α - β) → 4180 * ι < 220 * (α - β) + 97 * ↑r → 19 * (27 - p - q - w) ≤ 2 * q - p - w)
+@E612.Sill.transport : ∀ {r p q w : Int} {ξ η α β τ ι : Rat},
+  16 ≤ r →
+    E612.Dune.Paid r ξ η α β τ p q w →
+      E612.Sill.SafeAt r ξ η ι → E612.Sill.SafeAt r α β (ι - E612.Dune.weight p q w * τ)
+@E612.Sill.paidWalk : ∀ {r : Int} {ξ η α β τ ι : Rat},
+  16 ≤ r → 2 * ξ ≤ 15 * ↑r → E612.Dune.Walk r ξ η α β τ → E612.Sill.SafeAt r ξ η ι → τ ≤ ι
+@E612.Sill.upper : ∀ {r : Int} {ξ η α β τ : Rat},
+  16 ≤ r → 2 * ξ ≤ 15 * ↑r → E612.Dune.Walk r ξ η α β τ → 8064 * ↑r ≤ E612.Dune.W r ξ η → 1045 * τ ≤ 313 * ↑r
+@E612.Sill.paid : ∀ {r A B b : Int}, 16 ≤ r → 2 * A ≤ 15 * r → E612.Sill.test r A B b → E612.Sea.funded r A B b
+E612.Sill.arrival : ∀ (k : Int),
+  100 ≤ k →
+    E612.Lake.Below (1000 * k) (13132 * k - 12) (736 * k - 1) (6301 * k) (1215 * k) (310 * k - 1) 0 (310 * k - 1) ∧
+      E612.Bank.Window (1000 * k) (1215 * k) (6301 * k) (19484 * k) (1215 * k + 6) (6301 * k - 13) 9 15 2
+E612.Sill.examplePay : ∀ (k : Int),
+  100 ≤ k →
+    have b := 2 * (310 * k - 1) - E612.Reef.tag (1000 * k) (13132 * k - 12) (736 * k - 1);
+    b = 620 * k - 9 ∧
+      E612.Crest.H (1000 * k) (6301 * k) (1215 * k) = 288 * 27947 * k ∧
+        ¬E612.Crest.zone (1000 * k) (6301 * k) (1215 * k) ∧
+          ¬E612.Stair.zone (1000 * k) (6301 * k) (1215 * k) b ∧
+            E612.Sill.tail (1000 * k) (6301 * k) (1215 * k) b ∧ E612.Sea.funded (1000 * k) (6301 * k) (1215 * k) b
+@E612.Sill.remained : ∀ {r : Int},
+  26 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      ¬E612.Crest.ready r X Y b ∧
+                                        ¬E612.Rung.test r X Y b ∧ ¬E612.Sill.test r X Y b ∧ ¬E612.Sea.funded r X Y b
+@E612.Sill.residual : ∀ {r : Int},
+  300 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      b < 2 * r ∧
+                                        33 * r - 1000 < 100 * b ∧
+                                          E612.Port.region r X Y b ∧
+                                            12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                              ¬E612.Shoal.safe r 25 3 X Y b ∧
+                                                ⋯ ∧
+                                                  ¬E612.Quay.tested r X Y b ∧
+                                                    ¬E612.Crest.ready r X Y b ∧
+                                                      ¬E612.Rung.test r X Y b ∧
+                                                        ¬E612.Sill.test r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Sill.ceilingW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.floorV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.driftV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.payV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.lowOrSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.speedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.spanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.formJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.drain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.journey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.paidWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.price7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.examplePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.lastMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

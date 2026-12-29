@@ -1,0 +1,9 @@
+r,t 500 50 n,P,p,w,H,C 41 75 25 13 27 390 length 2752 balance -100
+r,t 500 67 n,P,p,w,H,C 41 101 33 17 2 182 length 2752 balance -88
+r,t 500 142 n,P,p,w,H,C 41 213 87 43 73 344 length 2752 balance -146
+r,t 500 143 n,P,p,w,H,C 41 215 84 42 4 198 length 2752 balance -108
+r,t 503 50 n,P,p,w,H,C 41 75 25 13 25 396 length 2770 balance -96
+r,t 503 67 n,P,p,w,H,C 41 101 33 17 3 182 length 2770 balance -84
+r,t 504 95 n,P,p,w,H,C 42 143 52 26 4 186 length 2770 balance -110
+r,t 1077 122 n,P,p,w,H,C 89 183 73 37 61 838 length 5926 balance -230
+r,t 10001 83 n,P,p,w,H,C 833 125 44 22 1 3354 length 55006 balance -1680

@@ -1,0 +1,18 @@
+New lower bound on twice the budget 400 2802 244 407
+New lower bound on twice the budget 600 4203 366 639
+New lower bound on twice the budget 1400 9807 854 1567
+New lower bound on twice the budget 2000 14010 1220 2263
+New lower bound on twice the budget 5200 36426 3172 5975
+New lower bound on twice the budget 10000 70050 6100 11543
+Longer arrival 2000 14010 1220 1607 1614
+Longer arrival 3000 21015 1830 2415 2422
+Longer arrival 7000 49035 4270 5647 5654
+Longer arrival 10000 70050 6100 8071 8078
+Crossing without an arrival 80 180 164 5672
+Crossing without an arrival 81 183 167 5741
+Crossing without an arrival 100 240 224 7052
+Crossing without an arrival 150 390 374 10502
+Crossing without an arrival 500 1440 1424 34652
+Crossing without an arrival 700 2040 2024 48452
+Crossing without an arrival 721 2103 2087 49901
+Crossing without an arrival 2000 5940 5924 138152

@@ -1,0 +1,116 @@
+@E612.Wisp.transport : ∀ {ξ η α β κ τ : Rat} {S : E612.Wisp.Site} {E : E612.Wisp.Link} {F0 : E612.Wisp.Gauge}
+  {P Q : E612.Wisp.Bound}, E612.Wisp.PairRule S E F0 P Q κ → E612.Wisp.Chain S E ξ η α β τ → τ ≤ κ
+@E612.Wisp.projection : ∀ {r p q w : Int} {ξ η α β μ ν τ : Rat},
+  200 ≤ r →
+    E612.Dune.Paid r ξ η α β τ p q w → α ≤ ↑r * μ → ↑r * μ ≤ ξ → η ≤ ↑r * ν → ↑r * ν ≤ β → E612.Wisp.usable p q w μ ν
+@E612.Wisp.path : ∀ {r : Int} {ξ η α β τ : Rat},
+  200 ≤ r →
+    E612.Dune.Walk r ξ η α β τ →
+      E612.Wisp.ground r ξ η →
+        E612.Wisp.Chain E612.Wisp.atSite E612.Wisp.edge (E612.Wisp.scale r ξ) (E612.Wisp.scale r η)
+          (E612.Wisp.scale r α) (E612.Wisp.scale r β) (E612.Wisp.scale r τ)
+@E612.Wisp.upper : ∀ {r : Int} {ξ η α β τ : Rat},
+  E612.Wisp.ticket → 200 ≤ r → E612.Wisp.ground r ξ η → E612.Dune.Walk r ξ η α β τ → 65 * τ ≤ 24 * ↑r
+@E612.Wisp.extended : ∀ {r : Int} {ξ η α β τ ι : Rat},
+  200 ≤ r →
+    2 * ξ ≤ 15 * ↑r →
+      0 ≤ η →
+        E612.Dune.Walk r ξ η α β τ →
+          E612.Wisp.ticket → 24 * ↑r ≤ 65 * ι → 576 * 864 * ↑r ≤ 65 * (E612.Dune.W r ξ η + 2016 * ι) → τ ≤ ι
+@E612.Wisp.paid : ∀ {r A B b : Int},
+  E612.Wisp.ticket → 200 ≤ r → 2 * A ≤ 15 * r → 1 ≤ B → E612.Wisp.ready r A B b → E612.Sea.funded r A B b
+E612.Wisp.arrival : ∀ (k : Int),
+  100 ≤ k →
+    E612.Lake.Below (4000 * k) (52649 * k - 12) (2702 * k - 1) (28694 * k) (2358 * k) (1478 * k - 1) 0 (1478 * k - 1) ∧
+      E612.Bank.Window (4000 * k) (2358 * k) (28694 * k) (76948 * k + 1) (2358 * k + 5) (28694 * k - 14) 10 15 1
+E612.Wisp.arrivalBudget : ∀ (k : Int),
+  100 ≤ k →
+    have b := 2 * (1478 * k - 1) - E612.Reef.tag (4000 * k) (52649 * k - 12) (2702 * k - 1);
+    b = 2956 * k - 9 ∧
+      E612.Crest.H (4000 * k) (28694 * k) (2358 * k) = 576 * 48021 * k ∧
+        ¬E612.Sill.test (4000 * k) (28694 * k) (2358 * k) b ∧
+          ¬E612.Stair.zone (4000 * k) (28694 * k) (2358 * k) b ∧ E612.Wisp.ready (4000 * k) (28694 * k) (2358 * k) b
+E612.Wisp.examplePay : E612.Wisp.ticket →
+  ∀ (k : Int),
+    100 ≤ k →
+      E612.Sea.funded (4000 * k) (28694 * k) (2358 * k)
+        (2 * (1478 * k - 1) - E612.Reef.tag (4000 * k) (52649 * k - 12) (2702 * k - 1))
+@E612.Wisp.remained : ∀ {r : Int},
+  E612.Wisp.ticket →
+    200 ≤ r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u →
+                      E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                        ∃ A B X Y h N y z R p q w b,
+                          1 ≤ A ∧
+                            1 ≤ B ∧
+                              E612.Bridge.sector r A B ∧
+                                E612.Lake.Below r A B X Y h N h ∧
+                                  E612.Bank.Window r Y X y z R p q w ∧
+                                    p + q + w ≤ 26 ∧
+                                      b = 2 * h - E612.Reef.tag r A B ∧
+                                        ¬E612.Crest.ready r X Y b ∧
+                                          ¬E612.Rung.test r X Y b ∧
+                                            ¬E612.Sill.test r X Y b ∧
+                                              ¬E612.Wisp.ready r X Y b ∧ ¬E612.Sea.funded r X Y b
+@E612.Wisp.residual : ∀ {r : Int},
+  E612.Wisp.ticket →
+    300 ≤ r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u →
+                      E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                        ∃ A B X Y h N y z R p q w b,
+                          1 ≤ A ∧
+                            1 ≤ B ∧
+                              E612.Bridge.sector r A B ∧
+                                E612.Lake.Below r A B X Y h N h ∧
+                                  E612.Bank.Window r Y X y z R p q w ∧
+                                    p + q + w ≤ 26 ∧
+                                      b = 2 * h - E612.Reef.tag r A B ∧
+                                        b < 2 * r ∧
+                                          33 * r - 1000 < 100 * b ∧
+                                            E612.Port.region r X Y b ∧
+                                              12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                  12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                                ¬E612.Shoal.safe r 25 3 X Y b ∧ ⋯
+'E612.Wisp.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.wm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.price7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.arrivalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.examplePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Wisp.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.atTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

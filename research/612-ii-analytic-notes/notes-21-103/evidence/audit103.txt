@@ -1,0 +1,103 @@
+@E612.Cliff.defects : ∀ {r x y b p q w : Int},
+  E612.Cliff.Fit r b x y p q w → p + q + w ≤ 26 → p + q + w = 26 ∧ 15 ≤ q ∧ q ≤ 18
+@E612.Cliff.rates : ∀ {r x y b p q w : Int}, E612.Cliff.Fit r b x y p q w → E612.Cliff.Rate r b x p q w
+@E612.Cliff.peak : ∀ {r x b h : Int},
+  E612.Cliff.Shift r b →
+    x ≤ 8500 * r →
+      E612.Cliff.Touch r b x h →
+        1000 * h + E612.Cliff.fee r b x + E612.Cliff.mass r b x ≤ 40100000 * r + E612.Cliff.fee r b (8500 * r)
+@E612.Cliff.move : ∀ {r x y b p q w u z L R : Int},
+  10000 ≤ r →
+    1 ≤ u →
+      E612.Cliff.Shift (2945 * u * r) b →
+        E612.Flint.band r x L →
+          E612.Flint.band r R z →
+            E612.Bank.Window r L x y z R p q w →
+              E612.Cliff.Zone r b u x L →
+                E612.Cliff.Zone r b u R z →
+                  E612.Cliff.Carry (2945 * u * r) b (E612.Cliff.Loc u x L) (E612.Cliff.Ht r u x L)
+                    (E612.Cliff.Loc u R z) (E612.Cliff.Ht r u R z) (E612.Cliff.Duty u (p + q + w - 27))
+@E612.Cliff.sliceStep : ∀ {r x y b p q w u z i L R : Int},
+  10000 ≤ r →
+    1 ≤ u →
+      1 ≤ i →
+        E612.Cliff.Shift (2945 * u * r) b →
+          E612.Flint.band r x L →
+            R ≤ z →
+              E612.Bank.Window r L x y z R p q w →
+                p + q + w ≤ 26 →
+                  u = i * (x - L + (z - R)) →
+                    E612.Cliff.Zone r b u x L →
+                      E612.Cliff.Floor (2945 * u * r) b 0 (15 * E612.Cliff.Last i x L z R) →
+                        E612.Cliff.Carry (2945 * u * r) b (E612.Cliff.Loc u x L) (E612.Cliff.Ht r u x L) 0
+                          (15 * E612.Cliff.Last i x L z R) (E612.Cliff.Debt i x L (p + q + w - 27))
+@E612.Cliff.covered : ∀ {r y p q w z A B C D R K M : Int},
+  10000 ≤ r →
+    E612.Flint.openKey r A B K →
+      R ≤ z →
+        E612.Bank.Window r D C y z R p q w →
+          E612.Cliff.Captured r A B C D M z R (p + q + w - 27) →
+            E612.Sea.bill (C - D) (z - R) (p + q + w - 27) ≤ ↑(K + 2 * M)
+@E612.Cliff.nineWords : ∀ {r : Int},
+  10000 ≤ r →
+    E612.Cliff.remaining r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Cliff.floorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.feeFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.massFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.feeEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.feeLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.massEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.massLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.leftUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.rightUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.pairAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.stepRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.residueSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.sidePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.facesFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.realize' does not depend on any axioms
+'E612.Cliff.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.finalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.toBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]

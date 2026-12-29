@@ -1,0 +1,94 @@
+@E612.Six.six : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  64 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 6 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 6 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Six.mean : ∀ {n : Nat} {r : Int} {a u : E612.Six.Seq},
+  E612.Six.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 6 * ↑r ≤ E612.Cycle.sum n (E612.Six.widths a)
+@E612.Six.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Six.Step r L x y z R p q w → E612.Six.tent r R z - E612.Six.tent r x L ≤ 3744 * E612.Six.cost r p q w
+@E612.Six.bound : ∀ {p q w X Y g h B v e : Rat},
+  1 ≤ p →
+    5 ≤ q →
+      1 ≤ w →
+        0 < e →
+          64 * e ≤ 1 →
+            p * g = p - X →
+              Y = q * (1 + h) →
+                0 ≤ X →
+                  -1 ≤ h →
+                    h ≤ 1 →
+                      h ≤ g →
+                        h ≤ B →
+                          X + Y ≤ 18 + (q - 7) * e →
+                            v = Y - 9 + 3 * e →
+                              w * e ≤ v →
+                                v ≤ p * e →
+                                  X + Y + w * (1 - B) = 18 + (q - 6) * e →
+                                    q ≤ 6 ∨ 7 ≤ q ∧ q ≤ 8 ∨ q = 9 ∨ 10 ≤ q →
+                                      p + w ≤ 9 ∨ 10 ≤ p + w →
+                                        0 ≤ E612.Endpoint.price p q w X g h B v e ∧
+                                          (p - 10) / 4 ≤ E612.Endpoint.price p q w X g h B v e
+@E612.Six.plate : ∀ {r L x y z R p q w : Int},
+  E612.Six.Step r L x y z R p q w →
+    p + q + w < 18 → x ≤ 4 * r ∧ 5 * (x + z) ≤ 24 * r ∧ (6 * x - 5 * L ≤ 20 * r + 5 ∨ 2 * x - 3 * L ≤ 6 * r)
+@E612.Six.pay : ∀ {r : Int} {a u : E612.Six.Seq} {φ : E612.Six.Price},
+  E612.Six.Word r a u →
+    E612.Six.Covered r a u φ →
+      ∀ (n : Nat),
+        E612.Six.lev φ r a n - E612.Six.lev φ r a (n + 3) ≤
+          E612.Six.left r a u n + E612.Six.near r a u n + E612.Six.far r a u n + E612.Six.right r a u n
+@E612.Six.cover : ∀ {r : Int} {a u : E612.Six.Seq},
+  E612.Six.Word r a u →
+    ∀ (n : Nat),
+      E612.Six.left r a u (n + 3) + E612.Six.near r a u (n + 2) + E612.Six.far r a u (n + 1) + E612.Six.right r a u n ≤
+        E612.Six.E r a u (n + 2)
+'E612.Six.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Six.six' depends on axioms: [propext, Classical.choice, Quot.sound]

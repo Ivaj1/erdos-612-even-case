@@ -1,0 +1,97 @@
+@E612.Seven.seven : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  1000 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 7 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 7 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Seven.mean : ∀ {n : Nat} {r : Int} {a u : E612.Seven.Seq},
+  E612.Seven.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 7 * ↑r ≤ E612.Cycle.sum n (E612.Seven.widths a)
+@E612.Seven.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Seven.Step r L x y z R p q w →
+    E612.Seven.tent r R z - E612.Seven.tent r x L ≤ 471240000 * E612.Seven.cost r p q w
+@E612.Seven.exceptional : ∀ {r L x y z R : Int},
+  E612.Seven.Step r L x y z R 12 9 1 →
+    r ≤ 2 * z ∧ 39 * r ≤ 4 * (R + z) + 6 ∧ 39 * r ≤ 4 * (x + L) ∧ E612.Seven.bank r x L ≤ 3 * E612.Seven.roof r x L
+@E612.Seven.bound : ∀ {p q w X Y g h B v e : Rat},
+  1 ≤ p →
+    6 ≤ q →
+      1 ≤ w →
+        0 < e →
+          1000 * e ≤ 1 →
+            p * g = p - X →
+              Y = q * (1 + h) →
+                0 ≤ X →
+                  -1 ≤ h →
+                    h ≤ 1 →
+                      h ≤ g →
+                        h ≤ B →
+                          X + Y ≤ 21 + (q - 8) * e →
+                            v = Y - 21 / 2 + 7 * e / 2 →
+                              w * e ≤ v →
+                                v ≤ p * e →
+                                  X + Y + w * (1 - B) = 21 + (q - 7) * e →
+                                    q ≤ 10 ∨ 11 ≤ q →
+                                      0 ≤ E612.Endpoint.price p q w X g h B v e ∧
+                                        (p - 13) / 5 ≤ E612.Endpoint.price p q w X g h B v e
+@E612.Seven.allocation : ∀ {r : Int} {a u : E612.Seven.Seq},
+  E612.Seven.Word r a u →
+    ∀ (n : Nat),
+      E612.Seven.left r a u (n + 3) + E612.Seven.near r a u (n + 2) + E612.Seven.far r a u (n + 1) +
+          E612.Seven.right r a u n ≤
+        E612.Seven.E r a u (n + 2)
+'E612.Seven.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.advancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.curveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.roofUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.reserveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seven.seven' depends on axioms: [propext, Classical.choice, Quot.sound]

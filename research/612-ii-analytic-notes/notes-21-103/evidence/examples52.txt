@@ -1,0 +1,8 @@
+r,t 87 142 n,P,e,H,C,p 11 214 102 2 22 56 layers 487 E -50 increments [216]
+r,t 88 142 n,P,e,H,C,p 11 214 104 2 22 56 layers 493 E -48 increments [216]
+r,t 94 142 n,P,e,H,C,p 11 214 116 2 22 56 layers 529 E -36 increments [216]
+r,t 95 143 n,P,e,H,C,p 12 215 23 1 70 56 layers 532 E -98 increments [220, 221]
+r,t 1000 142 n,P,e,H,C,p 125 214 1928 2 -92 56 layers 5623 E -162 increments [213, 214]
+r,t 202 911 n,P,e,H,C,p 25 1368 149 1 101 345 layers 1135 E -2549 increments [1372, 1373]
+r,t 3000 215 n,P,e,H,C,p 375 323 2892 2 1176 83 layers 16873 E -5305 increments [326, 327]
+r,t 7001 1000000000003 n,P,e,H,C,p 875 1500035711740 8734 2 1756 375008927938 layers 39379 E -109398435813633 increments [1500035711742, 1500035711743]

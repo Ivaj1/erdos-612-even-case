@@ -1,0 +1,140 @@
+@E612.Beam.typical : ∀ {q : Int} {P W X Y Z e : Rat},
+  7 ≤ q →
+    1 ≤ P →
+      1 ≤ W →
+        0 ≤ e →
+          16 * e ≤ 1 →
+            0 ≤ Z →
+              Z ≤ 2 →
+                28 ≤ P + ↑q + W →
+                  29 ≤ P + ↑q + W ∨ 2 ≤ W →
+                    (q = 12 → Z ≤ 1 ∨ 2 ≤ W) →
+                      X + Y + Z = 27 + (↑q - 9) * e →
+                        Y ≤ 27 / 2 + (P - 9 / 2) * e →
+                          13 + e ≤ Y → ↑q * X ≤ P * (2 * ↑q - Y) → E612.Beam.enoughP P (↑q) W Z e
+@E612.Beam.corner : ∀ {q : Int} {P X Y Z e : Rat},
+  12 ≤ q →
+    1 ≤ P →
+      P + ↑q = 27 →
+        0 ≤ e →
+          16 * e ≤ 1 →
+            Z ≤ 2 →
+              X + Y + Z = 27 + (↑q - 9) * e →
+                Y ≤ 27 / 2 + (P - 9 / 2) * e →
+                  27 / 2 - 7 * e / 2 - Z / 2 ≤ Y →
+                    ↑q * X ≤ P * (2 * ↑q - Y) → ↑q * Z ≤ 2 * ↑q - Y → E612.Beam.enoughP P (↑q) 1 Z e
+@E612.Beam.solo : ∀ {r L x y z R p q w : Int},
+  E612.Beam.Arrival r L x y z R p q w → E612.Harbor.rate r * E612.Beam.pledge r z ≤ E612.Bridge.part 1 9 r x y z p q w
+@E612.Beam.joint : ∀ {r L x y z p q w v : Int},
+  16 ≤ r →
+    1 ≤ p →
+      1 ≤ q →
+        1 ≤ v →
+          1 ≤ w →
+            1 ≤ z →
+              1 ≤ L →
+                13 * r + v ≤ x →
+                  13 * r + w ≤ y →
+                    q * x + p * y ≤ 2 * r * p * q →
+                      x + y + z = 27 * r - 9 + q →
+                        L + q = z + p → E612.Beam.pledge r L + E612.Beam.pledge r z ≤ ↑(E612.Beam.four r v p q w L)
+@E612.Beam.across : ∀ {r L x y z R p q w v C : Int},
+  16 ≤ r →
+    1 ≤ p →
+      1 ≤ q →
+        1 ≤ v →
+          1 ≤ w →
+            1 ≤ z →
+              1 ≤ L →
+                E612.Bridge.sector r L C →
+                  E612.Bridge.sector r R z →
+                    q * x + p * y ≤ 2 * r * p * q →
+                      C + L + x = 27 * r - 9 + v →
+                        L + x + y = 27 * r - 9 + p →
+                          x + y + z = 27 * r - 9 + q →
+                            y + z + R = 27 * r - 9 + w →
+                              E612.Beam.room r C L + E612.Beam.room r R z ≤ ↑(E612.Beam.four r v p q w L)
+@E612.Beam.guarantee : ∀ {r L x y z R p q w : Int},
+  E612.Beam.Arrival r L x y z R p q w →
+    E612.Harbor.rate r * E612.Beam.reserve r R z ≤ E612.Bridge.part 1 9 r x y z p q w
+@E612.Beam.split : ∀ {r L x y z R p q w v C : Int},
+  E612.Beam.Arrival r L x y z R p q w →
+    E612.Beam.Arrival r z y x L C q p v → E612.Beam.ticket r x y z R p q w + E612.Beam.ticket r y x L C q p v ≤ 1
+@E612.Beam.combine : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  E612.Harbor.Word 9 r a u →
+    E612.Cycle.Period n a → E612.Bridge.Split (E612.Bridge.chooseMark r a) (E612.Beam.α r a u) (E612.Beam.β r a u)
+@E612.Beam.nine : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Beam.OpenTest r a u n → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+E612.Fork.full : E612.HalfCore.per 157 E612.Fork.a ∧
+  E612.HalfCore.per 157 E612.Fork.u ∧
+    (∀ (i : Nat),
+        1 ≤ E612.Fork.a i ∧
+          E612.Fork.a i ≤ 1710 ∧
+            1 ≤ E612.Fork.u i ∧ E612.Fork.a i + E612.Fork.a (i + 1) + E612.Fork.a (i + 2) = 855 + E612.Fork.u (i + 1)) ∧
+      E612.HalfCore.Checks 32 E612.Fork.a E612.Fork.u ∧ E612.HalfCore.total E612.Fork.a 0 157 = 32 * 9 * 157 + 871
+E612.Fork.extra : ¬E612.Bridge.sector 32 (E612.Fork.a 1) (E612.Fork.a 0) ∧
+  ¬E612.Bridge.sector 32 (E612.Fork.a 154) (E612.Fork.a 153) ∧
+    E612.Bridge.part (E612.Bridge.lend 32 (E612.Fork.a 1)) 9 32 (E612.Fork.a 1) (E612.Fork.a 2) (E612.Fork.a 3)
+          (E612.Fork.u 1) (E612.Fork.u 2) (E612.Fork.u 3) =
+        E612.Harbor.rate 32 * (377 / 22) ∧
+      E612.Bridge.part (E612.Bridge.lend 32 (E612.Fork.a 153)) 9 32 (E612.Fork.a 153) (E612.Fork.a 152)
+            (E612.Fork.a 151) (E612.Fork.u 153) (E612.Fork.u 152) (E612.Fork.u 151) =
+          E612.Harbor.rate 32 * (377 / 22) ∧
+        377 / 22 * 2 - 35 = -8 / 11 ∧
+          E612.Link.entryBank 32 E612.Fork.a 3 = 60233 / 4096 ∧
+            E612.Link.exitBank 32 E612.Fork.a 150 = 60233 / 4096 ∧
+              E612.Beam.fundIn 32 E612.Fork.a 3 = 37 / 2 ∧ E612.Beam.fundOut 32 E612.Fork.a 150 = 37 / 2
+E612.Fork.broken : ¬E612.Link.OpenCase 32 E612.Fork.a E612.Fork.u 157
+E612.Fork.fixed : E612.Beam.fundIn 32 E612.Fork.a 3 + E612.Link.charge (E612.Link.fee 32 E612.Fork.u) 3 49 +
+    E612.Beam.fundOut 32 E612.Fork.a 150 =
+  2
+'E612.Beam.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.floorQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.solo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.leftOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.money' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.payIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.obtainIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.obtainOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beam.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.frames' depends on axioms: [propext, Classical.choice]
+'E612.Fork.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.marks' depends on axioms: [propext, Classical.choice]
+'E612.Fork.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.priceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fork.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+100 54999 630100 121500 7 61991 1397350
+103 56649 649003 125145 7 63851 2878541/2
+Local windows, arrival and price checked independently.
+Cut points and contact constants checked.

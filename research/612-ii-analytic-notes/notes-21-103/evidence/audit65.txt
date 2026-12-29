@@ -1,0 +1,45 @@
+@E612.Inlet.coefficients : ∀ {e a t : Rat},
+  E612.Inlet.Modes t a →
+    0 ≤ e → 16 * e ≤ 1 → E612.Inlet.coef t a e 0 0 ∧ E612.Inlet.coef t a e (2 / 3 - 4 * e) (2 - 4 * e)
+@E612.Inlet.mix : ∀ {p q w Y Z h e J a j t : Rat},
+  E612.Inlet.Modes t a →
+    0 ≤ e →
+      16 * e ≤ 1 →
+        6 ≤ q →
+          1 ≤ w →
+            3 * t + 1 ≤ p + q + w →
+              j ≤ p →
+                Y = q * (1 + h) →
+                  Y = 3 * t / 2 + (j - t / 2) * e →
+                    0 ≤ Z →
+                      Z ≤ w * (1 - h) →
+                        h ≤ 1 →
+                          p + q - 3 * t - (q - t) * e + (3 * t - 2 * q - (q + t) * e) * h + 4 * w * (1 + e) -
+                                (3 + 3 * h + 4 * e) * Z ≤
+                              2 * J →
+                            a * (j - 1) - 4 * Z ≤ 2 * J
+@E612.Inlet.fund : ∀ {r L x y z R T p q w : Int},
+  E612.Harbor.Window T r L x y z R p q w →
+    E612.Harbor.rate r * E612.Inlet.directed T r R z ≤ E612.Harbor.single T r x y z p q w
+@E612.Inlet.fromNew : ∀ {r T : Int} {a u : E612.Harbor.Seq} {n : Nat} {φ : E612.Harbor.Price},
+  E612.Harbor.Word T r a u →
+    E612.Inlet.Valid T r a u φ →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+E612.Inlet.sample17 : 2 * E612.Harbor.reserve 9 17 210 4 < 4 ∧ 4 < 2 * E612.Inlet.directed 9 17 210 4
+E612.Inlet.sample20 : 2 * E612.Harbor.reserve 9 20 247 3 < 25 ∧ 25 < 2 * E612.Inlet.directed 9 20 247 3
+'E612.Inlet.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.allPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.fromNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.sample17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Inlet.sample20' depends on axioms: [propext, Classical.choice, Quot.sound]

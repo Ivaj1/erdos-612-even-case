@@ -1,0 +1,97 @@
+@E612.Moor.select : ∀ {r m a z h d i A B C D R M N : Int},
+  10000 ≤ r →
+    1 ≤ i →
+      E612.Moor.Finish r C D z R m i d h →
+        0 ≤ d →
+          2 * d ≤ 17 * (2945 * i * r) →
+            E612.Moor.Split r i A B C D M N (E612.Moor.score (2945 * i * r) d h) a →
+              a ≤ -675 * (2945 * i * r) → E612.Cliff.Captured r A B C D M z R m ∨ E612.Moor.Captured r A B C D M z R m
+@E612.Moor.choose : ∀ {r A B C D M N : Int} (i k : Int),
+  E612.Bank.Road r (E612.Flint.band r) A B C D M N → ∃ a, E612.Moor.Split r i A B C D M N k a
+@E612.Moor.below : ∀ {r y p q w a z h d i A B C D R K M N : Int},
+  10000 ≤ r →
+    E612.Flint.openKey r A B K →
+      R ≤ z →
+        E612.Bank.Window r D C y z R p q w →
+          1 ≤ i →
+            E612.Moor.Finish r C D z R (p + q + w - 27) i d h →
+              0 ≤ d →
+                2 * d ≤ 17 * (2945 * i * r) →
+                  E612.Moor.Split r i A B C D M N (E612.Moor.score (2945 * i * r) d h) a →
+                    a ≤ -675 * (2945 * i * r) → E612.Sea.bill (C - D) (z - R) (p + q + w - 27) ≤ ↑(K + 2 * M)
+@E612.Moor.reduce : ∀ {r : Int}, 10000 ≤ r → E612.Moor.above r → E612.Flint.holds r
+@E612.Moor.nineWords : ∀ {r : Int},
+  10000 ≤ r →
+    E612.Moor.above r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Moor.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.loss15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.loss16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.loss17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.loss18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.endBound' depends on axioms: [propext]
+'E612.Moor.atLeft' depends on axioms: [propext]
+'E612.Moor.atRight' depends on axioms: [propext]
+'E612.Moor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.front' does not depend on any axioms
+'E612.Moor.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.shallowWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.shallowLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.deepWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.deepLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.deepMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.realize' does not depend on any axioms
+'E612.Moor.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.sliceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.finalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.toBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.relabel' does not depend on any axioms
+'E612.Moor.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.finalChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.coordsD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.coordsH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.coordsZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.centralFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.centralHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.centralLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.centralEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.lowerFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.lowerHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.lowerLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.lowerEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Moor.nineWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cliff.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Flint.nine' depends on axioms: [propext, Classical.choice, Quot.sound]

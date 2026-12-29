@@ -1,0 +1,107 @@
+@E612.Dune.tally : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w → L ≤ x → 2 * x ≤ 15 * r → p + q + w ≤ 26 → E612.Dune.Tally r z p q w
+@E612.Dune.contained : ∀ {r p q w : Int} {ξ η α β μ ν τ : Rat},
+  E612.Dune.Paid r ξ η α β τ p q w → α ≤ μ → μ ≤ ξ → η ≤ ν → ν ≤ β → E612.Dune.cell r p q w μ ν
+@E612.Dune.atTime : ∀ {r : Int} {ξ η α β κ δ : Rat},
+  E612.Dune.Walk r ξ η α β κ → 0 ≤ δ → δ ≤ κ → E612.Dune.splitAt r ξ η α β κ δ
+@E612.Dune.predict : ∀ {r : Int} {f g i l o ξ η α β κ μ ν : Rat},
+  E612.Dune.Mark r l o κ i f g →
+    l ≤ E612.Dune.W r ξ η →
+      ξ - η ≤ o → E612.Dune.Walk r ξ η α β i → E612.Dune.Walk r α β μ ν (κ - i) → f ≤ E612.Dune.W r α β ∧ g ≤ α - β
+@E612.Dune.extended : ∀ {r A B b : Int} {l o κ : Rat},
+  E612.Dune.contradictionAt r l o κ →
+    0 ≤ κ →
+      2 * κ ≤ ↑b →
+        l + 2016 * κ ≤ E612.Dune.W r ↑A ↑B + 1008 * ↑b → ↑A - ↑B ≤ o → 2 * A ≤ 15 * r → E612.Sea.funded r A B b
+@E612.Dune.covered : ∀ {r A B b : Int},
+  E612.Dune.property r → E612.Dune.test r A B b → 16 ≤ r → 2 * A ≤ 15 * r → 1 ≤ B → E612.Sea.funded r A B b
+E612.Dune.corner : ∀ (k : Int),
+  2 ≤ k →
+    E612.Dune.property (1000 * k) →
+      E612.Sea.funded (1000 * k) (7005 * k) (610 * k)
+        (2 * (404 * k - 1) - E612.Reef.tag (1000 * k) (13088 * k - 12) (824 * k - 1))
+@E612.Dune.residual : ∀ {r : Int},
+  300 ≤ r →
+    E612.Dune.property r →
+      ∀ {a u : E612.Harbor.Seq} {n : Nat},
+        0 < n →
+          E612.HalfCore.per n a →
+            E612.HalfCore.per n u →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u →
+                      E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                        ∃ A B X Y h N y z R p q w b,
+                          1 ≤ A ∧
+                            1 ≤ B ∧
+                              E612.Bridge.sector r A B ∧
+                                E612.Lake.Below r A B X Y h N h ∧
+                                  E612.Bank.Window r Y X y z R p q w ∧
+                                    p + q + w ≤ 26 ∧
+                                      b = 2 * h - E612.Reef.tag r A B ∧
+                                        b < 2 * r ∧
+                                          33 * r - 1000 < 100 * b ∧
+                                            E612.Port.region r X Y b ∧
+                                              12 * E612.Shoal.potential r A B + 624 * (h + 2 * N) ≤
+                                                  12 * E612.Shoal.potential r X Y + E612.Shoal.debit r A h ∧
+                                                ¬E612.Shoal.safe r 25 3 X Y b ∧ ⋯
+'E612.Dune.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.morph7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.exactW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.costW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.pairLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.mixLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.rising7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.details' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.castWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.oneSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.atTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.journey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.lastMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.pairSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.pairRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.sumOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.lateStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dune.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Lagoon.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sea.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spume.residual5' depends on axioms: [propext, Classical.choice, Quot.sound]

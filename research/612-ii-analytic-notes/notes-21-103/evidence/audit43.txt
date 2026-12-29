@@ -1,0 +1,73 @@
+@E612.Nine.seven : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    p + q + w < 27 → E612.Nine.Position r x L p q w k A B → 6 ≤ A → E612.Nine.hard p q w ∧ A < 15 / 2
+@E612.Nine.strictEnds : ∀ {r L x y z R p q w : Int},
+  E612.Mid.Jump r L x y z R p q w → p + q + w ≤ 27 → E612.Nine.Along p q r x L (-1) ∧ E612.Nine.Along p q r R z (-1)
+@E612.Nine.spill : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Nine.Position r x L p q w k A B →
+      100000 ≤ r → ↑q * A ≤ ↑p * (A + B + 2 * ↑q - 27) + ↑(E612.Nine.error p q w) / 100000
+@E612.Nine.unrestricted : ∀ {r L x y z R p q w : Int} {c d : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    E612.Nine.Rates c d → E612.Nine.Checked p q w c d → E612.Nine.rate p q w c d ≤ E612.Nine.cost p q w
+@E612.Nine.starter : ∀ {r L x y z R p q w : Int} {A B k : Rat},
+  E612.Mid.Jump r L x y z R p q w →
+    p + q + w ≤ 27 → E612.Nine.Position r x L p q w k A B → B ≤ A → 3 ≤ A → 2 * (27 - p - q - w) ≤ q - w
+@E612.Nine.followed : ∀ {p q w : Int} {c d A h X e u : Rat},
+  h - c * A ≤ u - e * A →
+    A < X →
+      e < c →
+        (h < u + (c - e) * X → (↑q - ↑w) * c - E612.Nine.cost p q w ≤ (↑q - ↑p) * d) →
+          E612.Nine.rate p q w c d ≤ E612.Nine.cost p q w
+@E612.Nine.bank : ∀ {r L x : Int} {P : E612.Nine.Price},
+  100000 ≤ r →
+    E612.Nine.computed r P →
+      1 ≤ x → 1 ≤ L → E612.Mid.full r x L → P x L ≤ ↑(E612.Loop.arm r x L) ∧ -P x L ≤ ↑(E612.Loop.arm r L x)
+@E612.Nine.interval : ∀ {r L x y z R p q w : Int} {a b : Rat},
+  E612.Mid.Jump r L x y z R p q w → 100000 ≤ r → E612.Nine.Split r p q w a b → b ≤ a * E612.Nine.target r p q w
+@E612.Nine.amortize : ∀ {r : Int} {a u : E612.Ledger.Seq} {i k : Nat} {P : E612.Nine.Price},
+  100000 ≤ r →
+    E612.Nine.computed r P →
+      E612.Nine.divided r P → E612.Ledger.Word r a u → E612.Spine.chain r a i k → 0 ≤ E612.Sweep.paid r a u i k
+@E612.Nine.lower : ∀ {r : Int} {a u : E612.Ledger.Seq} {n : Nat} {P : E612.Nine.Price},
+  100000 ≤ r →
+    E612.Nine.computed r P →
+      E612.Nine.divided r P →
+        (∀ (i : Nat), 1 ≤ a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+              E612.HalfCore.Checks r a u →
+                E612.HalfCore.per n a → E612.HalfCore.per n u → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Nine.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.strictEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.edgeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.unsorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.allHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.allFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.cheapWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.starter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.amortize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.redReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.supportGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.followed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.reduceRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.firstLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Nine.reset' depends on axioms: [propext, Classical.choice, Quot.sound]

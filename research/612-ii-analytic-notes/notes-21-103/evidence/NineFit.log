@@ -1,0 +1,4 @@
+def E612.Rays.priceNine : Int → Prop :=
+fun r => ∃ f, E612.Nine.computed r f ∧ E612.Nine.divided r f
+@E612.Rays.useNine : ∀ {r : Int}, 100000 ≤ r → E612.Rays.priceNine r → ¬E612.Large.Counter r 9
+'E612.Rays.useNine' depends on axioms: [propext, Classical.choice, Quot.sound]

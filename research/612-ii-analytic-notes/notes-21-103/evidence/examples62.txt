@@ -1,0 +1,14 @@
+r 3 W M O T U A S k 532 80 576 148 108 324 -1088 23
+  needs contact check 7 -567
+  needs contact check 8 -1072
+  needs contact check 9 -849
+r 4 W M O T U A S k 848 192 792 188 192 576 -2736 31
+  needs contact check 8 -324
+  needs contact check 9 -216
+r 5 W M O T U A S k 1212 168 1008 204 300 900 -5928 38
+  needs contact check 8 -128
+exact entry 22 34 1 10 slack 3/80
+exact entry 21 34 2 10 slack 1/1440
+exact entry 20 35 2 11 slack 95/176
+exact entry 19 36 2 12 slack 187/192
+pair-only step 6 13 51 13 6 failed transfer -1 contact excess 4

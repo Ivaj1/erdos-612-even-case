@@ -1,0 +1,106 @@
+@E612.Dock.border : ∀ {r L x y z R p q w : Int},
+  E612.Dock.Step r L x y z R p q w →
+    p + q + w ≤ 18 →
+      L ≤ x →
+        (x + L ≤ 8 * r - 22 →
+            (r = 4 → x + L - 8 * r + 22 + L ≤ 4 * r - 14) ∧
+              (r = 5 → 2 * (x + L - 8 * r + 22) + L ≤ 4 * r - 14) ∧
+                (6 ≤ r → 3 * (x + L - 8 * r + 22) + L ≤ 4 * r - 14)) ∧
+          (x + L = 8 * r - 21 → L ≤ 3 * r - 11) ∧
+            (x + L = 8 * r - 20 → L ≤ 2 * r - 8) ∧ (x + L = 8 * r - 19 → L ≤ r - 5)
+@E612.Dock.cover : ∀ {r L x y z R p q w : Int},
+  E612.Dock.Step r L x y z R p q w → p + q + w ≤ 18 → L ≤ x → E612.Dock.face r x L ≤ E612.Dock.reserve r x L
+@E612.Dock.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Dock.Step r L x y z R p q w →
+    6 ≤ r → E612.Dock.tent r R z - E612.Dock.tent r x L ≤ 1837836000 * E612.Dock.cost r p q w
+@E612.Dock.envelope : ∀ {q Y h B e D C A U F P : Rat},
+  0 < e →
+    5 ≤ q →
+      18 ≤ P + q →
+        Y = q * (1 + h) →
+          Y - 9 + 3 * e ≤ P * e →
+            0 ≤ B →
+              B ≤ 5 * C →
+                C * e ≤ 1 →
+                  U = 9 + 15 * e →
+                    A = 2 + C * e →
+                      F = 18 + D - C * U - B * e → F * F ≤ 4 * A * B * U → 0 ≤ P + 3 * q - C * Y + B * (1 + h) + D
+@E612.Dock.toll : ∀ {p q w Y Z h e J a b K : Rat},
+  0 < e →
+    5 ≤ q →
+      1 ≤ w →
+        Y = q * (1 + h) →
+          19 ≤ p + q + w →
+            Y - 9 + 3 * e ≤ p * e →
+              p + q - 18 - (q - 6) * e + (18 - 2 * q - (q + 6) * e) * h + 4 * w * (1 + e) - (3 + 3 * h + 4 * e) * Z ≤
+                  2 * J →
+                ∀ (l m : Rat),
+                  E612.Dock.ok a K e l m →
+                    l - m * h ≤
+                        (w - 1) * ((4 + 4 * a * e) * (1 + e) - 1) + (4 * (1 + e) * (b - a) - 3 - 4 * e - 3 * h) * Z →
+                      2 * (1 + e) * (K * e - a * (18 - 6 * e + w * e - Y - Z) - b * Z) ≤ J
+@E612.Dock.spare : ∀ {r L x y z R p q w : Int},
+  E612.Dock.Window r L x y z R p q w → E612.Dock.rate r * ↑(E612.Dock.reserve r R z) ≤ E612.Dock.single r x y z p q w
+@E612.Dock.mean : ∀ {n : Nat} {r : Int} {a u : E612.Dock.Seq},
+  E612.Dock.Word r a u →
+    E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 6 * ↑r ≤ E612.Cycle.sum n (E612.Dock.widths a)
+@E612.Dock.six : ∀ {r : Int} {a u : E612.HalfCore.Seq} {n : Nat},
+  6 ≤ r ∧ r ≤ 15 →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 6 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 6 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Dock.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.frontPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.paidResolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.tinyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.paidCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dock.six' depends on axioms: [propext, Classical.choice, Quot.sound]

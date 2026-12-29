@@ -1,0 +1,16 @@
+Roof 73
+Roof
+Position exclusions 684
+Position exclusions 37
+Position exclusions 23
+processed 400 945
+processed 800 2042
+processed 1200 3308
+processed 1600 4661
+processed 2000 6254
+processed 2400 8333
+2715 10698 (Fraction(-33, 130), Fraction(-11, 26), Fraction(11, 26))
+final linear segments 52
+gaptest 77/5000 62 122 806
+direct roof margin (Fraction(2931696535444284062827, 162010422300601875000000), Fraction(4, 1), Fraction(769091375830669, 418902190822500))
+All exact comparisons passed

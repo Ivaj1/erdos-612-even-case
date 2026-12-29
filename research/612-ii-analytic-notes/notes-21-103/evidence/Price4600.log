@@ -1,0 +1,3 @@
+@E612.Rays.at4600 : ∀ {r t : Int},
+  4600 ≤ r → 1 ≤ t → E612.Rays.priceEight r → ¬E612.Large.Counter r 9 → (¬E612.Large.Counter r t ↔ t ≤ 9)
+'E612.Rays.at4600' depends on axioms: [propext, Classical.choice, Quot.sound]

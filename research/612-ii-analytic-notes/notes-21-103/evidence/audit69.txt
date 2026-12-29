@@ -1,0 +1,97 @@
+@E612.Hill.both : ∀ {r L x y z R p q w U V W I J K : Int},
+  E612.Hill.Step r L x y z R p q w →
+    p + q + w = 27 → E612.Hill.Step r z R U V W I J K → I + J + K = 27 → r + 110 ≤ E612.Hill.cut r x L
+@E612.Hill.weigh : ∀ {r : Int} {a u : E612.Harbor.Seq} {i k : Nat},
+  E612.Harbor.Word 9 r a u →
+    E612.Link.segment (E612.Bridge.chooseMark r a) i k →
+      E612.Hill.loss u i k = 0 →
+        E612.Link.charge (E612.Link.fee r u) i k < 0 →
+          ∃ j l,
+            0 ≤ j ∧
+              0 ≤ l ∧
+                j + l ≤ E612.Hill.earn u i k ∧
+                  E612.Hill.goal r ≤ E612.Hill.front r a i + 25 * j ∧
+                    E612.Hill.goal r ≤ E612.Hill.rear r a (i + 3 * k) + 25 * l ∧
+                      (j + l < E612.Hill.earn u i k ∨
+                        j + l ≤ 3 ∨
+                          r + 110 ≤ E612.Hill.front r a i + 25 * j ∧ r + 110 ≤ E612.Hill.rear r a (i + 3 * k) + 25 * l)
+@E612.Hill.cover : ∀ {r : Int} {a u : E612.Harbor.Seq} {i k : Nat},
+  E612.Harbor.Word 9 r a u →
+    E612.Bridge.chooseMark r a i →
+      E612.Link.segment (E612.Bridge.chooseMark r a) i k →
+        25 * E612.Hill.loss u i k ≤ E612.Hill.quota r →
+          0 ≤ E612.Beam.fundIn r a i + E612.Link.charge (E612.Link.fee r u) i k + E612.Beam.fundOut r a (i + 3 * k)
+@E612.Hill.allNine : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Hill.Bounded r a u n → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Hill.byNet : ∀ {r : Int} {a u : E612.Harbor.Seq} {i k : Nat},
+  E612.Harbor.Word 9 r a u →
+    30 ≤ E612.Hill.indexGap r a u i k →
+      0 ≤ E612.Beam.fundIn r a i + E612.Link.charge (E612.Link.fee r u) i k + E612.Beam.fundOut r a (i + 3 * k)
+@E612.Hill.witness : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.HalfCore.total a 0 n < r * 9 * ↑n → E612.Hill.Hazard r a u n
+E612.Hill.forkBill : ¬E612.Hill.Bounded 32 E612.Fork.a E612.Fork.u 157
+'E612.Hill.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.lowTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.water' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.smallSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.firstHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.breakAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.nnEL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.atStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.quick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.weigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.fullTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.allMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.allNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.exactSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.netBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.byNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hill.forkGap' depends on axioms: [propext, Classical.choice]
+'E612.Hill.forkBill' depends on axioms: [propext, Classical.choice, Quot.sound]

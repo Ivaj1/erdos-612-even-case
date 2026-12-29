@@ -1,0 +1,4 @@
+integer directions tested 286 directions meeting the region 59 polygons 120
+2250 25 200 942525 369665058522 184832529261/500000000000
+strict gap 42470739/500000000000
+thresholds verified

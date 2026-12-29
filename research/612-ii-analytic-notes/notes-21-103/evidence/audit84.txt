@@ -1,0 +1,94 @@
+@E612.Quay.pay : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    E612.Quay.zone r A B → 0 < k → E612.Quay.coin r A B + E612.Quay.fare r A p q w * k ≤ E612.Quay.coin r C D
+@E612.Quay.eightPay : ∀ {r A B b : Int}, E612.Quay.eight r A B b → E612.Sea.funded r A B b
+@E612.Quay.tenPay : ∀ {r A B b : Int}, E612.Quay.ten r A B b → E612.Sea.funded r A B b
+@E612.Quay.upperPay : ∀ {r A B b : Int}, E612.Quay.upper r A B b → E612.Sea.funded r A B b
+@E612.Quay.middlePay : ∀ {r A B b : Int}, E612.Quay.middle r A B b → E612.Sea.funded r A B b
+@E612.Quay.turnOuter : ∀ {r L x y z R p q w b : Int},
+  E612.Hill.Step r L x y z R p q w →
+    L ≤ x → E612.Quay.outer r x L b → p + q + w ≤ 26 → 2 * q - p - w < 19 * (27 - p - q - w) → E612.Sea.funded r x L b
+@E612.Quay.cover : ∀ {r A B b : Int}, E612.Quay.outer r A B b → E612.Sea.funded r A B b
+E612.Quay.whole : ∀ (k : Int),
+  40 ≤ k →
+    E612.Lake.Below (2 * k) (26 * k - 9) (2 * k - 1) (14 * k + 1) (k + 4) (k - 1) 0 (k - 1) ∧
+      E612.Bank.Window (2 * k) (k + 4) (14 * k + 1) (39 * k - 5) (k + 11) (14 * k - 14) 9 16 1 ∧
+        E612.Sea.funded (2 * k) (14 * k + 1) (k + 4) (2 * (k - 1) - E612.Reef.tag (2 * k) (26 * k - 9) (2 * k - 1))
+@E612.Quay.capSeven : ∀ {r b X Y : Int},
+  357 ≤ r →
+    7 * r + 2 ≤ X →
+      2 * X ≤ 15 * r →
+        12 * r ≤ X + 10 * Y → r - 9 ≤ b → 41 * (r - b) ≤ 9 * (X + 10 * Y - 12 * r) → E612.Sea.funded r X Y b
+E612.Quay.sample : ∀ (k : Int),
+  2 ≤ k →
+    E612.Lake.Below (200 * k) (2560 * k) (160 * k) (1401 * k) (122 * k) (76 * k) 0 (76 * k) ∧
+      E612.Bank.Window (200 * k) (122 * k) (1401 * k) (3877 * k + 1) (122 * k + 5) (1401 * k - 14) 10 15 1
+E612.Quay.gap : ∀ (k : Int),
+  2 ≤ k →
+    have b := 152 * k - E612.Reef.tag (200 * k) (2560 * k) (160 * k);
+    ¬E612.Quay.tested (200 * k) (1401 * k) (122 * k) b ∧ ¬E612.Sound.shielded (200 * k) (1401 * k) (122 * k) b
+@E612.Quay.residual : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.HalfCore.total a 0 n < r * 9 * ↑n → E612.Quay.escape r
+'E612.Quay.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.lowRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.die' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.zero' depends on axioms: [propext]
+'E612.Quay.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.doubleBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.basePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.eightGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.rush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.eightPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.sprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.tenPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.intoTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.upperPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.middlePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.turnOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.capSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.firstPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.neutralRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.tagPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.payTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.coverAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quay.residual' depends on axioms: [propext, Classical.choice, Quot.sound]

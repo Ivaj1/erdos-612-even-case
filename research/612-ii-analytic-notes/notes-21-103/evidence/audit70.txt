@@ -1,0 +1,66 @@
+@E612.Cape.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Cape.Step r L x y z R p q w → E612.Cape.tent r R z - E612.Cape.tent r x L ≤ 471240000 * E612.Cape.cost r p q w
+@E612.Cape.entryPrice : ∀ {r L x y z R p q w : Int},
+  E612.Cape.Entry r L x y z R p q w →
+    E612.Harbor.rate r * (↑(E612.Cape.tent r R z) / 471240000) ≤ E612.Harbor.single 7 r x y z p q w
+@E612.Cape.mean : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  100 ≤ r →
+    E612.Harbor.Word 7 r a u →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 7 * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Cape.seven : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  100 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 7 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 7 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Cape.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.advancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.curveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.roofUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.wallUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.reserveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.edgeReduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.wideCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.wideBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.lowWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.chargeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.entryPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cape.seven' depends on axioms: [propext, Classical.choice, Quot.sound]

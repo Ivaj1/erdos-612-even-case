@@ -1,0 +1,99 @@
+@E612.Harbor.normalized : ∀ {r L x y z R i j k T : Int},
+  E612.Harbor.Window T r L x y z R i j k →
+    ∀ (e X Y Z g h B v : Rat),
+      0 < e →
+        ↑r * e = 1 →
+          ↑x * e = X →
+            ↑y * e = Y →
+              ↑z * e = Z →
+                ↑i * g = ↑i - X →
+                  Y = ↑j * (1 + h) →
+                    ↑k * B = ↑k - Z →
+                      v = Y - 3 * ↑T / 2 + ↑T * e / 2 →
+                        E612.Harbor.Lower (↑T) (E612.Harbor.cut T) (↑i) (↑j) (↑k)
+                          (E612.Endpoint.price (↑i) (↑j) (↑k) X g h B v e)
+@E612.Harbor.from_price : ∀ {n : Nat} {T r : Int} {a u : E612.Harbor.Seq} {φ : E612.Harbor.Price},
+  E612.Harbor.Word T r a u →
+    E612.Harbor.Covered T r a u φ →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * ↑T * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Shore.mainStep : ∀ {r L x y z R p q w : Int},
+  E612.Shore.Step r L x y z R p q w →
+    E612.Shore.tent r R z - E612.Shore.tent r x L ≤ 471240000 * E612.Shore.cost r p q w
+@E612.Shore.mean : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  150 ≤ r →
+    E612.Harbor.Word 7 r a u →
+      E612.Cycle.Period n a → E612.Cycle.Period n u → ↑n * 7 * ↑r ≤ E612.Cycle.sum n (E612.Harbor.widths a)
+@E612.Shore.seven : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  150 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 7 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → r * 7 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Harbor.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.lowerSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.selectTier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.reserveCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.lips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.advancing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.curveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.roofUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.reserveUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.mainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shore.seven' depends on axioms: [propext, Classical.choice, Quot.sound]

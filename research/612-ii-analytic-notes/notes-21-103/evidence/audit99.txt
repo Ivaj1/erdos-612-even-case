@@ -1,0 +1,94 @@
+@E612.Spire.gain : ∀ {r L x A B M : Int},
+  E612.Port.Gains r A B x L M → E612.Spire.core r A B ≤ E612.Spire.core r x L + 1675 * M
+@E612.Spire.first : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    80 ≤ r →
+      p + q + w ≤ 27 → 1147 * 117917800 * E612.Spire.core r x L ≤ 51925 * E612.Spire.rate r x L + 223320 * 117917800 * r
+@E612.Spire.price : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    L ≤ x → 80 ≤ r → E612.Spire.rate r x L - E612.Spire.rate r R z ≤ 2945 * 40040 * 37 * (p + q + w - 27)
+@E612.Spire.travel : ∀ {r A B X Y M N : Int},
+  E612.Bank.Road r E612.Bank.upper A B X Y M N →
+    80 ≤ r → E612.Spire.rate r A B - E612.Spire.rate r X Y ≤ 2945 * 40040 * 37 * M
+@E612.Spire.enter : ∀ {r y z R p q w A B h X Y N : Int},
+  80 ≤ r →
+    E612.Lake.Below r A B X Y h N h →
+      E612.Bank.Window r Y X y z R p q w →
+        p + q + w ≤ 26 →
+          1147 * 40040 * E612.Spire.core r A B ≤ 51925 * (E612.Basin.pool r X Y + 40040 * 37 * h) + 223320 * 40040 * r
+@E612.Spire.universal : ∀ {r y z R p q w A B h X Y N : Int},
+  E612.Bridge.sector r A B →
+    80 ≤ r →
+      1 ≤ B →
+        E612.Lake.Below r A B X Y h N h →
+          E612.Bank.Window r Y X y z R p q w →
+            p + q + w ≤ 26 →
+              80080 * (1851603 * r - 51925 * 309) ≤
+                51925 * (2 * E612.Basin.pool r X Y + 40040 * 37 * (2 * h - E612.Reef.tag r A B))
+E612.Spire.arrival : ∀ (k : Int),
+  1 ≤ k →
+    E612.Lake.Below (103850 * k) (1366976 * k - 18) (69998 * k + 5) (737335 * k - 18) (62310 * k + 5) (38338 * k) 0
+        (38338 * k) ∧
+      E612.Bank.Window (103850 * k) (62310 * k + 5) (737335 * k - 18) (2004305 * k + 14) (62310 * k + 5 + 5)
+        (737335 * k - 18 - 14) 10 15 1
+E612.Spire.equality : ∀ (k : Int),
+  1 ≤ k →
+    have r := 103850 * k;
+    have x := 737335 * k - 18;
+    have L := 62310 * k + 5;
+    have b := 2 * (38338 * k) - E612.Reef.tag r (1366976 * k - 18) (69998 * k + 5);
+    b = 76676 * k - 7 ∧
+      2 * E612.Crest.H r x L = 576 * (24 * r + 29) ∧
+        51925 * (2 * E612.Basin.pool r x L + 40040 * 37 * b) = 40040 * (2 * 1851603 * r - 51925 * 201) ∧
+          ¬E612.Wisp.ready r x L b ∧ ¬E612.Stair.zone r x L b
+@E612.Spire.remained : ∀ {r : Int},
+  80 ≤ r →
+    ∀ {a u : E612.Harbor.Seq} {n : Nat},
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ A B X Y h N y z R p q w b,
+                        1 ≤ A ∧
+                          1 ≤ B ∧
+                            E612.Bridge.sector r A B ∧
+                              E612.Lake.Below r A B X Y h N h ∧
+                                E612.Bank.Window r Y X y z R p q w ∧
+                                  p + q + w ≤ 26 ∧
+                                    b = 2 * h - E612.Reef.tag r A B ∧
+                                      ¬E612.Crest.ready r X Y b ∧
+                                        ¬E612.Rung.test r X Y b ∧
+                                          ¬E612.Sill.test r X Y b ∧ E612.Spire.passes r X Y b ∧ ¬E612.Sea.funded r X Y b
+'E612.Spire.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.tollPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.leftGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.capGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.priceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spire.remained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Port.neutralOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Basin.poolStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Rung.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sill.remained' depends on axioms: [propext, Classical.choice, Quot.sound]

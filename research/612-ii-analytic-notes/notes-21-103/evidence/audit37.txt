@@ -1,0 +1,150 @@
+@E612.Boxes.exactRelax : ∀ {r : Int} {n : Nat} {f g : E612.HalfCore.Seq},
+  0 < n →
+    E612.HalfCore.per n f →
+      E612.HalfCore.per n g →
+        (∀ (i : Nat), 0 < f i) → (∀ (i : Nat), 0 < g i) → (E612.HalfCore.Checks r f g ↔ E612.Boxes.Relax r f g)
+@E612.Boxes.greater : ∀ {r d : Int} {n : Nat} {D : Int} {f g F : E612.HalfCore.Seq},
+  E612.Boxes.Good r d n f g →
+    E612.HalfCore.per n F → (∀ (i : Nat), f i ≤ F i) → D ≤ d → E612.Boxes.Good r D n F (E612.Boxes.rise n D F)
+@E612.Boxes.criterion : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → (E612.Large.Counter r t ↔ ∃ n f g, E612.Boxes.Pattern n f g ∧ E612.Boxes.enabled r t f g)
+@E612.Boxes.middle : ∀ {r x y z p q w k t j R S X Y Z x' y' z' : Int},
+  E612.Boxes.Local R t X Y Z p q w j →
+    E612.Boxes.Local S t x' y' z' p q w k →
+      R + S = 2 * r →
+        X + x' = 2 * x →
+          Y + y' = 2 * y →
+            Z + z' = 2 * z → ((¬∃ m, E612.Boxes.Local r t x y z p q w m) ↔ E612.Boxes.fork t x y z p q w (j + k))
+@E612.Boxes.split : ∀ {r t R S : Int} {f g F G : E612.Boxes.Vec},
+  R + S = 2 * r →
+    0 < t →
+      R ≤ S →
+        E612.Boxes.fixed R t f g F →
+          E612.Boxes.fixed S t f g G → (¬E612.Boxes.enabled r t f g ↔ ∃ i, E612.Boxes.cut r t f g i (F i + G i))
+@E612.Boxes.demoExact : ∀ {r : Int}, 10 ≤ r → (E612.Boxes.demo r ↔ r ≠ 12)
+@E612.Boxes.five : ∀ {r : Int}, 10 ≤ r → r ≤ 15 → r ≠ 12 → E612.Large.Counter r 10
+@E612.Boxes.short : ∀ {G : E612.Boxes.Graph} {x W : Nat} {s : List Nat} {c : Int},
+  E612.Boxes.Walk G x x s c →
+    c < 0 →
+      (∀ (u v : Nat) (m : Int), G u v m → u < W) → ∃ z t d, E612.Boxes.Walk G z z t d ∧ t.Nodup ∧ t.length ≤ W ∧ d < 0
+@E612.Seat.bridge : ∀ {r t p h j : Int} {X Z : E612.Large.Pt} {n : Nat},
+  E612.Seat.Setup r t p h j →
+    E612.Seat.endOK r t h Z →
+      E612.Seat.endOK r t h X →
+        j - Z.a ≤ (2 * r - h) * p →
+          j - X.a ≤ (2 * r - h) * p →
+            Z.a + X.a + (p - 1) * ↑n = j →
+              E612.Large.Segment r t Z (E612.Seat.seat h) (E612.Seat.seat h) X (1 - t + (2 * p + 1 - 3 * t) * ↑n)
+@E612.Seat.reduce : ∀ {r t p h j c : Int} {i : Nat} {S : List Nat} {F : E612.Large.Pt → E612.Large.Pt → Int → Prop},
+  E612.Seat.Setup r t p h j →
+    E612.Boxes.Walk (E612.Seat.edge r t p h j F) i i S c →
+      c < 0 →
+        (∃ l T d, E612.Boxes.Walk (E612.Seat.edge r t p h j F) l l T d ∧ T.Nodup ∧ T.length ≤ (p - 1).toNat ∧ d < 0) ∧
+          E612.Large.Counter r t
+@E612.Seat.nineCycle : ∀ {r c a : Int} {F : E612.Large.Pt → E612.Large.Pt → Int → Prop} {S : List Nat} {i : Nat},
+  E612.Boxes.Walk (E612.Seat.edge r 9 14 1 (27 * r - 9) F) i i S c →
+    (∀ (X Z : E612.Large.Pt) (s : Int),
+        F X Z s →
+          ∃ g, s = 3 * g - X.a - Z.a + 2 ∧ (5 * X.a + a) / 13 - (5 * (27 * r - 9 - Z.a) + a) / 13 ≤ g + 1 - 9 * r) →
+      0 ≤ c
+@E612.Seat.twelveCycle : ∀ {c : Int} {F : E612.Large.Pt → E612.Large.Pt → Int → Prop} {S : List Nat} {i : Nat},
+  E612.Boxes.Walk (E612.Seat.edge 12 10 15 5 346 F) i i S c →
+    (∀ (X Z : E612.Large.Pt) (s : Int),
+        F X Z s → ∃ g, s = 3 * g - X.a - Z.a + 10 ∧ (5 * X.a - 58) / 14 + (5 * Z.a - 62 + 13) / 14 ≤ g) →
+      0 ≤ c
+@E612.Seat.both : ∀ {r x y m a : Int},
+  x + y = 30 * r →
+    E612.HalfCore.Contact r (r + 5) (x + r) (y + r) 2 16 16 m →
+      E612.HalfCore.Contact r (x + r) (y + r) (r + 5) 16 16 2 a →
+        16 * ((r + 6) / 2) - r ≤ x ∧ 16 * ((r + 6) / 2) - r ≤ y
+@E612.Seat.fixedRank : ∀ {r u v w x y z m a l : Int},
+  r ≤ 13 →
+    x + y = 30 * r →
+      1 ≤ 5 + 10 * l →
+        E612.HalfCore.Contact (r + l) z (5 + 10 * l) (x + 10 * l) u 1 15 m →
+          E612.HalfCore.Contact (r + l) (y + 10 * l) (5 + 10 * l) w 15 1 v a → l = 0
+'E612.Boxes.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.exactRelax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.addForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.leftIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.greater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.totalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.modValue' depends on axioms: [propext]
+'E612.Boxes.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.exactUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.centeredTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.belowHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.tightSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.countMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.choice' depends on axioms: [Classical.choice]
+'E612.Boxes.roundLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.demoExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.impossibleChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.atSite' does not depend on any axioms
+'E612.Boxes.ofLoop' depends on axioms: [propext]
+'E612.Boxes.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.bad10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.bad11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.bad13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.bad14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.bad15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.cat' depends on axioms: [propext]
+'E612.Boxes.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.surgery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.subRange' depends on axioms: [propext, Quot.sound]
+'E612.Boxes.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Boxes.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.seated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.nextEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.arc9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.arc10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.test9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.test10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.nineCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.twelveCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.endsAfterShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.fixedRank' depends on axioms: [propext, Classical.choice, Quot.sound]

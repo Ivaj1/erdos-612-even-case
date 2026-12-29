@@ -1,0 +1,102 @@
+@E612.Shoal.assembled : ∀ {r : Int} {n i j : Nat} {a b t : E612.Shore.Series},
+  16 ≤ r →
+    E612.Shore.Normal r n a b t →
+      i ≤ j →
+        j + 1 < n →
+          (∀ (k : Nat), i ≤ k → k ≤ j + 1 → 14 ≤ t k) →
+            (∀ (k : Nat), i ≤ k → k ≤ j → (E612.Shoal.mode a b t k).fee ≤ 1) → E612.Shoal.changeRun r a b t i j 2115
+@E612.Shoal.witness : ∀ {r : Int} {n : Nat} {a : E612.Shore.Series},
+  16 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        ∀ {u : E612.Shore.Series},
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < r * 9 * ↑n →
+                      ∃ k x y t,
+                        E612.Shore.Normal r k x y t ∧
+                          (∃ Z C R p q w N,
+                              E612.Bank.problem r (x 0) (y 0) (y k) (x k) Z C R p q w (E612.Shore.mass x y t k) N) ∧
+                            ∀ (i j : Nat),
+                              i ≤ j →
+                                j + 1 < k →
+                                  (∀ (l : Nat), i ≤ l → l ≤ j + 1 → 14 ≤ t l) →
+                                    (∀ (l : Nat), i ≤ l → l ≤ j → (E612.Shoal.mode x y t l).fee ≤ 1) →
+                                      E612.Shoal.changeRun r x y t i j 2115
+@E612.Shoal.compress : ∀ {r : Int} {n i j : Nat} {a b t : E612.Shore.Series},
+  16 ≤ r →
+    E612.Shore.Normal r n a b t →
+      i ≤ j →
+        j + 1 < n →
+          (∀ (k : Nat), i ≤ k → k ≤ j + 1 → 14 ≤ t k) →
+            (∀ (k : Nat), i ≤ k → k ≤ j → (E612.Shoal.mode a b t k).fee ≤ 1) →
+              ∃ k, k ≤ 141 ∧ E612.Shoal.Cover r a b t i j k
+@E612.Shoal.unique : ∀ {r : Int} {n i j : Nat} {a b t : E612.Shore.Series} {l h : Nat},
+  16 ≤ r →
+    E612.Shore.Normal r n a b t →
+      E612.Shoal.band a b t i j →
+        j < n →
+          E612.Shoal.mark r a b i = E612.Shoal.mark r a b j →
+            i < l → l < j → i < h → h < j → t l = t h → E612.Shoal.mode a b t l = E612.Shoal.mode a b t h
+@E612.Shoal.reorder : ∀ {r A B C D : Int} {s u : List E612.Shoal.Move},
+  16 ≤ r →
+    E612.Bridge.sector r A B →
+      1 ≤ B →
+        D ≤ C →
+          (∀ (e : E612.Shoal.Move), e ∈ s → E612.Shoal.Move.test r A B C D e) →
+            A - C = E612.Shoal.sum E612.Shoal.Move.dx s →
+              D - B = E612.Shoal.sum E612.Shoal.Move.dy s → s.Perm u → E612.Shoal.Follows r C D A B u
+@E612.Shoal.buffered : ∀ {r : Int} {n k i j : Nat} {a b t : E612.Shore.Series},
+  16 ≤ r →
+    E612.Shore.Normal r n a b t →
+      E612.Shoal.band a b t i j →
+        j < n →
+          E612.Shoal.mark r a b i = E612.Shoal.mark r a b j →
+            i + 1 + k = j →
+              ∀ (u : List E612.Shoal.Move),
+                (E612.Shoal.row a b t (i + 1) k).Perm u →
+                  E612.Shoal.Follows r (a j) (b j) (a (i + 1)) (b (i + 1)) u ∧
+                    E612.Shoal.sum E612.Shoal.Move.fee u = E612.Shore.mass a b t j - E612.Shore.mass a b t (i + 1) ∧
+                      E612.Shoal.sum E612.Shoal.Move.bill u =
+                          E612.Shoal.sum E612.Shoal.Move.bill (E612.Shoal.row a b t (i + 1) k) ∧
+                        ∀ (e : E612.Shoal.Move), e ∈ u → ∀ (f : E612.Shoal.Move), f ∈ u → e.q = f.q → e = f
+@E612.Shoal.glue : ∀ {r : Int} {n k i j : Nat} {a b t : E612.Shore.Series},
+  E612.Shore.Trail r n a b t → E612.Shoal.Cover r a b t i j k → j < n → E612.Shoal.changeRun r a b t i j (15 * k)
+'E612.Shoal.lengths' does not depend on any axioms
+'E612.Shoal.keymem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.countBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.Move.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.sumPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.sumDirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.road' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.ride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.buffered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.blockBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.put' does not depend on any axioms
+'E612.Shoal.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.rowJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.singlePiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Shoal.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

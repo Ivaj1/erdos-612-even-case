@@ -1,0 +1,99 @@
+@E612.Coast.excludeLarge : ∀ {r K : Int} {P : E612.Mid.Price},
+  10000000 ≤ r → 0 < K → E612.Mid.bank r K P → E612.Mid.small r K P → E612.Mid.lips r K P → False
+@E612.Coast.excludeMultiples : ∀ {K : Int} {P : E612.Mid.Price} (k : Int),
+  1 ≤ k → 0 < K → E612.Mid.bank (10000 * k) K P → E612.Mid.small (10000 * k) K P → E612.Mid.lips (10000 * k) K P → False
+@E612.Coast.demand : ∀ {r k c K : Int} {P : E612.Mid.Price},
+  E612.Coast.band r k c →
+    0 < K →
+      E612.Mid.bank r K P →
+        E612.Mid.small r K P →
+          2 * K * (2395 * k - c) ≤ E612.Mid.skew P (58206 * k) k - E612.Mid.skew P (70106 * k) (7141 * k)
+@E612.Coast.drift : ∀ {r L x y z R p q w : Int},
+  E612.Mid.Jump r L x y z R p q w →
+    29 ≤ p + q + w →
+      have m := p + q + w - 27;
+      2 * (p - w) ≤ 16 * m ∧
+        (7 * (x + z) < 90 * r + 36 → 2 * (p - w) ≤ 15 * m) ∧
+          (5 * (x + z) < 51 * r + 51 → 2 * (p - w) ≤ 14 * m) ∧ (3 * (x + z) < 16 * r + 64 → 2 * (p - w) ≤ 13 * m)
+@E612.Coast.sharp : ∀ {a b K : Int},
+  (∀ {r L x y z R p q w : Int},
+      E612.Mid.Jump r L x y z R p q w →
+        29 ≤ p + q + w → ¬E612.Coast.tip p q w → a * (p - w) + b * (2 * q - p - w) ≤ K * (p + q + w - 27)) ↔
+    E612.Coast.slopes a b K ∧ E612.Coast.slopes (-a) b K
+@E612.Coast.character : ∀ {r x z : Int},
+  16 ≤ r → (E612.Coast.gate r x z ↔ E612.Mid.Jump r (z + 6) x (27 * r + 2 - x - z) z (x - 10) 17 11 1)
+@E612.Coast.gatedBound : ∀ {r : Int} {a u : E612.Ledger.Seq} {n' : Nat} {P : E612.Mid.Price} {K : Int},
+  0 < K →
+    E612.Mid.bank r K P →
+      E612.Mid.small r K P →
+        E612.Coast.reduced r K P →
+          E612.Coast.narrow r K P →
+            16 ≤ r →
+              (∀ (i : Nat), 1 ≤ a i) →
+                (∀ (i : Nat), 0 < u i) →
+                  (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                    E612.HalfCore.Checks r a u →
+                      E612.HalfCore.per n' a → E612.HalfCore.per n' u → 9 * r * ↑n' ≤ E612.HalfCore.total a 0 n'
+'E612.Coast.existsBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.row21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.strictDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.lipsFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.excludeLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.excludeMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.maxThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.newSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.newHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.corners' does not depend on any axioms
+'E612.Coast.realCorners' does not depend on any axioms
+'E612.Coast.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.priceLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.touch11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.touch12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.touch13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.touch14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.oneDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.payOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.applyGates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.passChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.settleNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.globalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Coast.gatedBound' depends on axioms: [propext, Classical.choice, Quot.sound]

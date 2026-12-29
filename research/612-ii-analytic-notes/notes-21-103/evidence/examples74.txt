@@ -1,0 +1,61 @@
+Spray rank 18 period 82 surplus 458
+internal cost -38 ends (218, 3) (220, 3)
+previous to enlarged stocks -151/42 361/135 31751/1782 62045/1782
+Pilot rank 25 period 112 surplus 659
+internal cost -16 ends (301, 18) (301, 18)
+previous to enlarged stocks -64/25 -64/25 3236/625 743572/6875
+Break rank 32 period 151 surplus 861
+internal cost -87 ends (392, 24) (392, 24)
+single, flex -51504/1001 -433/13
+Rim rank 32 period 157 surplus 869
+internal cost -33 ends (405, 23) (405, 23)
+single, flex 13525/3003 13525/3003
+guarantee for every entry 9397/6006
+Loan rank 32 period 157 surplus 873
+internal cost -33 ends (405, 23) (405, 23)
+single, flex -389/330 2141/165
+guarantee for every entry 9397/6006
+Match rank 32 period 7 surplus 991
+Short rank 203 period 7 surplus 3643
+Long rank 203 period 7 surplus 6470
+Other rank 203 period 7 surplus 6470
+Beam rank 32 period 157 surplus 871
+Fork -35 -11447/2048 -8/11 2
+central excess 12 endpoint gaps 59/36 110891/82944
+central excess 13 endpoint gaps 671/2916 604511/746496
+central excess 14 endpoint gaps 195/784 166907/200704
+central excess 15 endpoint gaps 54/25 6237/3200
+central excess 16 endpoint gaps 5775/1024 1269983/262144
+Multiplier ten 500 (2620, 581, 3421, 292, -4)
+Beam rank 32 period 157 surplus 871
+earn loss net quota gap paid 22 15 7 36 44 2
+rank 16 covered loss 0
+rank 25 covered loss 0
+rank 26 covered loss 0
+rank 30 covered loss 0
+rank 31 covered loss 1
+rank 32 covered loss 1
+rank 38 covered loss 2
+rank 39 covered loss 2
+rank 500 covered loss 39
+rank 1010 covered loss 80
+rank 16 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 1633, -9, -9)]
+rank 19 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 1957, -9, -9)]
+rank 32 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 3361, -7, -9)]
+rank 119 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 12757, -7, -9)]
+rank 500 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 53905, -7, -9)]
+rank 1010 gap = (index, length, mass, left, right) [(0, 4, -7, 7, 7), (4, 4, 108985, -7, -9)]
+Beam rank 32 period 157 surplus 871
+rank 32 gap = (index, length, mass, left, right) [(150, 10, 2606, 7, 7)]
+All new controls passed
+BankSharp rank 32 period 79 surplus 811
+rank 32 length 79 crossing 12 10 -1 M,N 4 7 v 1 share 1
+rank 16 length 40 crossing 9 13 -1 M,N 3 2 v -1 share 1
+pair-only example, failed contacts (index, overrun) [(19, 1), (30, 4), (33, 5), (36, 5)]
+Crossing controls passed
+BankSharp rank 32 period 79 surplus 811
+same centres, two orders agree, width reduction 0
+Beam rank 32 period 157 surplus 871
+same centres, two orders agree, width reduction 0
+Normalisation controls passed
+Strict example, weight decrease 78

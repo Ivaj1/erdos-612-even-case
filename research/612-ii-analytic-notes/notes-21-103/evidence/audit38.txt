@@ -1,0 +1,43 @@
+@E612.Anchor.nines : ∀ {r : Int},
+  16 ≤ r →
+    (E612.Large.Counter r 9 ↔
+      ∃ g, E612.Anchor.openArc r 9 1 (E612.Anchor.startNine r) g ∧ g < 9 * r - 1 - 5 * ↑(E612.Anchor.lastNine r))
+@E612.Anchor.tens : ∀ {r : Int},
+  10 ≤ r → (E612.Large.Counter r 10 ↔ ∃ g, E612.Anchor.openArc r 10 5 (15 * r - 7) g ∧ g < 10 * r - 5)
+E612.Anchor.twelve : E612.Large.Counter 12 10 ↔ ∃ g, E612.Anchor.openArc 12 10 5 173 g ∧ g < 115
+@E612.Anchor.extract : ∀ {r t p h j : Int},
+  E612.Seat.Setup r t p h j →
+    E612.Large.Counter r t →
+      ∀ (M : Int),
+        ∃ u,
+          E612.Large.Segment r t (E612.Anchor.block (t * (3 * r - 1))) (E612.Anchor.block (t * (3 * r - 1)))
+              (E612.Anchor.block (t * (3 * r - 1))) (E612.Anchor.block (t * (3 * r - 1))) u ∧
+            u < M ∧ 3 ∣ u
+@E612.Anchor.anchorIff : ∀ {r t x p h j : Int} {k : Nat},
+  E612.Seat.Setup r t p h j →
+    1 ≤ x →
+      2 * x + (p - 1) * ↑k = j →
+        j - x ≤ (2 * r - h) * p →
+          (E612.Large.Counter r t ↔ ∃ g, E612.Anchor.openArc r t h x g ∧ g < r * t - h - (p - t) * ↑k)
+@E612.Anchor.physical : ∀ {r t u x h : Int},
+  E612.Anchor.openArc r t h x u →
+    ∃ a,
+      a ≠ [] ∧
+        E612.Large.Scan r t (E612.Seat.seat h) (E612.Anchor.door (t * (3 * r - 1)) h x) a
+            (E612.Anchor.door (t * (3 * r - 1)) h x) (E612.Seat.seat h) ∧
+          (List.map E612.Large.Pt.a a).sum - t * r * ↑a.length = u
+'E612.Anchor.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.atEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.padPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.anyLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.anchorIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.nines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.tens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Anchor.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]

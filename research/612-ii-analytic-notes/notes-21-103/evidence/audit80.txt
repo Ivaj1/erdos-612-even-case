@@ -1,0 +1,104 @@
+@E612.Tide.stage : ∀ {r p q w A B C D k N : Int},
+  E612.Lake.Stage r A B C D p q w k N →
+    420000 * E612.Tide.units r * k ≤ E612.Tide.potential r A B - E612.Tide.potential r C D
+@E612.Tide.cap : ∀ {r A B C D k N : Int} {i : Nat},
+  16 ≤ r → 0 ≤ A → 0 ≤ B → E612.Lake.Descent r A B C D k N i → 28000 * k ≤ 22287 * E612.Tide.units r
+@E612.Tide.criterion : ∀ {r : Int} {n : Nat} {a u : E612.Harbor.Seq},
+  26 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 9 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u → E612.Tide.allEntries r → r * 9 * ↑n ≤ E612.HalfCore.total a 0 n
+E612.Tide.obstruction : ∀ (k : Int), 40 ≤ k → ¬E612.Tide.allEntries (2 * k)
+@E612.Tide.noDifference : ∀ {a : Int} {f : Int → Rat},
+  1 ≤ a →
+    (E612.Tide.green (860 * a + 2) fun x L => f x - f L) →
+      (E612.Tide.pays (860 * a + 2) fun x L => f x - f L) → ¬E612.Tide.admitted (860 * a + 2) fun x L => f x - f L
+@E612.Tide.reversal : ∀ {a : Int} {f g : Int → Rat},
+  4 ≤ a →
+    (E612.Tide.pays (190 * a + 4) fun x L => f x - g L) →
+      (E612.Tide.admitted (190 * a + 4) fun x L => f x - g L) →
+        g (420 * a) ≤ f (420 * a) →
+          ↑(a - 3) ≤ f (656 * a) - f (690 * a) + (f (903 * a) - f (970 * a + 14)) + (f (1012 * a) - f (1330 * a + 29))
+@E612.Tide.noSeparated : ∀ {a : Int} {f g : Int → Rat},
+  4 ≤ a →
+    (E612.Tide.pays (190 * a + 4) fun x L => f x - g L) →
+      g (420 * a) ≤ f (420 * a) →
+        (∀ (i j : Int), 1 ≤ i → i ≤ j → f i ≤ f j) → ¬E612.Tide.admitted (190 * a + 4) fun x L => f x - g L
+'E612.Tide.posRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part15_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part14_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.part14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.sqI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.base14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.pieceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.rangeF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.upperF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.asc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.decr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.allStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.portionUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.lowerF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.twicePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.mixedPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.useFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.endLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.toPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.pricePeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.stripSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.ray1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.ray2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.ray3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.ray4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.ray5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.upperLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.noDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.pairedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.arc6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.twoCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.upperLimit2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Tide.noSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]

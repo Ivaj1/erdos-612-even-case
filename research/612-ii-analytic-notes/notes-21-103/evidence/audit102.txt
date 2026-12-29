@@ -1,0 +1,43 @@
+E612.Loom.starts : (∀ (t : Int), 22 ≤ t → E612.Large.Counter 3 t) ∧
+  E612.Large.Counter 4 17 ∧ E612.Large.Counter 5 15 ∧ E612.Large.Counter 6 15
+@E612.Reed.negative : ∀ {t : Int}, 22 ≤ t → E612.Large.Counter 3 t
+@E612.Loom.useFit : ∀ {r t j k : Int} {H X Y J Z : E612.Large.Pt},
+  E612.Large.Good r t H →
+    E612.Large.Good r t X →
+      E612.Large.Good r t Y →
+        E612.Large.Good r t J →
+          H.k + k ≤ 2 * r →
+            k + j ≤ 2 * r + 1 →
+              J.k + j ≤ 2 * r →
+                H.a + X.a + Y.a = t * (3 * r - 1) + X.u →
+                  X.a + Y.a + J.a = t * (3 * r - 1) + Y.u →
+                    E612.Loom.Fits r (t * (3 * r - 1)) H.a J.a J.u X.a Z.a k j →
+                      E612.Large.Check r t Y J Z → E612.Loom.Path r t H X J Z (J.u - t)
+@E612.Loom.smaller : ∀ {r s j k d a e x g z : Int},
+  1 ≤ r → 1 ≤ k → 1 ≤ j → E612.Loom.Fits r d a e g x z k j → 1 ≤ s → s ≤ z → E612.Loom.Fits r d a e g x s k j
+@E612.Loom.larger : ∀ {r s j k d a e x g z : Int},
+  1 ≤ r → 1 ≤ k → 1 ≤ j → E612.Loom.Fits r d a e g x z k j → x ≤ s → E612.Loom.Fits r d a e g s z k j
+@E612.Loom.close : ∀ {r t s : Int} {H X : E612.Large.Pt}, E612.Loom.Path r t H X H X s → s < 0 → E612.Large.Counter r t
+'E612.Loom.changeCost' does not depend on any axioms
+'E612.Loom.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.useFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.at4_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.at5_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.at6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Loom.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

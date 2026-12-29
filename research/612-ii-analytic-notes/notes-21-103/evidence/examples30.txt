@@ -1,0 +1,9 @@
+Equality at 16 with width 96
+Equality at 20 with width 120
+Equality at 21 with width 126
+Equality at 60 with width 360
+Equality at 1000 with width 6000
+Contact word [14, 119, 159, 12, 112, 282, 282] variation 14 upper bound 14
+Contact word [1, 55, 231, 7, 45, 282, 282] variation -5484181/153000 upper bound -21
+Contact word [37, 45, 275, 45, 37, 354, 354] variation -25 upper bound -25
+Contact word [36, 240, 876, 40, 231, 1146, 1146] variation -23521/315 upper bound -68

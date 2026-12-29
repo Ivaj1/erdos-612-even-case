@@ -1,0 +1,31 @@
+@E612.Reed.family : ∀ {t : Int}, 32 ≤ t → E612.Large.Counter 3 t
+@E612.Reed.combined : ∀ {t : Int}, 22 ≤ t → t ≠ 23 → t ≠ 25 → E612.Large.Counter 3 t
+@E612.Reed.direct : ∀ {t r : Int} {s : List Int},
+  E612.Reed.closed r t (E612.Reed.points r t s) = true → E612.Large.Counter r t
+@E612.Reed.cycle : ∀ {t P Q A B p q u v z w g k h j a b c e T X Y U : Int},
+  E612.Reed.Plan t a b c e h g j k P Q T A B X Y U p q u v z w → E612.Large.Counter 3 t
+'E612.Reed.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.pairSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.obtainWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.additional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.single' does not depend on any axioms
+'E612.Reed.legal' depends on axioms: [propext]
+'E612.Reed.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.at31short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Reed.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Delta.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pairing.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
