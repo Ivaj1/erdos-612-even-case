@@ -1,0 +1,15 @@
+period 1 valid words 9 extra Law tests with demand 0 with uncovered demand 0
+period 2 valid words 93 extra Law tests with demand 0 with uncovered demand 0
+period 3 valid words 981 extra Law tests with demand 15 with uncovered demand 0
+period 4 valid words 9645 extra Law tests with demand 0 with uncovered demand 0
+period 5 valid words 95454 extra Law tests with demand 0 with uncovered demand 0
+CI max flow 10 unpaid, spare 149 120
+CI max flow 11 unpaid, spare 188 156
+CI max flow 12 unpaid, spare 196 196
+CI max flow 13 unpaid, spare 350 312
+CI max flow 14 unpaid, spare 345 304
+CI max flow 15 unpaid, spare 363 319
+CI max flow 16 unpaid, spare 234 187
+260 modified balances on CI and ring words, with residual demand 224
+Six ring instances and the shared-capacity negative control passed.
+Closed rank 30 example, first adjusted pair test 1246

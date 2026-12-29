@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CVII and an addendum
+# Erdős #612(ii) · Analytic notes I–CIX and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CVI–CVII](notes-106-107/README.md) · [Multiplier ten from rank 130](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) · [One price and bounded debt](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) · [Checks and scope](notes-106-107/AUDIT.md)
+**Latest notes** · [CVIII–CIX](notes-108-109/README.md) · [Three hybrid proofs](notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md) · [Optimal allocation between neighbours](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) · [Audit](notes-108-109/AUDIT.md)
 
-**Previous notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
+**Previous notes** · [CVI–CVII](notes-106-107/README.md) · [Multiplier ten from rank 130](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) · [One price and bounded debt](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) · [Checks and scope](notes-106-107/AUDIT.md)
+
+**Earlier notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
 
 **Earlier collection** · [XXI–CIII and earlier bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
 
@@ -148,9 +150,15 @@ For $t=9$ each open alternating component with positive loss at one level has at
 
 [CVII](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) proves that for $r\ge2$, $t\ge1$ and $t(3r-1)<4r^2$, absence of a deficient word is equivalent to the existence of a smooth integer price on ordered width pairs passing a propagation test. The debt cap is $\lceil 3t/2\rceil$, hence 14 at $t=9,\ r\ge16$ and 15 at $(12,10)$. It places no bound on period length. A uniform construction of such prices for the positive families is still needed for this approach. See the [audit and reproduction guide](notes-106-107/AUDIT.md).
 
+## Notes CVIII–CIX
+
+[CVIII](notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md) proves the positive bound at $(r,t)=(12,10),(16,9),(30,9)$ by a **hybrid argument**. Lean derives the result for cycles of arbitrary length from local inequalities. External integer checks establish those hypotheses for the proposed prices. At $(12,10)$ the same checks give the boundary condition selecting $U_3$ for every `hand` in CI. At $(30,9)$ the price needs a third stage. These proofs use no v30 classification certificates and give no interpolation between ranks 16 and 30.
+
+[CIX](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) gives an optimal simultaneous allocation of capacity to adjacent sites in every admissible cyclic word for $r\ge2$, $t\ge1$. The remaining comparison of unpaid demand against unused capacity is global. A purely analytic proof of the full classification remains open. See the [proof map and checks](notes-108-109/AUDIT.md) and [reproduction guide](notes-108-109/README.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS) and [CVI–CVII](notes-106-107/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS) and [CVIII–CIX](notes-108-109/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

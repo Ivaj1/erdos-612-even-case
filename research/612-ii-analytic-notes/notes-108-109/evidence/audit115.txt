@@ -1,0 +1,133 @@
+@E612.Pine.closed : ∀ {r t h : Int} {W : E612.Quoin.Cost} {D : E612.Pine.Box},
+  E612.Quoin.Range r t → E612.Pine.Rule r t h W D → 0 ≤ h → ¬E612.Large.Counter r t
+@E612.Pine.exactSide : ∀ {r t R : Int} {A X : E612.Large.Pt},
+  E612.Large.Good r t X →
+    E612.Large.Good r t A →
+      0 ≤ R →
+        R ≤ E612.Cedar.slack A →
+          1 + X.a + A.a ≤ t * (3 * r - 1) + X.u →
+            1 + X.a + A.a ≤ t * (3 * r - 1) + A.u →
+              (E612.Large.tax r A X ≤ R ∧ E612.Large.tax r X A ≤ E612.Cedar.slack X ↔
+                E612.Pine.piece (2 * r - A.k) (E612.Cedar.left A) R X.a X.u)
+@E612.Pine.boundary : ∀ {x c l p R : Int}, 1 ≤ c → (E612.Pine.piece c l R x p ↔ E612.Pine.boundSide c l R x ≤ p)
+@E612.Pine.two : ∀ {r t h : Int} {W : E612.Quoin.Cost},
+  E612.Quoin.Range r t →
+    0 ≤ h →
+      E612.Juniper.fence r t W →
+        E612.Pine.Low r t W →
+          E612.Pine.accept r t h W (E612.Pine.issue r t W) →
+            E612.Pine.accept r t h W (E612.Pine.send r t W (E612.Pine.issue r t W)) →
+              (∀ (A : E612.Large.Pt) (x R j : Int),
+                  ¬E612.Pine.send r t W (E612.Pine.send r t W (E612.Pine.issue r t W)) A x R j) →
+                ¬E612.Large.Counter r t
+@E612.Pine.twelve : ∀ {W : E612.Quoin.Cost},
+  E612.Juniper.fence 12 10 W →
+    E612.Pine.Low 12 10 W →
+      E612.Pine.accept 12 10 15 W (E612.Pine.issue 12 10 W) →
+        E612.Pine.accept 12 10 15 W (E612.Pine.send 12 10 W (E612.Pine.issue 12 10 W)) →
+          (∀ (A : E612.Large.Pt) (x R j : Int),
+              ¬E612.Pine.send 12 10 W (E612.Pine.send 12 10 W (E612.Pine.issue 12 10 W)) A x R j) →
+            E612.Birch.Packing 12 10
+@E612.Pine.nine : ∀ {r : Int} {W : E612.Quoin.Cost},
+  16 ≤ r →
+    E612.Juniper.fence r 9 W →
+      E612.Pine.Low r 9 W →
+        E612.Pine.accept r 9 14 W (E612.Pine.issue r 9 W) →
+          E612.Pine.accept r 9 14 W (E612.Pine.send r 9 W (E612.Pine.issue r 9 W)) →
+            (∀ (A : E612.Large.Pt) (x R j : Int),
+                ¬E612.Pine.send r 9 W (E612.Pine.send r 9 W (E612.Pine.issue r 9 W)) A x R j) →
+              E612.Birch.Packing r 9
+@E612.Pine.compactTwo : ∀ {r t h : Int} {W : E612.Quoin.Cost} {D D' : E612.Pine.Box},
+  E612.Quoin.Range r t →
+    0 ≤ h →
+      E612.Juniper.fence r t W →
+        E612.Pine.Low r t W →
+          E612.Pine.includes (E612.Pine.issue r t W) D →
+            E612.Pine.includes (E612.Pine.send r t W D) D' →
+              E612.Pine.accept r t h W D →
+                E612.Pine.accept r t h W D' →
+                  (∀ (A : E612.Large.Pt) (x R j : Int), ¬E612.Pine.send r t W D' A x R j) → ¬E612.Large.Counter r t
+@E612.Pine.scanPay : ∀ {r t h : Int} {A B X Z U : E612.Large.Pt} {W : E612.Quoin.Cost} {M : E612.Juniper.Mark}
+  {D : E612.Pine.Box} {xs : List E612.Large.Pt},
+  E612.Quoin.Range r t →
+    E612.Pine.Rule r t h W D →
+      0 ≤ h →
+        E612.Pine.Best r D M →
+          E612.Large.Good r t A →
+            E612.Large.Good r t B →
+              E612.Large.Scan r t A X xs Z U →
+                E612.Large.Check r t Z U B →
+                  ∃ Y,
+                    E612.Large.Check r t A X Y ∧
+                      E612.Large.Good r t Y ∧
+                        E612.Juniper.price r t W M A X Y - E612.Juniper.price r t W M Z U B ≤ E612.Quoin.fee r t xs
+@E612.Pine.pin : ∀ {h : Int} {W : E612.Quoin.Cost} {D : E612.Pine.Box},
+  E612.Pine.Rule 12 10 h W D → 0 ≤ h → E612.Pine.aligned W D → E612.Slate.bounded (E612.Slate.price 5)
+@E612.Pine.phaseThree : ∀ {x y b h : Int} {W : E612.Quoin.Cost} {D : E612.Pine.Box},
+  E612.Pine.Rule 12 10 h W D →
+    0 ≤ h →
+      E612.Pine.aligned W D → ∀ {N : Nat}, E612.Slate.hand x y b N → E612.Slate.twin 3 x + E612.Slate.twin 3 y ≤ 2 * b
+@E612.Pine.parked : ∀ {r t : Int} {W : E612.Quoin.Cost} {D : E612.Pine.Box},
+  E612.Pine.east r t W → E612.Pine.brake r t W D → ∀ (A : E612.Large.Pt) (x R k : Int), ¬E612.Pine.send r t W D A x R k
+@E612.Pine.three : ∀ {r t h : Int} {W : E612.Quoin.Cost} {D D' D'' : E612.Pine.Box},
+  E612.Quoin.Range r t →
+    0 ≤ h →
+      E612.Juniper.fence r t W →
+        E612.Pine.Low r t W →
+          E612.Pine.east r t W →
+            E612.Pine.includes (E612.Pine.issue r t W) D →
+              E612.Pine.includes (E612.Pine.send r t W D) D' →
+                E612.Pine.includes (E612.Pine.send r t W D') D'' →
+                  E612.Pine.accept r t h W D →
+                    E612.Pine.accept r t h W D' →
+                      E612.Pine.accept r t h W D'' → E612.Pine.brake r t W D'' → ¬E612.Large.Counter r t
+@E612.Pine.carry : ∀ {W : E612.Quoin.Cost},
+  W 381 403 = 8 →
+    W 31 368 = 113 →
+      W 417 28 = -132 →
+        W 358 423 = 22 →
+          E612.Pine.send 30 9 W (E612.Pine.send 30 9 W (E612.Pine.issue 30 9 W)) { a := 358, u := 8, k := 45 } 423 2 1
+@E612.Pine.thirdHeight : ∀ {y : Int} {X : E612.Large.Pt},
+  X.a = 423 → E612.Juniper.Triple 30 9 358 X y → E612.Large.tax 30 E612.Pine.H3 X ≤ 2 → 29 ≤ X.u ∧ 49 ≤ y
+'E612.Pine.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.bestBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.coverLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.totalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.exactSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.jointly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.minLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.stopLater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.issueLater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.includesTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.paidSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.compactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.scanPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.farSide' does not depend on any axioms
+'E612.Pine.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.phaseThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.parked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Pine.carry' depends on axioms: [propext]
+'E612.Pine.thirdHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.fromWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Slate.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Slate.asWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Slate.revHand' depends on axioms: [propext, Classical.choice, Quot.sound]

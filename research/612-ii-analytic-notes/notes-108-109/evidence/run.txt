@@ -1,0 +1,9 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+All 74 new public theorems covered by the two supplied audits.
+PineTrace: nine unused simp arguments, matching the recorded diagnostics.
+Fresh build: 101 modules. Axiom queries: 42 + 43 + 6. Signatures and outputs match.
+controls115 matched.
+controls116 matched.
+All three price hashes and full direct enumerations matched.
+Independent maximum flows and the rank 30 closed example matched.
+leanchecker: all 101 named modules replayed.

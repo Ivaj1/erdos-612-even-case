@@ -1,0 +1,35 @@
+CI 10 length 101 deficit 1
+CI 11 length 110 deficit 1
+CI 12 length 122 deficit 0
+CI 13 length 192 deficit 1
+CI 14 length 143 deficit 1
+CI 15 length 149 deficit 1
+CI 16 length 79 deficit 1
+r,t 12 10
+repair 1 4 [(76, 27, 1), (90, 20, 1), (103, 16, 1), (183, 4, 1)]
+repair 2 0 []
+formula SHA256 0f9f43680b4ca02f95fc4350bf597416d3e9955485fd02740c949296c138c245
+path 12 0 [55, 256, 62, 37, 255, 76, 27] [23, 5, 4, 18, 8] [12, 13, 10, 15, 10] cost 86 gaps [1, 0, 0]
+high triples 334248 high gain at most 6
+depth 1 74812 debts [(1, 52247), (2, 16498), (3, 4783), (4, 1133), (5, 149), (6, 2)] pair trials 3667 out 1458
+depth 2 1458 debts [(1, 1404), (2, 51), (3, 3)] pair trials 0 out 0
+margin [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] price [-2, -2, -1, -1, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3] index [5]
+symmetric [-9, -9, -8, -7, -6, -6, -5, -4, -4, -3, -2, -1, -1, 0]
+r,t 16 9
+repair 1 126 [(1, 126)]
+repair 2 1 [(242, 13, 1)]
+formula SHA256 a4a2db46b1be048ae9c439844b766de4d0f774b5e86a82ee61faccb11d41d7eb
+path 16 0 [12, 249, 178, 7, 239, 190, 8] [16, 11, 1, 13, 14] [16, 17, 7, 19, 14] cost 143 gaps [1, 0, 0]
+path 16 1 [9, 196, 232, 8, 184, 242, 13] [14, 13, 1, 11, 16] [14, 18, 8, 17, 16] cost 142 gaps [0, 1, 0]
+high triples 428877 high gain at most 6
+depth 1 85829 debts [(1, 60494), (2, 19448), (3, 4932), (4, 891), (5, 64)] pair trials 2586 out 1259
+depth 2 1259 debts [(1, 1152), (2, 106), (3, 1)] pair trials 0 out 0
+r,t 30 9
+repair 1 850 [(1, 850)]
+repair 2 31 [(1, 31)]
+formula SHA256 8debe5f8635b1b8f5950500b033ad5365b7143f5d08085eb0788fa94bcb38816
+high triples 1491392 high gain at most 7
+depth 1 306113 debts [(1, 214221), (2, 71684), (3, 16850), (4, 3002), (5, 350), (6, 6)] pair trials 15276 out 6581
+depth 2 6581 debts [(1, 6016), (2, 549), (3, 16)] pair trials 56 out 47
+terminal margins 0 0 weaker bounds fail at 2 2
+third debt [14, 1, 15, 12, 2, 8] [29, 31, 25, 35, 14, 45] [8, -125, 113, 16, -132, 111, 22] [0, 1, -1, 1, -1, 1]

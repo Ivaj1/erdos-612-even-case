@@ -1,0 +1,63 @@
+PineTrace.lean:32:40: warning: This simp argument is unused:
+  L1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, H1, a, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:32:43: warning: This simp argument is unused:
+  H1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, L1, a, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:34:66: warning: This simp argument is unused:
+  L2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, H1, H2, b, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:34:69: warning: This simp argument is unused:
+  H1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, L2, H2, b, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:34:72: warning: This simp argument is unused:
+  H2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, L2, H1, b, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:36:18: warning: This simp argument is unused:
+  L3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, H2, H3, c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:36:21: warning: This simp argument is unused:
+  H2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, L3, H3, c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:36:24: warning: This simp argument is unused:
+  H3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rise, L3, H2, c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PineTrace.lean:40:23: warning: This simp argument is unused:
+  H3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Large.tax] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

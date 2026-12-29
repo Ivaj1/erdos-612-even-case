@@ -1,0 +1,6 @@
+'E612.NoteChecks.assemble' does not depend on any axioms
+'E612.NoteChecks.atTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.atSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.atThirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.original' depends on axioms: [propext, Classical.choice, Quot.sound]

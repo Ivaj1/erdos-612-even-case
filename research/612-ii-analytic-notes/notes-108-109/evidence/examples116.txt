@@ -1,0 +1,14 @@
+CI 10 101 unpaid 149 spare 120 delta 1
+CI 11 110 unpaid 188 spare 156 delta 1
+CI 12 122 unpaid 196 spare 196 delta 0
+CI 13 192 unpaid 350 spare 312 delta 1
+CI 14 143 unpaid 345 spare 304 delta 1
+CI 15 149 unpaid 363 spare 319 delta 1
+CI 16 79 unpaid 234 spare 187 delta 1
+ring 16 gap 23 second 2 spare V 166
+ring 17 gap 24 second 3 spare V 176
+ring 30 gap 37 second 16 spare V 306
+ring 203 gap 210 second 189 spare V 2036
+ring 5000 gap 5007 second 4986 spare V 50006
+ring 10000000001 gap 10000000008 second 9999999987 spare V 100000000016
+CVIII gains [0, 1, -1, 1, -1, 1] pair tests [14, 14, 3, -10, -6]

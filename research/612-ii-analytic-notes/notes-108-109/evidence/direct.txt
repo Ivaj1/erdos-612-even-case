@@ -1,0 +1,14 @@
+r,t 12 10 low/high triples 335304042 334248 max gains 0 6
+exact D1 102314 max debt 6 compatible lows 68900024 max unpaid 0
+exact D2 1458 max debt 3 compatible lows 941142 max unpaid 0
+high continuations scanned 183810459
+aligned on all 14 nodes
+r,t 16 9 low/high triples 592182407 428877 max gains 0 6
+exact D1 116059 max debt 5 compatible lows 94914978 max unpaid 0
+exact D2 1259 max debt 3 compatible lows 999859 max unpaid 0
+high continuations scanned 221546165
+r,t 30 9 low/high triples 4023266862 1491392 max gains 0 7
+exact D1 417027 max debt 6 compatible lows 645541872 max unpaid 0
+exact D2 6581 max debt 3 compatible lows 10085715 max unpaid 0
+exact D3 47 max debt 1 compatible lows 71120 max unpaid 0 brake maximum 0
+high continuations scanned 1495653392
