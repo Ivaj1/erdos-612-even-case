@@ -1,0 +1,21 @@
+bound count slope 1544 twice margin 401
+bound left slope 1530 twice margin 2200
+bound right slope 1542 twice margin 2168
+bound height slope 2313694 twice margin 596622012
+bound cap slope 43436 twice margin 10988956
+bound seal slope 1554 twice margin 2394
+130 [6, 4, 2, 4, 6, 5, 1, 2, 2, 2, 3, 1] 874 73 152 period 685 deficit 1 tight 142
+131 [6, 5, 2, 5, 5, 5, 1, 2, 2, 2, 3, 1] 889 73 152 period 691 deficit 1 tight 142
+239 [9, 13, 3, 8, 10, 7, 4, 4, 3, 4, 4, 3] 1627 136 278 period 1267 deficit 1 tight 260
+240 [8, 13, 4, 8, 10, 7, 4, 4, 3, 4, 4, 3] 1628 137 280 period 1273 deficit 1 tight 262
+1000 [28, 71, 15, 18, 52, 26, 15, 16, 15, 15, 16, 15] 6840 579 1164 period 5305 deficit 1 tight 1086
+large 10000000000 68630599981 5823199996 11624200001 7400000
+CI 10 period 101 deficit 1 tight 24
+CI 11 period 110 deficit 1 tight 26
+CI 12 period 122 deficit 0 tight 30
+CI 13 period 192 deficit 1 tight 48
+CI 14 period 143 deficit 1 tight 34
+CI 15 period 149 deficit 1 tight 36
+CI 16 period 79 deficit 1 tight 20
+crossed [-207, 0, 2, 3]
+OK

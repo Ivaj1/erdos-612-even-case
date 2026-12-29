@@ -1,0 +1,8 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+All 171 new source theorems covered by the two supplied audits.
+Fresh build: 100 modules. Axiom queries: 93 + 86 + 5. Signatures and outputs match.
+controls113 matched.
+controls114 matched.
+verify_ten.py matched.
+verify_debt.py matched.
+leanchecker: all 100 named modules replayed.

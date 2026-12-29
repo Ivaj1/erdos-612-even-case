@@ -1,0 +1,7 @@
+r,t 16 9 high triples with a tile 415500 max increase 14 cap 14
+r,t 17 9 high triples with a tile 469280 max increase 14 cap 14
+r,t 22 9 high triples with a tile 787325 max increase 14 cap 14
+r,t 12 10 high triples with a tile 320328 max increase 15 cap 15
+r,t 130 10 high triples with a tile 37940175 max increase 15 cap 15
+r,t 16 9 steps, shortfall, failed edges 35 2 17
+r,t 12 10 steps, shortfall, failed edges 26 5 13

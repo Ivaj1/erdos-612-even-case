@@ -1,0 +1,7 @@
+r,t 2 1 triples 990 inverse cutoffs 10115 low-high tests 366
+budget splits (threshold pairs) 115611 facing budget pairs 533723
+count 2r with residual: blocked, allowed False False
+r,t 2 3 triples 26451 inverse cutoffs 546377 low-high tests 141359
+count 2r with residual: blocked, allowed True True
+r,t 16 9 height 14 linear price floor 10 cost 8
+r,t 12 10 height 15 linear price floor 10 cost 9

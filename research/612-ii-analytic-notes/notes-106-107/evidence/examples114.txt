@@ -1,0 +1,17 @@
+CI 10 period 101 deficit 1 tight 24
+CI 11 period 110 deficit 1 tight 26
+CI 12 period 122 deficit 0 tight 30
+CI 13 period 192 deficit 1 tight 48
+CI 14 period 143 deficit 1 tight 34
+CI 15 period 149 deficit 1 tight 36
+CI 16 period 79 deficit 1 tight 20
+projection 16 9 steps 35 gap 2 missing edges 17
+projection 17 9 steps 37 gap 0 missing edges 18
+projection 22 9 steps 49 gap 6 missing edges 24
+projection 39 9 steps 88 gap 12 missing edges 43
+projection 130 9 steps 299 gap 62 missing edges 148
+projection 2000 9 steps 4618 gap 954 missing edges 2310
+projection 12 10 steps 26 gap 5 missing edges 13
+failed dilation checked
+lower bound -7236/715 1028/2145 at 22 908/2145
+OK

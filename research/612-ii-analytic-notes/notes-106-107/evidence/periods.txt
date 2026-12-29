@@ -1,0 +1,5 @@
+'E612.PeriodChecks.cycleFromClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.PeriodChecks.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.PeriodChecks.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.PeriodChecks.noClearTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.PeriodChecks.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]

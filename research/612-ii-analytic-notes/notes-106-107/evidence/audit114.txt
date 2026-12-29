@@ -1,0 +1,164 @@
+@E612.Juniper.extend : ∀ {r t : Int} {W : E612.Quoin.Cost},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      ¬E612.Large.Counter r t → E612.Juniper.fence r t W → E612.Quoin.fits r t W → ∃ P, E612.Juniper.Law r t W P
+@E612.Juniper.general : ∀ {r t : Int},
+  E612.Quoin.Range r t → E612.Cedar.Slim r t → E612.Juniper.cover r t ((3 * t + 1) / 2)
+@E612.Juniper.narrow : ∀ {r t h : Int},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      ¬E612.Large.Counter r t → E612.Juniper.cover r t h → 0 ≤ h → ∃ W P, E612.Juniper.Band r t h W P
+@E612.Juniper.criterion : ∀ {r t h : Int},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      E612.Juniper.cover r t h → 0 ≤ h → (¬E612.Large.Counter r t ↔ ∃ W P, E612.Juniper.Band r t h W P)
+@E612.Juniper.splitBudget : ∀ {r t a b p q : Int} {X : E612.Large.Pt},
+  E612.Juniper.Triple r t a X b →
+    (E612.Juniper.need r t X a p + E612.Juniper.need r t X b q ≤ E612.Cedar.slack X ↔
+      ∃ i j, E612.Cedar.Tile r t a X b i j ∧ E612.Cedar.load r t X a i ≤ p ∧ E612.Cedar.load r t X b j ≤ q)
+@E612.Juniper.normalize : ∀ {r t h : Int} {W : E612.Quoin.Cost} {P : E612.Cedar.Price},
+  E612.Quoin.Range r t → E612.Juniper.Band r t h W P → ∃ N, E612.Juniper.Normal r t h W N
+@E612.Juniper.paid : ∀ {r t h : Int} {W : E612.Quoin.Cost} {N : E612.Juniper.Threshold},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t → E612.Juniper.Test r t h W N → 0 ≤ h → E612.Juniper.fence r t W → ¬E612.Large.Counter r t
+@E612.Juniper.compress : ∀ {r t h : Int},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      E612.Juniper.cover r t h →
+        0 ≤ h → ¬E612.Large.Counter r t → ∃ W N, E612.Juniper.Half r t h W N ∧ E612.Juniper.Normal r t h W N
+@E612.Juniper.transfer : ∀ {r t h : Int} {A B X Y Z : E612.Large.Pt} {W : E612.Quoin.Cost} {N : E612.Juniper.Threshold}
+  {M : E612.Juniper.Mark},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      E612.Juniper.Half r t h W N →
+        0 ≤ h →
+          E612.Juniper.Highest r t h N M →
+            E612.Large.Good r t A →
+              E612.Large.Good r t B →
+                E612.Large.Check r t A X Y →
+                  E612.Large.Check r t X Y Z →
+                    E612.Large.Check r t Y Z B →
+                      E612.Juniper.price r t W M X Y Z - E612.Juniper.price r t W M Y Z B ≤ Y.a - t * r
+@E612.Juniper.totalCost : ∀ {r t h : Int} {W : E612.Quoin.Cost} {N : E612.Juniper.Threshold} {M : E612.Juniper.Mark}
+  {f : Nat → E612.Large.Pt},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      E612.Juniper.Half r t h W N →
+        0 ≤ h →
+          E612.Juniper.Highest r t h N M →
+            E612.Quoin.line r t f →
+              (∀ (i : Nat), E612.Large.Good r t (f i)) →
+                ∀ (i n : Nat),
+                  E612.Juniper.ledger r t W M f i - E612.Juniper.ledger r t W M f (i + n) ≤
+                    E612.HalfCore.total (fun j => (f j).a) (i + 2) n - t * r * ↑n
+@E612.Juniper.settled : ∀ {r t h : Int} {W : E612.Quoin.Cost} {N : E612.Juniper.Threshold},
+  E612.Quoin.Range r t → E612.Cedar.Slim r t → E612.Juniper.Half r t h W N → 0 ≤ h → ¬E612.Large.Counter r t
+@E612.Juniper.uniform : ∀ {r t : Int},
+  E612.Quoin.Range r t → E612.Cedar.Slim r t → (¬E612.Large.Counter r t ↔ E612.Juniper.Accounts r t ((3 * t + 1) / 2))
+@E612.Juniper.nine : ∀ {r : Int}, 16 ≤ r → (E612.Birch.Packing r 9 ↔ E612.Juniper.Accounts r 9 14)
+E612.Juniper.twelve : E612.Birch.Packing 12 10 ↔ E612.Juniper.Accounts 12 10 15
+@E612.Juniper.zeroNine : ∀ {r : Int}, 22 ≤ r → ¬E612.Juniper.Accounts r 9 0
+E612.Juniper.zero16 : ¬E612.Juniper.Accounts 16 9 0
+E612.Juniper.zero12 : ¬E612.Juniper.Accounts 12 10 0
+E612.Juniper.admissible : E612.Large.Scan 16 9 { a := 846, u := 1489, k := 1 } { a := 846, u := 1489, k := 1 }
+  E612.Juniper.seq7 { a := 846, u := 1489, k := 1 } { a := 846, u := 1489, k := 1 }
+@E612.Juniper.broken : ∀ {j : Int},
+  1 ≤ j →
+    have y := (3 * j + 1) * 211 + j * (9 - 2 * 1 + 10);
+    have z := E612.Juniper.center j 9 211 1 + 10 - 1;
+    0 < y ∧ 0 < z ∧ 2 * ((3 * j + 1) * 16) * 10 < y + z
+@E612.Juniper.remove : ∀ {r t h : Int} {W : E612.Quoin.Cost},
+  E612.Quoin.Range r t → 0 ≤ h → ((∃ N, E612.Juniper.Half r t h W N) ↔ E612.Juniper.Clear r t h W)
+@E612.Juniper.onePrice : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    E612.Cedar.Slim r t →
+      (¬E612.Large.Counter r t ↔ ∃ W, E612.Beach.smooth W ∧ E612.Juniper.Clear r t ((3 * t + 1) / 2) W)
+@E612.Juniper.critical : ∀ {r : Int},
+  16 ≤ r → (E612.Birch.Packing r 9 ↔ ∃ W, E612.Beach.smooth W ∧ E612.Juniper.Clear r 9 14 W)
+E612.Juniper.exceptional : E612.Birch.Packing 12 10 ↔ ∃ W, E612.Beach.smooth W ∧ E612.Juniper.Clear 12 10 15 W
+'E612.Juniper.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.floorMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.lowerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.oneMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.limitFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.capNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.capTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.capStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.trimLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.posbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.needIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.splitBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.rangeLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.localMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.nextPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.tagBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.tagZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.payLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.totalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.equalEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.boundCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.zeroNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.zero16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.zero12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.returnPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.takeTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.levelBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.fired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.onePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Juniper.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Cedar.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.fromWord' depends on axioms: [propext, Classical.choice, Quot.sound]

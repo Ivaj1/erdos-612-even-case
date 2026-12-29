@@ -1,0 +1,7 @@
+CVI: paper tables match FirPick, FirForms.band and FirTen. Congruence verified.
+CVI: 75 forms, 4096 vertices, minima (slope, doubled margin) [('cap', (43436, 10988956)), ('center', (2313694, 596622012)), ('closure', (1554, 2394)), ('count', (1544, 401)), ('left', (1530, 2200)), ('right', (1542, 2168))]
+CVI: r=130..239, ranks 110 centers 107336 deficit range 1 1
+r, length, deficit, tight neighbors 130 685 1 142
+r, length, deficit, tight neighbors 239 1267 1 260
+r, length, deficit, tight neighbors 240 1273 1 262
+r, length, deficit, tight neighbors 1000 5305 1 1086

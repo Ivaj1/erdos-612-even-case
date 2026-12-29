@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CV and an addendum
+# Erdős #612(ii) · Analytic notes I–CVII and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
+**Latest notes** · [CVI–CVII](notes-106-107/README.md) · [Multiplier ten from rank 130](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) · [One price and bounded debt](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) · [Checks and scope](notes-106-107/AUDIT.md)
 
-**Earlier collection** · [XXI–CIII and current bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
+**Previous notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
+
+**Earlier collection** · [XXI–CIII and earlier bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
 
 These notes study the cyclic width formulation of the diameter problem for graphs excluding a clique of order 2r+1. They build on the exact reduction in [ScalarWord](../../lean/Odd/ScalarWord.lean), the [contact test](../../lean/Odd/Contacts.lean), and the accounting in [v17](../../PART-II-V17.md) and [v18](../../PART-II-V18.md). The negative periods used for comparison come from the earlier work cited in the notes.
 
@@ -140,9 +142,15 @@ The [reproduction guide](notes-21-103/AUDIT.md) also covers a clean build of XI�
 
 For $t=9$ each open alternating component with positive loss at one level has at most 33 layers. The bound is 27 at $(16,9)$ and $(12,10)$. Whole periods and segments in CIII may be longer. These reductions leave the analytic ranges unchanged. See the [proof map and reproduction instructions](notes-104-105/README.md).
 
+## Notes CVI–CVII
+
+[CVI](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) gives a deficient word with full contacts at $t=10$ for every integer $r\ge130$. This extends the uniform construction of [LXV](notes-21-103/notes/065-diez-240.md) by 110 ranks, 130 through 239.
+
+[CVII](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) proves that for $r\ge2$, $t\ge1$ and $t(3r-1)<4r^2$, absence of a deficient word is equivalent to the existence of a smooth integer price on ordered width pairs passing a propagation test. The debt cap is $\lceil 3t/2\rceil$, hence 14 at $t=9,\ r\ge16$ and 15 at $(12,10)$. It places no bound on period length. A uniform construction of such prices for the positive families is still needed for this approach. See the [audit and reproduction guide](notes-106-107/AUDIT.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS) and [CIV–CV](notes-104-105/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS) and [CVI–CVII](notes-106-107/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS
