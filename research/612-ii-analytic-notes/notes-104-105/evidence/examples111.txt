@@ -1,0 +1,19 @@
+Ten: rank, length, balance, pair tests 10 101 -1 1225
+Ten: rank, length, balance, pair tests 11 110 -1 1444
+Ten: rank, length, balance, pair tests 12 122 0 1764
+Ten: rank, length, balance, pair tests 13 192 -1 4356
+Ten: rank, length, balance, pair tests 14 143 -1 2401
+Ten: rank, length, balance, pair tests 15 149 -1 2809
+Ten: rank, length, balance, pair tests 16 79 -1 729
+Nine: rank, iterations, bend bound 221 3 14
+Nine: rank, iterations, bend bound 500 6 20
+Nine: rank, iterations, bend bound 2000 27 62
+Nine: rank, length, subintervals, minimum margin 400 5 15 1
+Nine: rank, length, subintervals, minimum margin 614 5 15 1
+Nine: rank, length, subintervals, minimum margin 800 11 66 1
+Nine: rank, length, subintervals, minimum margin 1165 11 66 1
+Nine: rank, length, subintervals, minimum margin 2800 41 861 1
+Nine: rank, length, subintervals, minimum margin 3920 41 861 1
+Nine: rank, length, subintervals, minimum margin 14000 209 21945 1
+Nine: rank, length, subintervals, minimum margin 19348 209 21945 1
+All checks passed.

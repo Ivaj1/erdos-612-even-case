@@ -1,0 +1,4 @@
+'E612.NoteChecks.noSeparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.cap16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.cap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteChecks.repairLength' depends on axioms: [propext, Classical.choice, Quot.sound]

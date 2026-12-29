@@ -1,0 +1,4 @@
+CIV: one-layer optima 10000
+CV: repair vectors 1944 valid repairs missing a mark 5
+CV: periodic interval families 10131
+CV: level 1, 27 layers, G=4, positive subchains including the whole 15 period 31 surplus 370065

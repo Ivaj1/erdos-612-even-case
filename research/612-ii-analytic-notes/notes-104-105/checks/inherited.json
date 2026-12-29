@@ -1,0 +1,15 @@
+{
+  "HalfCore.lean": "../notes-11-20/Erdos612-ii-circulacion-Lean.zip!HalfCore.lean",
+  "LargeCounter.lean": "src/L/LargeCounter.lean",
+  "LargePort.lean": "src/L/LargePort.lean",
+  "LargeScan.lean": "src/L/LargeScan.lean",
+  "QuoinAlternate.lean": "src/Q/QuoinAlternate.lean",
+  "QuoinArc.lean": "src/Q/QuoinArc.lean",
+  "QuoinBudget.lean": "src/Q/QuoinBudget.lean",
+  "QuoinCap.lean": "src/Q/QuoinCap.lean",
+  "QuoinClose.lean": "src/Q/QuoinClose.lean",
+  "QuoinEnvelope.lean": "src/Q/QuoinEnvelope.lean",
+  "QuoinGate.lean": "src/Q/QuoinGate.lean",
+  "QuoinLine.lean": "src/Q/QuoinLine.lean",
+  "QuoinTest.lean": "src/Q/QuoinTest.lean"
+}

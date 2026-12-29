@@ -1,0 +1,154 @@
+@E612.Beach.joinable : ∀ {r t L x z R f g y b c a : Int},
+  E612.Quoin.Range r t →
+    E612.Quoin.arc r t L x z R b →
+      E612.Quoin.arc r t f g a y c → ∃ k e, x ≤ k ∧ a ≤ e ∧ E612.Quoin.arc r t L k e y (b + E612.Beach.hop z R f g + c)
+@E612.Beach.criterion : ∀ {r t T j : Int},
+  E612.Quoin.Clock r t T j →
+    (¬E612.Large.Counter r t ↔
+      ∃ P,
+        E612.Quoin.alternating r t P ∧
+          E612.Beach.smooth P ∧ ∀ (L x : Int), t - E612.Quoin.bound T j L x ≤ P L x ∧ P L x ≤ E612.Quoin.bound T j x L)
+@E612.Beach.short : ∀ {r t : Int},
+  E612.Quoin.Range r t → (¬E612.Large.Counter r t ↔ ∃ P, E612.Beach.boundPair r t P ∧ E612.Beach.cover r t P)
+@E612.Beach.trade : ∀ {r t : Int} {X Y Z A B C U V : E612.Large.Pt} {xs ys : List E612.Large.Pt}
+  {D O O' : E612.Large.Pt} {i₁ i₂ k l m : Int},
+  E612.Quoin.Range r t →
+    E612.Beach.flank r t A.a O.a xs C X →
+      E612.Beach.flank r t B.a O'.a ys D V →
+        E612.Large.Check r t C X Y →
+          E612.Large.Check r t X Y Z →
+            E612.Large.Check r t Y Z U →
+              E612.Large.Check r t Z U V →
+                E612.Large.Check r t U V D →
+                  E612.Beach.Shift r t C X Y Z U V D i₁ i₂ k l m →
+                    E612.Beach.detour r t A O (xs ++ [X, Y, Z, U, V] ++ ys.reverse) O' B
+@E612.Beach.chain : ∀ {r t L x z R b n₀ h k : Int},
+  1 ≤ t →
+    0 ≤ k →
+      E612.Beach.Route r t k L x z R n₀ b →
+        k * (h - 1) + E612.Beach.spread t L x z R n₀ b < E612.Beach.core r t L x →
+          E612.Beach.phases (t * r) (h - t) L x z R n₀ b
+@E612.Beach.railRoute : ∀ {r t L x z R b n₀ h k : Int},
+  1 ≤ t →
+    0 ≤ k →
+      E612.Beach.Route r t k L x z R n₀ b →
+        k * (h - 1) + E612.Beach.spread t L x z R n₀ b < E612.Beach.core r t L x →
+          E612.Beach.rail r t h L x - E612.Beach.rail r t h z R ≤ 3 * b + (t - h) * n₀
+@E612.Crest.family : ∀ {r m : Int} {n : Nat},
+  400 * m ≤ r →
+    1 ≤ m →
+      ↑n + 6 = 6 * m →
+        E612.Beach.openArc r 9 (E612.Crest.pt r 0) (E612.Crest.pt r 1) (E612.Crest.seg r 1 (n + 5))
+            (E612.Crest.pt r (6 * m - 1)) (E612.Crest.pt r (6 * m)) ∧
+          E612.Quoin.Alt r (E612.Crest.seg r 1 (n + 5)) ∧
+            E612.Beach.detour r 9 (E612.Crest.pt r 0) (E612.Crest.pt r 1) (E612.Crest.seg r 1 (n + 5))
+                (E612.Crest.pt r (6 * m - 1)) (E612.Crest.pt r (6 * m)) ∧
+              ∀ (i : Int) (v : Nat) (k b s : Int),
+                1 ≤ i →
+                  0 < v →
+                    i + ↑v ≤ 6 * m →
+                      0 ≤ k →
+                        10 * k ≤ 11 * r →
+                          E612.Beach.Route r 9 k (E612.Crest.wave r (i - 1)) (E612.Crest.wave r i)
+                              (E612.Crest.wave r (i + ↑v - 1)) (E612.Crest.wave r (i + ↑v)) s b →
+                            s < ↑v → E612.Quoin.fee r 9 (E612.Crest.seg r i v) < b
+@E612.Knoll.critical : ∀ {r : Int} {W : E612.Quoin.Cost},
+  16 ≤ r → E612.Quoin.alternating r 9 W → 6 ≤ E612.Knoll.bend W 27 (27 * r - 36)
+@E612.Knoll.twelve : ∀ {W : E612.Quoin.Cost}, E612.Quoin.alternating 12 10 W → 3 ≤ E612.Knoll.bend W 27 323
+@E612.Knoll.uniform : ∀ {r t : Int} {W : E612.Quoin.Cost},
+  11 ≤ r → 6 ≤ t → E612.Quoin.alternating r t W → 2 ≤ E612.Knoll.bend W (3 * t) (t * (3 * r - 1) - 3 * t)
+@E612.Knoll.required : ∀ {r : Int} {W : E612.Quoin.Cost},
+  221 ≤ r →
+    E612.Quoin.alternating r 9 W →
+      ∃ x y, E612.Quoin.width r 9 x ∧ E612.Quoin.width r 9 y ∧ x + y = 27 * r - 9 ∧ r < 36 * E612.Knoll.bend W x y
+'E612.Beach.raisePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.reverseScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.riseLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.riseRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.ends' does not depend on any axioms
+'E612.Beach.wm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.joinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.applyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.applyHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.ceilMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.seatOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.minSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.rejoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.attach' depends on axioms: [propext]
+'E612.Beach.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.turnFee' depends on axioms: [propext]
+'E612.Beach.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.mkPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.widthSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.turnCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.viaHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.viaRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.medMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.medMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.railHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.railRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.railRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.mod6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.noBypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.length' depends on axioms: [propext]
+'E612.Crest.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.sectionCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crest.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.zeroBend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Knoll.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.universal' depends on axioms: [propext, Classical.choice, Quot.sound]

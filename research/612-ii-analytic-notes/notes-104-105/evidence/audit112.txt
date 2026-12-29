@@ -1,0 +1,171 @@
+@E612.Birch.criterion : ∀ {r t : Int}, ¬E612.Large.Counter r t ↔ E612.Birch.Invoice r t
+@E612.Birch.exactRepair : ∀ {r t p w x y z : Int} {A B C X Y Z : E612.Large.Pt},
+  E612.Birch.Grow r t X Y Z A B C p x y z w → (E612.Large.Check r t A B C ↔ E612.Birch.funded r X Y Z p x y z w)
+@E612.Birch.lowOne : ∀ {r t : Int} {X Y Z : E612.Large.Pt},
+  2 ≤ r →
+    t ≤ r + 2 → E612.Birch.Local r t X Y Z → Y.k ≤ r → 0 < E612.Birch.err r X Y Z → E612.Birch.err r X Y Z ≤ 2 * r - Y.k
+@E612.Birch.roundWord : ∀ {r t e : Int} {n : Nat} {v : Nat → E612.Large.Pt} {a : E612.HalfCore.Seq},
+  3 ≤ r →
+    t ≤ r + 2 →
+      E612.Birch.Pairs r t n v →
+        0 < e →
+          E612.HalfCore.per n a →
+            (∀ (i : Nat), 0 ≤ a i) →
+              (∀ (i : Nat), a i ≤ (2 * (t * (3 * r - 1)) - (v i).a) * e) →
+                E612.Birch.Slots r v a e →
+                  E612.HalfCore.total a 0 n < e * (r * t * ↑n - E612.Birch.area v n) → E612.Large.Counter r t
+@E612.Birch.fromMiss : ∀ {r t : Int} {n m : Nat} {v : Nat → E612.Large.Pt} {F : Nat → Nat},
+  3 ≤ r →
+    t ≤ r + 2 →
+      E612.Birch.Pairs r t n v →
+        0 < m →
+          ↑m = r * t * ↑n - E612.Birch.area v n →
+            ∀ (f : E612.Birch.Next n (E612.Birch.mark r n v) F), E612.Birch.Light f m → E612.Large.Counter r t
+@E612.Birch.pack : ∀ {r t : Int}, 3 ≤ r → t ≤ r + 2 → (¬E612.Large.Counter r t ↔ E612.Birch.Packing r t)
+@E612.Birch.allNine : ∀ {r : Int}, 7 ≤ r → (¬E612.Large.Counter r 9 ↔ E612.Birch.Packing r 9)
+E612.Birch.atTwelve : ¬E612.Large.Counter 12 10 ↔ E612.Birch.Packing 12 10
+@E612.Briar.component : ∀ {r t M : Int} {a u g : E612.HalfCore.Seq} {i k n : Nat},
+  E612.Briar.Field r (t * (3 * r - 1)) M n a u g →
+    1 ≤ t →
+      0 < k →
+        (∀ (j : Nat), j < k → 0 < g (i + 2 * j + 1)) →
+          0 < E612.HalfCore.gain (E612.HalfCore.oddAt u i) (E612.HalfCore.evenAt u i) 0 k →
+            ∃ m,
+              k = 3 * m + 1 ∧
+                E612.HalfCore.gain (E612.HalfCore.oddAt u i) (E612.HalfCore.evenAt u i) 0 k + 4 * ↑m + 3 ≤ 3 * t ∧
+                  ∀ (j : Nat),
+                    j ≤ m →
+                      E612.HalfCore.gain (E612.HalfCore.oddAt u i) (E612.HalfCore.evenAt u i) 0 k + 2 * ↑m ≤
+                        u (i + 6 * j + 1) - u (i + 6 * j) - u (i + 6 * j + 2)
+@E612.Briar.nine33 : ∀ {r M : Int} {a u g : E612.HalfCore.Seq} {i k n : Nat},
+  E612.Briar.Field r (9 * (3 * r - 1)) M n a u g →
+    0 < k →
+      (∀ (j : Nat), j < k → 0 < g (i + 2 * j + 1)) →
+        0 < E612.HalfCore.gain (E612.HalfCore.oddAt u i) (E612.HalfCore.evenAt u i) 0 k → 2 * k + 1 ≤ 33
+@E612.Briar.twelve : ∀ {i k n : Nat} {H L A X : E612.HalfCore.Seq},
+  E612.Briar.Fit 12 (10 * (3 * 12 - 1)) H L A X k → i + n ≤ k → 0 < E612.HalfCore.gain H L i n → 2 * n + 1 ≤ 27
+@E612.Briar.sixteen : ∀ {i k n : Nat} {H L A X : E612.HalfCore.Seq},
+  E612.Briar.Fit 16 (9 * (3 * 16 - 1)) H L A X k → i + n ≤ k → 0 < E612.HalfCore.gain H L i n → 2 * n + 1 ≤ 27
+@E612.Briar.cycle : ∀ {r d t M : Int} {a u g : E612.HalfCore.Seq} {n : Nat},
+  E612.Briar.Field r d M n a u g →
+    d = t * (3 * r - 1) →
+      E612.HalfCore.total (E612.Briar.bill u g) 0 n = 2 * M * ((3 * r - 1) * (r * t * ↑n - E612.HalfCore.total a 0 n))
+@E612.Briar.bounded : ∀ {r d t M : Int} {a u g : E612.HalfCore.Seq} {n : Nat},
+  E612.Briar.Field r d M n a u g →
+    d = t * (3 * r - 1) →
+      2 * M * ((3 * r - 1) * (r * t * ↑n - E612.HalfCore.total a 0 n)) ≤
+        E612.HalfCore.total (E612.Briar.ceiling u g) 0 n
+'E612.Birch.Edge.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.testAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.headroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.lowGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.smallGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.lowOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.exactRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.coupon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.oneCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.iffPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.zeroPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.lapsCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.repeatBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.costSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.roundWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.tailJump' does not depend on any axioms
+'E612.Birch.monoJump' does not depend on any axioms
+'E612.Birch.loopJump' does not depend on any axioms
+'E612.Birch.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.sumMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.doable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.canTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.allSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.rear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.peelLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.peelRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.leap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.leaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.setUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.fieldFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.leveled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.invoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.chargeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.lowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.highCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.alignedLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.capsWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Briar.nine33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.fromMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.allNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Birch.atTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.raisePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Beach.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.calcTotal' depends on axioms: [propext, Classical.choice, Quot.sound]

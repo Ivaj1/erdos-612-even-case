@@ -1,8 +1,10 @@
-# Erdős #612(ii) · Analytic notes I–CIII and an addendum
+# Erdős #612(ii) · Analytic notes I–CV and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest collection** · [XXI–CIII and current bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
+**Latest notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
+
+**Earlier collection** · [XXI–CIII and current bounds](notes-21-103/README.md) · [Note CIII](notes-21-103/notes/103-criterio-alternante.md) · [Catalogue](notes-21-103/CATALOG.md) · [Verification](notes-21-103/AUDIT.md). Earlier sections record the ranges available at the time of each note.
 
 These notes study the cyclic width formulation of the diameter problem for graphs excluding a clique of order 2r+1. They build on the exact reduction in [ScalarWord](../../lean/Odd/ScalarWord.lean), the [contact test](../../lean/Odd/Contacts.lean), and the accounting in [v17](../../PART-II-V17.md) and [v18](../../PART-II-V18.md). The negative periods used for comparison come from the earlier work cited in the notes.
 
@@ -132,9 +134,15 @@ python3 verify.py 103
 
 The [reproduction guide](notes-21-103/AUDIT.md) also covers a clean build of XI–CIII. Existing notes and proof packages are reused in place.
 
+## Notes CIV–CV
+
+[CIV](notes-104-105/notes/104-empalmes-y-redistribucion.md) gives a five-layer redistribution rule and rules out separable prices $F(x)-G(L)$ for $r\ge11,\ t\ge6$. [CV](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) proves that for $r\ge3,\ 1\le t\le r+2$ the eventual bound is equivalent to a packing inequality for **every** pair-admissible word. A violation yields a fully admissible deficient word of period $N(N+1)$.
+
+For $t=9$ each open alternating component with positive loss at one level has at most 33 layers. The bound is 27 at $(16,9)$ and $(12,10)$. Whole periods and segments in CIII may be longer. These reductions leave the analytic ranges unchanged. See the [proof map and reproduction instructions](notes-104-105/README.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the [manifest for XXI–CIII](notes-21-103/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS) and [CIV–CV](notes-104-105/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

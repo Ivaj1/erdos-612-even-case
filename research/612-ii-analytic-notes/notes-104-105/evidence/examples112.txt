@@ -1,0 +1,25 @@
+cycle 10 10 101 deficit 1 bill/roof 58 58 open components across distinct levels 324 positive 128
+cycle 11 10 110 deficit 1 bill/roof 64 64 open components across distinct levels 449 positive 173
+cycle 12 10 122 deficit 0 bill/roof 0 0 open components across distinct levels 528 positive 228
+cycle 13 10 192 deficit 1 bill/roof 76 76 open components across distinct levels 1594 positive 901
+cycle 14 10 143 deficit 1 bill/roof 82 82 open components across distinct levels 663 positive 321
+cycle 15 10 149 deficit 1 bill/roof 88 88 open components across distinct levels 1214 positive 664
+cycle 16 10 79 deficit 1 bill/roof 94 94 open components across distinct levels 230 positive 100
+cycle 5000 9 13 deficit -369969 bill/roof -11098330062 -11098329958 open components across distinct levels 5 positive 5
+long component 9 gain 16
+cycle 5000 9 31 deficit -370065 bill/roof -11101209870 -11101198425 open components across distinct levels 24 positive 16
+long component 27 gain 4
+six-layer tie [846, 345, 30, 50, 346, 50, 30, 345, 69, 846]
+pair-only 16 9 marked intervals [(1, 5), (5, 5)] one-site repairs [5]
+cycle 16 9 132 deficit -21032 bill/roof -1977008 -4579192/3 open components across distinct levels 84 positive 0
+pair-only 12 10 marked intervals [(1, 5), (5, 5)] one-site repairs [5]
+cycle 12 10 132 deficit -16520 bill/roof -1156400 -884212 open components across distinct levels 84 positive 0
+pair-only 16 9 marked intervals [(1, 5), (1, 4), (2, 4)] one-site repairs [2, 3, 4]
+cycle 16 9 56 deficit -10588 bill/roof -995272 -995272 open components across distinct levels 16 positive 0
+pair-only 12 10 marked intervals [(1, 5), (1, 4), (2, 4)] one-site repairs [2, 3, 4]
+cycle 12 10 56 deficit -8940 bill/roof -625800 -625800 open components across distinct levels 16 positive 0
+pair-only 16 9 marked intervals [(1, 5), (1, 4), (2, 4), (2, 3)] one-site repairs [2, 3, 4]
+cycle 16 9 56 deficit -9348 bill/roof -878712 -878712 open components across distinct levels 16 positive 0
+pair-only 12 10 marked intervals [(1, 5), (1, 4), (2, 4), (2, 3)] one-site repairs [2, 3, 4]
+cycle 12 10 56 deficit -7492 bill/roof -524440 -524440 open components across distinct levels 16 positive 0
+All controls passed.
