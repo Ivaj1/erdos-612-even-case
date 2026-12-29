@@ -1,0 +1,8 @@
+XCV scaled 17 165 1
+XCV scaled 34 165 2
+XCV scaled 51 165 3
+Formula 28 below stated threshold through 57 []
+Formula 70 below stated threshold through 57 []
+Formula 81 below stated threshold through 57 [40, 44, 45, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57]
+Overlap including those direct evaluations and multiples [34, 40, 44, 45, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57]
+Outside that comparison set [32, 33, 35, 36, 37, 38, 39, 41, 42, 43, 46, 48]

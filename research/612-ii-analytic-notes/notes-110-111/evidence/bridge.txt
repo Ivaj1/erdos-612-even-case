@@ -1,0 +1,11 @@
+@fortyOne : ∀ {t : Int}, 32 ≤ t → Strict41 t
+@partialPass : ∀ {n : Nat} {v T : HalfCore.Seq},
+  0 < n →
+    per n v → per n T → (∀ (i : Nat), 0 ≤ T i ∧ T i ≤ move v i) → ∀ (k : Int), possible v n k ↔ possible (rem v T) n k
+'E612.NoteCX.start' depends on axioms: [propext]
+'E612.NoteCX.Path.next' depends on axioms: [propext]
+'E612.NoteCX.lengthCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCX.fortyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCX.strictCounter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCX.netValue' does not depend on any axioms
+'E612.NoteCX.partialPass' depends on axioms: [propext, Classical.choice, Quot.sound]

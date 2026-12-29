@@ -1,0 +1,48 @@
+@E612.Yew.charge : ∀ {t : Int} {X Y : E612.Large.Pt} {i j : Int} {L : E612.Large.Pt} {h : Int},
+  E612.Yew.rank t L h →
+    E612.Yew.rank t X i →
+      E612.Yew.rank t Y j →
+        h + i ≤ 8 →
+          i + j = 9 → X.a + Y.a ≤ i * X.u + (8 - i) * Y.u → L.a + X.a + Y.a = 11 * t + X.u → E612.Large.Check 4 t L X Y
+@E612.Yew.pairSpan : ∀ {t P H A B g i k n h J : Int},
+  E612.Yew.Span t A H h P J g B i →
+    E612.Yew.rank t (E612.Yew.cell H h) k →
+      E612.Yew.rank t (E612.Yew.cell J g) n →
+        k + i ≤ 8 →
+          n + 9 - i ≤ 8 →
+            E612.Large.Check 4 t (E612.Yew.cell H h) (E612.Yew.cell (11 * t + h - H - A) P)
+                (E612.Yew.cell B (P + J - H)) ∧
+              E612.Large.Check 4 t (E612.Yew.cell (11 * t + h - H - A) P) (E612.Yew.cell B (P + J - H))
+                (E612.Yew.cell J g)
+@E612.Yew.chain : ∀ {t P Q R S a b A X Y U V B u v z w h f g i j : Int},
+  E612.Yew.Long t h f g i j P Q R S A B X Y U V a b u v z w → E612.Large.Counter 4 t
+@E612.Yew.chosen : ∀ {t h f g i j : Int}, E612.Yew.formula t h f g i j → E612.Large.Counter 4 t
+@E612.Yew.guard : ∀ {t A B h j l : Int},
+  32 ≤ t →
+    12 * l + 32 ≤ t →
+      t ≤ 12 * l + 43 →
+        2 * t - l = B →
+          h = 1 ∧ j = 1 ∧ 7 * A = 19 * t + 7 * l + 23 ∨
+              h = 2 ∧
+                  j = 2 ∧
+                    (7 * A = 19 * t + 7 * l + 21 ∨
+                      7 * A = 19 * t + 7 * l + 25 ∨ 7 * A = 19 * t + 7 * l + 26 ∨ 7 * A = 19 * t + 7 * l + 29) ∨
+                h = 2 ∧ j = 1 ∧ (7 * A = 19 * t + 7 * l + 20 ∨ 7 * A = 19 * t + 7 * l + 24) →
+            E612.Yew.quota t A h B j
+@E612.Yew.negative : ∀ {t : Int}, 32 ≤ t → E612.Large.Counter 4 t
+'E612.Yew.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.getRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.pairSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.quotaLaw' does not depend on any axioms
+'E612.Yew.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.dip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Yew.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

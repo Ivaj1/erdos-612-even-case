@@ -1,0 +1,4 @@
+Affine classes 4032 cyclic sites 165312 nonempty ceiling intervals 165312
+Deficits 32 through 57 1 1 1 2 1 1 1 3 2 4 3 3 1 2 2 2 3 3 2 4 4 4 5 5 2 4
+All deficits equal to one occur at [32, 33, 34, 36, 37, 38, 44]
+Delta(t+4032)-Delta(t) = 545. All contacts and both lower bounds passed.

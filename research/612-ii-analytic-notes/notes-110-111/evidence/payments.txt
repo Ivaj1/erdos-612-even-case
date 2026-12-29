@@ -1,0 +1,3 @@
+Signed cycles 19530 simultaneous choices on half-unit grid 74856 with strictly partial payment 36333
+Early evaluation and unsafe commitment controls passed.
+Unit-height examples through m=101 passed.

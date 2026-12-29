@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CIX and an addendum
+# Erdős #612(ii) · Analytic notes I–CXI and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CVIII–CIX](notes-108-109/README.md) · [Three hybrid proofs](notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md) · [Optimal allocation between neighbours](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) · [Audit](notes-108-109/AUDIT.md)
+**Latest notes** · [CX–CXI](notes-110-111/README.md) · [Obstruction and simultaneous payments](notes-110-111/notes/110-obstruccion-y-pagos-paralelos.md) · [A 41-layer construction](notes-110-111/notes/111-cuatro-desde-32.md) · [Audit](notes-110-111/AUDIT.md)
 
-**Previous notes** · [CVI–CVII](notes-106-107/README.md) · [Multiplier ten from rank 130](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) · [One price and bounded debt](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) · [Checks and scope](notes-106-107/AUDIT.md)
+**Previous notes** · [CVIII–CIX](notes-108-109/README.md) · [Three hybrid proofs](notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md) · [Optimal allocation between neighbours](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) · [Audit](notes-108-109/AUDIT.md)
+
+**Earlier notes** · [CVI–CVII](notes-106-107/README.md) · [Multiplier ten from rank 130](notes-106-107/notes/106-reparto-local-y-diez-desde-130.md) · [One price and bounded debt](notes-106-107/notes/107-precio-unico-y-deuda-acotada.md) · [Checks and scope](notes-106-107/AUDIT.md)
 
 **Earlier notes** · [CIV–CV](notes-104-105/README.md) · [Disjoint interval criterion and loss at a single level](notes-104-105/notes/105-intervalos-disjuntos-y-niveles.md) · [Checks and scope](notes-104-105/AUDIT.md)
 
@@ -156,9 +158,15 @@ For $t=9$ each open alternating component with positive loss at one level has at
 
 [CIX](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) gives an optimal simultaneous allocation of capacity to adjacent sites in every admissible cyclic word for $r\ge2$, $t\ge1$. The remaining comparison of unpaid demand against unused capacity is global. A purely analytic proof of the full classification remains open. See the [proof map and checks](notes-108-109/AUDIT.md) and [reproduction guide](notes-108-109/README.md).
 
+## Notes CX–CXI
+
+[CX](notes-110-111/notes/110-obstruccion-y-pagos-paralelos.md) rules out a real potential on two widths satisfying the three simultaneous conditions of CIX at $t=9$, $r\ge10^{65}$. The passage from a potential to a scaled profile is a written argument. Lean rules out that profile. A separate exchange theorem preserves the optimum of adjacent payments on arbitrary signed integer cycles. The sign of the global balance still requires a further argument.
+
+[CXI](notes-110-111/notes/111-cuatro-desde-32.md) constructs an admissible cycle of length 41 with strictly positive deficit at $r=4$ for every $t\ge32$. This lowers the sufficient uniform threshold from 58. The [audit](notes-110-111/AUDIT.md) details the overlap with earlier constructions, the [length proof](notes-110-111/checks/AuditCycle.lean) and a separate check over all 4,032 affine classes. See the [reproduction guide](notes-110-111/README.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS) and [CVIII–CIX](notes-108-109/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS) and [CX–CXI](notes-110-111/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

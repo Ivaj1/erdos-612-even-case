@@ -1,0 +1,4 @@
+Translation, width, rounding, endpoint and discarded-strip margins passed.
+Both shift signs passed on all sides of length 1 through 13.
+Eight nonnegative combinations passed. Net band coefficient 104.
+Padded cyclic windows at band boundaries 5632

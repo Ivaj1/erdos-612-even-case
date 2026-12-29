@@ -1,0 +1,165 @@
+@E612.Willow.core : ∀ {N E B i : Int} (s : E612.Willow.Site N E B),
+  4 ≤ i → i ≤ 11 → E612.Willow.active s i → E612.Willow.margin i * N ≤ 10000 * B
+@E612.Willow.ends : ∀ {r f g h q K e y z : Int},
+  E612.Willow.Flank r e y z q h K →
+    E612.Willow.Flank r e z y f g K →
+      0 < r →
+        0 < e →
+          0 < K →
+            y + z = 26 * r →
+              q + f = 14 →
+                13 * E612.Willow.det q h f g ≤ E612.Willow.top q h f g ∧
+                  K * r * (E612.Willow.top q h f g - 13 * E612.Willow.det q h f g) ≤
+                    (r + K * e) * E612.Willow.det q h f g
+@E612.Willow.noProfile : ∀ {r N E : Int} {F : Int → Int}, ¬E612.Willow.Profile r N E F
+@E612.Willow.improves : ∀ {v R L T : E612.HalfCore.Seq} {n : Nat},
+  E612.Willow.Fit v R L n →
+    E612.Willow.shield v T n →
+      E612.HalfCore.total (E612.Willow.unpaid (E612.Willow.rem v T) (E612.Willow.right R T) (E612.Willow.left v R L T))
+          0 n ≤
+        E612.HalfCore.total (E612.Willow.unpaid v R L) 0 n
+@E612.Willow.preserve : ∀ {v T : E612.HalfCore.Seq} {n : Nat},
+  0 < n →
+    E612.HalfCore.per n v →
+      E612.Willow.shield v T n →
+        ∀ (k : Int), E612.Willow.possible v n k ↔ E612.Willow.possible (E612.Willow.rem v T) n k
+@E612.Willow.stop : ∀ {v : E612.HalfCore.Seq} {n : Nat},
+  0 < n →
+    E612.HalfCore.per n v →
+      ∃ j, ↑j ≤ E612.HalfCore.total (E612.Spruce.need v) 0 n ∧ E612.Willow.frozen (E612.Willow.rounds v j)
+@E612.Willow.exactFlow : ∀ {v : E612.HalfCore.Seq} {j n : Nat},
+  0 < n →
+    E612.HalfCore.per n v →
+      ∀ (k : Int),
+        E612.Willow.frozen (E612.Willow.rounds v j) →
+          (E612.Willow.possible v n k ↔ E612.HalfCore.total (E612.Spruce.hole (E612.Willow.rounds v j)) 0 n ≤ k)
+@E612.Willow.height : ∀ {r d t M : Int} {a u w : E612.HalfCore.Seq} {n : Nat} {P : E612.Spruce.Price} {H : Int},
+  E612.Willow.Regular r t d P →
+    E612.Briar.Field r d M n a u w →
+      (∀ (i : Nat), a i ≤ 2 * d) →
+        d = t * (3 * r - 1) →
+          3 * t ≤ 2 * H →
+            H ≤ r + t + 1 →
+              0 ≤ H →
+                ∃ j,
+                  ↑j ≤ ↑n * H ∧
+                    E612.Willow.frozen (E612.Willow.rounds (E612.Willow.cost r t a P) j) ∧
+                      ∀ (k : Int),
+                        E612.Willow.possible (E612.Willow.cost r t a P) n k ↔
+                          E612.HalfCore.total (E612.Spruce.hole (E612.Willow.rounds (E612.Willow.cost r t a P) j)) 0 n ≤
+                            k
+@E612.Willow.criterion : ∀ {r t : Int} {P : E612.Spruce.Price} {H : Int},
+  2 ≤ r →
+    E612.Willow.Regular r t (t * (3 * r - 1)) P →
+      3 * t ≤ 2 * H →
+        H ≤ r + t + 1 →
+          0 ≤ H →
+            (∀ (l : Nat) (x y : E612.HalfCore.Seq),
+                0 < l →
+                  E612.HalfCore.per l x →
+                    E612.HalfCore.per l y →
+                      (∀ (i : Nat), 1 ≤ x i ∧ x i ≤ 2 * (t * (3 * r - 1))) →
+                        (∀ (i : Nat), 1 ≤ y i) →
+                          (∀ (i : Nat), x i + x (i + 1) + x (i + 2) = t * (3 * r - 1) + y (i + 1)) →
+                            E612.HalfCore.Checks r x y →
+                              ∃ j,
+                                E612.Willow.close (E612.Willow.turn y (3 * j + 1))
+                                  (E612.Willow.rounds (E612.Willow.cost r t x P) j)) →
+              ¬E612.Large.Counter r t
+@E612.Willow.trace : ∀ {v : E612.HalfCore.Seq} {i j n : Nat},
+  E612.HalfCore.per n v → E612.Willow.urgent (E612.Willow.rounds v j) i → E612.Willow.trail v (i + j) (j + 1)
+@E612.Willow.depth : ∀ {v : E612.HalfCore.Seq} {j n : Nat},
+  0 < n →
+    E612.HalfCore.per n v →
+      (∀ (i : Nat), ¬E612.Willow.trail v i (j + 1)) →
+        ∀ (k : Int),
+          E612.Willow.possible v n k ↔ E612.HalfCore.total (E612.Spruce.hole (E612.Willow.rounds v j)) 0 n ≤ k
+@E612.Willow.finalCost : ∀ {r t : Int} {a : E612.HalfCore.Seq} {j n : Nat} {P : E612.Spruce.Price},
+  E612.HalfCore.per n a →
+    (∀ (i : Nat), ¬E612.Willow.trail (E612.Willow.cost r t a P) i (j + 1)) →
+      r * t * ↑n - E612.HalfCore.total a 0 n =
+        E612.HalfCore.total (E612.Spruce.hole (E612.Willow.rounds (E612.Willow.cost r t a P) j)) 0 n -
+          E612.HalfCore.total (E612.Willow.remnant (E612.Willow.rounds (E612.Willow.cost r t a P) j)) 0 n
+@E612.Willow.symbolic : ∀ {r t : Int} {P : E612.Spruce.Price},
+  (∀ (l : Nat) (x y : E612.HalfCore.Seq),
+      0 < l →
+        E612.HalfCore.per l x →
+          E612.HalfCore.per l y →
+            (∀ (i : Nat), 1 ≤ x i ∧ x i ≤ 2 * (t * (3 * r - 1))) →
+              (∀ (i : Nat), 1 ≤ y i) →
+                (∀ (i : Nat), x i + x (i + 1) + x (i + 2) = t * (3 * r - 1) + y (i + 1)) →
+                  E612.HalfCore.Checks r x y →
+                    ∃ j,
+                      (∀ (i : Nat), ¬E612.Willow.trail (E612.Willow.cost r t x P) i (j + 1)) ∧
+                        ∀ (i : Nat), E612.Spruce.hole (E612.Willow.rounds (E612.Willow.cost r t x P) j) i = 0) →
+    ¬E612.Large.Counter r t
+'E612.Willow.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.gain' does not depend on any axioms
+'E612.Willow.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.net' does not depend on any axioms
+'E612.Willow.localRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.flank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.beginBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.endBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.localTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.noProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.shiftPer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.leftOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.conserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.spares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.fitAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.turnSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.fromHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.boundDue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.exactFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.recBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.recPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.minimum'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.endCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.finalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Willow.symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spruce.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spruce.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Spruce.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.calcTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
