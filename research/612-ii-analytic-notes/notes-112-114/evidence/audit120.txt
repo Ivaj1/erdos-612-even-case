@@ -1,0 +1,56 @@
+@E612.Elm.measure : ∀ {r t : Int} {L X : E612.Large.Pt} {n : Int},
+  E612.Elm.Track r t L X L X n (6 * r - 5) → n = -3 → E612.Elm.UnitWord r t
+@E612.Elm.extend : ∀ {r t A B p h j i m : Int},
+  E612.Elm.Step r t A B h j i p → E612.Elm.Via r t (A + p - 1) (B + p - 1) j m → E612.Elm.Via r t A B h (m + 1)
+@E612.Elm.finish : ∀ {r t A B h u w v f : Int},
+  E612.Elm.Join r t h A B u w v f → E612.Elm.Via r t A B h (r - 2) → E612.Elm.UnitWord r t
+@E612.Elm.repeatSeed : ∀ {r t : Int},
+  5 ≤ r → E612.Elm.Seed r t → ∀ (n : Nat), E612.Elm.UnitWord r (t + (4 * r - 2) * ↑n)
+@E612.Elm.starts : ∀ {r t : Int}, E612.Elm.Range r t → E612.Elm.Seed r t
+@E612.Elm.family : ∀ {r t : Int}, E612.Elm.Range r t → E612.Elm.UnitWord r t
+@E612.Elm.negative : ∀ {r t : Int}, E612.Elm.Range r t → E612.Large.Counter r t
+'E612.Elm.Track.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Track.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.taxOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.trio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.basicStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.liftStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.liftJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Spine.len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Spine.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Spine.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Seed.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.Seed.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.repeatSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.plant' does not depend on any axioms
+'E612.Elm.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.floorAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.midFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.midSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.midEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.midNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.fiveflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.fiverise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.fivedown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.fivelast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.sevenflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.sevenbend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Elm.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

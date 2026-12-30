@@ -1,0 +1,6 @@
+5 t >= 22 length 25 C (36, 57) lifted classes/pieces 18 486 direct classes/pieces/max switches 126 3214 0
+6 t >= 30 length 31 C (38, 62) lifted classes/pieces 22 726 direct classes/pieces/max switches 198 6236 1
+7 t >= 36 length 37 C (67, 137) lifted classes/pieces 26 1026 direct classes/pieces/max switches 286 10935 8
+8 t >= 46 length 43 C (60, 144) lifted classes/pieces 30 1388 direct classes/pieces/max switches 390 17255 10
+9 t >= 54 length 49 C (87, 181) lifted classes/pieces 34 1773 direct classes/pieces/max switches 510 25815 15
+Below 58: 102 including XCV multiples [(5, 30), (5, 45), (6, 30), (6, 45)]

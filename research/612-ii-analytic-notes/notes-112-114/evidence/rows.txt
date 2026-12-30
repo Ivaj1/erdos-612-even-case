@@ -1,0 +1,3 @@
+CXII all rows, joins, counts, pair bounds and totals: OK
+CXIV all rows, joins, counts, pair bounds and totals: OK
+Six-layer identities: 20 basis evaluations. Cyclic weights: all periods 1..100.

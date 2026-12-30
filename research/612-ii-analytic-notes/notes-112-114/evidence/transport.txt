@@ -1,0 +1,4 @@
+Signed cycles 3905 radii tested 26365 feasible 12541 infeasible 13824
+CI rank 12, length 122, unpaid at radii 0..5 [2272, 196, 168, 168, 2, 0]
+CI ranks 10,11,13,14,15,16 leave demand even with unrestricted distance.
+CXIV oscillation tests 1200 strictly below the required bound 720

@@ -1,0 +1,11 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+All 128 new public theorems covered by the three supplied audits.
+Fresh build: 57 modules. Axiom queries: 57 + 45 + 31 + 6. Signatures and outputs match.
+leanchecker: all 57 named modules replayed.
+controls119 matched.
+controls120 matched.
+controls121 matched.
+margins120 matched.
+families matched.
+rows matched.
+transport matched.

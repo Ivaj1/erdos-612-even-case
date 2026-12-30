@@ -1,0 +1,20 @@
+r 430 m 1 n 12 radius 0 uncovered 884 min oscillation bound 884
+r 837 m 2 n 18 radius 0 uncovered 3396 min oscillation bound 3396
+r 2058 m 5 n 36 radius 0 uncovered 20700 min oscillation bound 20700
+r 2058 m 5 n 36 radius 6 uncovered 88 min oscillation bound 13
+r 4093 m 10 n 66 radius 0 uncovered 82100 min oscillation bound 82100
+r 4093 m 10 n 66 radius 6 uncovered 41138 min oscillation bound 5877
+r 4093 m 10 n 66 radius 12 uncovered 176 min oscillation bound 14
+r 10198 m 25 n 156 radius 0 uncovered 510500 min oscillation bound 510500
+r 10198 m 25 n 156 radius 12 uncovered 306476 min oscillation bound 23576
+r 10198 m 25 n 156 radius 30 uncovered 440 min oscillation bound 15
+r 15082 m 37 n 228 radius 0 uncovered 1116956 min oscillation bound 1116956
+r 15082 m 37 n 228 radius 18 uncovered 664400 min oscillation bound 34969
+r 15082 m 37 n 228 radius 42 uncovered 60992 min oscillation bound 1419
+r 40723 m 100 n 606 radius 0 uncovered 8147000 min oscillation bound 8147000
+r 40723 m 100 n 606 radius 60 uncovered 4074380 min oscillation bound 66794
+r 40723 m 100 n 606 radius 120 uncovered 1760 min oscillation bound 15
+r 102587 m 252 n 1518 radius 0 uncovered 51709896 min oscillation bound 51709896
+r 102587 m 252 n 1518 radius 150 uncovered 26062346 min oscillation bound 172599
+r 102587 m 252 n 1518 radius 300 uncovered 414796 min oscillation bound 1379
+All exact controls passed.

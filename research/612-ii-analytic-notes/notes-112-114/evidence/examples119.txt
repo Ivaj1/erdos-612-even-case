@@ -1,0 +1,19 @@
+CI 10 101 delta 1 minimum radius None
+CI 11 110 delta 1 minimum radius None
+CI 12 122 delta 0 minimum radius 5
+CI 13 192 delta 1 minimum radius None
+CI 14 143 delta 1 minimum radius None
+CI 15 149 delta 1 minimum radius None
+CI 16 79 delta 1 minimum radius None
+alternating 256 1 10 need 1810 minus 1531 minimum radius 2
+alternating 370 1 10 need 2608 minus 2215 minimum radius 2
+alternating 1280 5 34 need 44890 minus 38375 minimum radius 5
+alternating 1454 5 34 need 50980 minus 43595 minimum radius 5
+alternating 3584 14 88 need 351484 minus 300986 minimum radius 9
+alternating 3893 14 88 need 381766 minus 326942 minimum radius 9
+alternating 7168 28 172 need 1405432 minus 1204084 minimum radius 15
+alternating 7687 28 172 need 1507156 minus 1291276 minimum radius 15
+alternating 11008 43 262 need 3314182 minus 2839849 minimum radius 21
+alternating 11752 43 262 need 3538126 minus 3031801 minimum radius 21
+alternating 17920 70 424 need 8782060 minus 7526050 minimum radius 33
+alternating 19069 70 424 need 9345070 minus 8008630 minimum radius 33

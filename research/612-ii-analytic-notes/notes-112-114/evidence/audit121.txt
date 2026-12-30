@@ -1,0 +1,89 @@
+@E612.Sprig.whole : ∀ {r : Int} {m : Nat},
+  256 ≤ r → 407 * ↑m + 23 ≤ r → 1 ≤ m → E612.Sprig.Wave r (E612.Sprig.cycle r m)
+@E612.Sprig.distance : ∀ {r : Int} {k l : Nat},
+  2035 * ↑k + 23 ≤ r →
+    1 ≤ k →
+      l ≤ 6 * k →
+        ∃ w,
+          E612.Alder.Data r 9 w ∧
+            E612.Sprig.Alternate r w ∧
+              (∀ (i : Nat), w (i + (30 * k + 6)) = w i) ∧
+                ¬E612.Alder.cut (E612.Alder.later (E612.Alder.raw r w)) (1 + (6 * k - l)) l (18 * k) l
+@E612.Sprig.load : ∀ {r : Int} {m : Nat},
+  407 * ↑m + 23 ≤ r →
+    1 ≤ m →
+      ∃ w,
+        E612.Alder.Data r 9 w ∧
+          E612.Sprig.Alternate r w ∧
+            (∀ (i : Nat), w (i + (6 * m + 6)) = w i) ∧
+              E612.HalfCore.total (E612.Alder.raw r w) 3 (6 * m) = ↑m * (2 * r + 24)
+@E612.Sprig.barrier : ∀ {r : Int} {k m : Nat},
+  407 * ↑m + 23 ≤ r →
+    1 ≤ m →
+      5 * k ≤ m →
+        ∃ w,
+          E612.Alder.Data r 9 w ∧
+            E612.Sprig.Alternate r w ∧
+              (∀ (i : Nat), w (i + (6 * m + 6)) = w i) ∧
+                ∀ (P : E612.HalfCore.Seq) (b : Int) (l : Nat),
+                  E612.Sprig.Width P b →
+                    l ≤ 6 * k →
+                      E612.Alder.cut (E612.Sprig.adjusted (E612.Alder.raw r w) P) (3 + (6 * k - l)) l (6 * (m - 2 * k))
+                          l →
+                        (↑m - 5 * ↑k) * (2 * r + 24) + 88 * ↑k ≤ (6 * ↑k + 1) * b
+@E612.Sprig.endpoints : ∀ {r : Int} {m : Nat},
+  407 * ↑m + 23 ≤ r →
+    1 ≤ m →
+      ∃ w,
+        E612.Alder.Data r 9 w ∧
+          E612.Sprig.Alternate r w ∧
+            (∀ (i : Nat), w (i + (6 * m + 6)) = w i) ∧
+              E612.HalfCore.total (fun i => E612.Sprig.cost r (w i)) 1 (6 * m + 6) = 24 * ↑m + 34 ∧
+                E612.HalfCore.total (fun i => E612.Sprig.cost r (w i)) 3 (6 * m) = 24 * ↑m ∧
+                  E612.HalfCore.total (fun i => E612.Sprig.cost r (w i)) 4 (6 * m) = -13 * ↑m
+@E612.Sprig.motion : ∀ {r t : Int} {w : Nat → E612.Large.Pt},
+  E612.Alder.Data r t w →
+    ∀ (i : Nat),
+      E612.Sprig.cross w (i + 6) - E612.Sprig.cross w i = E612.Sprig.side w i - E612.Sprig.axle w i ∧
+        (w (i + 7)).a - (w (i + 1)).a = (w (i + 3)).u + (w (i + 6)).u - (w (i + 5)).u - (w (i + 2)).u ∧
+          E612.Sprig.ribbon (E612.Alder.raw r w) i 6 = E612.Sprig.score r t w i
+@E612.Sprig.nonloss : ∀ {r t : Int} {n : Nat} {w : Nat → E612.Large.Pt},
+  E612.Alder.Data r t w →
+    ∀ (F : Int → Int → Int),
+      (∀ (i : Nat), w (i + n) = w i) →
+        (∀ (j : Nat),
+            j < n →
+              F (E612.Sprig.cross w (6 * j + 6)) (w (6 * j + 7)).a - F (E612.Sprig.cross w (6 * j)) (w (6 * j + 1)).a ≤
+                E612.Sprig.score r t w (6 * j)) →
+          E612.HalfCore.total (E612.Alder.raw r w) 0 n ≤ 0
+'E612.Sprig.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.rowScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.rowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.money' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.Wave.cat' does not depend on any axioms
+'E612.Sprig.Wave.atIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.sumPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.flank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sprig.nonloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.periodicList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

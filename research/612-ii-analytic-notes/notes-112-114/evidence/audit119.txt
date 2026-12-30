@@ -1,0 +1,122 @@
+@E612.Alder.quiet : ∀ {r t : Int} {i k : Nat} {a u v : E612.HalfCore.Seq},
+  E612.Alder.Grid r t a u v →
+    k = 1 ∨ 256 * ↑k ≤ r →
+      1 ≤ k →
+        256 * E612.HalfCore.total (E612.Alder.norm v) i (9 * k) < ↑k * ↑k →
+          ∃ j, i ≤ j ∧ j < i + 9 * k ∧ E612.Alder.seam r t a u j
+@E612.Alder.cover : ∀ {r t : Int} {i n m l : Nat} {w : Nat → E612.Large.Pt},
+  E612.Alder.Data r t w →
+    ¬E612.Large.Counter r t →
+      E612.Alder.stop r t w (i + 2) l ∨
+          6000 * (r * r) ≤ E612.HalfCore.total (E612.Alder.norm (E612.Alder.raw r w)) (i + 2) l →
+        E612.Alder.stop r t w (i + 2 + l + n) m ∨
+            6000 * (r * r) ≤ E612.HalfCore.total (E612.Alder.norm (E612.Alder.raw r w)) (i + 2 + l + n) m →
+          E612.Alder.cut (E612.Alder.raw r w) (i + 2) l n m
+@E612.Alder.criterion : ∀ {r t : Int},
+  2 ≤ r →
+    1 ≤ t →
+      t ≤ r →
+        t ≤ 21 →
+          (¬E612.Large.Counter r t ↔
+            ∀ (w : Nat → E612.Large.Pt),
+              E612.Alder.Data r t w →
+                ∀ (i m : Nat),
+                  E612.Alder.cut (E612.Alder.later (E612.Alder.raw r w)) i (E612.Alder.radius r) m
+                    (E612.Alder.radius r))
+@E612.Alder.casesNine : ∀ {r : Int},
+  16 ≤ r →
+    (¬E612.Large.Counter r 9 ↔
+      ∀ (w : Nat → E612.Large.Pt),
+        E612.Alder.Data r 9 w →
+          ∀ (i m : Nat),
+            E612.Alder.cut (E612.Alder.later (E612.Alder.raw r w)) i (E612.Alder.radius r) m (E612.Alder.radius r))
+E612.Alder.casesTwelve : ¬E612.Large.Counter 12 10 ↔
+  ∀ (w : Nat → E612.Large.Pt),
+    E612.Alder.Data 12 10 w →
+      ∀ (i m : Nat),
+        E612.Alder.cut (E612.Alder.later (E612.Alder.raw 12 w)) i (E612.Alder.radius 12) m (E612.Alder.radius 12)
+@E612.Alder.distance : ∀ {r : Int} {k l : Nat},
+  3584 * ↑k ≤ r →
+    1 ≤ k →
+      l ≤ 6 * k →
+        ∃ w,
+          E612.Alder.Data r 9 w ∧
+            (∀ (i : Nat), w (i + (84 * k + 4)) = w i) ∧
+              ¬E612.Alder.cut (E612.Alder.later (E612.Alder.raw r w)) (1 + (6 * k - l)) l (72 * k) l
+@E612.Alder.load : ∀ {r : Int} {m : Nat},
+  256 * ↑m ≤ r →
+    1 ≤ m →
+      ∃ w,
+        E612.Alder.Data r 9 w ∧
+          (∀ (i : Nat), w (i + (6 * m + 4)) = w i) ∧ E612.HalfCore.total (E612.Alder.raw r w) 3 (6 * m) = ↑m * (r + 23)
+@E612.Alder.rule : ∀ {r t : Int} {w : Nat → E612.Large.Pt},
+  E612.Alder.Data r t w →
+    ¬E612.Large.Counter r t →
+      ∃ P,
+        E612.Alder.plans (E612.Alder.later (E612.Alder.raw r w)) (E612.Alder.radius r) P ∧
+          ∀ (n : Nat), E612.HalfCore.per n (E612.Alder.raw r w) → E612.HalfCore.per n P
+@E612.Alder.ordered : ∀ {l : Nat} {v P : E612.HalfCore.Seq},
+  E612.Alder.plans v l P →
+    ∀ (i : Nat),
+      have S := E612.HalfCore.total (E612.Alder.minus v) 0 i;
+      have U := S + P i;
+      S ≤ U ∧
+        U + E612.Alder.plus v (i + l) ≤ E612.HalfCore.total (E612.Alder.minus v) 0 (i + 1) + P (i + 1) ∧
+          U + E612.Alder.plus v (i + l) ≤ E612.HalfCore.total (E612.Alder.minus v) 0 (i + 1 + (l + l))
+'E612.Alder.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.nn' depends on axioms: [propext]
+'E612.Alder.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.samePt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.radiusBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.noProfit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.rowScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.rowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.money' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.periodicList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.casesNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Alder.casesTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Quoin.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

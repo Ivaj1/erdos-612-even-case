@@ -1,0 +1,44 @@
+@E612.NoteCXII.periodicCriterion : ∀ {r t : Int},
+  2 ≤ r →
+    1 ≤ t →
+      t ≤ r →
+        t ≤ 21 →
+          (¬E612.Large.Counter r t ↔
+            ∀ (w : Nat → E612.Large.Pt) (n : Nat),
+              E612.Alder.Data r t w →
+                0 < n →
+                  (∀ (i : Nat), w (i + n) = w i) →
+                    ∀ (i j : Nat), E612.Alder.cut (E612.Alder.raw r w) i (E612.Alder.radius r) j (E612.Alder.radius r))
+@E612.NoteCXII.allShort : ∀ {r : Int} {k : Nat},
+  3584 * ↑k ≤ r →
+    1 ≤ k →
+      ∃ w,
+        E612.Alder.Data r 9 w ∧
+          (∀ (i : Nat), w (i + (84 * k + 4)) = w i) ∧
+            ∀ (l : Nat),
+              l ≤ 6 * k → ¬E612.Alder.cut (E612.Alder.later (E612.Alder.raw r w)) (1 + (6 * k - l)) l (72 * k) l
+@E612.NoteCXII.propagated : ∀ {r t : Int},
+  5 ≤ r →
+    E612.Elm.Seed r t →
+      ∀ (k : Nat), E612.Elm.UnitWord r (t + (4 * r - 2) * ↑k) ∧ E612.Large.Counter r (t + (4 * r - 2) * ↑k)
+@E612.NoteCXIV.oneWord : ∀ {r : Int} {m : Nat},
+  407 * ↑m + 23 ≤ r →
+    1 ≤ m →
+      ∃ w,
+        E612.Alder.Data r 9 w ∧
+          E612.Sprig.Alternate r w ∧
+            (∀ (i : Nat), w (i + (6 * m + 6)) = w i) ∧
+              ∀ (k : Nat),
+                5 * k ≤ m →
+                  ∀ (P : E612.HalfCore.Seq) (b : Int) (l : Nat),
+                    E612.Sprig.Width P b →
+                      l ≤ 6 * k →
+                        E612.Alder.cut (E612.Sprig.adjusted (E612.Alder.raw r w) P) (3 + (6 * k - l)) l
+                            (6 * (m - 2 * k)) l →
+                          (↑m - 5 * ↑k) * (2 * r + 24) + 88 * ↑k ≤ (6 * ↑k + 1) * b
+'E612.NoteCXII.cycleFromCounter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCXII.fullTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCXII.periodicCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCXII.allShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCXII.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.NoteCXIV.oneWord' depends on axioms: [propext, Classical.choice, Quot.sound]
