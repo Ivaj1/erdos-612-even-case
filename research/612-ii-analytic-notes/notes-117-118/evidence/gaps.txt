@@ -1,0 +1,28 @@
+Distance 4, r D W E numerator 30 29 11 5778 -5964
+Distance 4, r D W E numerator 30 24 3 5788 8496
+Distance 4, r D W E numerator 100 99 11 19498 -19404
+Distance 4, r D W E numerator 100 94 3 19508 28656
+Long gap, k distance W E numerator 5 16 15 25324 -82256
+Long gap, k distance W E numerator 6 19 18 30404 -133776
+Long gap, k distance W E numerator 7 22 21 35484 -196944
+Long gap, k distance W E numerator 10 31 30 50724 -456336
+Long gap, k distance W E numerator 23 70 69 116764 -2791760
+Long gap, k distance W E numerator 59 178 177 299644 -19532624
+Long gap, k distance W E numerator 333 1000 999 1691564 -641639760
+Long gap, k distance W E numerator 1109 3328 3327 5633644 -7148915024
+Sparse r k N W N-7200W 16 1 21600 2 7200
+Sparse r k N W N-7200W 16 1 14397 2 -3
+Sparse r k N W N-7200W 16 1 14400 2 0
+Sparse r k N W N-7200W 16 1 14403 2 3
+Sparse r k N W N-7200W 17 2 43200 5 7200
+Sparse r k N W N-7200W 17 2 35997 5 -3
+Sparse r k N W N-7200W 17 2 36000 5 0
+Sparse r k N W N-7200W 17 2 36003 5 3
+Sparse r k N W N-7200W 37 5 108000 14 7200
+Sparse r k N W N-7200W 37 5 100797 14 -3
+Sparse r k N W N-7200W 37 5 100800 14 0
+Sparse r k N W N-7200W 37 5 100803 14 3
+Sparse r k N W N-7200W 121 7 151200 20 7200
+Sparse r k N W N-7200W 121 7 143997 20 -3
+Sparse r k N W N-7200W 121 7 144000 20 0
+Sparse r k N W N-7200W 121 7 144003 20 3

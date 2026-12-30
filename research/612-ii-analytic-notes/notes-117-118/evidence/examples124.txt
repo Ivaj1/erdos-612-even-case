@@ -1,0 +1,25 @@
+r,t,period,cap,phase,distances,bills,total 10 10 101 5 3 [19, 16] [-1, 0] -1
+r,t,period,cap,phase,distances,bills,total 10 10 101 5 10 [19, 16] [0, -1] -1
+r,t,period,cap,phase,distances,bills,total 11 10 110 5 3 [22, 16] [-1, 0] -1
+r,t,period,cap,phase,distances,bills,total 11 10 110 5 10 [22, 16] [0, -1] -1
+r,t,period,cap,phase,distances,bills,total 12 10 122 5 3 [16, 28] [0, 0] 0
+r,t,period,cap,phase,distances,bills,total 12 10 122 5 10 [16, 28] [0, 0] 0
+r,t,period,cap,phase,distances,bills,total 13 10 192 5 3 [28, 28, 28] [0, 0, -1] -1
+r,t,period,cap,phase,distances,bills,total 13 10 192 5 10 [28, 28, 28] [-1, 0, 0] -1
+r,t,period,cap,phase,distances,bills,total 14 10 143 5 3 [25, 28] [0, -1] -1
+r,t,period,cap,phase,distances,bills,total 14 10 143 5 10 [25, 28] [-1, 0] -1
+r,t,period,cap,phase,distances,bills,total 15 10 149 5 3 [34, 28] [0, -1] -1
+r,t,period,cap,phase,distances,bills,total 15 10 149 5 10 [34, 28] [-1, 0] -1
+r,t,period,cap,phase,distances,bills,total 16 10 79 5 3 [31] [-1] -1
+r,t,period,cap,phase,distances,bills,total 16 10 79 5 10 [31] [-1] -1
+CI paths,phase,slacks 3 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+CI paths,phase,slacks 10 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+r,t,period,cap,phase,distances,bills,total 30 9 11 29 0 [4, 7] [-1, 5779] 5778
+Nine. Word, exact numerators and denominators [1602, 1602, 733, 29, 40, 736, 40, 29, 733, 1602, 1602] [(3, 7, -5964, 4956), (7, 14, 28641732, 4956)]
+r,t,period,cap,phase,distances,bills,total 30 9 11 24 0 [4, 7] [2, 5786] 5788
+Nine. Word, exact numerators and denominators [1602, 1602, 743, 24, 35, 746, 35, 24, 743, 1602, 1602] [(3, 7, 8496, 4956), (7, 14, 28676832, 4956)]
+r,t,period,cap,phase,distances,bills,total 100 9 11 99 0 [4, 7] [-1, 19499] 19498
+Nine. Word, exact numerators and denominators [5382, 5382, 2483, 99, 110, 2486, 110, 99, 2483, 5382, 5382] [(3, 7, -19404, 16716), (7, 14, 325947972, 16716)]
+r,t,period,cap,phase,distances,bills,total 100 9 11 94 0 [4, 7] [1, 19507] 19508
+Nine. Word, exact numerators and denominators [5382, 5382, 2493, 94, 105, 2496, 105, 94, 2493, 5382, 5382] [(3, 7, 28656, 16716), (7, 14, 326067072, 16716)]
+Contact, price, gap and phase checks passed.

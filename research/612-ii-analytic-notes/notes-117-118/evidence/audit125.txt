@@ -1,0 +1,92 @@
+@E612.Canopy.tilt : ∀ {a v h g r z p q b : Int},
+  16 ≤ r →
+    h ≤ r + 3 →
+      10 ≤ g →
+        E612.Ivy.Pair (2 * r - 1) 13 a b h g p q →
+          1 ≤ v →
+            0 ≤ z →
+              a + v - q = z →
+                E612.Ivy.phi z g - E612.Ivy.phi a h + (r - 4) * (1 + h - g) ≤ E612.Canopy.weight r * (q - 13)
+@E612.Canopy.bulk : ∀ {lev : Nat → Int} {r : Int} {n m : Nat} {w : Nat → E612.Large.Pt},
+  E612.Canopy.Track r w lev →
+    E612.Ivy.long w (r - 6) n (m + 3) →
+      n + 2 ≤ m →
+        E612.Canopy.bal r w lev n + E612.Canopy.weight r * ((w (n + 2)).u + (w (m + 1)).u + (w (m + 3)).u + 16) ≤
+          E612.Canopy.bal r w lev (m + 3)
+@E612.Canopy.jumpBig : ∀ {lev : Nat → Int} {r b : Int} {n m : Nat} {w : Nat → E612.Large.Pt},
+  E612.Canopy.Track r w lev →
+    E612.Ivy.long w (r - 6) n (m + 3) → n + 2 ≤ m → E612.Canopy.passes r w lev b n → E612.Canopy.ready r w lev b (m + 3)
+@E612.Canopy.journey : ∀ {M : Int} {lev : Nat → Int} {V0 W0 r z b : Int} {n l : Nat} {w : Nat → E612.Large.Pt},
+  E612.Canopy.Track r w lev →
+    E612.Ivy.Ledger w lev M (r - 6) V0 W0 n l z → E612.Canopy.ready r w lev b n → E612.Canopy.passes r w lev b l
+@E612.Canopy.sumValue : ∀ {a : E612.HalfCore.Seq} {r : Int} {n : Nat} {w : Nat → E612.Large.Pt},
+  E612.Canopy.Track r w (E612.Canopy.chart r a) →
+    E612.HalfCore.per n a → (∀ (i : Nat), (w i).a = a i) → 0 ≤ E612.Canopy.income r a n
+@E612.Canopy.gain : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      E612.Canopy.rate r * ↑n ≤
+        3 * E612.Canopy.weight r * (E612.HalfCore.total a 0 n - 9 * r * ↑n) +
+          60 * E612.Canopy.weight r * E612.HalfCore.total (E612.Canopy.blank r a) 0 n
+@E612.Canopy.density : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      ↑n ≤ 360 * (E612.HalfCore.total a 0 n - 9 * r * ↑n) + 7200 * E612.HalfCore.total (E612.Canopy.blank r a) 0 n
+@E612.Canopy.positive : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      7200 * E612.HalfCore.total (E612.Canopy.blank r a) 0 n ≤ ↑n → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Canopy.required : ∀ {r : Int},
+  16 ≤ r →
+    E612.Large.Counter r 9 →
+      ∃ n a u,
+        E612.Ivy.Input r 9 n a u ∧
+          E612.HalfCore.total a 0 n < 9 * r * ↑n ∧
+            ↑n + 360 * (9 * r * ↑n - E612.HalfCore.total a 0 n) ≤ 7200 * E612.HalfCore.total (E612.Canopy.blank r a) 0 n
+'E612.Canopy.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.valLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.markApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.byTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.byBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.jumpFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.flowMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.flowBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.jumpBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.journey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.blankPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.blankTick' depends on axioms: [propext]
+'E612.Canopy.chartStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.chartLaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.existTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.noMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.sumValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Canopy.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.inputWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.nineFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.twelveFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.splitAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,157 @@
+@E612.Ivy.transport : ∀ {T Q a v h g z p q b : Int},
+  E612.Ivy.Pair T Q a b h g p q →
+    1 ≤ v →
+      0 ≤ z →
+        a + v - q = z → E612.Ivy.phi z g - E612.Ivy.phi a h + E612.Ivy.lossAt h g ≤ 2 * E612.Ivy.coeff T Q * (q - Q)
+@E612.Ivy.edgeCost : ∀ {Q M : Int} {I J : E612.Ash.Node} {r t b c : Int},
+  E612.Ivy.Band r t Q M →
+    E612.Ash.edge r t I J b →
+      E612.Ivy.low M I → E612.Ivy.low M J → 2 * (E612.Ivy.cost r t Q M c I + E612.Ivy.cost r t Q M c J) ≤ b
+@E612.Ivy.stepCost : ∀ {Q M : Int} {I J : E612.Ash.Node} {r t b c : Int},
+  E612.Ivy.Band r t Q M →
+    E612.Ash.step r t I J b →
+      E612.Ivy.low M I → E612.Ivy.low M J → 2 * (E612.Ivy.cost r t Q M c I - E612.Ivy.cost r t Q M c J) ≤ b
+@E612.Ivy.needCost : ∀ {Q M : Int} {I J : E612.Ash.Node} {r t b c : Int},
+  E612.Ivy.Band r t Q M →
+    E612.Ash.need r t I J b →
+      E612.Ivy.low M I → E612.Ivy.low M J → b ≤ 2 * (E612.Ivy.cost r t Q M c I + E612.Ivy.cost r t Q M c J)
+@E612.Ivy.route : ∀ {Q M : Int} {lev : Nat → Int} {D0 U0 V0 W0 r t b : Int} {w : Nat → E612.Large.Pt},
+  E612.Ivy.Walk r t Q M D0 U0 V0 W0 w lev →
+    ∀ {n l : Nat},
+      E612.Ivy.Covered w D0 n l →
+        n ≤ l →
+          E612.Ivy.mark w D0 n →
+            E612.Ivy.mark w D0 l →
+              ¬E612.Ivy.mark w D0 (l + 1) → E612.Ivy.ready w lev M D0 V0 W0 b n → E612.Ivy.atLeast w lev M V0 W0 b l
+@E612.Ivy.jointBound : ∀ {Q M : Int} {lev : Nat → Int} {D0 U0 V0 W0 r t b : Int} {n l : Nat} {w : Nat → E612.Large.Pt},
+  E612.Ivy.Walk r t Q M D0 U0 V0 W0 w lev →
+    E612.Ivy.Ledger w lev M D0 V0 W0 n l b → E612.Ivy.useAt w lev M D0 V0 W0 n + b ≤ E612.Ivy.realAt w lev M V0 W0 l
+@E612.Ivy.oddAll : ∀ {s : Int} {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  1 ≤ s →
+    s + 1 ≤ r →
+      E612.Ivy.Input r (2 * s + 1) n a u → E612.Ivy.narrow a (r - 1) → (2 * s + 1) * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Ivy.evenAll : ∀ {s : Int} {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  1 ≤ s →
+    2 ≤ r →
+      3 * s - 1 ≤ 2 * r →
+        E612.Ivy.Input r (2 * s) n a u → E612.Ivy.narrow a s → 2 * s * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Ivy.debtLoop : ∀ {Q M : Int} {a u : E612.HalfCore.Seq} {D0 U0 V0 W0 r t : Int} {n : Nat},
+  E612.Ivy.Design r t Q M D0 U0 V0 W0 →
+    E612.Ivy.Input r t n a u →
+      E612.HalfCore.total a 0 n < t * r * ↑n →
+        (∃ i, a i ≤ D0) →
+          ∃ w i j,
+            (∀ (k : Nat), (w k).a = a k) ∧
+              E612.Ivy.Walk r t Q M D0 U0 V0 W0 w (E612.Ivy.Height a r t U0) ∧
+                E612.Ivy.long w D0 i j ∧
+                  ∀ (c : Int),
+                    ∃ b,
+                      E612.Ivy.Invoice w (E612.Ivy.Height a r t U0) M D0 V0 W0 (3 * U0) c i (i + n) b ∧
+                        b ≤ E612.HalfCore.total a 0 n - t * r * ↑n ∧ b < 0
+@E612.Ivy.cleanCharge : ∀ {a : E612.HalfCore.Seq} {c : Int} {m l : Nat} {w : Nat → E612.Large.Pt},
+  E612.Ivy.Walk 12 10 15 5 5 10304 11040 27 w (E612.Ivy.Height a 12 10 10304) →
+    (w m).a = 5 →
+      (w l).a = 5 →
+        5 < (w (l + 2)).a →
+          E612.Ivy.charge w (E612.Ivy.Height a 12 10 10304) 5 5 11040 27 (3 * 10304) (E612.Ivy.offset c) m l =
+            E612.HalfCore.total a 1 l - E612.HalfCore.total a 1 m - 120 * (↑l - ↑m) + E612.Ivy.phase c (w (l + 1)).a -
+              E612.Ivy.phase c (w (m + 1)).a
+@E612.Ivy.nineFour : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  16 ≤ r → E612.Ivy.Input r 9 n a u → E612.Ivy.frequent a (r - 6) → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Ivy.twelveFour : ∀ {a u : E612.HalfCore.Seq} {n : Nat},
+  E612.Ivy.Input 12 10 n a u → E612.Ivy.frequent a 5 → 120 * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Ivy.sqr' depends on axioms: [propext]
+'E612.Ivy.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.floorPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.antiH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.antiA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.atQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.ceilingLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.contactFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.floorBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.safeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.bandPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.edgeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.sameEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.stepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.needCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.amountLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.payThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.payOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.startTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.markApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.amtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.sum3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.amtThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.forward3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.sum2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.byTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.byBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.Covered.mono' does not depend on any axioms
+'E612.Ivy.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.useReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.jointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.firstSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.splitAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.inputWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.oddAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.evenAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.forNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.forTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.monotoneFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.roundLedger' does not depend on any axioms
+'E612.Ivy.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.debtLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.markPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.cleanCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.equalityPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.nineWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.jumpIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.bothSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.belowNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.belowTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.jumpNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.jumpTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.payFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.shortBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.inFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.nineFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.twelveFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.exactSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

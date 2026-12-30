@@ -1,0 +1,2 @@
+Periods 1..12, masks, admissible test words, four-covered (12,10) 8190 9846 1749
+No marks, repeated indices and disjoint-block pitfall checked.

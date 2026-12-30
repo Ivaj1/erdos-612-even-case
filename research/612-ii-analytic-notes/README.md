@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CXVI and an addendum
+# Erdős #612(ii) · Analytic notes I–CXVIII and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CXV–CXVI](notes-115-116/README.md) · [Reflection and transport](notes-115-116/notes/115-reflexion-y-transporte.md) · [Chains of shared reserves](notes-115-116/notes/116-cadenas-y-reparto-interior.md) · [Audit](notes-115-116/AUDIT.md)
+**Latest notes** · [CXVII–CXVIII](notes-117-118/README.md) · [Transport between marked layers](notes-117-118/notes/117-transporte-entre-marcas.md) · [Window density](notes-117-118/notes/118-densidad-de-ventanas.md) · [Audit and correction to two costs in CI](notes-117-118/AUDIT.md)
 
-**Previous notes** · [CXII–CXIV](notes-112-114/README.md) · [Transport radius](notes-112-114/notes/112-radio-de-transporte.md) · [Five negative families](notes-112-114/notes/113-dos-mitades.md) · [Strict alternation](notes-112-114/notes/114-alternancia-cerrada.md) · [Audit](notes-112-114/AUDIT.md)
+**Previous notes** · [CXV–CXVI](notes-115-116/README.md) · [Reflection and transport](notes-115-116/notes/115-reflexion-y-transporte.md) · [Chains of shared reserves](notes-115-116/notes/116-cadenas-y-reparto-interior.md) · [Audit](notes-115-116/AUDIT.md)
+
+**Earlier notes** · [CXII–CXIV](notes-112-114/README.md) · [Transport radius](notes-112-114/notes/112-radio-de-transporte.md) · [Five negative families](notes-112-114/notes/113-dos-mitades.md) · [Strict alternation](notes-112-114/notes/114-alternancia-cerrada.md) · [Audit](notes-112-114/AUDIT.md)
 
 **Earlier notes** · [CX–CXI](notes-110-111/README.md) · [Obstruction and simultaneous payments](notes-110-111/notes/110-obstruccion-y-pagos-paralelos.md) · [A 41-layer construction](notes-110-111/notes/111-cuatro-desde-32.md) · [Audit](notes-110-111/AUDIT.md)
 
@@ -180,9 +182,15 @@ For $r\ge2$ and $1\le t\le r$, [CXV](notes-115-116/notes/115-reflexion-y-transpo
 
 Each interior demand contributes at least two units after accounting for both boundaries. The explicit split leaves three possible types of violation. At $(12,10)$ two paths exhaust one reserve and fix six prices in any feasible budget. These results give no new uniform threshold or bound on the period. See [scope and reproduction](notes-115-116/README.md) and [audit](notes-115-116/AUDIT.md).
 
+## Notes CXVII–CXVIII
+
+[CXVII](notes-117-118/notes/117-transporte-entre-marcas.md) gives sufficient conditions on all sliding windows of an admissible cyclic word. At $(r,t)=(12,10)$ a width at most five in every four consecutive layers guarantees $\sum a_i\ge120N$. The [audit](notes-117-118/AUDIT.md) also gives the two corrected connecting costs in the exposition of CI, section 3.
+
+For $t=9$, $r\ge16$, write $E=\sum a_i-9rN$ and count in $W$ all cyclic starts of four consecutive widths strictly greater than $r-6$. [CXVIII](notes-117-118/notes/118-densidad-de-ventanas.md) proves $N\le360E+7200W$ for every admissible word of period $N>0$. Thus $7200W\le N$ suffices for nonnegative surplus. Individual gaps can have negative cost even with positive total surplus. A full analytic classification remains open. See [reproduction instructions](notes-117-118/README.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS) and [CXV–CXVI](notes-115-116/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS) and [CXVII–CXVIII](notes-117-118/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

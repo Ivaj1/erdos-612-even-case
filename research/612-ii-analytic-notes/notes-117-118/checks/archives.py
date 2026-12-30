@@ -1,0 +1,42 @@
+"""Optional provenance check for holders of both cumulative archives."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import sys
+from zipfile import ZipFile
+
+if not __debug__ or len(sys.argv) != 3:
+    raise SystemExit("Expected two archive paths, XI-CXVI then XI-CXVIII, with assertions enabled")
+
+
+def contents(raw):
+    with ZipFile(BytesIO(raw)) as z:
+        names = z.namelist()
+        assert len(names) == len(set(names)) and z.testzip() is None
+        records = z.read("SHA256SUMS").decode().splitlines()
+        members = {name: z.read(name) for name in names if name != "SHA256SUMS"}
+        assert len(records) == len(members)
+        assert set(records) == {sha256(v).hexdigest()+"  "+k for k,v in members.items()}
+        return members
+
+
+a, b = [Path(p).read_bytes() for p in sys.argv[1:]]
+assert sha256(a).hexdigest() == "51b91cce3acde8000efde0acf4f879a12897dd8bef3ead3cb3a2974519922b11"
+assert sha256(b).hexdigest() == "d8ef97cd05e256ae4b95c28c7b9976eaf1b9179d7cd54fc352f000e0bd689044"
+old, new = contents(a), contents(b)
+prior = set(old)-{"verify.py", "Erdos612-ii-XI-CXVI.md"}
+assert len(prior) == 108 and all(old[k] == new[k] for k in prior)
+print("Earlier manuscripts and ZIP files byte-identical", len(prior))
+files = set(new)-{"verify.py", "Erdos612-ii-XI-CXVIII.md"}
+archives = [k for k in files if k.endswith(".zip")]
+assert len(files) == 112 and len(archives) == 56
+for k in archives:
+    doc = k[:-4].removesuffix("-Lean")+".md"
+    assert doc in files and contents(new[k])[doc] == new[doc]
+for num, stem in [(124, "transporte-entre-marcas"), (125, "densidad-de-ventanas")]:
+    package = contents(new["Erdos612-ii-"+stem+"-Lean.zip"])
+    hashes = {sha256(v).hexdigest()+"  "+k for k,v in package.items() if not k.endswith(".md")}
+    pin = Path(__file__).with_name(f"inputs{num}.sha256")
+    assert hashes == set(pin.read_text().splitlines())
+    print(num, "pinned non-manuscript inputs", len(hashes))
+print("All 56 inner manifests, CRCs and manuscript copies match.")

@@ -1,0 +1,12 @@
+Cliff k r n W E bill-denominator bill-numerator 3 78 17 9 15164 13020 -14160
+Cliff k r n W E bill-denominator bill-numerator 4 104 20 12 20244 17388 -42384
+Cliff k r n W E bill-denominator bill-numerator 9 234 35 27 45644 39228 -358224
+Cliff k r n W E bill-denominator bill-numerator 20 520 68 60 101524 87276 -2078096
+Cliff k r n W E bill-denominator bill-numerator 41 1066 131 123 208204 179004 -9275216
+Cliff k r n W E bill-denominator bill-numerator 100 2600 308 300 507924 436716 -56984976
+Cliff k r n W E bill-denominator bill-numerator 201 5226 611 603 1021004 877884 -232773456
+Sparse r k n W E 16 1 21600 2 36001
+Sparse r k n W E 16 4 86400 11 144004
+Sparse r k n W E 30 2 43200 5 72002
+Sparse r k n W E 100 3 64800 8 108003
+Contact, deficit, density and equality controls passed.

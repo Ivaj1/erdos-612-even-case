@@ -1,0 +1,51 @@
+E612.WindowAudit.countEq : ∀ (r : Int) (a : E612.HalfCore.Seq) (n : Nat),
+  E612.WindowAudit.count (r - 6) a n = E612.HalfCore.total (E612.Canopy.blank r a) 0 n
+'E612.WindowAudit.countEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.allFour : ∀ {n : Nat} {D : Int} {a : E612.HalfCore.Seq},
+  E612.HalfCore.per n a → 0 < n → (∀ (i : Nat), i < n → E612.WindowAudit.emptyAt D a i = false) → E612.Ivy.frequent a D
+'E612.WindowAudit.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.nine : ∀ {n : Nat} {r : Int} {a u : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      ↑n ≤ 360 * (E612.HalfCore.total a 0 n - 9 * r * ↑n) + 7200 * E612.WindowAudit.count (r - 6) a n
+'E612.WindowAudit.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.unmarkedDebt : ∀ {n : Nat} {r : Int} {a u : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      E612.HalfCore.total a 0 n < 9 * r * ↑n →
+        ↑n + 360 * (9 * r * ↑n - E612.HalfCore.total a 0 n) ≤ 7200 * E612.WindowAudit.count (r - 6) a n ∧
+          ↑n < 7200 * E612.WindowAudit.count (r - 6) a n
+'E612.WindowAudit.unmarkedDebt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.ceiling : ∀ {n : Nat} {r : Int} {a u : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      E612.WindowAudit.count (r - 6) a n = 0 →
+        (↑n + 359) / 360 ≤ E612.HalfCore.total a 0 n - 9 * r * ↑n ∧ 9 * r * ↑n < E612.HalfCore.total a 0 n
+'E612.WindowAudit.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.threshold : ∀ {n : Nat} {r : Int} {a u : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n a u → 7200 * E612.WindowAudit.count (r - 6) a n ≤ ↑n → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.WindowAudit.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.twelve : ∀ {n : Nat} {a u : E612.HalfCore.Seq},
+  E612.Ivy.Input 12 10 n a u →
+    E612.HalfCore.total a 0 n < 120 * ↑n → ∃ i, i < n ∧ 6 ≤ a i ∧ 6 ≤ a (i + 1) ∧ 6 ≤ a (i + 2) ∧ 6 ≤ a (i + 3)
+'E612.WindowAudit.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.WindowAudit.cliffSigns : ∀ {r : Int} (k : Int),
+  5 ≤ k →
+    r = 26 * k →
+      115 * r + 121 * k + 39 ≤ 120 * r ∧
+        E612.Canopy.weight r * (-4 * k - 8) + 40 * (24 * r + 10 - 22 * k) < E612.Canopy.weight r * (-4 * k + 10) ∧
+          E612.Canopy.weight r * (-4 * k + 10) < 0 ∧ 0 < 196 * r - 76 - 16 * k
+'E612.WindowAudit.cliffSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.WindowAudit.sampleInput : E612.Ivy.Input 30 9 11 E612.WindowAudit.sample E612.WindowAudit.excess
+'E612.WindowAudit.sampleInput' depends on axioms: [propext, Classical.choice]
+E612.WindowAudit.sampleGap : E612.Ivy.long E612.WindowAudit.word 29 3 7
+'E612.WindowAudit.sampleGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.WindowAudit.sampleSigns : E612.HalfCore.total E612.WindowAudit.sample 0 11 - 270 * 11 = 5778 ∧
+  E612.Ivy.billGap E612.WindowAudit.word (E612.Ivy.Height E612.WindowAudit.sample 30 9 1652) 34 29 1652 2 3 7 = -5964 ∧
+    E612.Ivy.charge E612.WindowAudit.word (E612.Ivy.Height E612.WindowAudit.sample 30 9 1652) 34 29 1652 2 4956 0 3 7 =
+        -1 ∧
+      E612.Ivy.charge E612.WindowAudit.word (E612.Ivy.Height E612.WindowAudit.sample 30 9 1652) 34 29 1652 2 4956 0 7
+          14 =
+        5779
+'E612.WindowAudit.sampleSigns' depends on axioms: [propext, Classical.choice]
