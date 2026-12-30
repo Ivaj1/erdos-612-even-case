@@ -1,0 +1,10 @@
+r 10 demands 1 (pool, drift, twice proposed cost) [(2, -12, 10), (2, -12, 10)]
+r 11 demands 0 (pool, drift, twice proposed cost) [(-3, -9, 0), (-3, -9, 0)]
+r 12 demands 0 (pool, drift, twice proposed cost) [(0, -9, 0), (0, -9, 0)]
+r 13 demands 2 (pool, drift, twice proposed cost) [(9, -18, 22), (9, -17, 22), (-2, -8, 0)]
+r 14 demands 1 (pool, drift, twice proposed cost) [(3, -14, 12), (3, -14, 12)]
+r 15 demands 2 (pool, drift, twice proposed cost) [(12, -20, 21), (3, -14, 21)]
+r 16 demands 1 (pool, drift, twice proposed cost) [(2, -5, 10), (2, -5, 10)]
+symmetric allocation 16 9 lower q 11 new cost 1 former cost 7, pool 6
+symmetric allocation 12 10 lower q 12 new cost 1 former cost 7, pool 6
+Checks complete.

@@ -1,0 +1,24 @@
+@E612.ChainAudit.pathTrail : ∀ {r t z d : Int} {I J : E612.Ash.Node},
+  E612.Oak.Path r t I J z d → E612.Ash.Trail r t I J (2 * z)
+'E612.ChainAudit.pathTrail' depends on axioms: [propext]
+@E612.ChainAudit.poolOf : ∀ {r t z d : Int} {I J : E612.Ash.Node},
+  E612.Oak.reservoir r t I J z d → E612.Ash.pool r t I J z
+'E612.ChainAudit.poolOf' depends on axioms: [propext]
+@E612.ChainAudit.seriesOf : ∀ {r t z d n : Int} {I J : E612.Ash.Node},
+  E612.Oak.Account r t I J z d n → E612.Oak.Series r t I J z
+'E612.ChainAudit.seriesOf' depends on axioms: [propext]
+@E612.ChainAudit.deficit : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → t ≤ r → (E612.Large.Counter r t ↔ ∃ I J z d n, E612.Oak.Account r t I J z d n ∧ z < 0 ∧ d + n ≤ t - 2)
+'E612.ChainAudit.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.ChainAudit.splitSeries : ∀ {r t : Int},
+  2 ≤ r → 1 ≤ t → t ≤ r → (E612.Oak.balanced r t ↔ ∃ H, E612.Oak.divide r t H)
+'E612.ChainAudit.splitSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.ChainAudit.driftOf : ∀ {r t z d : Int} {I J : E612.Ash.Node},
+  E612.Ash.pool r t I J z → z = E612.Oak.mass r t I + E612.Oak.mass r t J + 2 * d → E612.Oak.reservoir r t I J z d
+'E612.ChainAudit.driftOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.ChainAudit.eleven : E612.Oak.Account 11 10 E612.Ash.L11I E612.Ash.R11I (-3) (-9) 0
+'E612.ChainAudit.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.ChainAudit.twelve : E612.Oak.Account 12 10 E612.Ash.L12I E612.Ash.R12I 0 (-9) 0
+'E612.ChainAudit.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.ChainAudit.sixteen : E612.Oak.Account 16 10 E612.Ash.R16I E612.Ash.R16I (-6) (-10) 1
+'E612.ChainAudit.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

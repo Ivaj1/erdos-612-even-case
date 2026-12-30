@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CXIV and an addendum
+# Erdős #612(ii) · Analytic notes I–CXVI and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CXII–CXIV](notes-112-114/README.md) · [Transport radius](notes-112-114/notes/112-radio-de-transporte.md) · [Five negative families](notes-112-114/notes/113-dos-mitades.md) · [Strict alternation](notes-112-114/notes/114-alternancia-cerrada.md) · [Audit](notes-112-114/AUDIT.md)
+**Latest notes** · [CXV–CXVI](notes-115-116/README.md) · [Reflection and transport](notes-115-116/notes/115-reflexion-y-transporte.md) · [Chains of shared reserves](notes-115-116/notes/116-cadenas-y-reparto-interior.md) · [Audit](notes-115-116/AUDIT.md)
 
-**Previous notes** · [CX–CXI](notes-110-111/README.md) · [Obstruction and simultaneous payments](notes-110-111/notes/110-obstruccion-y-pagos-paralelos.md) · [A 41-layer construction](notes-110-111/notes/111-cuatro-desde-32.md) · [Audit](notes-110-111/AUDIT.md)
+**Previous notes** · [CXII–CXIV](notes-112-114/README.md) · [Transport radius](notes-112-114/notes/112-radio-de-transporte.md) · [Five negative families](notes-112-114/notes/113-dos-mitades.md) · [Strict alternation](notes-112-114/notes/114-alternancia-cerrada.md) · [Audit](notes-112-114/AUDIT.md)
+
+**Earlier notes** · [CX–CXI](notes-110-111/README.md) · [Obstruction and simultaneous payments](notes-110-111/notes/110-obstruccion-y-pagos-paralelos.md) · [A 41-layer construction](notes-110-111/notes/111-cuatro-desde-32.md) · [Audit](notes-110-111/AUDIT.md)
 
 **Earlier notes** · [CVIII–CIX](notes-108-109/README.md) · [Three hybrid proofs](notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md) · [Optimal allocation between neighbours](notes-108-109/notes/109-reparto-optimo-en-dos-pasos.md) · [Audit](notes-108-109/AUDIT.md)
 
@@ -172,9 +174,15 @@ For $t=9$ each open alternating component with positive loss at one level has at
 
 [CXII](notes-112-114/notes/112-radio-de-transporte.md) gives an equivalent interval transport test for $1\le t\le\min(r,21)$ with a radius linear in $r$. Interval lengths remain unrestricted. At $t=9$, [CXIV](notes-112-114/notes/114-alternancia-cerrada.md) exhibits a strictly alternating cycle with positive width surplus requiring distance greater than $6k$ for $k\ge1$ and $r\ge2035k+23$. It also bounds the oscillation required of a correcting price. The six-layer identity yields a sufficient condition given a common price. Its existence remains open. See [scope and reproduction](notes-112-114/README.md) and [checks](notes-112-114/AUDIT.md).
 
+## Notes CXV–CXVI
+
+For $r\ge2$ and $1\le t\le r$, [CXV](notes-115-116/notes/115-reflexion-y-transporte.md) reduces the absence of a deficient cyclic word to simultaneous capacity tests. [CXVI](notes-115-116/notes/116-cadenas-y-reparto-interior.md) removes the individual limits. Every finite chain of shared funds must cover its intervening demands, including chains with repetitions and the single-fund case. This condition is also sufficient. Equivalently there must be a common half-integer split for each oriented interior pair across all its continuations.
+
+Each interior demand contributes at least two units after accounting for both boundaries. The explicit split leaves three possible types of violation. At $(12,10)$ two paths exhaust one reserve and fix six prices in any feasible budget. These results give no new uniform threshold or bound on the period. See [scope and reproduction](notes-115-116/README.md) and [audit](notes-115-116/AUDIT.md).
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS) and [CXII–CXIV](notes-112-114/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS) and [CXV–CXVI](notes-115-116/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

@@ -1,0 +1,17 @@
+r 10 t 10 period 101 deficit 1 demands 1 pools [2, 2]
+r 11 t 10 period 110 deficit 1 demands 0 pools [-3, -3]
+r 12 t 10 period 122 deficit 0 demands 0 pools [0, 0]
+r 13 t 10 period 192 deficit 1 demands 2 pools [9, 9, -2]
+r 14 t 10 period 143 deficit 1 demands 1 pools [3, 3]
+r 15 t 10 period 149 deficit 1 demands 2 pools [12, 3]
+r 16 t 10 period 79 deficit 1 demands 1 pools [2, 2]
+mixed trails 11 [(27, -86, -10), (27, -79, -3)] shared -3
+mixed trails 12 [(30, -85, -1), (30, -96, -9)] shared 0
+mixed trails 16 [(38, -112, -8), (0, 0, 0)] shared 2
+CXIV 430 t 9 period 12 surplus 58
+CXIV 2058 t 9 period 36 surplus 154
+CXIV 8163 t 9 period 126 surplus 514
+CXIV 40723 t 9 period 606 surplus 2434
+rejected allocation 16 9 share 7, supply 6
+rejected allocation 12 10 share 7, supply 6
+All exact checks passed.

@@ -1,0 +1,216 @@
+@E612.Ash.alternative : ∀ {r t : Int} {A B X Y Z : E612.Large.Pt},
+  2 ≤ r →
+    t ≤ r →
+      E612.Large.Check r t A X Y →
+        E612.Large.Check r t X Y Z → E612.Large.Check r t Y Z B → E612.Ash.fits r t Y X ∨ E612.Ash.fits r t Y Z
+@E612.Ash.double : ∀ {r t : Int} {A B X Y : E612.Large.Pt} {xs : List E612.Large.Pt},
+  E612.Large.Scan r t A X xs Y B →
+    xs ≠ [] →
+      E612.Ash.fits r t A X →
+        E612.Ash.fits r t B Y →
+          ∃ P Q zs,
+            zs ≠ [] ∧
+              E612.Large.Scan r t P Q zs P Q ∧
+                E612.Quoin.fee r t zs = E612.Ash.toll r t A xs B ∧ zs.length = 2 * (xs.length + 1)
+@E612.Ash.test : ∀ {r t : Int},
+  E612.Quoin.Range r t → (¬E612.Large.Counter r t ↔ ∀ (n : Nat) (b : Int), E612.Ash.Block r t (6 * (n + 1)) b → 0 ≤ b)
+@E612.Ash.crossing : ∀ {r t : Int} {A B L R X Y Z : E612.Large.Pt} {s e : List Int},
+  2 ≤ r →
+    t ≤ r →
+      E612.Ash.Least r t (s ++ e) →
+        E612.Ash.Net r t A X L Y s →
+          E612.Ash.Net r t Y R Z B e →
+            E612.Large.Check r t L Y R →
+              E612.Ash.fits r t A X →
+                E612.Ash.fits r t B Z →
+                  E612.Ash.fits r t Y L ∧ ¬E612.Ash.fits r t Y R ∧ 0 ≤ s.sum ∧ e.sum ≤ (s ++ e).sum ∨
+                    E612.Ash.fits r t Y R ∧ ¬E612.Ash.fits r t Y L ∧ 0 ≤ e.sum ∧ s.sum ≤ (s ++ e).sum
+@E612.Ash.dropPoint : ∀ {r t : Int} {s : List Int},
+  2 ≤ r →
+    t ≤ r →
+      E612.Ash.Least r t s → ∃ l p u, s = l ++ u :: p ∧ 0 ≤ l.sum ∧ 0 ≤ p.sum ∧ 2 - 2 * t ≤ u ∧ u ≤ s.sum ∧ s.sum < 0
+@E612.Ash.symmetric : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    t ≤ r →
+      E612.Large.Counter r t →
+        ∃ A X n xs,
+          1 ≤ n ∧
+            xs.length = 6 * n ∧
+              E612.Large.Scan r t A X xs A X ∧ 2 - 2 * t ≤ E612.Quoin.fee r t xs ∧ E612.Quoin.fee r t xs < 0
+@E612.Ash.signedCriterion : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    t ≤ r → (¬E612.Large.Counter r t ↔ ∃ P, E612.Ash.valid r t P ∧ E612.Ash.regular r t P ∧ E612.Ash.signed r t P)
+@E612.Ash.both : ∀ {r t : Int} {A B X Y : E612.Large.Pt},
+  2 ≤ r →
+    E612.Large.Check r t A X Y →
+      E612.Large.Check r t X Y B → E612.Ash.fits r t A X → E612.Ash.fits r t B Y → 0 ≤ X.u + Y.u - 2 * t
+@E612.Ash.globalRule : ∀ {r t : Int},
+  E612.Quoin.Range r t → t ≤ r → (¬E612.Large.Counter r t ↔ ∃ G, E612.Ash.Routing r t G)
+@E612.Ash.flanks : ∀ {r t : Int} {A B X Y U V : E612.Large.Pt},
+  2 ≤ r →
+    4 * t - 4 ≤ 3 * r →
+      E612.Large.Check r t A X Y →
+        E612.Large.Check r t X Y B →
+          E612.Large.Check r t X A U →
+            E612.Large.Check r t Y B V →
+              X.u + Y.u < 2 * t → ¬E612.Ash.fits r t A X → ¬E612.Ash.fits r t B Y → 2 * t ≤ A.u + B.u
+@E612.Ash.start : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    4 * t - 4 ≤ 3 * r →
+      (∀ (I : E612.Ash.Node), E612.Ash.safe r t I → 0 ≤ E612.Ash.initial r t I ∧ E612.Ash.initial r t I ≤ 4 * t - 4) ∧
+        (∀ (I : E612.Ash.Node), (¬∃ J b, E612.Ash.need r t I J b) → E612.Ash.initial r t I = 0) ∧
+          ∀ (I J : E612.Ash.Node) (b : Int),
+            E612.Ash.need r t I J b → b ≤ E612.Ash.initial r t I + E612.Ash.initial r t J
+@E612.Ash.transport : ∀ {r t : Int}, E612.Quoin.Range r t → t ≤ r → (¬E612.Large.Counter r t ↔ E612.Ash.Clear r t)
+E612.Ash.first : ¬E612.Ash.tests 16 9 (E612.Ash.initial 16 9)
+E612.Ash.second : ¬E612.Ash.tests 12 10 (E612.Ash.initial 12 10)
+@E612.Ash.pinned : ∀ {F : E612.Ash.Fund},
+  E612.Ash.Budget 12 10 F →
+    F E612.Ash.L12I = 0 ∧
+      F E612.Ash.R12I = 0 ∧ F E612.Ash.L12J = 170 ∧ F E612.Ash.R12J = 192 ∧ F E612.Ash.L12K = 2 ∧ F E612.Ash.R12K = 18
+E612.Ash.elevenFails : E612.Large.Counter 11 10
+E612.Ash.sixteenFails : E612.Large.Counter 16 10
+'E612.Ash.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.feeBack' depends on axioms: [propext]
+'E612.Ash.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.sixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.neq' depends on axioms: [propext]
+'E612.Ash.front' does not depend on any axioms
+'E612.Ash.rear' does not depend on any axioms
+'E612.Ash.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.split' depends on axioms: [propext]
+'E612.Ash.beginBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.finishBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.dropPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.on' does not depend on any axioms
+'E612.Ash.leCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.capOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.pave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.signedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.supplyOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.needOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.stepOk' does not depend on any axioms
+'E612.Ash.fund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.ends' does not depend on any axioms
+'E612.Ash.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.globalRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.widthSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.flanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.flankPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.shareMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.compelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.merge' depends on axioms: [propext]
+'E612.Ash.voidFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startL11' does not depend on any axioms
+'E612.Ash.viaL11I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineL11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startR11' does not depend on any axioms
+'E612.Ash.viaR11I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineR11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.total11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startL12' does not depend on any axioms
+'E612.Ash.viaL12I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.viaL12J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineL12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startR12' does not depend on any axioms
+'E612.Ash.viaR12I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.viaR12J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineR12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.total12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startL16' does not depend on any axioms
+'E612.Ash.viaL16I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineL16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.startR16' does not depend on any axioms
+'E612.Ash.viaR16I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lineR16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.total16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.lossEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.tieTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.restSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.dueSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.elevenFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.sixteenFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

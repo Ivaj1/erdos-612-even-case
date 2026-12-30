@@ -1,0 +1,127 @@
+@E612.Oak.joint : ∀ {I J : E612.Ash.Node} {r t x y z : Int},
+  E612.Oak.Law r t → E612.Oak.Due r t I x → E612.Oak.Due r t J y → E612.Ash.pool r t I J z → x + y ≤ z
+@E612.Oak.equivalence : ∀ {r t : Int}, E612.Quoin.Range r t → t ≤ r → (¬E612.Large.Counter r t ↔ E612.Oak.Law r t)
+@E612.Oak.exactSeries : ∀ {r t : Int}, E612.Quoin.Range r t → t ≤ r → (¬E612.Large.Counter r t ↔ E612.Oak.balanced r t)
+@E612.Oak.firstNine : ∀ {r : Int},
+  16 ≤ r →
+    (¬E612.Large.Counter r 9 ↔
+      ∀ (I J : E612.Ash.Node) (x z : Int), E612.Oak.Due r 9 I x → E612.Ash.pool r 9 I J z → z ≤ 15 → x ≤ z)
+E612.Oak.inTwelve : ¬E612.Large.Counter 12 10 ↔
+  ∀ (I J : E612.Ash.Node) (x z : Int), E612.Oak.Due 12 10 I x → E612.Ash.pool 12 10 I J z → z ≤ 17 → x ≤ z
+@E612.Oak.division : ∀ {r t : Int},
+  E612.Quoin.Range r t → t ≤ r → (¬E612.Large.Counter r t ↔ ∃ H, E612.Oak.divide r t H)
+@E612.Oak.stronger : ∀ {r t : Int} {A B X Y U V : E612.Large.Pt},
+  2 ≤ r →
+    t ≤ r →
+      E612.Large.Check r t A X Y →
+        E612.Large.Check r t X Y B →
+          E612.Large.Check r t X A U →
+            E612.Large.Check r t Y B V →
+              X.u + Y.u < 2 * t → ¬E612.Ash.fits r t A X → ¬E612.Ash.fits r t B Y → 2 * t < A.u + B.u
+@E612.Oak.gain : ∀ {I J : E612.Ash.Node} {r t b : Int},
+  E612.Quoin.Range r t → t ≤ r → E612.Ash.need r t I J (2 * b) → b + 2 ≤ E612.Oak.mass r t I + E612.Oak.mass r t J
+@E612.Oak.total : ∀ {I J : E612.Ash.Node} {r t z d b : Int},
+  E612.Quoin.Range r t →
+    t ≤ r → E612.Oak.Account r t I J z d b → E612.Oak.mass r t I + E612.Oak.mass r t J + 2 * (d + b) ≤ z
+@E612.Oak.obstruction : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    t ≤ r →
+      E612.Large.Counter r t →
+        ∃ I J z d b,
+          E612.Oak.Account r t I J z d b ∧
+            z < 0 ∧ E612.Oak.mass r t I + E612.Oak.mass r t J + 2 * (d + b) ≤ z ∧ d + b ≤ t - 2
+@E612.Oak.allocated : ∀ {I : E612.Ash.Node} {r t : Int} {P : E612.Oak.Face},
+  E612.Quoin.Range r t →
+    t ≤ r →
+      E612.Oak.port r t P I →
+        0 ≤ E612.Oak.part r t P ∧
+          E612.Oak.part r t P + E612.Oak.part r t (E612.Oak.rev P) = 2 * E612.Oak.loss t P ∧
+            (0 < E612.Oak.part r t P → E612.Oak.part r t P + 2 ≤ 2 * E612.Oak.mass r t I)
+@E612.Oak.remains : ∀ {r t : Int},
+  E612.Quoin.Range r t →
+    t ≤ r →
+      E612.Large.Counter r t →
+        ∃ P Q I J z d,
+          E612.Oak.port r t P I ∧
+            E612.Oak.port r t Q J ∧
+              E612.Oak.reservoir r t I J z d ∧
+                z < E612.Oak.loss t P + E612.Oak.loss t Q ∧
+                  2 * z < E612.Oak.part r t P + E612.Oak.part r t Q ∧
+                    (E612.Oak.part r t P = 0 ∧ E612.Oak.part r t Q = 0 ∧ z < 0 ∨
+                      0 < E612.Oak.part r t P ∧ 0 < E612.Oak.part r t Q ∧ d ≤ -2 ∨
+                        0 < E612.Oak.part r t P + E612.Oak.part r t Q ∧
+                          (E612.Oak.part r t P = 0 ∨ E612.Oak.part r t Q = 0) ∧ 2 * d < t - 2)
+'E612.Oak.embed' does not depend on any axioms
+'E612.Oak.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.sizeDue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.shortPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.smallLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.cat' depends on axioms: [propext]
+'E612.Oak.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.give' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.firstNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.inTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.stringCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.anchors' does not depend on any axioms
+'E612.Oak.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.exactSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.backFace' does not depend on any axioms
+'E612.Oak.revLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.reversePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.sizePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.transmit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.obtainOffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.maxOffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.choosePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.fromPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.paidBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.nineExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.twelveExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.strictEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.harmonicFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.extraMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.orderStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.witness' does not depend on any axioms
+'E612.Oak.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.liftPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.liftPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.liftSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.leastQok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.bothLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.allocated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.mixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.oneBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oak.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.sixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ash.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

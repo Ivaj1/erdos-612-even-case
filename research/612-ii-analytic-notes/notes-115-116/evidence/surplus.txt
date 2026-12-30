@@ -1,0 +1,3 @@
+Ranks and multipliers (2, 1) .. (7, 7) tuples 192231 unit debt 57633 negative raw 161284 sum exactly 2t+1 0
+Ranks and multipliers (12, 10) .. (12, 10) tuples 890009 unit debt 161766 negative raw 814518 sum exactly 2t+1 0
+Ranks and multipliers (16, 9) .. (16, 9) tuples 1032269 unit debt 206357 negative raw 965196 sum exactly 2t+1 0

@@ -1,0 +1,15 @@
+6c6cbfa436d86fc3aa1d2b0ab61bbac807db83d1fac08a44920678530ca6c4d0  ../../lean/Odd/Contacts.lean
+461ebfb245706192cb0b16b8114dd272cad7e499dbc18542ecd9f32596df902f  ../../lean/Odd/Eventual.lean
+25be08213daaefbd82172c6cd2a4f979f0b8da8edffb50123b9c8406cf9691d7  ../../lean/Odd/ScalarWord.lean
+a482f439a548472e818c109f3515c0ab4ec4e5d3702bd8d0f47b8e7d5e87ff83  notes-108-109/notes/108-precio-de-cinco-capas-y-fase-tres.md
+af60a935f1a16694d147ff8a52aa1621d93b1357c8eaa9086cac14f0c91e2e48  notes-112-114/notes/114-alternancia-cerrada.md
+9f645a6b79a9c1e41f88140bc9970f23f4cc1a0dd4c028ec56b82d2738a224ae  notes-21-103/notes/101-tres-precios-en-doce.md
+d580c243981710707a955da63feb37a779a9eeb7fb7f474beb07497300d63456  notes-21-103/notes/103-criterio-alternante.md
+53c835766130dc01af5d26a827bdeb9fa815a600551404dc67a23215f461266d  notes-21-103/src/S/SlateAt10.lean
+4a6d0d76aa35c861e12a0733be9e352e3397befdc37f308b7f7e976b1d8f05a4  notes-21-103/src/S/SlateAt11.lean
+5f4b8c80a08cbd0e9afa5dee94d026f457c6e60ad8031ce83b87bdf0f71caa1b  notes-21-103/src/S/SlateAt13.lean
+c6c4fc3f0f12eb648d469c70d55461dc97fed8364b744cdcdb4148471e7be0f3  notes-21-103/src/S/SlateAt14.lean
+b8a4935dbfe9eb709dccb0bf5968d169ced57fbe2c49d01e13c8f3a9a3dc4cfb  notes-21-103/src/S/SlateAt15.lean
+476c3aa4651c363ae9ffc7c74d3928f59784c38ec0312958eb1065dc30c7d828  notes-21-103/src/S/SlateAt16.lean
+8459bddffde0048bed32b879c635e6d0893b272efd843e12e0e9f10b3958b0dd  notes-21-103/src/S/SlateBuild.lean
+25e52aba7c74bf82a41f79cece78b015412b4950e796febe2639062477cc4200  notes-21-103/src/S/SlateTie.lean

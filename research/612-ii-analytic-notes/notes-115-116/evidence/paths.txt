@@ -1,0 +1,14 @@
+CI r=10 n=101 deficit=1 bills(index,loss,gain)=[(56, 10, 28)]
+CI r=11 n=110 deficit=1 bills(index,loss,gain)=[]
+routes 27 27 costs -10 -3 reserve 10, fund -3 drift -9
+CI r=12 n=122 deficit=0 bills(index,loss,gain)=[]
+L12 indices [0, 17, 30] forced prices if feasible [0, 85, 1]
+R12 indices [0, 19, 30] forced prices if feasible [0, 96, 9]
+routes 30 30 costs -1 -9 reserve 10, fund 0 drift -9
+CI r=13 n=192 deficit=1 bills(index,loss,gain)=[(10, 11, 32), (141, 11, 34)]
+CI r=14 n=143 deficit=1 bills(index,loss,gain)=[(83, 12, 32)]
+CI r=15 n=149 deficit=1 bills(index,loss,gain)=[(10, 12, 34), (86, 9, 28)]
+CI r=16 n=79 deficit=1 bills(index,loss,gain)=[(13, 10, 32)]
+routes 38 0 costs -8 0 reserve 10, fund 2 drift -5
+(16,9) symmetric bill 2, old request 7, new share 1
+(12,10) symmetric bill 2, old request 7, new share 1

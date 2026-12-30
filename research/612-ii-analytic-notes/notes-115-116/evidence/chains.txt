@@ -1,0 +1,3 @@
+Two vertices, t=3, at most two face pairs, 343 fund configurations.
+Half-integer division, shortest chains, load closure and joint bounds agree.
+Models 103243 {'balanced': 14356, 'one fund': 38227, 'short chain': 44860, 'repeat': 5800}
