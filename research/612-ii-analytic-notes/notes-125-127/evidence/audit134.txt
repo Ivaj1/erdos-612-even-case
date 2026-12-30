@@ -1,0 +1,122 @@
+@E612.Aspen.scalar : ∀ {r : Int}, 200 ≤ r → E612.Aspen.Scalar r
+@E612.Aspen.cross : ∀ {r L x y z R p q w : Int},
+  200 ≤ r →
+    E612.Myrtle.Gate r L x y z R p q w →
+      L ≤ x → R ≤ z → -E612.Aspen.Q r z R - E612.Aspen.Q r x L ≤ 450000000 * E612.Aspen.bill p q w
+@E612.Aspen.transfer : ∀ {r L x y z R p q w : Int},
+  200 ≤ r →
+    E612.Aspen.Scalar r →
+      E612.Myrtle.Gate r L x y z R p q w →
+        E612.Aspen.price r R z - E612.Aspen.price r x L ≤ 14850000000 * E612.Harbor.cost 8 r p q w
+@E612.Aspen.covered : ∀ {r : Int} {a u : E612.Harbor.Seq},
+  200 ≤ r → E612.Aspen.Scalar r → E612.Harbor.Word 8 r a u → E612.Harbor.Covered 8 r a u (E612.Aspen.value r)
+@E612.Aspen.byPairs : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    E612.Harbor.Word 8 r aa uu →
+      E612.HalfCore.per n aa → E612.HalfCore.per n uu → 8 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Aspen.eight : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), 1 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 8 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → 8 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+'E612.Aspen.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.extent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.exactAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.beneath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.reverseLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.extentLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.lossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.priceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.kink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.firstInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.rateRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.areaStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.areaZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.earned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.gain0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.gainMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.openCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.returnUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.fromScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.clipOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.keepOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.bothOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.trimOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.bandOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.sawCons' depends on axioms: [propext]
+'E612.Aspen.sawIns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.sawOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.ceilingOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.exactInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.sumOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.cell0' does not depend on any axioms
+'E612.Aspen.cell1' does not depend on any axioms
+'E612.Aspen.cell2' does not depend on any axioms
+'E612.Aspen.cell3' does not depend on any axioms
+'E612.Aspen.cell4' does not depend on any axioms
+'E612.Aspen.cell5' does not depend on any axioms
+'E612.Aspen.cell6' does not depend on any axioms
+'E612.Aspen.cell7' does not depend on any axioms
+'E612.Aspen.cell8' does not depend on any axioms
+'E612.Aspen.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.byPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rawLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rawSize' depends on axioms: [propext, Classical.choice, Quot.sound]

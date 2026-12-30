@@ -1,0 +1,4 @@
+Binary states and admissible directed comparisons 1023 103422
+Offset and separate-slope cost 23/7 46/7
+Coordinate examples and fractional normalizations 108 4617
+These unit tests do not check arbitrary paths or discharge the earlier band hypotheses.

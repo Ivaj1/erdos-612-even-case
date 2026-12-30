@@ -1,0 +1,64 @@
+@E612.HeightAudit.pairs : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  200 ≤ r →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        (∀ (i : Nat), 0 < a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 24 * r - 8 + u (i + 1)) →
+              (∀ (i : Nat), a i * u (i + 1) + a (i + 1) * u i ≤ 2 * r * u i * u (i + 1)) →
+                8 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.HeightAudit.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.HeightAudit.relaxed250 : ∀ {a u : E612.HalfCore.Seq} {r : Int} {n : Nat},
+  250 ≤ r →
+    E612.HalfCore.per n a →
+      E612.HalfCore.per n u →
+        (∀ (i : Nat), 0 < a i) →
+          (∀ (i : Nat), 0 < u i) →
+            (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 24 * r - 8 + u (i + 1)) →
+              (∀ (i : Nat), a i * u (i + 1) + a (i + 1) * u i ≤ 2 * r * u i * u (i + 1)) →
+                8 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.HeightAudit.relaxed250' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.equality : ∀ (r : Int) (n : Nat),
+  E612.HalfCore.total (fun x => 8 * r) 0 n = 8 * r * ↑n ∧
+    8 * r + 8 * r + 8 * r = 24 * r - 8 + 8 ∧ 8 * r * 8 + 8 * r * 8 = 2 * r * 8 * 8
+'E612.HeightAudit.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.trunc : ∀ (x v : Nat), ↑(x - v) = max 0 (↑x - ↑v)
+'E612.HeightAudit.trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.HeightAudit.convert : ∀ {R x y z p q w : Nat},
+  0 < y →
+    0 < q →
+      E612.HeightAudit.contact (2 * R) x y z p q w → ∃ k, E612.HalfCore.Contact (↑R) (↑x) (↑y) (↑z) (↑p) (↑q) (↑w) k
+'E612.HeightAudit.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.castSum : ∀ (v : Nat → Nat) (n : Nat),
+  ↑(E612.HeightAudit.sumNat v n) = E612.HalfCore.total (fun i => ↑(v i)) 0 n
+'E612.HeightAudit.castSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.HeightAudit.words : ∀ {n R : Nat} {v e : Nat → Nat},
+  200 ≤ R →
+    0 < n →
+      (∀ (i : Nat), v (i + n) = v i) →
+        (∀ (i : Nat), e (i + n) = e i) →
+          (∀ (i : Nat), 0 < v i) →
+            (∀ (i : Nat), 0 < e i) →
+              (∀ (i : Nat), v i + v (i + 1) + v (i + 2) = 8 * (3 * R - 1) + e (i + 1)) →
+                (∀ (i : Nat),
+                    E612.HeightAudit.contact (2 * R) (v i) (v (i + 1)) (v (i + 2)) (e i) (e (i + 1)) (e (i + 2))) →
+                  R * 8 * n ≤ E612.HeightAudit.sumNat v n
+'E612.HeightAudit.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.below200 : 8 * 150 * 9 < E612.HalfCore.total E612.Aspen.exampleA 0 9 ∧
+  E612.Aspen.price 150 (E612.Aspen.exampleA 6) (E612.Aspen.exampleA 5) -
+      E612.Aspen.price 150 (E612.Aspen.exampleA 3) (E612.Aspen.exampleA 2) >
+    14850000000 * E612.Harbor.cost 8 150 (E612.Aspen.exampleU 3) (E612.Aspen.exampleU 4) (E612.Aspen.exampleU 5)
+'E612.HeightAudit.below200' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.minmax : ∀ (A B : E612.Spruce.Rates) (h : Nat),
+  A h ≤ B h → E612.Spruce.value A B h = E612.Spruce.low (E612.HeightAudit.stop A B) h
+'E612.HeightAudit.minmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+E612.HeightAudit.alderSplit : ∀ (b : Int) (i j : Nat),
+  E612.Alder.climb b (i + j) = E612.Alder.climb (E612.Alder.climb b i) j
+'E612.HeightAudit.alderSplit' does not depend on any axioms
+E612.HeightAudit.alderClimb : E612.Alder.climb 0 47 = 180027
+'E612.HeightAudit.alderClimb' does not depend on any axioms
+E612.HeightAudit.aspenSplit : ∀ (b : Int) (i j : Nat),
+  E612.Aspen.climb b (i + j) = E612.Aspen.climb (E612.Aspen.climb b i) j
+'E612.HeightAudit.aspenSplit' does not depend on any axioms
+E612.HeightAudit.aspenClimb : E612.Aspen.climb 0 67 = 180903
+'E612.HeightAudit.aspenClimb' does not depend on any axioms

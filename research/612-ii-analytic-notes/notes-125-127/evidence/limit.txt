@@ -1,0 +1,9 @@
+Equality including periods 1 and 2, both thresholds and large ranks OK
+t=8 r=150, pieces, area, mass, excess over cost at least, surplus 18 47196273582 27138273582 643/22 22610
+CI controls, rank period surplus 10 101 -1
+CI controls, rank period surplus 11 110 -1
+CI controls, rank period surplus 12 122 0
+CI controls, rank period surplus 13 192 -1
+CI controls, rank period surplus 14 143 -1
+CI controls, rank period surplus 15 149 -1
+CI controls, rank period surplus 16 79 -1

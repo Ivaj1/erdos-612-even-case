@@ -1,0 +1,10 @@
+steps, minimum increase, final height, active strips: 67 432 180903 4954
+Two layer sums agree. Conservative outward rounding check:
+steps, minimum increase, final height, active strips: 67 429 180789 4975
+Separate t=10 control r N E 10 101 -1
+Separate t=10 control r N E 11 110 -1
+Separate t=10 control r N E 12 122 0
+Separate t=10 control r N E 13 192 -1
+Separate t=10 control r N E 14 143 -1
+Separate t=10 control r N E 15 149 -1
+Separate t=10 control r N E 16 79 -1

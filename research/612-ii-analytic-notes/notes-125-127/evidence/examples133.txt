@@ -1,0 +1,5 @@
+Abstract levels, ordered pairs, all bounds verified: 546 298116
+Sharp and old bound at scale 7: 7 14
+Exact partial-step normalization at rank 2000
+Exact partial-step normalization at rank 2001
+These examples do not establish a new rank bound.

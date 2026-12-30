@@ -1,0 +1,2 @@
+N E = 9 22610 arrival mass lower bound = 27138273582
+raw arrival lower bound, caps, violation lower bound: 2110422473053/225000000 205495/22 103003/11 643/22

@@ -1,0 +1,13 @@
+{
+  "HalfCore.lean": "notes-11-20/Erdos612-ii-circulacion-Lean.zip!HalfCore.lean",
+  "HarborAccounting.lean": "notes-21-103/src/H/HarborAccounting.lean",
+  "HarborBasic.lean": "notes-21-103/src/H/HarborBasic.lean",
+  "HarborCharge.lean": "notes-21-103/src/H/HarborCharge.lean",
+  "HarborCycle.lean": "notes-21-103/src/H/HarborCycle.lean",
+  "HarborHigh.lean": "notes-21-103/src/H/HarborHigh.lean",
+  "HarborLedger.lean": "notes-21-103/src/H/HarborLedger.lean",
+  "HarborModel.lean": "notes-21-103/src/H/HarborModel.lean",
+  "MyrtleSetup.lean": "notes-119-124/src/MyrtleSetup.lean",
+  "MyrtleSmall.lean": "notes-119-124/src/MyrtleSmall.lean",
+  "ThreeTools.lean": "notes-11-20/Erdos612-ii-tres-Lean.zip!ThreeTools.lean"
+}

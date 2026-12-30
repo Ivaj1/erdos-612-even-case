@@ -1,0 +1,44 @@
+E612.Aspen.obstacle :
+  E612.Harbor.mark 8 150 E612.Aspen.exampleA 2 ∧
+    E612.Harbor.mark 8 150 E612.Aspen.exampleA (2 + 3) ∧
+      643 * 14850000000 ≤
+        22 *
+          (E612.Aspen.price 150 (E612.Aspen.exampleA 6) (E612.Aspen.exampleA 5) -
+              E612.Aspen.price 150 (E612.Aspen.exampleA 3) (E612.Aspen.exampleA 2) -
+            14850000000 *
+              E612.Harbor.cost 8 150 (E612.Aspen.exampleU 3) (E612.Aspen.exampleU 4) (E612.Aspen.exampleU 5))
+E612.Aspen.whole :
+  E612.HalfCore.per 9 E612.Aspen.exampleA ∧
+    E612.HalfCore.per 9 E612.Aspen.exampleU ∧
+      (∀ (i : Nat), 1 ≤ E612.Aspen.exampleA i ∧ E612.Aspen.exampleA i ≤ 2 * (8 * (3 * 150 - 1))) ∧
+        (∀ (i : Nat), 0 < E612.Aspen.exampleU i) ∧
+          (∀ (i : Nat),
+              E612.Aspen.exampleA i + E612.Aspen.exampleA (i + 1) + E612.Aspen.exampleA (i + 2) =
+                8 * (3 * 150 - 1) + E612.Aspen.exampleU (i + 1)) ∧
+            E612.HalfCore.Checks 150 E612.Aspen.exampleA E612.Aspen.exampleU
+'E612.Aspen.piece0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.piece17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.surplus' depends on axioms: [propext, Classical.choice]
+'E612.Aspen.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Aspen.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
