@@ -1,0 +1,12 @@
+t, forms, minimum slope, minimum margin 12 52 12 14
+r, t, counts, bridges, length, critical pairs 57 12 [2, 1, 2, 2, 2, 1, 1, 2] 73 301 68
+r, t, counts, bridges, length, critical pairs 58 12 [2, 2, 3, 1, 2, 2, 0, 2] 73 307 68
+r, t, counts, bridges, length, critical pairs 103 12 [5, 1, 3, 5, 4, 3, 2, 2] 131 547 124
+r, t, counts, bridges, length, critical pairs 500 12 [28, 7, 14, 24, 22, 15, 10, 10] 623 2653 588
+r, t, counts, bridges, length, critical pairs 1000 12 [59, 11, 29, 49, 43, 33, 19, 19] 1245 5311 1176
+t, forms, minimum slope, minimum margin 14 52 15 22
+r, t, counts, bridges, length, critical pairs 58 14 [1, 4, 0, 3, 1, 1, 2, 0] 81 319 80
+r, t, counts, bridges, length, critical pairs 59 14 [1, 3, 1, 2, 2, 1, 1, 1] 83 325 82
+r, t, counts, bridges, length, critical pairs 103 14 [2, 5, 4, 4, 2, 2, 4, 0] 141 565 136
+r, t, counts, bridges, length, critical pairs 500 14 [13, 32, 15, 22, 10, 10, 12, 9] 669 2749 638
+r, t, counts, bridges, length, critical pairs 1000 14 [26, 67, 26, 46, 22, 17, 27, 17] 1337 5503 1274

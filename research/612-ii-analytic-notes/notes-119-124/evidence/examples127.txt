@@ -1,0 +1,22 @@
+r period E 10 101 -1
+r period E 11 110 -1
+r period E 12 122 0
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 122 3 [(16, 62, 284, -79, 8832, 0), (28, 102, 244, -51, -8832, 0)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 122 10 [(16, 62, 284, -79, 8832, 0), (28, 102, 244, -51, -8832, 0)]
+r period E 13 192 -1
+r period E 14 143 -1
+r period E 15 149 -1
+r period E 16 79 -1
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 10 3 [(7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 10 10 [(7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 11 3 [(4, 180, 180, 65, 2009280, 65), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 11 10 [(4, 180, 180, 65, 2009280, 65), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 12 3 [(5, 180, 180, 125, 3864000, 125), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 12 10 [(5, 180, 180, 125, 3864000, 125), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 13 3 [(6, 180, 180, 185, 5718720, 185), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 13 10 [(6, 180, 180, 185, 5718720, 185), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 14 3 [(7, 180, 180, 245, 7573440, 245), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 14 10 [(7, 180, 180, 245, 7573440, 245), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 15 3 [(8, 180, 180, 305, 9428160, 305), (7, 180, 180, 245, 7573440, 245)]
+Period, phase, nontrivial gaps (length, in, out, cost, raw, integer) 15 10 [(8, 180, 180, 305, 9428160, 305), (7, 180, 180, 245, 7573440, 245)]
+Contact, rank comparison, width, gap and phase checks passed.

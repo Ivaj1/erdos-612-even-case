@@ -1,0 +1,17 @@
+r k q W E previous new return 130 5 15 15 25324 -82256 395140 2360814620
+r k q W E previous new return 65 5 16 15 12579 -25076 63010 584105750
+r k q W E previous new return 260 10 15 30 50724 -456336 1104930 9476167230
+r k q W E previous new return 130 10 16 30 25234 -159976 29870 2352788290
+r k q W E previous new return 520 20 15 60 101524 -2078096 3476110 37970560850
+r k q W E previous new return 260 20 16 60 50544 -757376 -317210 9443958170
+r k q W E previous new return 1300 50 15 150 253924 -13932176 18202450 237563248910
+r k q W E previous new return 650 50 16 150 126474 -5170376 -3604850 59147906210
+r k q W E previous new return 2600 100 15 300 507924 -56984976 68122350 950582753010
+r k q W E previous new return 1300 100 16 300 253024 -21261376 -16572250 236755947610
+r k q W E previous new return 7826 301 15 903 1529004 -523883856 588861492 8614370115948
+r k q W E previous new return 3913 301 16 903 761755 -196132180 -163145470 2146026980470
+all blank r period W E 16 33 33 44
+all blank r period W E 25 33 33 44
+all blank r period W E 100 33 33 44
+all blank r period W E 500 33 33 44
+Contacts, broad turns, accounting and endpoints agree.

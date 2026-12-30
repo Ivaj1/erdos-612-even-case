@@ -1,0 +1,6 @@
+t, box vertices, forms, minimum slope and margin 12 128 52 12 14
+Boundary r, counts, links, period and critical edges 57 [2, 1, 2, 2, 2, 1, 1, 2] 73 301 68
+27 ranks, multipliers 1 2 7 101, including zero repetition counts where present.
+t, box vertices, forms, minimum slope and margin 14 128 52 15 22
+Boundary r, counts, links, period and critical edges 58 [1, 4, 0, 3, 1, 1, 2, 0] 81 319 80
+27 ranks, multipliers 1 2 7 101, including zero repetition counts where present.

@@ -1,0 +1,8 @@
+Earlier manuscripts and ZIP files byte-identical 112
+126 pinned non-manuscript inputs 100
+127 pinned non-manuscript inputs 96
+128 pinned non-manuscript inputs 50
+129 pinned non-manuscript inputs 122
+130 pinned non-manuscript inputs 35
+131 pinned non-manuscript inputs 28
+All 62 inner manifests, CRCs and manuscript copies match.

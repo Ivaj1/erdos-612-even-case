@@ -1,0 +1,14 @@
+q -> number, minimum slope slack {14: [10, 348], 15: [15, 0], 16: [14, 3], 17: [12, 2], 18: [9, 708], 19: [6, 1767], 20: [4, 3010], 21: [2, 4651], 22: [1, 6280]}
+r, length, E, doubles, failed, boundary, narrow, wide 320 7 0 0 [] 0 0 0
+r, length, E, doubles, failed, boundary, narrow, wide 320 9 55853 1 [(2, 12, 14, 1, '1757/6')] 138357659/9600 -1757/6 0
+r, length, E, doubles, failed, boundary, narrow, wide 320 9 53670 1 [] 1826782573/12000 0 186046/375
+r, length, E, doubles, failed, boundary, narrow, wide 500 7 0 0 [] 0 0 0
+r, length, E, doubles, failed, boundary, narrow, wide 500 9 87353 1 [(2, 12, 14, 1, '2747/6')] 472998719/15000 -2747/6 0
+r, length, E, doubles, failed, boundary, narrow, wide 500 9 83910 1 [] 1398249449/3750 0 290806/375
+r, length, E, doubles, failed, boundary, narrow, wide 2000 7 0 0 [] 0 0 0
+r, length, E, doubles, failed, boundary, narrow, wide 2000 9 349853 1 [(2, 12, 14, 1, '10997/6')] 25572494219/60000 -10997/6 0
+r, length, E, doubles, failed, boundary, narrow, wide 2000 9 335910 1 [] 89872327769/15000 0 1163806/375
+r, length, E, doubles, failed, boundary, narrow, wide 650 83 126924 25 [] 423860381/500 79909/50 9785929/500
+r, length, E, doubles, failed, boundary, narrow, wide 325 83 63199 25 [] 22618306/125 203566/125 1920728/125
+r, length, E, doubles, failed, boundary, narrow, wide 2080 248 406324 80 [] 5437526882/625 243321/50 259224211/1250
+r, length, E, doubles, failed, boundary, narrow, wide 1040 248 202404 80 [] 2329089107/1250 651871/125 207903183/1250

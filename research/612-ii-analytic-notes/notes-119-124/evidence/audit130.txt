@@ -1,0 +1,175 @@
+@E612.Myrtle.transfer : ∀ {r L x y z R p q w : Int},
+  E612.Myrtle.Step r L x y z R p q w →
+    E612.Myrtle.price r R z - E612.Myrtle.price r x L ≤ 277200000 * (r * (p + q + w - 24) + 8 - q)
+@E612.Myrtle.safe : ∀ {r : Int}, 200 ≤ r → E612.Harbor.limit 8 r (E612.Myrtle.value r)
+@E612.Myrtle.eight : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), 1 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 8 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → E612.Myrtle.openSide r aa uu → 8 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Myrtle.allWide : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), r - 5 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 8 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → 8 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Myrtle.noOne : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), 1 ≤ aa i) →
+            (∀ (i : Nat), 2 ≤ uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 8 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → 8 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Myrtle.obstruction : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), 1 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 8 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu →
+                  E612.HalfCore.total aa 0 n < 8 * r * ↑n →
+                    ∃ i, E612.Harbor.mark 8 r aa i ∧ E612.Harbor.mark 8 r aa (i + 3) ∧ E612.Myrtle.special r aa uu i
+@E612.Myrtle.lastTwo : ∀ {r L x y z R p q w : Int},
+  E612.Myrtle.Gate r L x y z R p q w → E612.Myrtle.arm r L x p q w → p + q = 22 ∨ p + q = 23
+@E612.Myrtle.debit : ∀ {r L x y z R p q w : Int},
+  E612.Myrtle.Gate r L x y z R p q w →
+    E612.Myrtle.arm r L x p q w →
+      E612.Myrtle.price r R z - E612.Myrtle.price r x L ≤ 277200000 * (E612.Harbor.cost 8 r p q w + r)
+@E612.Myrtle.earn : ∀ {r L x y z R p q w : Int},
+  E612.Myrtle.Gate r L x y z R p q w →
+    25 ≤ p + q + w →
+      E612.Myrtle.price r R z - E612.Myrtle.price r x L + max 0 (E612.Myrtle.extra r R z - E612.Myrtle.extra r x L) ≤
+        277200000 * E612.Harbor.cost 8 r p q w
+@E612.Myrtle.linear : ∀ {r L x y z R p q w : Int},
+  E612.Myrtle.Gate r L x y z R p q w → (9 * r + 5) * (R - z - (x - L)) ≤ 24 * E612.Harbor.cost 8 r p q w
+@E612.Myrtle.joint : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 8 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  ↑r * (↑r - 4) / 198 * E612.Myrtle.runs r a u n - ↑r * E612.Myrtle.units r a u n ≤
+                    (3 * ↑r - 1) * (↑(E612.HalfCore.total a 0 n) - 8 * ↑r * ↑n)
+@E612.Myrtle.average : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  200 ≤ r →
+    0 < n →
+      E612.HalfCore.per n a →
+        E612.HalfCore.per n u →
+          (∀ (i : Nat), 1 ≤ a i) →
+            (∀ (i : Nat), 0 < u i) →
+              (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = 8 * (3 * r - 1) + u (i + 1)) →
+                E612.HalfCore.Checks r a u →
+                  198 * E612.Myrtle.units r a u n ≤ (↑r - 4) * E612.Myrtle.runs r a u n →
+                    8 * r * ↑n ≤ E612.HalfCore.total a 0 n
+'E612.Myrtle.Gate.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.Step.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rawLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rawSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rawNarrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.boundBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.arithmetic' does not depend on any axioms
+'E612.Myrtle.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rightRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.allRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.cushion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.exposedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.exposedTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.smallChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.cap11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.farCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.nearCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.newCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.allWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.noOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.lastTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.minorSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.wallStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.earn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.globalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.recurrence' does not depend on any axioms
+'E612.Myrtle.repeatAhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.spareExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.frontExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.backExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.coveredSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.ringStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.adjustPer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.noWaste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Myrtle.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+t r N M net simple flat new raw E 8 600 24 1 0 346825/6 271177/2 271177/2 20458689/125 92144
+t r N M net simple flat new raw E 8 900 33 1 0 790225/6 1226617/4 1226617/4 92358303/250 138248
+t r N M net simple flat new raw E 9 16 9 1 0 None 739/7 2329/21 6293/32 2653
+t r N M net simple flat new raw E 9 17 9 1 0 None 125 125 18031/85 2828
+t r N M net simple flat new raw E 9 26 9 1 0 103/21 3127/14 3127/14 18745/52 4403
+t r N M net simple flat new raw E 9 320 9 1 0 152123/21 137191/14 137191/14 45182153/3200 55853
+t r N M net simple flat new raw E 9 650 83 1 -100 -244614/7 599966 27010211/42 4344454/5 126924
+t r N M net simple flat new raw E 9 325 83 1 -75 -16877 133391 1003047/7 989704/5 63199
+t r N M net simple flat new raw E 9 2000 5058 1 -1668 -64055041/21 -288719/7 60707035/84 6425867/5 333640
+t r N M net simple flat new raw E 9 4000 10110 1 -3336 -12201065 -126498 82263221/28 25887718/5 667352
+Separate t=10 control r N E 10 101 -1
+Separate t=10 control r N E 11 110 -1
+Separate t=10 control r N E 12 122 0
+Separate t=10 control r N E 13 192 -1
+Separate t=10 control r N E 14 143 -1
+Separate t=10 control r N E 15 149 -1
+Separate t=10 control r N E 16 79 -1

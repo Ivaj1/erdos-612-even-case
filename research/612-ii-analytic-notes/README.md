@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CXVIII and an addendum
+# Erdős #612(ii) · Analytic notes I–CXXIV and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CXVII–CXVIII](notes-117-118/README.md) · [Transport between marked layers](notes-117-118/notes/117-transporte-entre-marcas.md) · [Window density](notes-117-118/notes/118-densidad-de-ventanas.md) · [Audit and correction to two costs in CI](notes-117-118/AUDIT.md)
+**Latest notes** · [CXIX–CXXIV](notes-119-124/README.md) · [Two negative families](notes-119-124/notes/121-giro-central-doce-catorce.md) · [Endpoint balances](notes-119-124/notes/124-reservas-de-ocho-y-nueve.md) · [Audit](notes-119-124/AUDIT.md)
 
-**Previous notes** · [CXV–CXVI](notes-115-116/README.md) · [Reflection and transport](notes-115-116/notes/115-reflexion-y-transporte.md) · [Chains of shared reserves](notes-115-116/notes/116-cadenas-y-reparto-interior.md) · [Audit](notes-115-116/AUDIT.md)
+**Previous notes** · [CXVII–CXVIII](notes-117-118/README.md) · [Transport between marked layers](notes-117-118/notes/117-transporte-entre-marcas.md) · [Window density](notes-117-118/notes/118-densidad-de-ventanas.md) · [Audit and correction to two costs in CI](notes-117-118/AUDIT.md)
+
+**Earlier notes** · [CXV–CXVI](notes-115-116/README.md) · [Reflection and transport](notes-115-116/notes/115-reflexion-y-transporte.md) · [Chains of shared reserves](notes-115-116/notes/116-cadenas-y-reparto-interior.md) · [Audit](notes-115-116/AUDIT.md)
 
 **Earlier notes** · [CXII–CXIV](notes-112-114/README.md) · [Transport radius](notes-112-114/notes/112-radio-de-transporte.md) · [Five negative families](notes-112-114/notes/113-dos-mitades.md) · [Strict alternation](notes-112-114/notes/114-alternancia-cerrada.md) · [Audit](notes-112-114/AUDIT.md)
 
@@ -188,9 +190,17 @@ Each interior demand contributes at least two units after accounting for both bo
 
 For $t=9$, $r\ge16$, write $E=\sum a_i-9rN$ and count in $W$ all cyclic starts of four consecutive widths strictly greater than $r-6$. [CXVIII](notes-117-118/notes/118-densidad-de-ventanas.md) proves $N\le360E+7200W$ for every admissible word of period $N>0$. Thus $7200W\le N$ suffices for nonnegative surplus. Individual gaps can have negative cost even with positive total surplus. A full analytic classification remains open. See [reproduction instructions](notes-117-118/README.md).
 
+## Notes CXIX–CXXIV
+
+Write $E=\sum_i a_i-rtN$ for the surplus of an admissible cyclic word of period $N$. [CXIX](notes-119-124/notes/119-transporte-en-franjas.md) gives sufficient conditions on step-three progressions and sliding windows at $t=9$, $r\ge16$. At $(12,10)$, [CXX](notes-119-124/notes/120-dos-centros-en-doce.md) proves $E\ge0$ if every cyclic window of eight layers contains a width at most five.
+
+[CXXI](notes-119-124/notes/121-giro-central-doce-catorce.md) constructs words with $E=-m$ for every positive integer $m$ when $t=12m,\ r\ge57$ or $t=14m,\ r\ge58$. These refute the diameter bound via the earlier graph reduction.
+
+[CXXII](notes-119-124/notes/122-nueve-franja-ancha-y-balance-global.md) proves $E\ge0$ at $t=9$, $r\ge320$ if all widths are at least $r-5$, with a weaker condition on marked cuts. [CXXIII](notes-119-124/notes/123-ocho-reserva-por-tramo.md) gives a joint bound for open runs at $t=8$, $r\ge200$. [CXXIV](notes-119-124/notes/124-reservas-de-ocho-y-nueve.md) gives an oriented endpoint inequality for both multipliers from $r=16$ and a positive uniform credit per endpoint from $r=26$. Interior sums are signed. The bound alone does not establish a universal sign. The [audit](notes-119-124/AUDIT.md) and [reproduction guide](notes-119-124/README.md) explain the scope of the partial results.
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS) and [CXVII–CXVIII](notes-117-118/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS), [CXVII–CXVIII](notes-117-118/SHA256SUMS) and [CXIX–CXXIV](notes-119-124/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

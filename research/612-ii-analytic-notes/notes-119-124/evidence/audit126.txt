@@ -1,0 +1,124 @@
+@E612.Fern.rotate : ∀ {T a v u h g r z p q b : Int},
+  E612.Fern.Spin r T h g a b z p q u v → E612.Fern.raw T h a u ≤ 360 * T * (q - 9) + E612.Fern.raw T g z v
+@E612.Fern.clip : ∀ {T a v u h g r z p q b : Int},
+  E612.Fern.Spin r T h g a b z p q u v →
+    E612.Fern.value r (r + 4 - h) a u ≤ 360 * (2 * r - 1) * (q - 9) + E612.Fern.value r (r + 4 - g) z v
+@E612.Fern.same : ∀ {lev : Nat → Int} {r : Int} {aa uu : E612.HalfCore.Seq},
+  E612.Fern.Field r aa uu lev →
+    ∀ (i k : Nat),
+      1 ≤ i →
+        aa i ≤ r - 6 →
+          aa (i + 3 * k) ≤ r - 6 →
+            E612.Fern.short r k ∨ E612.Fern.clearLane r aa i k →
+              E612.Fern.book r aa uu lev i ≤ E612.Fern.book r aa uu lev (i + 3 * k)
+@E612.Fern.jump : ∀ {lev : Nat → Int} {r : Int} {aa uu : E612.HalfCore.Seq},
+  E612.Fern.Field r aa uu lev →
+    ∀ (i k : Nat),
+      E612.Fern.gate r (aa i) (aa (i + 1)) →
+        E612.Fern.gate r (aa (i + 3 * k + 1)) (aa (i + 3 * k)) →
+          (E612.Fern.short r k ∨
+              ∃ s,
+                aa (i + 1) ≤ aa (i + 3 * k + 1) + s ∧
+                  aa (i + 3 * k) ≤ aa i + s ∧ E612.Fern.toll r s (360 * (E612.Fern.fuel uu i k - 8 * ↑k))) →
+            E612.Fern.book r aa uu lev i ≤ E612.Fern.book r aa uu lev (i + 3 * k + 1)
+@E612.Fern.double : ∀ {lev : Nat → Int} {r : Int} {aa uu : E612.HalfCore.Seq},
+  E612.Fern.Field r aa uu lev →
+    ∀ (i k : Nat),
+      aa i ≤ r - 6 →
+        aa (i + 3 * k + 2) ≤ r - 6 →
+          E612.Fern.short r k ∨ 9 * ↑(k + 1) ≤ E612.Fern.sideSum uu i k →
+            E612.Fern.book r aa uu lev i ≤ E612.Fern.book r aa uu lev (i + 3 * k + 2)
+@E612.Fern.repeated : ∀ {r : Int} {n : Nat} {aa uu : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n aa uu →
+      ∀ (i : Nat), 1 ≤ i → E612.Fern.clearLane r aa i n → 9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Fern.transportAll : ∀ {r : Int} {n : Nat} {aa uu : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n aa uu →
+      ∀ (i : Nat),
+        E612.Fern.spot r aa i →
+          (∀ (a b : Nat), i ≤ a → b ≤ i + n → E612.Fern.consecutive r aa a b → E612.Fern.admits r aa uu a b) →
+            9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Fern.intervals : ∀ {r : Int} {n : Nat} {aa uu : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n aa uu →
+      ∀ (k : Nat),
+        E612.Fern.short r k →
+          (∀ (i : Nat), ∃ j, i ≤ j ∧ j < i + 3 * k ∧ aa j ≤ r - 6) → 9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Fern.desert : ∀ {r : Int} {n : Nat} {aa uu : E612.HalfCore.Seq},
+  16 ≤ r →
+    E612.Ivy.Input r 9 n aa uu →
+      E612.HalfCore.total aa 0 n < 9 * r * ↑n →
+        ∃ i, ∀ (j : Nat), i ≤ j → j < i + 3 * ((r + 24) / 64).toNat → r - 5 ≤ aa j
+@E612.Fern.cliffCycle : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} (k : Nat),
+  5 ≤ k →
+    r = 26 * ↑k →
+      E612.Ivy.Input r 9 (3 * k + 8) aa uu →
+        aa 3 = r - 6 →
+          aa 4 = r - 6 + 11 * ↑k →
+            aa (3 + 3 * k) = r - 6 + 11 * ↑k →
+              aa (3 + 3 * k + 1) = r - 6 →
+                r - 5 ≤ aa (3 + 3 * k + 1 + 1) →
+                  r - 5 ≤ aa (3 + 3 * k + 1 + 3 * 2) →
+                    E612.Fern.fuel uu 3 k = 14 * ↑k → 9 * r * ↑(3 * k + 8) ≤ E612.HalfCore.total aa 0 (3 * k + 8)
+'E612.Fern.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.edgeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.edgeRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.shortPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.backRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.frontRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.liftFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.lowerRoof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.sameShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.next3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.next2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.rangeTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.lowFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.readyPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.stripe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.acrossTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.eastSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.tinySpot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.noThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.startLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.quick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.lapCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.transportAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.desert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.cliff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.cliffCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.inputWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.nineFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.twelveFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

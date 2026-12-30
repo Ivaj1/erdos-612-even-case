@@ -1,0 +1,13 @@
+Nine, lane and window changes at 40, 104 and 488 checked.
+q k E and local bills 15 5 25324 [(16, 395140), (7, 2360814620)]
+q k E and local bills 15 8 40564 [(25, 782950), (7, 6059478650)]
+q k E and local bills 15 19 96444 [(58, 3181896), (7, 34265300184)]
+q k E and local bills 15 21 106604 [(64, 3783012), (7, 41866004028)]
+q k E and local bills 15 59 299644 [(178, 24847096), (7, 330818086184)]
+q k E and local bills 16 20 50544 [(61, -317210), (7, 9443958170)]
+q k E and local bills 16 25 63199 [(76, -631150), (7, 14766445510)]
+q k E and local bills 16 26 65730 [(79, -705170), (7, 15973095170)]
+q k E and local bills 16 57 144191 [(172, -4856814), (7, 76881730374)]
+q k E and local bills 16 90 227714 [(271, -13229970), (7, 191757526530)]
+Twelve, all rotations of gaps 1 through 9 and the width-20 lane passed.
+CI, 122 layers, raw changes 8832 and -8832, both rounded to zero for phases 3 and 10.

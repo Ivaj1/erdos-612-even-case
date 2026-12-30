@@ -1,0 +1,141 @@
+@E612.Sorrel.shield : ∀ {T r L x y z R p q w : Int},
+  E612.Sorrel.Gate T r L x y z R p q w →
+    E612.Sorrel.threshold r < E612.Sorrel.excess T p q w →
+      E612.Sorrel.W T r R z - E612.Sorrel.W T r x L ≤ 168 * E612.Harbor.cost T r p q w
+@E612.Sorrel.localStep : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat} {v : E612.Sorrel.Charge},
+  T = 8 ∨ T = 9 →
+    E612.Harbor.Word T r a u →
+      0 < n →
+        E612.Cycle.Period n a →
+          E612.Cycle.Period n u →
+            E612.Sorrel.Allowed T r v →
+              ∀ (i : Nat),
+                E612.Harbor.mark T r a i →
+                  E612.Harbor.mark T r a (i + 3) →
+                    E612.Sorrel.route T r n a u (i + 3) - E612.Sorrel.route T r n a u i +
+                        E612.Sorrel.due T r n a u v i ≤
+                      168 * E612.Harbor.cost T r (u (i + 1)) (u (i + 2)) (u (i + 3))
+@E612.Sorrel.full : ∀ {T r L x y z R p q w : Int},
+  E612.Sorrel.Gate T r L x y z R p q w →
+    E612.Sorrel.fixed r R z - E612.Sorrel.fixed r x L ≤ 168 * E612.Harbor.cost T r p q w
+@E612.Sorrel.transport : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  T = 8 ∨ T = 9 →
+    16 ≤ r →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = T * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.Sorrel.retained T r n a u (E612.Sorrel.margin0 T r) ≤
+                      (3 * ↑r - 1) * (↑(E612.HalfCore.total a 0 n) - ↑T * ↑r * ↑n)
+@E612.Sorrel.uniform : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  T = 8 ∨ T = 9 →
+    26 ≤ r →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = T * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    (↑r - 1 / 3) * E612.Sorrel.net T r n a u +
+                        2 * E612.Sorrel.scaled (E612.Sorrel.bottom T r) * E612.Sorrel.blocks T r n a u ≤
+                      (3 * ↑r - 1) * (↑(E612.HalfCore.total a 0 n) - ↑T * ↑r * ↑n)
+@E612.Sorrel.covered : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  T = 8 ∨ T = 9 →
+    26 ≤ r →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = T * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    0 ≤
+                        (↑r - 1 / 3) * E612.Sorrel.net T r n a u +
+                          2 * E612.Sorrel.scaled (E612.Sorrel.bottom T r) * E612.Sorrel.blocks T r n a u →
+                      T * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Sorrel.noLoss : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  T = 8 ∨ T = 9 →
+    26 ≤ r →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = T * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u → 0 ≤ E612.Sorrel.net T r n a u → T * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Sorrel.necessary : ∀ {T r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  T = 8 ∨ T = 9 →
+    26 ≤ r →
+      0 < n →
+        E612.HalfCore.per n a →
+          E612.HalfCore.per n u →
+            (∀ (i : Nat), 1 ≤ a i) →
+              (∀ (i : Nat), 0 < u i) →
+                (∀ (i : Nat), a i + a (i + 1) + a (i + 2) = T * (3 * r - 1) + u (i + 1)) →
+                  E612.HalfCore.Checks r a u →
+                    E612.HalfCore.total a 0 n < T * r * ↑n →
+                      (↑r - 1 / 3) * E612.Sorrel.net T r n a u +
+                          2 * E612.Sorrel.scaled (E612.Sorrel.bottom T r) * E612.Sorrel.blocks T r n a u <
+                        0
+E612.Sorrel.restored : ∀ (h : Int), 1 ≤ h → E612.Sorrel.oldSample h < 0 ∧ 0 < E612.Sorrel.sample h
+'E612.Sorrel.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.globalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.Gate.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.takeGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.recurrence' does not depend on any axioms
+'E612.Sorrel.repeatAhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.ringStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.shift' does not depend on any axioms
+'E612.Sorrel.repeatPast' depends on axioms: [propext]
+'E612.Sorrel.orbit' depends on axioms: [propext]
+'E612.Sorrel.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.flatStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.exceptionalEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.routePer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.award' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.stepSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.actual' depends on axioms: [propext]
+'E612.Sorrel.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.eightBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.nineBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.start8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.start9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.noLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Sorrel.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.HalfCore.fromChecks' depends on axioms: [propext, Classical.choice, Quot.sound]

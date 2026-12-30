@@ -1,0 +1,92 @@
+@E612.Linden.turnExact : ∀ {r c τ : Int} {L X : E612.Large.Pt},
+  E612.Large.Segment r τ L X L X c → c = -3 → E612.Linden.Exact r τ 1
+@E612.Linden.bend : ∀ {r t x y z b c f : Int},
+  E612.Linden.Route r t x b y z c → E612.Large.Walk r t y z z y f → E612.Large.Walk r t x b b x (c + f + c)
+@E612.Linden.finish : ∀ {r t b n H P D c : Int},
+  E612.Seat.Setup r t P H b →
+    0 ≤ n →
+      2 * (D + H) + (P - 1) * n = b →
+        b - (D + H) ≤ (2 * r - H) * P →
+          1 - t + (2 * P + 1 - 3 * t) * n + c = -3 → E612.Large.Walk r t (D + H) H H (D + H) c → E612.Linden.Exact r t 1
+E612.Linden.pick12 : ∀ (r : Int),
+  ∃ s w,
+    E612.Linden.band12 r s w ∧
+      22 * s.c1 + 25 * s.c2 + 26 * s.c3 + 30 * s.c4 + 30 * s.c5 + 30 * s.c6 + 33 * s.c7 + 36 * s.c8 +
+          17 * (s.c1 + s.c2 + 2 * s.c3 + 3 * s.c4 + 3 * s.c5 + 3 * s.c6 + 3 * s.c7 + 3 * s.c8) =
+        18 * r - 123
+E612.Linden.pick14 : ∀ (r : Int),
+  ∃ s w,
+    E612.Linden.band14 r s w ∧
+      28 * s.c1 + 25 * s.c2 + 29 * s.c3 + 34 * s.c4 + 34 * s.c5 + 40 * s.c6 + 34 * s.c7 + 31 * s.c8 +
+          20 * (s.c1 + s.c2 + 2 * s.c3 + 4 * s.c4 + 4 * s.c5 + 4 * s.c6 + 4 * s.c7 + 4 * s.c8) =
+        21 * r - 186
+@E612.Linden.twelve : ∀ {r : Int}, 57 ≤ r → E612.Linden.Exact r 12 1
+@E612.Linden.fourteen : ∀ {r : Int}, 58 ≤ r → E612.Linden.Exact r 14 1
+@E612.Linden.dilate : ∀ {r t k : Int}, E612.Large.Counter r t → 0 < k → E612.Large.Counter r (k * t)
+@E612.Linden.sharp : ∀ {r k : Int},
+  0 < k → (57 ≤ r → E612.Linden.Exact r (k * 12) k) ∧ (58 ≤ r → E612.Linden.Exact r (k * 14) k)
+@E612.Linden.negatives : ∀ {r k : Int},
+  0 < k → (57 ≤ r → E612.Large.Counter r (k * 12)) ∧ (58 ≤ r → E612.Large.Counter r (k * 14))
+'E612.Linden.turnExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.toCounter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.Route.join' depends on axioms: [propext]
+'E612.Linden.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.pick12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q12_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.pick14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.q14_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.active12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm12_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.middle12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.active14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.arm14_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.middle14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.dilatedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.lengthSum' depends on axioms: [propext]
+'E612.Linden.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.exactLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Linden.negatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Scan.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Segment.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Seat.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fir.beside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fir.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fir.series' depends on axioms: [propext, Classical.choice, Quot.sound]

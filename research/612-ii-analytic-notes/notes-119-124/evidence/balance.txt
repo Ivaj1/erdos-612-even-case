@@ -1,0 +1,16 @@
+Single step m=1, t r M H 8 16 1 1
+Single step m=1, t r M H 8 17 0 0
+Single step m=1, t r M H 9 16 1 1
+Single step m=1, t r M H 9 17 0 0
+Two losses enclosing a positive step, M H 1 13
+Myrtle t=8, h M H K E 6 1 0 6 92144
+Myrtle t=8, h M H K E 7 1 0 7 107512
+Myrtle t=8, h M H K E 17 1 0 17 261192
+Myrtle t=8, h M H K E 100 1 0 100 1536736
+CXIX, simplified and oriented bounds -16877 1003047/7
+Oriented example h M H E flat corrected 1 1 -1668 333640 -288719/7 60707035/84
+Oriented example h M H E flat corrected 3 1 -5004 1001064 -1790253/7 46520737/7
+Oriel t=9, r local shortfall and E 320 1757/6 55853
+Oriel t=9, r local shortfall and E 321 1175/4 56028
+Oriel t=9, r local shortfall and E 1031 11335/12 180278
+Oriel t=9, r local shortfall and E 1000000000 5499999997/6 174999999853

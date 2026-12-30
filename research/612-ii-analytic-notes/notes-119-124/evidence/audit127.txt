@@ -1,0 +1,130 @@
+@E612.Hazel.rotate : ∀ {a v u h g z p q b : Int},
+  E612.Hazel.Spin h g a b z p q u v → E612.Hazel.raw h a u ≤ 30912 * (q - 10) + E612.Hazel.raw g z v
+@E612.Hazel.clip : ∀ {a v u h g z p q b : Int},
+  E612.Hazel.Spin h g a b z p q u v → E612.Hazel.value (5 - h) a u ≤ 30912 * (q - 10) + E612.Hazel.value (5 - g) z v
+@E612.Hazel.pairCut : ∀ {a v u s x y z p q b c w0 : Int},
+  1 ≤ x ∧ x ≤ 5 →
+    1 ≤ y ∧ y ≤ 5 →
+      E612.Hazel.Peak a b p q s →
+        E612.Hazel.Peak c z u v w0 →
+          b = x + q - p →
+            c = a + s - q →
+              z = b + v - u →
+                y = c + w0 - v →
+                  q + v ≤ 47 →
+                    0 ≤ 14 * (q + v - 20) ∧
+                      5 * (a - y) ≤ 14 * (q + v - 20) + 18 ∧
+                        5 * (z - x) ≤ 14 * (q + v - 20) + 18 ∧ 5 * (a + z - x - y) ≤ 14 * (q + v - 20) + 70
+@E612.Hazel.seven : ∀ {a v u s f M0 v0 x y z p q b c w0 : Int},
+  1 ≤ x ∧ x ≤ 5 →
+    1 ≤ y ∧ y ≤ 5 →
+      E612.Hazel.Peak a b p q s →
+        E612.Hazel.Peak c z u v w0 →
+          b = x + q - p →
+            c = a + s - q →
+              z = b + v - u →
+                y = c + w0 - v →
+                  1 ≤ f →
+                    1 ≤ M0 →
+                      1 ≤ v0 →
+                        351 ≤ y + z + f →
+                          E612.Hazel.value x a M0 ≤
+                            2208 * (14 * (q + v - 20) + 14 * (y - 120)) + E612.Hazel.value y f v0
+@E612.Hazel.outer : ∀ {a v u s f M0 v0 x y z p q c : Int},
+  1 ≤ x ∧ x ≤ 5 →
+    1 ≤ y ∧ y ≤ 5 →
+      1 ≤ a →
+        1 ≤ f →
+          1 ≤ M0 →
+            1 ≤ v0 →
+              21 ≤ z →
+                1 ≤ p →
+                  1 ≤ q →
+                    1 ≤ v →
+                      1 ≤ u →
+                        z = x + q - p →
+                          c = a + u - q →
+                            y = z + v - s →
+                              f = c + v0 - v →
+                                a ≤ 24 * p →
+                                  1 ≤ c →
+                                    c * v ≤ s * (c + y + 23 * v - 350) →
+                                      E612.Hazel.value x a M0 ≤ 30912 * (q + v - 20) + E612.Hazel.value y f v0
+@E612.Hazel.segment : ∀ {lev : Nat → Int} {aa uu : E612.HalfCore.Seq},
+  E612.Hazel.Field aa uu lev →
+    ∀ (i j : Nat),
+      1 ≤ i →
+        i < j →
+          aa i ≤ 5 → aa j ≤ 5 → E612.Hazel.goodGap aa uu i j → E612.Hazel.book aa uu lev i ≤ E612.Hazel.book aa uu lev j
+E612.Hazel.phase : ∀ (aa uu : E612.HalfCore.Seq) (i : Nat) (l : Int),
+  aa i = 5 →
+    12 ≤ aa (i + 1) ∧ aa (i + 1) ≤ 334 →
+      E612.Hazel.tick aa uu l i = E612.HalfCore.total aa 1 i - 120 * ↑i + (5 * (aa (i + 1) - 173) + l) / 14
+@E612.Hazel.align : ∀ {n : Nat} {aa uu : E612.HalfCore.Seq},
+  E612.Ivy.Input 12 10 n aa uu → ∀ (i : Nat), 1 ≤ i → E612.Hazel.lane aa i n → 120 * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Hazel.mixed : ∀ {n : Nat} {aa uu : E612.HalfCore.Seq},
+  E612.Ivy.Input 12 10 n aa uu →
+    ∀ (l : Int) (i : Nat),
+      1 ≤ i →
+        aa i ≤ 5 →
+          (∀ (a b : Nat),
+              i ≤ a →
+                b ≤ i + n →
+                  E612.Hazel.nearest aa a b →
+                    E612.Hazel.goodGap aa uu a b ∨ E612.Hazel.tick aa uu l a ≤ E612.Hazel.tick aa uu l b) →
+            120 * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Hazel.eight : ∀ {n : Nat} {aa uu : E612.HalfCore.Seq},
+  E612.Ivy.Input 12 10 n aa uu →
+    (∀ (i : Nat), ∃ j, i ≤ j ∧ j < i + 8 ∧ aa j ≤ 5) → 120 * ↑n ≤ E612.HalfCore.total aa 0 n
+'E612.Hazel.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.edgeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.edgeRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.highLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.highRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.easier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.pairCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.faster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.baseLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.taxEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.next3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.next2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.gap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.gap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.gap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.gap7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Hazel.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.inputWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Ivy.twelveFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Large.Failure.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

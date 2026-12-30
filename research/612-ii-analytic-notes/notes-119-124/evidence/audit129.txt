@@ -1,0 +1,124 @@
+@E612.Oriel.transfer : ∀ {r L x y z R p q w : Int},
+  E612.Oriel.Step r L x y z R p q w →
+    E612.Oriel.price r R z - E612.Oriel.price r x L ≤ 29700000 * (r * (p + q + w - 27) + 9 - q)
+@E612.Oriel.safe : ∀ {r : Int}, 320 ≤ r → E612.Harbor.limit 9 r (E612.Oriel.value r)
+@E612.Oriel.mean : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  320 ≤ r →
+    E612.Harbor.Word 9 r aa uu →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu → E612.Oriel.openSide r aa → 9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Oriel.nine : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  320 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), 1 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 9 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → E612.Oriel.openSide r aa → 9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Oriel.allWide : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  320 ≤ r →
+    0 < n →
+      E612.HalfCore.per n aa →
+        E612.HalfCore.per n uu →
+          (∀ (i : Nat), r - 5 ≤ aa i) →
+            (∀ (i : Nat), 0 < uu i) →
+              (∀ (i : Nat), aa i + aa (i + 1) + aa (i + 2) = 9 * (3 * r - 1) + uu (i + 1)) →
+                E612.HalfCore.Checks r aa uu → 9 * r * ↑n ≤ E612.HalfCore.total aa 0 n
+@E612.Oriel.mixed : ∀ {r : Int} {aa uu : E612.HalfCore.Seq} {n : Nat},
+  320 ≤ r →
+    E612.Ivy.Input r 9 n aa uu →
+      E612.HalfCore.total aa 0 n < 9 * r * ↑n →
+        (∃ i,
+            2 * (aa i + aa (i + 1)) < 27 * r - 9 ∧
+              2 * (aa (i + 3) + aa (i + 4)) < 27 * r - 9 ∧
+                (aa i ≤ r - 6 ∨ aa (i + 1) ≤ r - 6 ∨ aa (i + 3) ≤ r - 6 ∨ aa (i + 4) ≤ r - 6)) ∧
+          (∃ j, ∀ (k : Nat), j ≤ k → k < j + 3 * ((r + 24) / 64).toNat → r - 5 ≤ aa k) ∧
+            ∀ (j : Nat), 1 ≤ j → ¬E612.Fern.clearLane r aa j n
+@E612.Oriel.universal : ∀ {r T : Int} {a u : E612.Harbor.Seq} {n : Nat} {saving : Nat → Rat} {φ : E612.Harbor.Price},
+  E612.Harbor.Word T r a u →
+    E612.Oriel.Valid T r a u φ saving →
+      E612.Cycle.Period n a →
+        E612.Cycle.Period n u →
+          E612.Cycle.sum n (E612.Oriel.bonus T r a u φ saving) ≤
+            (3 * ↑r - 1) * (E612.Cycle.sum n (E612.Harbor.widths a) - ↑n * ↑T * ↑r)
+@E612.Oriel.balance : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  320 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      ∀ (use : Nat → Prop),
+        E612.Oriel.accountSum r a u n use ≤ (3 * ↑r - 1) * (↑(E612.HalfCore.total a 0 n) - 9 * ↑r * ↑n)
+@E612.Oriel.nonnegative : ∀ {r : Int} {a u : E612.Harbor.Seq} {n : Nat},
+  320 ≤ r →
+    E612.Ivy.Input r 9 n a u →
+      ∀ (use : Nat → Prop), 0 ≤ E612.Oriel.accountSum r a u n use → 9 * r * ↑n ≤ E612.HalfCore.total a 0 n
+@E612.Oriel.obstacle : ∀ {r : Int},
+  320 ≤ r →
+    12 *
+        (E612.Oriel.price r (12 * r - 73) (r - 5) - E612.Oriel.price r (12 * r - 60) (r - 7) -
+          29700000 * E612.Harbor.cost 9 r 12 14 1) =
+      29700000 * (11 * r - 6)
+'E612.Oriel.Step.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.deuce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.boundBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.arithmetic' does not depend on any axioms
+'E612.Oriel.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.rightRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.allRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.cushion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.exposedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.exposedTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.smallChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.capChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.cap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.cap14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.farCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.nearCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.newCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.allWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.globalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.wideGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.shoulder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Oriel.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.from_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Harbor.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.desert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Fern.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]

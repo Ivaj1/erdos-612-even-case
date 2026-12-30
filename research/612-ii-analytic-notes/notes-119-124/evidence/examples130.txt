@@ -1,0 +1,14 @@
+Slope counts and least slack by q {13: (25, 0), 14: (20, 0), 15: (16, 804), 16: (12, 6342), 17: (9, 10748), 18: (6, 25211), 19: (4, 42938), 20: (2, 64583), 21: (1, 90000)} 95
+r, n, M, K, negative, joint, raw, boundary, E 200 5 0 0 0 0 0 0 0
+r, n, M, K, negative, joint, raw, boundary, E 200 3 0 0 0 0 3594 0 6
+r, n, M, K, negative, joint, raw, boundary, E 500 5 0 0 0 0 0 0 0
+r, n, M, K, negative, joint, raw, boundary, E 500 3 0 0 0 0 8994 0 6
+r, n, M, K, negative, joint, raw, boundary, E 600 24 1 6 6 -59200/33 -2712 20797689/125 92144
+r, n, M, K, negative, joint, raw, boundary, E 600 24 1 6 6 -59200/33 -2712 20797689/125 92144
+r, n, M, K, negative, joint, raw, boundary, E 600 9 1 1 1 39800/33 -452 80728501/500 92179
+r, n, M, K, negative, joint, raw, boundary, E 900 33 1 9 9 -44300/11 -271549/48 2250542897/6000 138248
+r, n, M, K, negative, joint, raw, boundary, E 900 33 1 9 9 -44300/11 -271549/48 2250542897/6000 138248
+r, n, M, K, negative, joint, raw, boundary, E 900 9 1 1 1 34900/11 -677 272765251/750 138304
+r, n, M, K, negative, joint, raw, boundary, E 1900 63 1 19 19 -590900/33 -248173/16 3335046049/2000 291928
+r, n, M, K, negative, joint, raw, boundary, E 1900 63 1 19 19 -590900/33 -248173/16 3335046049/2000 291928
+r, n, M, K, negative, joint, raw, boundary, E 1900 9 1 1 1 537700/33 -1427 7708238253/4750 292054
