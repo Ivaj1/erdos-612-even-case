@@ -1,0 +1,24 @@
+import IbisFaces
+#print axioms E612.Ibis.Gate.rev
+#print axioms E612.Ibis.rawLevels
+#print axioms E612.Ibis.rawSize
+#print axioms E612.Ibis.cap
+#print axioms E612.Ibis.corner
+#print axioms E612.Ibis.twelve
+#print axioms E612.Ibis.clip
+#print axioms E612.Ibis.reach
+#print axioms E612.Ibis.slide
+#print axioms E612.Ibis.extent
+#print axioms E612.Ibis.extentLoss
+#print axioms E612.Ibis.movement
+#print axioms E612.Ibis.reverseLow
+#print axioms E612.Ibis.drop
+#print axioms E612.Ibis.tight
+#print axioms E612.Ibis.outside
+#print axioms E612.Ibis.inner
+#print axioms E612.Ibis.opposite
+#print axioms E612.Ibis.floor
+#print axioms E612.Ibis.raised
+#print axioms E612.Ibis.faces
+#print axioms E612.Ibis.limit
+#print axioms E612.Ibis.safe

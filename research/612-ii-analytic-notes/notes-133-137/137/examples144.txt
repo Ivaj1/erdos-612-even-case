@@ -1,0 +1,8 @@
+band 16 19 slope 0 passes 9 forced states 2742 ceiling 134286
+band 16 19 slope 18 passes 8 forced states 2925 ceiling 115295
+transitions 30951 min scaled slack 912000 at 105 1 18
+band 20 25 slope 0 passes 12 forced states 5461 ceiling 183334
+band 20 25 slope 18 passes 11 forced states 5725 ceiling 146667
+transitions 69046 min scaled slack 9894000 at 148 1 25
+checked 16 19 arcs 30951 starts 3786 reverse comparisons 232760 464258
+checked 20 25 arcs 69046 starts 7264 reverse comparisons 659519 1326739

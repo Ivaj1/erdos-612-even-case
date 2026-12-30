@@ -1,0 +1,52 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+replaying Audit140
+replaying LarchFaces
+replaying LarchCredit
+replaying LarchPlanes
+replaying LarchBump
+replaying LarchRise
+replaying LarchFees
+replaying LarchOne
+replaying LarchGate
+replaying Crossing
+133 all checks matched
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+replaying Audit141
+replaying JuncoCover
+replaying JuncoThree
+replaying JuncoEdge
+134 all checks matched
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+replaying Audit142
+replaying LoonPairs
+replaying LoonStart
+replaying LoonFunds
+replaying LoonEnd
+replaying LoonFlow
+replaying LoonSlide
+replaying LoonFloor
+replaying LoonSize
+replaying LoonSetup
+135 all checks matched
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+replaying Audit143
+replaying IbisFaces
+replaying IbisSums
+replaying IbisCost
+replaying IbisRegion
+replaying IbisWall
+replaying IbisSmall
+replaying IbisSetup
+136 all checks matched
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+replaying Audit144
+replaying EgretDebt
+replaying EgretJoin
+replaying EgretCover
+replaying EgretFlow
+replaying EgretRise
+replaying EgretSlide
+replaying EgretRoof
+replaying EgretSize
+replaying EgretSetup
+137 all checks matched

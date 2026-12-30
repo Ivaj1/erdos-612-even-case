@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CXXXII and an addendum
+# Erdős #612(ii) · Analytic notes I–CXXXVII and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CXXVIII–CXXXII](notes-128-132/README.md) · [Classification from rank 360](notes-128-132/notes/131-clasificacion-360.md) · [Cyclic witnesses](notes-128-132/notes/130-negativos-360.md) · [Audit and diagonal correction](notes-128-132/AUDIT.md)
+**Latest notes** · [CXXXIII–CXXXVII](notes-133-137/README.md) · [Classification from rank 300](notes-133-137/134.md) · [Two-slope transport](notes-133-137/137.md) · [Audit](notes-133-137/AUDIT.md)
 
-**Previous notes** · [CXXV–CXXVII](notes-125-127/README.md) · [Eight from rank 200](notes-125-127/notes/127-ocho-desde-200.md) · [Audit](notes-125-127/AUDIT.md) · [Lean interfaces](notes-125-127/checks/AuditHeight.lean)
+**Previous notes** · [CXXVIII–CXXXII](notes-128-132/README.md) · [Classification from rank 360](notes-128-132/notes/131-clasificacion-360.md) · [Cyclic witnesses](notes-128-132/notes/130-negativos-360.md) · [Audit and diagonal correction](notes-128-132/AUDIT.md)
+
+**Earlier notes** · [CXXV–CXXVII](notes-125-127/README.md) · [Eight from rank 200](notes-125-127/notes/127-ocho-desde-200.md) · [Audit](notes-125-127/AUDIT.md) · [Lean interfaces](notes-125-127/checks/AuditHeight.lean)
 
 **Earlier notes** · [CXIX–CXXIV](notes-119-124/README.md) · [Two negative families](notes-119-124/notes/121-giro-central-doce-catorce.md) · [Endpoint balances](notes-119-124/notes/124-reservas-de-ocho-y-nueve.md) · [Audit](notes-119-124/AUDIT.md)
 
@@ -214,9 +216,13 @@ For every integer $r\ge360$ and $t\ge1$ with $d=t(3r-1)$, [CXXXI](notes-128-132/
 
 [Marsh.eleven](notes-128-132/src/MarshWhole.lean) produces a deficient cyclic word with full integer contacts in Lean for every $r\ge360$ at $t=11$. Profile calculations and the application of the other eight formulas at $12\le t\le57$ use external arithmetic. The [audit](notes-128-132/AUDIT.md) explains the correction at zero crossings, the graph interface and the [reproduction procedure](notes-128-132/README.md). The combined statement is a partial analytic result. Uniform coverage of all smaller ranks remains open by this method.
 
+## Notes CXXXIII–CXXXVII
+
+The [five notes](notes-133-137/README.md) lower the sufficient positive thresholds for $t=7,8,9$ to $r=16,92,300$ respectively. For $r\ge300$ and positive integral $t$, the eventual bound holds exactly for $t\le9$. The argument combines local Lean results, written proofs and exact external arithmetic without the v30 inventory. The [audit](notes-133-137/AUDIT.md) describes the common projection, the two-slope induction and the remaining limits. A uniform analytic proof for all ranks remains open.
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS), [CXVII–CXVIII](notes-117-118/SHA256SUMS), [CXIX–CXXIV](notes-119-124/SHA256SUMS), [CXXV–CXXVII](notes-125-127/SHA256SUMS) and [CXXVIII–CXXXII](notes-128-132/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS), [CXVII–CXVIII](notes-117-118/SHA256SUMS), [CXIX–CXXIV](notes-119-124/SHA256SUMS), [CXXV–CXXVII](notes-125-127/SHA256SUMS), [CXXVIII–CXXXII](notes-128-132/SHA256SUMS) and [CXXXIII–CXXXVII](notes-133-137/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

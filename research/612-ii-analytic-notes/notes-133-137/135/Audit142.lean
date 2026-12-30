@@ -1,0 +1,27 @@
+import LoonPairs
+#print axioms E612.Loon.Gate.rev
+#print axioms E612.Loon.rawLevels
+#print axioms E612.Loon.special
+#print axioms E612.Loon.bounds
+#print axioms E612.Loon.size
+#print axioms E612.Loon.loss
+#print axioms E612.Loon.base
+#print axioms E612.Loon.cap
+#print axioms E612.Loon.funds
+#print axioms E612.Loon.slide
+#print axioms E612.Loon.ease
+#print axioms E612.Loon.fees
+#print axioms E612.Loon.back
+#print axioms E612.Loon.supply
+#print axioms E612.Loon.calm
+#print axioms E612.Loon.plain
+#print axioms E612.Loon.zero
+#print axioms E612.Loon.bridge
+#print axioms E612.Loon.regular
+#print axioms E612.Loon.gain
+#print axioms E612.Loon.capped
+#print axioms E612.Loon.floor26
+#print axioms E612.Loon.floor31
+#print axioms E612.Loon.faces
+#print axioms E612.Loon.segment
+#print axioms E612.Loon.outward

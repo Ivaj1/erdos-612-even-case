@@ -1,0 +1,51 @@
+family 11 rows 19 bounds 440 minima 0 0
+family 13 rows 15 bounds 597 minima 0 0
+family 15 rows 8 bounds 340 minima 0 0
+family 16 rows 5 bounds 207 minima 0 0
+family 17 rows 7 bounds 299 minima 0 0
+family 18 rows 5 bounds 207 minima 0 0
+family 19 rows 11 bounds 1389 minima 0 0
+family 21 rows 7 bounds 285 minima 0 0
+family 23 rows 6 bounds 738 minima 0 0
+family 27 rows 7 bounds 897 minima 0 0
+integer inequalities 10798
+second 11 329 1140000
+example t r period deficit H k 11 300 1555 4 214 0
+example t r period deficit H k 11 390 2023 4 272 0
+example t r period deficit H k 11 1000 5191 8 686 0
+second 13 522 1140000
+example t r period deficit H k 13 300 1552 14 3 69
+example t r period deficit H k 13 390 2023 16 6 82
+example t r period deficit H k 13 1000 5221 32 14 146
+second 15 284 54120000
+example t r period deficit H k 15 300 1528 16 4 51
+example t r period deficit H k 15 390 1987 4 22 104
+example t r period deficit H k 15 1000 5107 18 18 208
+second 16 182 6000
+example t r period deficit H k 16 300 1651 7 9 442
+example t r period deficit H k 16 390 2134 14 26 563
+example t r period deficit H k 16 1000 5470 42 20 1411
+second 17 250 273000
+example t r period deficit H k 17 300 1576 8 15 113
+example t r period deficit H k 17 390 2050 16 7 125
+example t r period deficit H k 17 1000 5263 22 18 336
+second 18 182 6000
+example t r period deficit H k 18 300 1663 7 13 468
+example t r period deficit H k 18 390 2158 14 17 597
+example t r period deficit H k 18 1000 5518 58 31 1467
+second 19 1158 6000
+example t r period deficit H k 19 300 1558 18 16 131
+example t r period deficit H k 55 390 2083 176 78 386
+example t r period deficit H k 37 1000 5368 186 25 383
+second 21 250 300000
+example t r period deficit H k 21 300 1507 20 10 108
+example t r period deficit H k 21 390 1966 14 19 147
+example t r period deficit H k 21 1000 5059 44 10 258
+second 23 648 9000
+example t r period deficit H k 23 300 1567 22 8 156
+example t r period deficit H k 53 390 2002 212 53 347
+example t r period deficit H k 35 1000 5200 234 30 469
+second 27 750 6000
+example t r period deficit H k 27 300 1492 30 22 77
+example t r period deficit H k 57 390 1924 68 47 275
+example t r period deficit H k 39 1000 5002 178 18 381

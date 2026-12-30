@@ -1,0 +1,10 @@
+r 16 arcs with multiplicity 17864
+r 17 arcs with multiplicity 21770
+r 18 arcs with multiplicity 26131
+r 19 arcs with multiplicity 30951
+r 20 arcs with multiplicity 36229
+r 21 arcs with multiplicity 41942
+r 22 arcs with multiplicity 48070
+r 23 arcs with multiplicity 54659
+r 24 arcs with multiplicity 61646
+r 25 arcs with multiplicity 69046

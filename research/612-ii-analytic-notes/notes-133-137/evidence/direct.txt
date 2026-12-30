@@ -1,0 +1,2 @@
+10 blocks, 26 multipliers, 8243 affine bounds for r>=300
+104 cycles, 177320 layers with all simultaneous contacts and deficits

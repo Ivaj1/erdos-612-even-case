@@ -1,0 +1,10 @@
+band 26 30 13080
+candidates 105
+profiles 25 last [(0, 31806, -200000, 172987300000), (31806, 354649, -100000, 169806700000), (354649, 505000, -50000, 152074250000)]
+iterations 25 total joined slope pairs 218 total pieces 218 max profile pieces 13
+all 165 directions, 120 loss directions excluded
+band 31 39 13250
+candidates 113
+profiles 19 last [(0, 27231, -200000, 172628000000), (27231, 123249, -100000, 169904900000), (123249, 166051, -162500, 177607962500), (166051, 364678, -100000, 167229775000), (364678, 505000, -50000, 148995875000)]
+iterations 19 total joined slope pairs 172 total pieces 172 max profile pieces 15
+all 165 directions, 120 loss directions excluded
