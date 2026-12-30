@@ -1,0 +1,13 @@
+E612.Crossing.close : ∀ (D F : Nat → Int) (n : Nat) (a b : Int),
+  (∃ i, i ≤ n ∧ D i ≤ 0) →
+    (∃ j, j ≤ n ∧ 0 ≤ D j) →
+      (∀ (i : Nat), i < n → D (i + 1) - D i ≤ 2 * (F (i + 1) - F i)) →
+        (∀ (i : Nat), i ≤ n → D i ≤ 0 → (∀ (k : Nat), k < i → 0 < D k) → D i ≤ 2 * (F i - F 0) - a) →
+          (∀ (j : Nat), j ≤ n → 0 ≤ D j → (∀ (k : Nat), j < k → k ≤ n → D k < 0) → -D j ≤ 2 * (F n - F j) - b) →
+            (∀ (j : Nat),
+                j < n →
+                  (∀ (k : Nat), k ≤ j → 0 < D k) → (∀ (k : Nat), j < k → k ≤ n → D k < 0) → a + b ≤ 2 * (F n - F 0)) →
+              a + b ≤ 2 * (F n - F 0)
+'E612.Crossing.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crossing.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Crossing.close' depends on axioms: [propext, Classical.choice, Quot.sound]

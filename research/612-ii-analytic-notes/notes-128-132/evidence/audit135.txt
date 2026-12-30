@@ -1,0 +1,129 @@
+@E612.Glade.angle : ∀ {Q W X Z g t : Rat},
+  0 < Q →
+    Q * t = 13 →
+      1 ≤ W →
+        0 ≤ X →
+          t ≤ 2 - g → Z ≤ W * (2 - t) → 67 / 5 ≤ X + Z → 39 ≤ X * (2 - g) + 2 * Q + 3 * W ∧ 29 ≤ X * (2 - g) + Q + 4 * W
+@E612.Glade.gain : ∀ {P Q W X C e g l : Rat},
+  1 ≤ P →
+    1 ≤ W →
+      0 ≤ e →
+        16 * e ≤ 1 →
+          0 ≤ X →
+            P * g = X →
+              g ≤ 2 →
+                0 ≤ C →
+                  C ≤ 1 + (2 * P - 9 - 2 * W) * e →
+                    l ≤ P + 2 * Q + 2 * W - 57 + X * (2 - g) →
+                      (1 - e * e) * l + (P * (1 - g) * (1 - g) + C * (1 - g)) ≤
+                        2 * (1 + e) * (P + Q + W - 27 + (9 - Q) * e)
+@E612.Glade.fee : ∀ {P Q W X Z g l t : Rat},
+  7 ≤ Q →
+    1 ≤ W →
+      0 ≤ X →
+        g ≤ 2 →
+          Q * t = 13 →
+            t ≤ 2 - g →
+              Z ≤ W * (2 - t) →
+                67 / 5 ≤ X + Z ∨ 9 ≤ W →
+                  l ≤ P - W - 18 ∨ l ≤ P + Q - 2 * W - 28 ∨ l ≤ P + 2 * Q + 2 * W - 57 →
+                    l ≤ P + 2 * Q + 2 * W - 57 + X * (2 - g)
+@E612.Glade.rail : ∀ {A B r j : Int},
+  390 ≤ r →
+    1 ≤ B →
+      B ≤ A →
+        E612.Glade.sector r A B →
+          j ≤ 7 →
+            14 * r - 58 + j ≤ A + B ∨ 27 * r - 64 + j ≤ 2 * A + B ∨ 27 * r - 103 + 2 * j ≤ A + 2 * B →
+              (E612.Glade.near r A B → j + E612.Glade.gate r A B ≤ 10) →
+                1809 * r - 3886 - 400 * (7 - j) ≤ E612.Glade.core r A B
+@E612.Glade.credit : ∀ {L x p q r k j I : Int},
+  390 ≤ r →
+    1 ≤ L →
+      j ≤ 7 →
+        1809 * r - 3886 - 400 * (7 - j) ≤ k + 1675 * I →
+          k ≤ 67 * (2 * x + L + max 0 (L - r)) →
+            1147 * 20615 * k ≤ 51925 * p + 223320 * 20615 * r →
+              51 * 20615 * k ≤ 1675 * q + 24790 * 20615 * r →
+                2 * 20615 * (35659 * r - 216000) ≤ 1000 * (2 * p + 37 * 20615 * (2 * I - j)) ∧
+                  2 * 20615 * (1007 * r - 25 * 297) ≤ 25 * (2 * q + 51 * 20615 * (2 * I - j)) ∧
+                    2 * (3996 * r - 21600 - 216 * (x - L)) ≤ 80 * (2 * x + 13 * L) + 3700 * (2 * I - j)
+@E612.Glade.reset : ∀ {x z R p q r k j I : Int},
+  390 ≤ r →
+    j ≤ 7 →
+      2 * x ≤ 15 * r →
+        0 ≤ I →
+          17 * r < 2 * (R - z) →
+            R ≤ x + k →
+              1 ≤ z →
+                2 * (R + z) ≤ 28 * r →
+                  20615 * (2 * R + 13 * z) - 2945 * 12 * max 0 (R + z - 12 * r - 1) ≤ p →
+                    p ≤ q →
+                      2 * 20615 * (35659 * r - 216000) ≤ 1000 * (2 * p + 37 * 20615 * (2 * (I + k) - j)) ∧
+                        2 * 20615 * (1007 * r - 25 * 297) ≤ 25 * (2 * q + 51 * 20615 * (2 * (I + k) - j))
+@E612.Glade.toll : ∀ {X H t u b' : Rat},
+  t = 37 ∨ t = 51 →
+    u ≤ H →
+      E612.Glade.fee37 ≤ H + 37 * b' →
+        E612.Glade.fee51 ≤ H + 51 * b' →
+          E612.Glade.first X ≤ 2 / 5 * H + 37 * b' → E612.Glade.firstPay t X u ≤ H + t * b'
+@E612.Glade.deposit : ∀ {c : E612.Glade.Curve} {p₀ p₁ p₂ : E612.Glade.Pt},
+  0 < c.θ →
+    0 ≤ c.M p₂.d →
+      p₂.paid < 0 → c.C ≤ p₀.need c → E612.Glade.carries c p₀ p₁ → E612.Glade.carries c p₁ p₂ → c.next p₁.d < p₁.H
+@E612.Glade.transport : ∀ {s : E612.Glade.Track} {K : Rat → Rat} {cs : List E612.Glade.Curve},
+  E612.Glade.above s K →
+    E612.Glade.climb s K cs →
+      (∀ (p : E612.Glade.Pt), s.onPath p → 125 < 2 * (E612.Glade.height K cs p.d + 5 * p.d)) →
+        (s.finish.paid < 0 → ∃ p, s.onPath p ∧ 2 * (p.H + 5 * p.d) ≤ 125) → 0 ≤ s.finish.paid
+@E612.Glade.cycle : ∀ {j : Int} {l : List E612.Glade.Parcel},
+  E612.Glade.valid j l → E612.Glade.firstTag j l = j → 0 ≤ E612.Glade.amount l
+@E612.Glade.faces : ∀ {L x y z R p q w r : Int},
+  390 ≤ r →
+    q * x + p * y ≤ 2 * r * p * q →
+      x + y + z = 27 * r - 9 + q →
+        L = z + p - q →
+          R = x + w - q →
+            390 * ((q - p) * x - p * L) ≤ r * (390 * p * (2 * q - 27) + E612.Glade.err p q w) ∧
+              390 * ((q - p) * R - p * z) ≤ r * (390 * p * (2 * q - 27) + E612.Glade.err p q w)
+@E612.Glade.shadow : ∀ {W X Y H V : Rat},
+  11 * V ≤ 37 * X - 54 →
+    127 / 20 < X →
+      W ≤ V →
+        H ≤ W + 6 * (54 / 390) → X ≤ Y + 54 / 390 → 127 / 20 - 54 / 390 ≤ Y ∧ 11 * H ≤ 37 * Y - 54 + 103 * (54 / 390)
+'E612.Glade.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.breadth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.neutralOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.proration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.combineHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.jointHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.addUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Glade.move' depends on axioms: [propext, Classical.choice, Quot.sound]

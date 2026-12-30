@@ -1,10 +1,12 @@
-# Erdős #612(ii) · Analytic notes I–CXXVII and an addendum
+# Erdős #612(ii) · Analytic notes I–CXXXII and an addendum
 
 **Ivaj · Partial analytic results** building on [v29](../../PART-II-V29.md). The [computer-assisted v30 classification](https://github.com/Ivaj1/erdos-612-even-case/blob/903bf41302955df80c158a96cb5d61b223f6ac4a/PART-II-V30.md) is separate.
 
-**Latest notes** · [CXXV–CXXVII](notes-125-127/README.md) · [Eight from rank 200](notes-125-127/notes/127-ocho-desde-200.md) · [Audit](notes-125-127/AUDIT.md) · [Lean interfaces](notes-125-127/checks/AuditHeight.lean)
+**Latest notes** · [CXXVIII–CXXXII](notes-128-132/README.md) · [Classification from rank 360](notes-128-132/notes/131-clasificacion-360.md) · [Cyclic witnesses](notes-128-132/notes/130-negativos-360.md) · [Audit and diagonal correction](notes-128-132/AUDIT.md)
 
-**Previous notes** · [CXIX–CXXIV](notes-119-124/README.md) · [Two negative families](notes-119-124/notes/121-giro-central-doce-catorce.md) · [Endpoint balances](notes-119-124/notes/124-reservas-de-ocho-y-nueve.md) · [Audit](notes-119-124/AUDIT.md)
+**Previous notes** · [CXXV–CXXVII](notes-125-127/README.md) · [Eight from rank 200](notes-125-127/notes/127-ocho-desde-200.md) · [Audit](notes-125-127/AUDIT.md) · [Lean interfaces](notes-125-127/checks/AuditHeight.lean)
+
+**Earlier notes** · [CXIX–CXXIV](notes-119-124/README.md) · [Two negative families](notes-119-124/notes/121-giro-central-doce-catorce.md) · [Endpoint balances](notes-119-124/notes/124-reservas-de-ocho-y-nueve.md) · [Audit](notes-119-124/AUDIT.md)
 
 **Earlier notes** · [CXVII–CXVIII](notes-117-118/README.md) · [Transport between marked layers](notes-117-118/notes/117-transporte-entre-marcas.md) · [Window density](notes-117-118/notes/118-densidad-de-ventanas.md) · [Audit and correction to two costs in CI](notes-117-118/AUDIT.md)
 
@@ -206,9 +208,15 @@ At $t=8$, [CXXV](notes-125-127/notes/125-ocho-precio-de-altura.md) proves the cy
 
 [CXXVI](notes-125-127/notes/126-union-de-precios-por-niveles.md) combines potentials over changing levels. Its written application at $t=9$ retains the threshold 2000 from note C. The [audit](notes-125-127/AUDIT.md) explains the graph interface, the remaining finite arithmetic and the [clean reproduction](notes-125-127/README.md). A uniform analytic proof of the entire classification remains open.
 
+## Notes CXXVIII–CXXXII
+
+For every integer $r\ge360$ and $t\ge1$ with $d=t(3r-1)$, [CXXXI](notes-128-132/notes/131-clasificacion-360.md) obtains the eventual diameter bound exactly when $t\le9$. The graph class consists of finite connected $K_{2r+1}$-free simple graphs with minimum degree equal to $d$. The bound is $|V|/(rt)+O_{r,t}(1)$. The argument combines earlier results, written proofs and exact finite arithmetic uniform in the rank. It uses no v30 inventory. The [positive results](notes-128-132/README.md) for $t=7,8,9$ start at ranks $40,115,360$ respectively.
+
+[Marsh.eleven](notes-128-132/src/MarshWhole.lean) produces a deficient cyclic word with full integer contacts in Lean for every $r\ge360$ at $t=11$. Profile calculations and the application of the other eight formulas at $12\le t\le57$ use external arithmetic. The [audit](notes-128-132/AUDIT.md) explains the correction at zero crossings, the graph interface and the [reproduction procedure](notes-128-132/README.md). The combined statement is a partial analytic result. Uniform coverage of all smaller ranks remains open by this method.
+
 ## Reproduction for notes 1–7
 
-Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS), [CXVII–CXVIII](notes-117-118/SHA256SUMS), [CXIX–CXXIV](notes-119-124/SHA256SUMS) and [CXXV–CXXVII](notes-125-127/SHA256SUMS).
+Use Lean 4.37.1 with its standard library, Python 3.10 or later and a POSIX shell. Run the following commands in this directory. The [manifest](SHA256SUMS) covers the earlier material and pins the manifests for [XXI–CIII](notes-21-103/SHA256SUMS), [CIV–CV](notes-104-105/SHA256SUMS), [CVI–CVII](notes-106-107/SHA256SUMS), [CVIII–CIX](notes-108-109/SHA256SUMS), [CX–CXI](notes-110-111/SHA256SUMS), [CXII–CXIV](notes-112-114/SHA256SUMS), [CXV–CXVI](notes-115-116/SHA256SUMS), [CXVII–CXVIII](notes-117-118/SHA256SUMS), [CXIX–CXXIV](notes-119-124/SHA256SUMS), [CXXV–CXXVII](notes-125-127/SHA256SUMS) and [CXXVIII–CXXXII](notes-128-132/SHA256SUMS).
 
 ```sh
 sha256sum -c SHA256SUMS

@@ -1,0 +1,51 @@
+@E612.Grebe.outside : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    0 < E612.Grebe.speed p q w →
+      24 ≤ p + q + w →
+        E612.Grebe.ht r x L - E612.Grebe.ht r R z ≤ 890 * 15 * (p + q + w - 24) ∧
+          (54 < E612.Grebe.speed p q w →
+            E612.Grebe.ht r x L - E612.Grebe.ht r R z + 1157 * E612.Grebe.speed p q w ≤ 890 * 15 * (p + q + w - 24))
+@E612.Grebe.floor : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    p + q + w ≤ 24 →
+      L ≤ x → 132 * (3 * r - 1) * E612.Grebe.excess r x L + 133500 * (E612.Grebe.roof r x L - 132 * (x - L)) ≥ 0
+@E612.Grebe.raised : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    p + q + w ≤ 24 →
+      L ≤ x →
+        5 * (x - L) ≤ 28 * r →
+          890 * (x - L) ≤ E612.Grebe.ht r x L ∧
+            132 * (3 * r - 1) * E612.Grebe.excess2 r x L + 14685000 * (E612.Grebe.roof r x L - 132 * (x - L)) ≥ 0
+@E612.Grebe.opposite : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    E612.Grebe.speed p q w ≤ 0 →
+      0 ≤ E612.Grebe.bill p q w ∧
+        6 * (p + w - 2 * q) ≤ 15 * E612.Grebe.bill p q w ∧
+          5340 * (p + w - 2 * q) ≤ 890 * 15 * E612.Grebe.bill p q w + E612.Grebe.ht r R z - E612.Grebe.ht r x L
+@E612.Grebe.slide : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    25 ≤ p + q + w → E612.Grebe.roof r R z - E612.Grebe.roof r x L ≤ 396 * (r * (p + q + w - 24) + 8 - q)
+@E612.Grebe.movement : ∀ {r L x y z R p q w : Int},
+  E612.Grebe.Gate r L x y z R p q w →
+    0 < E612.Grebe.speed p q w →
+      (E612.Grebe.bill p q w < 0 ∨ 0 ≤ 150000 * E612.Grebe.bill p q w + E612.Grebe.change r x L R z) ∧
+        (10000 * (-(q - w) + 4 * (q - p)) ≤ E612.Grebe.change r x L R z ∨
+            0 ≤ 150000 * E612.Grebe.bill p q w + E612.Grebe.change r x L R z - 13000 * E612.Grebe.speed p q w) ∧
+          (E612.Grebe.bill p q w ≤ 2 ∨
+            0 ≤ 150000 * E612.Grebe.bill p q w + E612.Grebe.change r x L R z - 13000 * E612.Grebe.speed p q w)
+'E612.Grebe.Gate.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.rawLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.rawSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.extent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.extentLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.reverseLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Grebe.raised' depends on axioms: [propext, Classical.choice, Quot.sound]

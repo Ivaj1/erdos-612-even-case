@@ -1,0 +1,67 @@
+@E612.Crag.Audit360.priceSmall : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    L ≤ x →
+      27 ≤ p + q + w →
+        360 ≤ r → p + q + w ≤ 34 → E612.Crag.pr r x L 12 - E612.Crag.pr r R z 12 ≤ 20615 * 37 * (p + q + w - 27)
+'E612.Crag.Audit360.priceSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.g37 : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    L ≤ x → 27 ≤ p + q + w → 360 ≤ r → E612.Crag.pr r x L 12 - E612.Crag.pr r R z 12 ≤ 20615 * 37 * (p + q + w - 27)
+'E612.Crag.Audit360.g37' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.quiet : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w → p + q + w ≤ 27 → 12 * r + 1 < x + L → q = 14
+'E612.Crag.Audit360.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.g51 : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    L ≤ x → 27 ≤ p + q + w → 360 ≤ r → E612.Crag.pr r x L 5 - E612.Crag.pr r R z 5 ≤ 20615 * 51 * (p + q + w - 27)
+'E612.Crag.Audit360.g51' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.extra : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    L ≤ x →
+      27 ≤ p + q + w →
+        360 ≤ r →
+          E612.Crag.pr r x L 12 - E612.Crag.pr r R z 12 ≤ 20615 * (37 * (p + q + w - 27) - 3 * (2 * q - p - w) + 54) ∧
+            E612.Crag.pr r x L 5 - E612.Crag.pr r R z 5 ≤ 20615 * (51 * (p + q + w - 27) - 4 * (2 * q - p - w) + 72)
+'E612.Crag.Audit360.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.low37 : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    360 ≤ r → p + q + w ≤ 27 → 1147 * 20615 * E612.Spire.core r x L ≤ 51925 * E612.Crag.pr r x L 12 + 223320 * 20615 * r
+'E612.Crag.Audit360.low37' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.low51 : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    360 ≤ r → p + q + w ≤ 27 → 51 * 20615 * E612.Spire.core r x L ≤ 1675 * E612.Crag.pr r x L 5 + 370 * 67 * 20615 * r
+'E612.Crag.Audit360.low51' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.short : ∀ {r L x y z R p q w : Int},
+  E612.Hill.Step r L x y z R p q w → p + q + w ≤ 30 → E612.Crag.Audit360.suit p q w
+'E612.Crag.Audit360.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.noBump : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    360 ≤ r → p + q + w ≤ 26 → E612.Spire.adjust r x L = 0 ∧ E612.Spire.adjust r R z = 0
+'E612.Crag.Audit360.noBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.lip : ∀ {r L x : Int},
+  0 < E612.Spire.adjust r x L → 11 * E612.Crag.phi r x L ≤ 2945 * (37 * (x - L) - 54 * r)
+'E612.Crag.Audit360.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.bump : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    360 ≤ r →
+      E612.Crag.band r x L →
+        E612.Crag.band r R z →
+          p + q + w ≤ 30 →
+            0 < E612.Spire.adjust r x L ∨ 0 < E612.Spire.adjust r R z →
+              27 ≤ p + q + w ∧ E612.Crag.phi r x L - E612.Crag.phi r R z ≤ 2945 * 37 * (p + q + w - 27)
+'E612.Crag.Audit360.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E612.Crag.Audit360.fronts : ∀ {r L x y z R p q w : Int},
+  E612.Bank.Window r L x y z R p q w →
+    360 ≤ r →
+      E612.Crag.band r x L →
+        E612.Crag.band r R z →
+          0 < 2 * q - p - w →
+            31 ≤ p + q + w ∧
+                E612.Crag.phi r x L - E612.Crag.phi r R z ≤ 2945 * (37 * (p + q + w - 27) - 5 * (2 * q - p - w)) ∨
+              E612.Crag.Audit360.suit p q w ∧
+                (E612.Spire.adjust r x L = 0 ∧ E612.Spire.adjust r R z = 0 ∨
+                  27 ≤ p + q + w ∧
+                    E612.Crag.phi r x L - E612.Crag.phi r R z ≤ 2945 * 37 * (p + q + w - 27) ∧
+                      (11 * E612.Crag.phi r x L ≤ 2945 * (37 * (x - L) - 54 * r) ∨
+                        11 * E612.Crag.phi r R z ≤ 2945 * (37 * (R - z) - 54 * r)))
+'E612.Crag.Audit360.fronts' depends on axioms: [propext, Classical.choice, Quot.sound]

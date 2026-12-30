@@ -1,0 +1,4 @@
+135 t=9 r>=390 updates=98 slope cells=1966 max pieces=27 final minimum 126263885927/2000000000
+136 t=8 r>=115 updates=80 slope cells=1324 max pieces=20 final minimum 1801665573/100000000
+138 t=9 r>=360 updates=111 slope cells=2232 max pieces=27 final minimum 126666903557/2000000000
+139 t=7 r>=40 updates=17 slope cells=161 max pieces=17 no point for any of the 120 loss directions

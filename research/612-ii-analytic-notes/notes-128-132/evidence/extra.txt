@@ -1,0 +1,3 @@
+Local360.lean 442f57ab8e9c733e2674618d9eb5c902d701c70100b6da5c1862c85c8490de92
+441 prerequisites from note C
+All twelve signatures, axiom checks and local replay agree.

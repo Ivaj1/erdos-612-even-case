@@ -1,0 +1,101 @@
+@E612.Marsh.bothEnds : ∀ {r t p q w x b i n : Int},
+  E612.Lane.tests r t p q w x b →
+    E612.Lane.tests r t p q w (x - (n - 1) * (q - w)) (b + (n - 1) * (q - p)) →
+      0 ≤ i → i < n → E612.Lane.tests r t p q w (x - i * (q - w)) (b + i * (q - p))
+@E612.Marsh.chain : ∀ {r t x b : Int} {xs : List E612.Marsh.Row},
+  xs ≠ [] →
+    E612.Marsh.ready r t x b xs → x - b = E612.Marsh.span xs → ∃ y, E612.Large.Walk r t x b y y (-E612.Marsh.total t xs)
+@E612.Marsh.close : ∀ {r t g k H P D : Int} {xs : List E612.Marsh.Row},
+  xs ≠ [] →
+    E612.Marsh.ready r t (D + H) H xs →
+      D = E612.Marsh.span xs →
+        g = E612.Marsh.total t xs →
+          360 ≤ r →
+            11 ≤ t →
+              2 ≤ P →
+                1 ≤ H →
+                  H ≤ r →
+                    2 * (D + H) + (P - 1) * k = t * (3 * r - 1) + 1 - H →
+                      0 ≤ t * (3 * r - 1) + 1 - 3 * H - 2 * D →
+                        t * (3 * r - 1) + 1 - D - 2 * H ≤ (2 * r - H) * P →
+                          t * (3 * r - 1) - H + P ≤ 2 * r * P →
+                            (2 * P + 1 - 3 * t) * (t * (3 * r - 1) + 1 - 3 * H - 2 * D) ≤ (P - 1) * (t - 4 + 2 * g) →
+                              E612.Large.Counter r t
+@E612.Marsh.eleven : ∀ {r : Int}, 360 ≤ r → E612.Large.Counter r 11
+@E612.Marsh.rounding : ∀ {L : Int},
+  1 ≤ L → ∀ (a b : Int), ∃ z j k, L * L * z = L * a + b + L * j + k ∧ -L ≤ 2 * j ∧ 2 * j ≤ L ∧ -L ≤ 2 * k ∧ 2 * k ≤ L
+@E612.Marsh.constant : ∀ {r b k L M C a : Int},
+  360 ≤ r → 0 ≤ b → 0 ≤ 2 * a - L * C → -L * C ≤ 2 * k → M = a + (r - 360) * b + k → 0 ≤ M
+@E612.Marsh.interval : ∀ {b k C a s : Int},
+  0 ≤ s → s ≤ k → 0 < k → 0 ≤ a → 0 ≤ 2 * a + k * b → 0 ≤ a + k * b + k * k * C → 0 ≤ a + s * b + s * s * C
+@E612.Marsh.bridgeEven : ∀ {r t k H P D L a : Int},
+  t = 2 * a →
+    P = 3 * a →
+      2 ≤ P →
+        L = t * (3 * r - 1) + 1 - 3 * a - 2 * D →
+          H = a + a * L % (P - 1) →
+            k = 3 * (a * L / (P - 1)) - L → a ≤ H ∧ H ≤ a + P - 2 ∧ 2 * (D + H) + (P - 1) * k = t * (3 * r - 1) + 1 - H
+@E612.Marsh.bridgeOdd : ∀ {r t k H P D L B : Int},
+  2 ≤ P →
+    L = t * (3 * r - 1) - 2 * B →
+      H = 1 + L % (P - 1) →
+        k = L / (P - 1) + 2 * H →
+          D = B - P * H → 1 ≤ H ∧ H ≤ P - 1 ∧ 2 * (D + H) + (P - 1) * k = t * (3 * r - 1) + 1 - H
+'E612.Marsh.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.bridgeEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.bridgeOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.bridgeEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.bothEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.fees19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.part19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.totalEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.spanEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Marsh.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

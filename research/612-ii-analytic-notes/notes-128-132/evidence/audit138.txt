@@ -1,0 +1,74 @@
+@E612.Dove.payment : ∀ {g' P' Q' W' X Z τ : Rat},
+  7 ≤ Q' →
+    0 ≤ X →
+      1 ≤ W' →
+        Q' * τ = 13 →
+          τ ≤ 2 - g' →
+            Z ≤ W' * (2 - τ) →
+              139 / 10 ≤ X + Z →
+                2 ≤ W' ∨ W' = 1 ∧ (14 ≤ Q' ∨ 12 ≤ Q' ∧ Q' ≤ 13) →
+                  X ≤ 14 → 17 ≤ P' → P' * g' = X → 42 ≤ X * (2 - g') + 2 * Q' + 3 * W'
+@E612.Dove.rail : ∀ {r A B j : Int},
+  360 ≤ r →
+    1 ≤ B →
+      B ≤ A →
+        E612.Dove.mark r A B →
+          j ≤ 7 →
+            14 * r - 58 + j ≤ A + B ∨ 27 * r - 64 + j ≤ 2 * A + B ∨ 27 * r - 103 + 2 * j ≤ A + 2 * B →
+              (E612.Dove.near r A B → j + E612.Dove.tax r A B ≤ 10) →
+                (E612.Dove.near r A B → 3 ≤ B → j + min 4 (E612.Dove.tax r A B) ≤ 9) →
+                  1809 * r - 3082 - 804 * (7 - j) ≤ E612.Dove.core r A B
+@E612.Dove.gain : ∀ {r p q w x z R L : Int},
+  24 * E612.Dove.level r x L ≤ 24 * E612.Dove.level r R z + 67 * (2 * R + z + 25 * (p + q + w - 27) - 2 * x - L) →
+    28 ≤ p + q + w →
+      1 ≤ w →
+        1 ≤ R →
+          L = z + p - q →
+            R = x + w - q →
+              (r < L →
+                  67 * (24 * (p + q + w - 28) + 3 * (w - 1)) < 336 * (p - q) →
+                    14 * r ≤ R + 14 * z ∧ L - z ≤ 24 * (p + q + w - 28) + 3 * (w - 1)) →
+                E612.Dove.core r x L ≤ E612.Dove.core r R z + 1675 * (p + q + w - 27)
+@E612.Dove.credit : ∀ {L x p q r k j I : Int},
+  360 ≤ r →
+    1 ≤ L →
+      j ≤ 7 →
+        1809 * r - 3082 - 804 * (7 - j) ≤ k + 1675 * I →
+          k ≤ 67 * (2 * x + L + max 0 (L - r)) →
+            1147 * 20615 * k ≤ 51925 * p + 223320 * 20615 * r →
+              51 * 20615 * k ≤ 1675 * q + 24790 * 20615 * r →
+                2 * 20615 * (35659 * r - 198000) ≤ 1000 * (2 * p + 37 * 20615 * (2 * I - j)) ∧
+                  2 * 20615 * (1007 * r - 25 * 273) ≤ 25 * (2 * q + 51 * 20615 * (2 * I - j)) ∧
+                    2 * (3996 * r - 19800 - 216 * (x - L)) ≤ 80 * (2 * x + 13 * L) + 3700 * (2 * I - j)
+@E612.Dove.faces : ∀ {L x y z R p q w r : Int},
+  360 ≤ r →
+    q * x + p * y ≤ 2 * r * p * q →
+      x + y + z = 27 * r - 9 + q →
+        L = z + p - q →
+          R = x + w - q →
+            360 * ((q - p) * x - p * L) ≤ r * (360 * p * (2 * q - 27) + E612.Dove.err p q w) ∧
+              360 * ((q - p) * R - p * z) ≤ r * (360 * p * (2 * q - 27) + E612.Dove.err p q w)
+@E612.Dove.toll : ∀ {X H t u b' : Rat},
+  t = 37 ∨ t = 51 →
+    u ≤ H →
+      E612.Dove.fee37 ≤ H + 37 * b' →
+        E612.Dove.fee51 ≤ H + 51 * b' → E612.Dove.first X ≤ 2 / 5 * H + 37 * b' → E612.Dove.firstPay t X u ≤ H + t * b'
+'E612.Dove.localSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.casesOfOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.matchLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.tollPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.Dove.neutralOnly' depends on axioms: [propext, Classical.choice, Quot.sound]

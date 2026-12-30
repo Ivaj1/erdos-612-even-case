@@ -1,0 +1,20 @@
+import CoveEnd
+#print axioms E612.Cove.Gate.rev
+#print axioms E612.Cove.rawLevels
+#print axioms E612.Cove.special
+#print axioms E612.Cove.bounds
+#print axioms E612.Cove.size
+#print axioms E612.Cove.loss
+#print axioms E612.Cove.floor
+#print axioms E612.Cove.base
+#print axioms E612.Cove.cap
+#print axioms E612.Cove.funds
+#print axioms E612.Cove.slide
+#print axioms E612.Cove.ease
+#print axioms E612.Cove.fees
+#print axioms E612.Cove.back
+#print axioms E612.Cove.supply
+#print axioms E612.Cove.calm
+#print axioms E612.Cove.plain
+#print axioms E612.Cove.zero
+#print axioms E612.Cove.bridge

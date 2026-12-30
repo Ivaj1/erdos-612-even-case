@@ -1,0 +1,2 @@
+Crossing.close and the two supporting results match. Std only. Replay OK.
+Sign patterns up to length 9, split 27452, shared edge 36, old overlaps 1291

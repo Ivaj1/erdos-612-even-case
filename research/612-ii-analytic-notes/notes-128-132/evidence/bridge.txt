@@ -1,0 +1,5 @@
+E612.ScopeAudit.eleven : ∀ (R : Nat), 360 ≤ R → ∃ n v u, E612.ScopeAudit.word R 11 n v u
+'E612.ScopeAudit.trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.ScopeAudit.castSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.ScopeAudit.toContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E612.ScopeAudit.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

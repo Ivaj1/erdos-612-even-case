@@ -1,0 +1,6 @@
+t=11 r=360 H=256 k=0 period=1867 deficit=2
+t=11 r=361 H=255 k=0 period=1873 deficit=2
+t=11 r=390 H=290 k=0 period=2017 deficit=2
+t=11 r=1000 H=686 k=0 period=5191 deficit=6
+9 blocks, 47 disjoint multipliers 11..57, 12401 affine bounds on r>=360
+188 sample cycles, 528299 layers, all exact neighbouring contacts and deficits checked

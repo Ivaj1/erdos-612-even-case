@@ -1,0 +1,20 @@
+{
+  "BoxArcs.lean": "notes-21-103/src/B/BoxArcs.lean",
+  "BoxBands.lean": "notes-21-103/src/B/BoxBands.lean",
+  "BoxCases.lean": "notes-21-103/src/B/BoxCases.lean",
+  "BoxFill.lean": "notes-21-103/src/B/BoxFill.lean",
+  "BoxForms.lean": "notes-21-103/src/B/BoxForms.lean",
+  "BoxGrow.lean": "notes-21-103/src/B/BoxGrow.lean",
+  "BoxMid.lean": "notes-21-103/src/B/BoxMid.lean",
+  "BoxPorts.lean": "notes-21-103/src/B/BoxPorts.lean",
+  "BoxRank.lean": "notes-21-103/src/B/BoxRank.lean",
+  "BoxSeven.lean": "notes-21-103/src/B/BoxSeven.lean",
+  "BoxShape.lean": "notes-21-103/src/B/BoxShape.lean",
+  "BoxSurgery.lean": "notes-21-103/src/B/BoxSurgery.lean",
+  "HalfCore.lean": "notes-11-20/Erdos612-ii-circulacion-Lean.zip!HalfCore.lean",
+  "LaneJoin.lean": "notes-21-103/src/L/LaneJoin.lean",
+  "LaneRun.lean": "notes-21-103/src/L/LaneRun.lean",
+  "LargeCounter.lean": "notes-21-103/src/L/LargeCounter.lean",
+  "LargePort.lean": "notes-21-103/src/L/LargePort.lean",
+  "LargeScan.lean": "notes-21-103/src/L/LargeScan.lean"
+}
